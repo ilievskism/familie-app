@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['supabase/**']
+    paths: ['supabase/**', '.github/workflows/supabase.yml']
 
 jobs:
   deploy:
@@ -23,7 +23,8 @@ jobs:
       - name: Koble til prosjektet
         run: supabase link --project-ref "$PROJECT_REF"
       - name: Oppdater databasen
-        run: supabase db push
+        # Nyere Supabase-versjoner krever --remote; eldre bruker --linked.
+        run: yes | supabase db push --remote || yes | supabase db push --linked
       - name: Slå på anonym innlogging (hver enhet logger inn med en gang, uten e-post)
         run: yes | supabase config push --project-ref "$PROJECT_REF" || echo "::warning::Kunne ikke oppdatere innloggingsinnstillinger automatisk – slå på «Allow anonymous sign-ins» i Supabase-dashbordet."
       - name: Legg ut varselfunksjonen
