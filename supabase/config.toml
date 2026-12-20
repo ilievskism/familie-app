@@ -1,0 +1,9 @@
+# Minimal konfigurasjon for Supabase CLI (brukes av GitHub Actions for å legge ut database og funksjoner)
+project_id = "familie"
+
+[auth]
+# Appen logger inn anonymt på hver enhet, og personen kobles til familien med en invitasjonskode.
+enable_anonymous_sign_ins = true
+
+[functions.notify]
+verify_jwt = true

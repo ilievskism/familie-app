@@ -1,0 +1,36 @@
+{
+  "name": "familie-app",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "doctor": "npx expo-doctor"
+  },
+  "dependencies": {
+    "@expo-google-fonts/fredoka": "*",
+    "@expo/vector-icons": "*",
+    "@react-native-async-storage/async-storage": "*",
+    "@supabase/supabase-js": "^2.45.0",
+    "expo": "^58.0.0",
+    "expo-constants": "*",
+    "expo-device": "*",
+    "expo-font": "*",
+    "expo-image-picker": "*",
+    "expo-linking": "*",
+    "expo-localization": "*",
+    "expo-notifications": "*",
+    "expo-router": "*",
+    "expo-splash-screen": "*",
+    "expo-status-bar": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-qrcode-svg": "^6.3.0",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "*",
+    "react-native-svg": "*",
+    "react-native-url-polyfill": "^2.0.0"
+  }
+}

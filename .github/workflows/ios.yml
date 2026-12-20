@@ -1,0 +1,56 @@
+# Bygger iPhone-appen i skyen (Expo EAS) og sender den til TestFlight. Ingen Mac trengs.
+# Kjører automatisk når appens kode endres, eller manuelt under «Actions» på GitHub.
+name: iOS-bygg (TestFlight)
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: 'Send til TestFlight etter bygging'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ['app/**', 'components/**', 'lib/**', 'assets/**', 'app.json', 'eas.json', 'package.json']
+
+concurrency: { group: ios-build, cancel-in-progress: true }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: ${{ vars.APP_READY == 'true' || github.event_name == 'workflow_dispatch' }}
+    env:
+      ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Installer pakker og juster til riktig Expo-versjon
+        run: |
+          npm install --no-audit --no-fund
+          npx expo install --fix
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Koble til Expo-prosjektet
+        run: eas init --non-interactive --force
+      - name: Legg inn App Store-ID (hvis den finnes)
+        if: ${{ env.ASC_APP_ID != '' }}
+        run: |
+          node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios.ascAppId=process.env.ASC_APP_ID;require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+      - name: Bygg (og send til TestFlight)
+        env:
+          EXPO_ASC_API_KEY_PATH: ${{ runner.temp }}/asc.p8
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          SUBMIT=""
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.submit }}" = "true" ]; then
+            if [ -n "$ASC_APP_ID" ]; then SUBMIT="--auto-submit"; else echo "Ingen ASC_APP_ID ennå – bygger uten innsending."; fi
+          fi
+          eas build --platform ios --profile production --non-interactive --no-wait $SUBMIT

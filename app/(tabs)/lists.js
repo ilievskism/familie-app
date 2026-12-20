@@ -1,0 +1,73 @@
+// Lister: handleliste og gjøremål (gjøremål kan gi stjerner til et barn)
+import React, { useState } from 'react';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFamily } from '../../lib/family';
+import { C, s } from '../../lib/theme';
+import { Avatar, Btn, Card, Chip, Empty } from '../../components/ui';
+
+export default function Lists() {
+  const { t, items, members, memberById, act } = useFamily();
+  const [list, setList] = useState('shop');
+  const [text, setText] = useState('');
+  const [kid, setKid] = useState(null);
+  const [stars, setStars] = useState(0);
+  const kids = members.filter((m) => m.role === 'kid');
+  const rows = items.filter((i) => i.list === list).sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+
+  const add = () => {
+    const v = text.trim(); if (!v) return;
+    act.addItem(list, v, list === 'todo' ? kid : null, list === 'todo' ? stars : 0);
+    setText('');
+  };
+
+  return (
+    <SafeAreaView style={s.screen} edges={['top']}>
+      <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
+        <Text style={[s.h1, { marginBottom: 12 }]}>{t('tab.lists')}</Text>
+        <View style={{ flexDirection: 'row', backgroundColor: '#f3e7da', borderRadius: 14, padding: 4, marginBottom: 14 }}>
+          {['shop', 'todo'].map((k) => (
+            <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: list === k ? '#fff' : 'transparent' }}>
+              <Text style={{ fontWeight: '700', color: list === k ? C.ink : C.mute }}>{k === 'shop' ? '🛒 ' + t('lists.shop') : '🧹 ' + t('lists.todo')}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Card>
+          <View style={s.row}>
+            <TextInput style={[s.input, { flex: 1, marginRight: 8 }]} value={text} onChangeText={setText} placeholder={t('lists.add')} onSubmitEditing={add} returnKeyType="done" />
+            <Btn primary title="+" onPress={add} />
+          </View>
+          {list === 'todo' && kids.length > 0 && (
+            <View style={{ marginTop: 10 }}>
+              <View style={[s.row, { flexWrap: 'wrap' }]}>
+                {kids.map((k) => <Chip key={k.id} title={k.avatar + ' ' + k.name} on={kid === k.id} onPress={() => setKid(kid === k.id ? null : k.id)} />)}
+              </View>
+              {kid && <View style={[s.row, { flexWrap: 'wrap' }]}>{[1, 2, 3, 5].map((n) => <Chip key={n} title={'+' + n + ' ⭐'} on={stars === n} onPress={() => setStars(stars === n ? 0 : n)} />)}</View>}
+            </View>
+          )}
+        </Card>
+
+        <Card>
+          {rows.length ? rows.map((it) => {
+            const k = memberById(it.kid_id);
+            return (
+              <View key={it.id} style={[s.row, { paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }]}>
+                <Pressable onPress={() => act.toggleItem(it)} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: it.done }}
+                  style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 3, borderColor: it.done ? C.ok : '#d9c9b6', backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                  {it.done ? <Text style={{ color: '#fff', fontWeight: '900' }}>✓</Text> : null}
+                </Pressable>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.txt, it.done && { textDecorationLine: 'line-through', color: C.mute }]}>{it.text}{it.stars ? '  +' + it.stars + ' ⭐' : ''}</Text>
+                  {k ? <Text style={s.mute}>{k.avatar} {k.name}</Text> : null}
+                </View>
+                <Pressable onPress={() => act.deleteItem(it.id)} hitSlop={10}><Text style={{ fontSize: 22, color: C.mute }}>×</Text></Pressable>
+              </View>
+            );
+          }) : <Empty emoji={list === 'shop' ? '🛒' : '🧹'} text={t('lists.empty')} />}
+          {rows.some((r) => r.done) && <View style={{ marginTop: 10 }}><Btn small title={t('lists.clear')} onPress={() => act.clearDone(list)} /></View>}
+        </Card>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

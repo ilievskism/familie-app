@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Familie Hjem",
+    "slug": "familie-app",
+    "scheme": "familie",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#fff6ec",
+    "ios": {
+      "bundleIdentifier": "com.ilievskism.familie",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Kameraet brukes til videosamtaler og til å sende bilder til familien.",
+        "NSMicrophoneUsageDescription": "Mikrofonen brukes til samtaler med familien.",
+        "NSPhotoLibraryUsageDescription": "Du kan velge bilder å sende i familiechatten.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.ilievskism.familie",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#ff6a45" },
+      "permissions": ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      ["expo-notifications", { "color": "#ff6a45" }],
+      ["expo-image-picker", { "photosPermission": "Du kan velge bilder å sende i familiechatten.", "cameraPermission": "Kameraet brukes til å ta bilder til familien." }],
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 180, "backgroundColor": "#fff6ec" }]
+    ],
+    "extra": {
+      "eas": {}
+    }
+  }
+}

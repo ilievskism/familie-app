@@ -1,0 +1,33 @@
+# Legger ut databasen (tabeller og tilgangsregler) og varselfunksjonen til Supabase.
+# Kjører automatisk når noe i mappen supabase/ endres, eller manuelt under «Actions».
+name: Database og varsler (Supabase)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['supabase/**']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      EXPO_ACCESS_TOKEN: ${{ secrets.EXPO_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Koble til prosjektet
+        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Oppdater databasen
+        run: supabase db push
+      - name: Slå på anonym innlogging (hver enhet logger inn med en gang, uten e-post)
+        run: yes | supabase config push --project-ref "$PROJECT_REF" || echo "::warning::Kunne ikke oppdatere innloggingsinnstillinger automatisk – slå på «Allow anonymous sign-ins» i Supabase-dashbordet."
+      - name: Legg ut varselfunksjonen
+        run: supabase functions deploy notify --project-ref "$PROJECT_REF"
+      - name: Expo-nøkkel til varslene (valgfritt)
+        if: ${{ env.EXPO_ACCESS_TOKEN != '' }}
+        run: supabase secrets set EXPO_ACCESS_TOKEN="$EXPO_ACCESS_TOKEN" --project-ref "$PROJECT_REF"
