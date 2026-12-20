@@ -199,6 +199,10 @@ end $$;
 revoke all on function public.create_family, public.join_family, public.peek_invite, public.rotate_invite, public.delete_me from public;
 grant execute on function public.create_family, public.join_family, public.peek_invite, public.rotate_invite, public.delete_me to authenticated;
 
+-- ---------------------------------------------------------------- API-tilgang (RLS over bestemmer hva hver bruker faktisk får se)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.families, public.members, public.messages, public.items, public.events, public.star_goals, public.star_log to authenticated;
+
 -- ---------------------------------------------------------------- Sanntid
 alter publication supabase_realtime add table public.members, public.messages, public.items, public.events, public.star_goals, public.star_log;
 
