@@ -18,3 +18,14 @@ jobs:
           eas build:list --platform ios --limit 3 --non-interactive --json | node -e '
             const b=JSON.parse(require("fs").readFileSync(0,"utf8"));
             for (const x of b) console.log(["STATUS", x.status, x.id, "build", x.appBuildVersion, (x.error&&x.error.message)||"", (x.artifacts&&x.artifacts.buildUrl)||""].join(" | "));'
+      - name: Feillogg fra siste mislykkede bygg
+        run: |
+          id=$(eas build:list --platform ios --limit 5 --non-interactive --json | node -e 'const b=JSON.parse(require("fs").readFileSync(0,"utf8"));const f=b.find(x=>x.status==="ERRORED");console.log(f?f.id:"")')
+          [ -n "$id" ] || exit 0
+          eas build:view "$id" --json > b.json
+          node -e 'const b=require("./b.json");for(const u of (b.logFiles||[]))console.log(u)' > urls.txt
+          while read -r u; do curl -sL "$u"; done < urls.txt > all.log
+          node -e '
+            const lines=require("fs").readFileSync("all.log","utf8").split("\n");
+            const out=[];for(const l of lines){try{const j=JSON.parse(l);if(/INSTALL_DEPENDENCIES|PREBUILD|RUN_EXPO_DOCTOR/.test(j.phase||"")||j.logLevel>=50)out.push("LOG "+(j.phase||"")+" | "+(j.msg||""));}catch(e){}}
+            console.log(out.slice(-80).join("\n"));'
