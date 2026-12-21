@@ -20,7 +20,11 @@
   "submit": {
     "production": {
       "ios": {
-        "ascAppId": "6850091728"
+        "ascAppId": "6850091728",
+        "ascApiKeyPath": "./asc.p8",
+        "ascApiKeyIssuerId": "ed192da7-5521-4662-b6ca-8e4ab60f85a5",
+        "ascApiKeyId": "X9Z827QL5V",
+        "appleTeamId": "B3VZA53YVZ"
       }
     }
   }

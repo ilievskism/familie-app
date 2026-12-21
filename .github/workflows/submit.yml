@@ -22,6 +22,8 @@ jobs:
       - name: Apple-nøkkel
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: printf '%s\n' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          cp "$EXPO_ASC_API_KEY_PATH" ./asc.p8
       - name: Send til TestFlight
         run: eas submit --platform ios --profile production --latest --non-interactive --wait
