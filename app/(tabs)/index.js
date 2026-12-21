@@ -3,6 +3,7 @@ import React from 'react';
 import { Linking, Platform, Pressable, ScrollView, Share, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { WEB_URL } from '../../lib/config';
 import { useFamily } from '../../lib/family';
 import { dateLong } from '../../lib/i18n';
 import { C, s } from '../../lib/theme';
@@ -27,7 +28,7 @@ export default function Home() {
       Linking.openURL(Platform.OS === 'ios' ? 'facetime://' + ft : 'tel:' + ft).catch(() => {});
     } else router.push('/settings');
   };
-  const invite = () => Share.share({ message: t('home.inviteTxt') + '\n\n' + t('set.code') + ': ' + family.invite_code });
+  const invite = () => Share.share({ message: t('home.inviteTxt') + '\n\n' + t('set.code') + ': ' + family.invite_code + '\n' + WEB_URL + '?kode=' + family.invite_code });
 
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
