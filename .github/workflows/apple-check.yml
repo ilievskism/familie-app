@@ -8,7 +8,7 @@ jobs:
       - name: Sjekk
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          KID: 5CJ2BB95NN
+          KID: X9Z827QL5V
           ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
         run: |
           printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
