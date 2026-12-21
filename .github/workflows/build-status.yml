@@ -23,7 +23,8 @@ jobs:
           id=$(eas build:list --platform ios --limit 5 --non-interactive --json | node -e 'const b=JSON.parse(require("fs").readFileSync(0,"utf8"));const f=b.find(x=>x.status==="ERRORED");console.log(f?f.id:"")')
           [ -n "$id" ] || exit 0
           eas build:view "$id" --json > b.json
-          node -e 'const b=require("./b.json");console.error("KEYS "+Object.keys(b).join(","));console.error("ERR "+JSON.stringify(b.error||{}));const s=JSON.stringify(b);(s.match(/https:[^"]+/g)||[]).filter(u=>/log/i.test(u)).forEach(u=>console.log(u))' > urls.txt
+          node -e 'const b=require("./b.json");console.log("KEYS "+Object.keys(b).join(","));console.log("ERR "+JSON.stringify(b.error||{}));const s=JSON.stringify(b);(s.match(/https:[^"]+/g)||[]).forEach(u=>console.log("URL "+u.split("?")[0]))'
+          node -e 'const b=require("./b.json");const s=JSON.stringify(b);(s.match(/https:[^"]+/g)||[]).filter(u=>/logs?\//i.test(u.split("?")[0])).forEach(u=>console.log(u))' > urls.txt
           while read -r u; do curl -sL "$u"; done < urls.txt > all.log
           echo "Loggfiler: $(wc -l < urls.txt), bytes: $(wc -c < all.log)"
           node -e '
