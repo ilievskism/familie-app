@@ -10,6 +10,29 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)
 
+
+## Aleksanders ønskeliste – 21.12.2026 (prioritert)
+Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygghet, nærhet og læring, ikke mer skjermtid.
+
+### Søvn og trygghet (kamera-iPaden)
+- 💡 **dB-måler** – live lydnivå i desibel (omtrentlig) + graf over natta. *Lett.*
+- 💡 **Søvnsnakk-opptak** – tar opp korte klipp (10–20 s) når det blir lyd om natta; spill av i appen om morgenen. Gammel iPad mangler MediaRecorder, så lyden kodes selv (WAV). *Middels.*
+- 💡 **Hostealarm** – kjenner igjen hoste (korte, kraftige lyd-støt) og teller hoster per natt; varsel ved mye hosting. Enkel versjon med lydmønster nå, KI-versjon (lydklassifisering) på nyere enheter. *Middels/stor.*
+- 💡 **«Maaammaaa!»/«Pappaaa!»-alarm** – reagerer når barnet roper mamma eller pappa, og varsler riktig forelder. Krever talegjenkjenning: gjøres på telefonen/serveren fra korte opptak (gammel iPad kan ikke selv). *Stor.*
+- 💡 **Søvnrapport om morgenen** – når sovnet, oppvåkninger, lydtopper, hoster, søvnsnakk-klipp. *Middels.*
+- ✅ Nattsyn · ✅ Hvit/brun støy · ✅ Gråtvarsel · ✅ «Rop på dem» (blink + pip)
+
+### Nærhet når man ikke er hjemme (ikke «nanny»)
+- 💡 **Godnatt-hilsen** – spill inn en godnatthistorie/sang som iPaden spiller ved leggetid. *Lett.*
+- 💡 **Tegn sammen** – felles tegneark: barnet tegner på iPaden, pappa ser det live på telefonen. *Middels.*
+- 💡 **Hjerte-knapp** – barnet trykker på et stort hjerte, telefonen vibrerer «Ilina sender en klem». *Lett.*
+- 💡 **Lese sammen på avstand** – baba/dedo i Makedonia leser en bok på video, sidene vises på iPaden. *Middels.*
+
+### Lærerikt og nyttig
+- 💡 **Dagens oppdrag** – små oppgaver (rydde, lese 10 min, hjelpe til) som gir stjerner, foreslått etter alder. *Lett.*
+- 💡 **Skjermtid-bevisst iPad** – iPaden viser klokke, vær og «hva skjer i dag» i stedet for spill; låser seg til familiesiden. *Lett.*
+- 💡 **Lyd- og språklek** – lære makedonske ord med baba og dedo (lydopptak + bilder). *Middels.*
+
 ## Ideer
 <!-- Den daglige oppgaven legger nye ideer under her, med dato. Ikke gjenta ideer som allerede står her. -->
 
