@@ -6,8 +6,12 @@
   "build": {
     "production": {
       "autoIncrement": true,
-      "ios": { "resourceClass": "default" },
-      "android": { "buildType": "app-bundle" }
+      "ios": {
+        "resourceClass": "default"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     },
     "preview": {
       "distribution": "internal"
@@ -15,7 +19,9 @@
   },
   "submit": {
     "production": {
-      "ios": {}
+      "ios": {
+        "ascAppId": "6850091728"
+      }
     }
   }
 }

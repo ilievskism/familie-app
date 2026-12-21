@@ -1,0 +1,27 @@
+# Sender siste ferdige iPhone-bygg til TestFlight.
+name: Send til TestFlight
+on: workflow_dispatch
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc.p8
+      EXPO_ASC_KEY_ID: X9Z827QL5V
+      EXPO_ASC_ISSUER_ID: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+      EXPO_APPLE_TEAM_ID: B3VZA53YVZ
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Apple-nøkkel
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: printf '%s\n' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+      - name: Send til TestFlight
+        run: eas submit --platform ios --profile production --latest --non-interactive --wait
