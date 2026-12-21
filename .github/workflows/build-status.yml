@@ -25,7 +25,7 @@ jobs:
           eas build:view "$id" --json > b.json
           node -e 'const b=require("./b.json");console.log("KEYS "+Object.keys(b).join(","));console.log("ERR "+JSON.stringify(b.error||{}));const s=JSON.stringify(b);(s.match(/https:[^"]+/g)||[]).forEach(u=>console.log("URL "+u.split("?")[0]))'
           node -e 'const b=require("./b.json");const s=JSON.stringify(b);(s.match(/https:[^"]+/g)||[]).filter(u=>/logs?\//i.test(u.split("?")[0])).forEach(u=>console.log(u))' > urls.txt
-          while read -r u; do curl -sL "$u" -o part; (gunzip -c part 2>/dev/null || cat part); done < urls.txt > all.log
+          while read -r u; do curl -sL --compressed "$u" -o part; file part >&2; (zcat part 2>/dev/null || brotli -dc part 2>/dev/null || zstd -dc part 2>/dev/null || cat part); done < urls.txt > all.log
           echo "Loggfiler: $(wc -l < urls.txt), bytes: $(wc -c < all.log)"
           node -e '
             const lines=require("fs").readFileSync("all.log","utf8").split("\n");
