@@ -1,0 +1,34 @@
+# Sjekker Apple-nøkkelen uten å vise den: skriver bare ut offentlig fingeravtrykk og om Apple godtar den.
+name: Sjekk Apple-nøkkel
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sjekk
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: 5CJ2BB95NN
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          echo "Linjer i nøkkelen: $(wc -l < k.p8)"
+          head -c 27 k.p8; echo
+          if openssl pkey -in k.p8 -noout 2>/dev/null; then echo "Nøkkelen kan leses: ja"; else echo "Nøkkelen kan leses: NEI"; fi
+          echo "Offentlig fingeravtrykk: $(openssl pkey -in k.p8 -pubout 2>/dev/null | openssl sha256 | awk '{print $2}')"
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+600))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          # DER -> rå r||s (64 byte)
+          sig=$(python3 -c "
+          import sys,binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $h.$p.$sig" https://api.appstoreconnect.apple.com/v1/apps?limit=1)
+          echo "Apple svarer: HTTP $code (200 = godtatt, 401 = feil nøkkel)"
+          rm -f k.p8
