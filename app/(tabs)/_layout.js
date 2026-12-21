@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
-const ICON = { index: 'home', chat: 'chatbubble-ellipses', lists: 'checkbox', calendar: 'calendar', stars: 'star' };
+const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star' };
 
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
@@ -20,9 +20,12 @@ export default function TabsLayout() {
     })}>
       <Tabs.Screen name="index" options={{ title: t('tab.home') }} />
       <Tabs.Screen name="chat" options={{ title: t('tab.chat'), tabBarBadge: unread || undefined }} />
+      <Tabs.Screen name="camera" options={{ title: t('tab.cam') }} />
+      <Tabs.Screen name="map" options={{ title: t('tab.map') }} />
       <Tabs.Screen name="lists" options={{ title: t('tab.lists') }} />
-      <Tabs.Screen name="calendar" options={{ title: t('tab.cal') }} />
-      <Tabs.Screen name="stars" options={{ title: t('tab.stars') }} />
+      {/* Kalender og stjerner åpnes fra Hjem (for å holde fanelinja enkel) */}
+      <Tabs.Screen name="calendar" options={{ title: t('tab.cal'), href: null }} />
+      <Tabs.Screen name="stars" options={{ title: t('tab.stars'), href: null }} />
     </Tabs>
   );
 }

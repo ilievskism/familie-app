@@ -3,7 +3,7 @@
     "name": "Familie Hjem",
     "slug": "familie-app",
     "scheme": "familie",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -12,10 +12,12 @@
       "bundleIdentifier": "com.ilievskism.familie",
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Kameraet brukes til videosamtaler og til å sende bilder til familien.",
-        "NSMicrophoneUsageDescription": "Mikrofonen brukes til samtaler med familien.",
+        "NSCameraUsageDescription": "Kameraet brukes til å sende bilder og vise deg til familien hjemme («Vis meg»).",
+        "NSMicrophoneUsageDescription": "Mikrofonen brukes når du snakker med familien hjemme gjennom kameraet.",
         "NSPhotoLibraryUsageDescription": "Du kan velge bilder å sende i familiechatten.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "Posisjonen din vises på familiekartet, bare for familien din.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Velg «Alltid» så ser familien hvor du er også når appen er lukket. Bare familien din ser posisjonen, og du kan slå det av når som helst i appen."
       }
     },
     "android": {
@@ -27,7 +29,12 @@
       "permissions": [
         "CAMERA",
         "RECORD_AUDIO",
-        "POST_NOTIFICATIONS"
+        "POST_NOTIFICATIONS",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
       ]
     },
     "plugins": [
@@ -52,6 +59,15 @@
           "image": "./assets/splash.png",
           "imageWidth": 180,
           "backgroundColor": "#fff6ec"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Posisjonen din vises på familiekartet, bare for familien din.",
+          "locationAlwaysAndWhenInUsePermission": "Velg «Alltid» så ser familien hvor du er også når appen er lukket. Bare familien din ser posisjonen, og du kan slå det av når som helst i appen.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
         }
       ]
     ],

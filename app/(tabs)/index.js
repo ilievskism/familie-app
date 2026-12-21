@@ -76,6 +76,9 @@ export default function Home() {
                   </View>
                 );
               }) : <Text style={s.mute}>{t('home.nothing')}</Text>}
+              <Pressable onPress={() => router.navigate('/calendar')} hitSlop={8} style={{ marginTop: 10 }}>
+                <Text style={{ color: C.pri, fontWeight: '700', fontSize: 16 }}>{t('home.seeCal')}</Text>
+              </Pressable>
             </Card>
           </View>
           {kids.length > 0 && (
