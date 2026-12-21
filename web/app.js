@@ -330,24 +330,31 @@
     if (isAdult()) out += inviteCard();
     return out;
   }
-  var MASCOT = '<svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true">' +
-    '<path d="M28 34 C10 30 6 58 22 66 C26 56 30 46 36 40 Z" fill="#8a5a33" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M92 34 C110 30 114 58 98 66 C94 56 90 46 84 40 Z" fill="#2a2520" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M30 40 C34 18 86 18 90 40 C98 62 94 92 60 100 C26 92 22 62 30 40 Z" fill="#f6efdf" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M36 40 C40 30 54 28 56 40 C54 50 40 54 36 46 Z" fill="#c9884e"/>' +
-    '<circle cx="47" cy="52" r="10" fill="#fff" stroke="#2a2520" stroke-width="4"/><circle cx="49" cy="53" r="4.5" fill="#2a2520"/>' +
-    '<circle cx="74" cy="52" r="10" fill="#fff" stroke="#2a2520" stroke-width="4"/><circle cx="72" cy="53" r="4.5" fill="#2a2520"/>' +
-    '<path d="M40 38 L54 42 M80 38 L66 42" stroke="#2a2520" stroke-width="4" stroke-linecap="round"/>' +
-    '<ellipse cx="60" cy="72" rx="9" ry="6.5" fill="#2a2520"/>' +
-    '<path d="M50 82 C55 90 65 90 70 82" fill="none" stroke="#2a2520" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M56 86 C57 96 64 96 65 86" fill="#e9707a" stroke="#2a2520" stroke-width="3.5"/></svg>';
+  // Maskot: en vennlig, fintegnet terrier (egen figur) – tynn tusj og akvarell
+  var MASCOT = '<svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#33302b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<ellipse cx="60" cy="104" rx="34" ry="5" fill="#33302b" fill-opacity=".07" stroke="none"/>' +
+    '<path d="M34 44 C22 36 16 50 22 62 C26 58 30 54 35 52" fill="#c8a17a" fill-opacity=".85"/>' +
+    '<path d="M86 44 C98 36 104 50 98 62 C94 58 90 54 85 52" fill="#5b4a3c" fill-opacity=".85"/>' +
+    '<path d="M36 46 C38 28 82 28 84 46 C90 64 86 90 60 96 C34 90 30 64 36 46 Z" fill="#fbf7ef"/>' +
+    '<path d="M40 44 C44 34 56 34 57 45 C55 53 44 55 40 50 Z" fill="#c8a17a" fill-opacity=".55" stroke="none"/>' +
+    '<path d="M44 56 C46 53 50 53 52 56" /><path d="M68 56 C70 53 74 53 76 56" />' +
+    '<circle cx="48" cy="60" r="2.6" fill="#33302b" stroke="none"/><circle cx="72" cy="60" r="2.6" fill="#33302b" stroke="none"/>' +
+    '<circle cx="42" cy="70" r="4.5" fill="#e8b4a6" fill-opacity=".45" stroke="none"/><circle cx="78" cy="70" r="4.5" fill="#e8b4a6" fill-opacity=".45" stroke="none"/>' +
+    '<path d="M56 70 C58 68 62 68 64 70 C62 73 58 73 56 70 Z" fill="#33302b"/>' +
+    '<path d="M60 73 L60 77 M53 78 C56 81 64 81 67 78" />' +
+    '<path d="M48 96 C48 100 52 101 54 99 M72 96 C72 100 68 101 66 99" /></svg>';
+  // Fine åser i akvarell bak klokka (natt etter kl. 19)
   function heroArt(night) {
-    return '<svg class="hills" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 40 C40 10 90 12 130 34 C170 54 210 16 260 22 C310 28 340 50 405 30 L405 70 L-5 70 Z" fill="' + (night ? '#4b5a3c' : '#a9bb8b') + '" stroke="#2a2520" stroke-width="4"/>' +
-      '<path d="M-5 52 C60 36 120 60 190 48 C260 36 320 62 405 46 L405 70 L-5 70 Z" fill="' + (night ? '#38452c' : '#8ea36f') + '" stroke="#2a2520" stroke-width="4"/></svg>' +
-      '<svg class="doodles" viewBox="0 0 90 60" aria-hidden="true">' + (night
-        ? '<path d="M60 8 C44 10 40 34 58 40 C46 44 30 30 36 16 C40 8 52 4 60 8 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="3"/>'
-        : '<circle cx="62" cy="22" r="13" fill="#e3a33b" stroke="#2a2520" stroke-width="3"/>') +
-      '<path d="M14 14 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="2"/><path d="M30 40 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="2"/></svg>';
+    var f1 = night ? '#3e5150' : '#b9c9a3', f2 = night ? '#2f403f' : '#9db38a', f3 = night ? '#26343a' : '#86a07a';
+    return '<svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 40 C50 18 100 20 150 36 C200 50 240 22 290 26 C340 30 370 44 400 36 L400 70 L0 70 Z" fill="' + f1 + '" fill-opacity=".85" stroke="#33302b" stroke-opacity=".5" stroke-width="1"/>' +
+      '<path d="M0 54 C70 40 130 62 200 52 C270 42 330 60 400 50 L400 70 L0 70 Z" fill="' + f2 + '" fill-opacity=".9" stroke="#33302b" stroke-opacity=".5" stroke-width="1"/>' +
+      '<path d="M0 64 C90 58 170 68 260 62 C320 58 360 66 400 62 L400 70 L0 70 Z" fill="' + f3 + '" stroke="none"/>' +
+      '<path d="M300 34 L300 22 M296 28 L300 22 L304 28 M294 33 L300 26 L306 33" stroke="#33302b" stroke-opacity=".6" stroke-width="1" fill="none"/>' +
+      '<path d="M318 30 L318 20 M315 25 L318 20 L321 25 M313 29 L318 23 L323 29" stroke="#33302b" stroke-opacity=".6" stroke-width="1" fill="none"/></svg>' +
+      '<svg class="doodles" viewBox="0 0 90 60" aria-hidden="true" fill="none" stroke="' + (night ? '#f4efe4' : '#33302b') + '" stroke-width="1.2" stroke-linecap="round">' + (night
+        ? '<path d="M58 10 C46 12 42 32 56 38 C44 42 32 30 36 18 C40 10 50 6 58 10 Z" fill="#f4efe4" fill-opacity=".9"/><circle cx="16" cy="16" r="1.4" fill="#f4efe4"/><circle cx="26" cy="38" r="1" fill="#f4efe4"/><circle cx="76" cy="44" r="1.2" fill="#f4efe4"/>'
+        : '<path d="M8 30 C14 22 24 22 28 28 C34 24 42 28 40 34 L10 34 C6 34 5 31 8 30 Z" fill="#fffaf1" fill-opacity=".8"/><path d="M52 20 C56 16 62 16 64 20 C68 18 72 21 70 24 L52 24 C50 24 50 21 52 20 Z" fill="#fffaf1" fill-opacity=".8"/>') + '</svg>';
   }
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.

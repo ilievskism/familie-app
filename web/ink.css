@@ -1,89 +1,85 @@
-/* «Blekk og papir» – tema inspirert av Aleksanders tegnestil: tykke blekkstreker, flate varme farger,
-   kornete papir og myke, litt skjeve former (nordisk eventyrbok-stemning). Lastes etter style.css.
-   Gammel Safari: ingen flex-gap, ingen clamp, ingen :is(). */
-:root { --ink: #2a2520; --paper: #efe6d2; --paper2: #f6efdf; --ochre: #e3a33b; --skin: #e8955a; --sage: #a9bb8b; --sky: #93b6c6; --rose: #e9b3a4; --night: #2e3550; }
-html, body { background: #efe6d2 url(grain.png) repeat; color: #2a2520; }
-h1, h2, .head, .clock, .wxt, .code, .starbig, .call .n, button, .chip, .tabs button, .seg button { font-family: "Patrick Hand", "Fredoka", -apple-system, sans-serif; }
-h1 { font-size: 34px; color: #2a2520; letter-spacing: .3px; }
-h2 { font-size: 24px; color: #2a2520; font-weight: 400; }
-.mute { color: #6b5f52; }
+/* «Akvarell og tusj» – elegant nordisk billedbok-stil: fine tusjstreker, akvarell-flater, mye luft,
+   dempede farger og en myk serif-skrift. Lastes etter style.css. Gammel Safari: ingen flex-gap/clamp/:is(). */
+html, body { background: #f4efe4 url(grain.png) repeat; color: #33302b; }
+h1, h2, .head, .clock, .wxt, .code, .starbig, .call .n { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.2px; }
+h1 { font-size: 30px; color: #33302b; font-style: italic; }
+h2 { font-size: 21px; color: #33302b; font-weight: 400; margin-bottom: 12px; }
+.mute { color: #857c6f; }
+button, .chip, .tabs button, .seg button { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
 
-/* Kort: papirlapper med blekkstrek og «trykket» skygge */
-.card { background: #f6efdf url(grain.png) repeat; border: 3px solid #2a2520; border-radius: 22px 18px 24px 16px / 16px 24px 18px 22px; box-shadow: 5px 5px 0 #2a2520; }
-.card:nth-child(2n) { border-radius: 16px 24px 18px 22px / 22px 16px 24px 18px; }
+/* Kort: papirark med fin tusjkant og myk skygge */
+.card { background: rgba(255, 252, 245, .78); border: 1.2px solid rgba(51, 48, 43, .55); border-radius: 26px; box-shadow: 0 10px 30px rgba(80, 60, 30, .07); }
 
-/* Knapper: blekk + hard skygge som «trykkes inn» */
-button, .chip { border: 3px solid #2a2520; background: #f6efdf; color: #2a2520; border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px; box-shadow: 3px 3px 0 #2a2520; font-size: 20px; }
-button:active, .chip:active { -webkit-transform: translate(3px, 3px); transform: translate(3px, 3px); box-shadow: 0 0 0 #2a2520; }
-button.pri, .chip.on { background: #e3a33b; color: #2a2520; border-color: #2a2520; }
-button.ghost { border: 0; box-shadow: none; background: transparent; }
-.chip { padding: 5px 14px; font-size: 18px; }
-input, select, textarea { border: 3px solid #2a2520; border-radius: 14px 18px 12px 16px; background: #fffaf0; }
-input:focus, select:focus, textarea:focus { border-color: #2a2520; box-shadow: 3px 3px 0 #e3a33b; }
+/* Knapper: rolige, tynn kant */
+button, .chip { border: 1.2px solid rgba(51, 48, 43, .55); background: #fffaf1; color: #33302b; border-radius: 999px; box-shadow: none; font-weight: 500; }
+button:active, .chip:active { -webkit-transform: scale(.97); transform: scale(.97); }
+button.pri, .chip.on { background: #33302b; color: #f4efe4; border-color: #33302b; }
+button.ghost { border: 0; background: transparent; }
+.chip { padding: 6px 14px; font-size: 15px; }
+input, select, textarea { border: 1.2px solid rgba(51, 48, 43, .4); border-radius: 16px; background: #fffcf6; }
+input:focus, select:focus, textarea:focus { border-color: #33302b; box-shadow: 0 0 0 3px rgba(127, 164, 180, .25); }
 
-/* Faner: papirstripe med blekkstrek, aktiv fane = oker-klatt */
-.tabs { background: #efe6d2 url(grain.png) repeat; border-top: 3px solid #2a2520; }
-.tabs button { border: 0; box-shadow: none; background: none; color: #6b5f52; font-size: 15px; }
-.tabs button b { font-size: 26px; }
-.tabs button.on { background: #e3a33b; color: #2a2520; border: 3px solid #2a2520; border-radius: 18px 14px 20px 12px; }
-.tabs .dot { background: #d9534f; border: 2px solid #2a2520; width: 11px; height: 11px; }
+/* Faner */
+.tabs { background: rgba(244, 239, 228, .96); border-top: 1px solid rgba(51, 48, 43, .25); }
+.tabs button { border: 0; background: none; color: #857c6f; font-size: 12px; font-weight: 500; border-radius: 16px; }
+.tabs button b { font-size: 24px; }
+.tabs button.on { color: #33302b; background: rgba(127, 164, 180, .22); }
+.tabs .dot { background: #c9584c; }
 
-/* Hjem: himmel med blekk-tegnede åser og stjerner */
-.hero { position: relative; overflow: hidden; background: #93b6c6; padding-bottom: 54px; }
-.hero.night { background: #2e3550; color: #efe6d2; }
-.hero.night .clock, .hero.night .wxt, .hero.night .mute { color: #efe6d2; }
-.hero .hills { position: absolute; left: -4px; bottom: -4px; width: calc(100% + 8px); width: -webkit-calc(100% + 8px); height: 64px; }
-.hero .doodles { position: absolute; left: 52%; top: 10px; width: 90px; height: 60px; opacity: .9; }
+/* Hjem: akvarell-himmel med fine åser */
+.hero { position: relative; overflow: hidden; border: 1.2px solid rgba(51, 48, 43, .55); padding-bottom: 64px;
+  background: #cfe0e4; background-image: radial-gradient(circle at 80% 20%, rgba(255, 246, 214, .9), rgba(255, 246, 214, 0) 45%), linear-gradient(180deg, #c7dce2, #e9e4d3); }
+.hero.night { color: #f4efe4; background: #283349; background-image: radial-gradient(circle at 75% 25%, rgba(240, 232, 200, .28), rgba(240, 232, 200, 0) 40%), linear-gradient(180deg, #1f2940, #3a4a5c); }
+.hero.night .clock, .hero.night .wxt, .hero.night .mute { color: #f4efe4; }
+.hero .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 70px; }
+.hero .doodles { position: absolute; left: 50%; top: 12px; width: 90px; height: 60px; }
 @media (max-width: 600px) { .hero .doodles { display: none; } }
-.clock { font-size: 78px; color: #2a2520; letter-spacing: 1px; }
-.wxt { font-size: 34px; color: #2a2520; }
-.hug { border: 3px solid #2a2520; box-shadow: 4px 4px 0 #2a2520; border-radius: 22px 18px 24px 16px; font-size: 36px; }
-.hug:nth-child(1) { background: #e9b3a4; } .hug:nth-child(2) { background: #e3a33b; } .hug:nth-child(3) { background: #a9bb8b; } .hug:nth-child(4) { background: #93b6c6; }
-.hug b { color: #2a2520; font-size: 17px; font-weight: 400; }
-.call { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; }
-.call .n { font-size: 26px; font-weight: 400; }
-.call .b { border: 2px solid #2a2520; background: #a9bb8b; color: #2a2520; font-family: "Patrick Hand", sans-serif; font-size: 17px; font-weight: 400; }
-.call .b.off { background: #efe6d2; }
-.av { border: 3px solid #2a2520; }
+.clock { font-size: 72px; line-height: 1; color: #33302b; font-weight: 300; }
+.wxt { font-size: 30px; color: #33302b; }
+.hugs { margin-bottom: 18px; }
+.hug { border: 1.2px solid rgba(51, 48, 43, .45); border-radius: 24px; box-shadow: none; font-size: 32px; padding: 12px 4px 10px; background: #fffaf1; }
+.hug:nth-child(1) { background: #f3dfd7; } .hug:nth-child(2) { background: #f4e6c6; } .hug:nth-child(3) { background: #e1e8d6; } .hug:nth-child(4) { background: #dbe7eb; }
+.hug b { color: #5d554a; font-size: 13px; font-weight: 500; }
+.call { border: 1.2px solid rgba(51, 48, 43, .45); border-radius: 28px; box-shadow: none; }
+.call .n { font-size: 22px; }
+.call .b { background: #33302b; color: #f4efe4; font-weight: 500; font-size: 13px; }
+.call .b.off { background: rgba(51, 48, 43, .12); color: #5d554a; }
+.av { box-shadow: 0 0 0 1.2px rgba(51, 48, 43, .5); }
 
-/* Maskoten (hunden) */
-.mascot { width: 86px; height: 86px; -webkit-flex: none; flex: none; -webkit-transform-origin: 50% 90%; transform-origin: 50% 90%; -webkit-animation: wobble 4s ease-in-out infinite; animation: wobble 4s ease-in-out infinite; }
-.mascot.happy { -webkit-animation: hop .45s ease-in-out 4; animation: hop .45s ease-in-out 4; }
-@-webkit-keyframes wobble { 0%, 100% { -webkit-transform: rotate(-3deg); } 50% { -webkit-transform: rotate(3deg); } }
-@keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-@-webkit-keyframes hop { 0%, 100% { -webkit-transform: translateY(0); } 50% { -webkit-transform: translateY(-18px) rotate(6deg); } }
-@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px) rotate(6deg); } }
+/* Maskoten */
+.mascot { width: 76px; height: 76px; -webkit-flex: none; flex: none; -webkit-transform-origin: 50% 90%; transform-origin: 50% 90%; -webkit-animation: breathe 5s ease-in-out infinite; animation: breathe 5s ease-in-out infinite; }
+.mascot.happy { -webkit-animation: hop .5s ease-in-out 3; animation: hop .5s ease-in-out 3; }
+@-webkit-keyframes breathe { 0%, 100% { -webkit-transform: rotate(-2deg); } 50% { -webkit-transform: rotate(2deg) translateY(-1px); } }
+@keyframes breathe { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-1px); } }
+@-webkit-keyframes hop { 0%, 100% { -webkit-transform: translateY(0); } 50% { -webkit-transform: translateY(-14px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
-/* Chat: snakkebobler som i en tegneserie */
-.msg .bub { border: 3px solid #2a2520; box-shadow: 3px 3px 0 #2a2520; background: #f6efdf; border-radius: 20px 20px 20px 6px; }
-.msg.mine .bub { background: #e3a33b; color: #2a2520; border-radius: 20px 20px 6px 20px; margin-right: 8px; }
-.msg.mine .who { color: #5a4a35; }
-.msg .stk { border: 0; box-shadow: none; background: none; }
-.composer { background: #efe6d2 url(grain.png) repeat; border-top: 3px solid #2a2520; }
-.day { font-family: "Patrick Hand", sans-serif; font-size: 17px; }
+/* Chat */
+.msg .bub { border: 1px solid rgba(51, 48, 43, .3); box-shadow: none; background: #fffaf1; border-radius: 22px 22px 22px 8px; }
+.msg.mine .bub { background: #dbe7eb; color: #33302b; border-radius: 22px 22px 8px 22px; margin-right: 8px; }
+.msg.mine .who { color: #6a7c83; }
+.msg .bub.stk, .msg.mine .bub.stk { background: none; border: 0; }
+.composer { background: rgba(244, 239, 228, .97); border-top: 1px solid rgba(51, 48, 43, .2); }
+.stickers button { border: 0; background: none; }
+.day { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 15px; }
 
-/* Lister, segmenter, stjerner */
-.seg { background: transparent; border: 3px solid #2a2520; border-radius: 18px; padding: 3px; box-shadow: 3px 3px 0 #2a2520; }
-.seg button { border: 0; box-shadow: none; font-size: 19px; }
-.seg button.on { background: #e3a33b; border: 2px solid #2a2520; }
-.tick { border: 3px solid #2a2520; box-shadow: 2px 2px 0 #2a2520; border-radius: 10px 12px 9px 11px; }
-.tick.on { background: #a9bb8b; color: #2a2520; border-color: #2a2520; }
-.item { border-top: 2px dashed #c9bba0; }
-.jar { border: 3px solid #2a2520; background: #f6efdf; height: 26px; border-radius: 14px; }
-.jar i { background: #e3a33b; border-right: 3px solid #2a2520; border-radius: 0; }
-.starbig { font-size: 44px; color: #2a2520; font-weight: 400; }
+/* Lister og stjerner */
+.seg { background: rgba(51, 48, 43, .06); border-radius: 18px; padding: 4px; }
+.seg button { border: 0; font-size: 15px; font-weight: 500; }
+.seg button.on { background: #fffcf6; color: #33302b; box-shadow: 0 2px 8px rgba(80, 60, 30, .1); }
+.tick { border: 1.2px solid rgba(51, 48, 43, .5); border-radius: 50%; box-shadow: none; }
+.tick.on { background: #9aae86; border-color: #6f8460; color: #fff; }
+.item { border-top: 1px solid rgba(51, 48, 43, .12); }
+.jar { background: rgba(51, 48, 43, .08); height: 14px; border-radius: 10px; }
+.jar i { background: #e2b867; border-radius: 10px; }
+.starbig { font-size: 40px; color: #33302b; }
 
 /* Kamera og kart */
-.vidwrap { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; background: #2e3550; }
-.vidwrap video { background: #2e3550; }
-.mapbox { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; }
-.pin { border: 3px solid #2a2520; }
-.pinname { font-family: "Patrick Hand", sans-serif; font-size: 15px; }
-.reacts button { box-shadow: 2px 2px 0 #2a2520; }
-.toast { background: #2a2520; color: #efe6d2; border: 3px solid #e3a33b; font-family: "Patrick Hand", sans-serif; font-size: 19px; font-weight: 400; }
-.attn .big1, .attn .big2 { font-family: "Patrick Hand", sans-serif; }
-.code { font-size: 36px; color: #2a2520; }
-.gear { border: 0; box-shadow: none; background: none; }
-.offline { border: 2px solid #2a2520; }
-.msg .bub.stk, .msg.mine .bub.stk { background: none; border: 0; box-shadow: none; }
-.stickers button { border: 0; box-shadow: none; background: none; }
+.vidwrap { border: 1.2px solid rgba(51, 48, 43, .55); background: #283349; }
+.vidwrap video { background: #283349; }
+.mapbox { border: 1.2px solid rgba(51, 48, 43, .55); }
+.toast { background: #33302b; color: #f4efe4; border: 0; font-weight: 500; }
+.code { font-size: 34px; color: #33302b; letter-spacing: 6px; }
+.gear { border: 0; background: none; font-size: 22px; opacity: .7; }
+/* Personens farge, men dempet som akvarell */
+.call { background-image: linear-gradient(rgba(255, 251, 243, .55), rgba(255, 251, 243, .55)); }
