@@ -19,7 +19,7 @@
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
       lastSeen: 'sist', ago: 'siden', now: 'nå', min: 'min', h: 't', noLoc: 'Ingen deler posisjon ennå', approve: 'Barn som kan dele posisjon', approved: 'Godkjent', notApproved: 'Ikke godkjent',
       locOff: 'Deling av posisjon er avslått', geoErr: 'Fikk ikke posisjonen. Sjekk at stedstjenester er på.', whereAll: 'Vis alle', keepOpen: 'Posisjonen oppdateres mens denne siden er åpen. Bruk iPhone-appen for deling i bakgrunnen.',
-      home: 'Hjemme'
+      home: 'Hjemme', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -29,7 +29,7 @@
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
-      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома'
+      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -40,7 +40,7 @@
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
-      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home'
+      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
@@ -121,7 +121,26 @@
   var ST = { active: false, stream: null, peers: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {} };
   var SENS = { low: { snd: 72, mot: 12 }, mid: { snd: 60, mot: 6 }, high: { snd: 48, mot: 3 } };
 
+  function audioCtx() { var c = levelMeter.ctx || (AC ? (levelMeter.ctx = new AC()) : null); if (c && c.state === 'suspended' && c.resume) c.resume(); return c; }
+  // «Rop på dem»: iPaden blinker i hele skjermen og piper, så barna merker det selv om lyden er lav
+  function attention(name) {
+    var ctx = audioCtx();
+    if (ctx) {
+      [0, 0.35, 0.7, 1.6, 1.95, 2.3].forEach(function (at, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = i % 3 === 2 ? 1320 : 880;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + at); g.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 0.3); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.32);
+      });
+    }
+    var ov = $('attn');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'attn'; document.body.appendChild(ov); }
+    ov.className = 'attn';
+    ov.innerHTML = '<div><div style="font-size:90px">📣</div><div class="big1">' + esc(name || '') + ' ' + esc(t('wants')) + '</div><div class="big2">' + esc(t('volUp')) + '</div></div>';
+    ov.onclick = function () { ov.className = 'attn hide'; var pv = $('parentv'); if (pv) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function () {}); } };
+    clearTimeout(attention.h); attention.h = setTimeout(function () { ov.className = 'attn hide'; }, 15000);
+  }
   function stationStart() {
+    audioCtx();
     var md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { F.toast(t('noMedia')); return; }
     md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
@@ -177,6 +196,7 @@
     else if (p.t === 'offer') stationAnswer(p);
     else if (p.t === 'ice' && ST.peers[p.from] && p.c) ST.peers[p.from].addIceCandidate(p.c).catch(function () {});
     else if (p.t === 'bye') dropViewer(p.from);
+    else if (p.t === 'ping') attention(p.name);
     else if (p.t === 'show' || p.t === 'talk') { var v = ST.viewers[p.from]; if (v) { v[p.t] = !!p.on; updateParentBox(); } }
   });
   function stationAnswer(p) {
@@ -184,8 +204,14 @@
     var pc = new RTCPeerConnection(ICE); ST.peers[p.from] = pc;
     ST.viewers[p.from] = { name: p.name || '', show: false, talk: false, stream: null };
     pc.onicecandidate = function (e) { if (e.candidate) rtBroadcast({ t: 'ice', to: p.from, c: e.candidate }); };
-    var onRemote = function (stream) { ST.viewers[p.from].stream = stream; updateParentBox(); };
-    pc.ontrack = function (e) { onRemote(e.streams && e.streams[0] ? e.streams[0] : new MediaStream([e.track])); };
+    var onRemote = function (stream) { if (ST.viewers[p.from]) { ST.viewers[p.from].stream = stream; updateParentBox(); } };
+    // Lyd og bilde fra forelderen kommer som to spor: samle dem i én strøm (ellers forsvinner stemmen)
+    pc.ontrack = function (e) {
+      var v = ST.viewers[p.from]; if (!v) return;
+      if (!v.stream) v.stream = (e.streams && e.streams[0]) || new MediaStream();
+      if (v.stream.getTracks().indexOf(e.track) < 0) v.stream.addTrack(e.track);
+      v.stream._v = (v.stream._v || 0) + 1; updateParentBox();
+    };
     pc.onaddstream = function (e) { onRemote(e.stream); };
     pc.oniceconnectionstatechange = function () { if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') dropViewer(p.from); };
     pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).then(function () {
@@ -212,7 +238,7 @@
     var v = showing || talking;
     if (!v) { box.className = 'parentbox hide'; return; }
     var el = $('parentv');
-    if (el.srcObject !== v.stream) { el.srcObject = v.stream; }
+    if (el.srcObject !== v.stream || el._v !== v.stream._v) { el.srcObject = v.stream; el._v = v.stream._v; }
     el.muted = !talking; el.style.visibility = showing ? 'visible' : 'hidden';
     box.className = 'parentbox' + (showing ? '' : ' audioonly');
     var pr = el.play(); if (pr && pr.catch) pr.catch(function () {});
@@ -349,7 +375,8 @@
     return '<div class="row top"><h1 class="grow">' + (s.mode === 'sleep' ? '🌙 ' : s.mode === 'dog' ? '🐶 ' : '📷 ') + esc(s.name) + '</h1><button class="ghost" data-act="vclose">✕ ' + esc(t('close')) + '</button></div>' +
       '<div class="vidwrap"><video id="remotev" playsinline autoplay class="' + (VW.night ? 'night' : '') + '"></video><div id="vstate" class="vstate">' + esc(t('connecting')) + '</div></div>' +
       '<div class="jar" style="margin-top:10px"><i id="rlvl" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' +
-      '<div class="row" style="margin-top:12px"><button class="grow ' + (VW.talk ? 'pri' : '') + '" data-act="vtalk">🎙️ ' + esc(t('talk')) + '</button><button class="grow ' + (VW.show ? 'pri' : '') + '" data-act="vshow">📹 ' + esc(t('showMe')) + '</button><button class="grow ' + (VW.night ? 'pri' : '') + '" data-act="vnight">🌙</button></div>';
+      '<div class="row" style="margin-top:12px"><button class="grow ' + (VW.talk ? 'pri' : '') + '" data-act="vtalk">🎙️ ' + esc(t('talk')) + '</button><button class="grow ' + (VW.show ? 'pri' : '') + '" data-act="vshow">📹 ' + esc(t('showMe')) + '</button><button class="grow ' + (VW.night ? 'pri' : '') + '" data-act="vnight">🌙</button></div>' +
+      '<button class="big" data-act="vping" style="margin-top:10px">📣 ' + esc(t('ping')) + '</button>';
   }
   function stationView() {
     var sleep = ST.mode === 'sleep';
@@ -464,6 +491,7 @@
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
       if (a === 'vtalk') { toggleTalk(); return true; }
+      if (a === 'vping') { rtBroadcast({ t: 'ping', to: VW.target, name: (S.me && S.me.name) || '' }); F.toast(t('pingSent')); return true; }
       if (a === 'vshow') { toggleShow(); return true; }
       if (a === 'vnight') { VW.night = !VW.night; var v = $('remotev'); if (v) v.className = VW.night ? 'night' : ''; el.className = 'grow' + (VW.night ? ' pri' : ''); return true; }
       if (a === 'focusloc') { MP.locs.forEach(function (l) { if (l.member_id === id && MP.map) MP.map.setView([l.lat, l.lng], 15); }); return true; }
