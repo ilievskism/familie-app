@@ -1,0 +1,88 @@
+/* Familie Hjem – nettversjon. Virker på gamle iPader (Safari 12), Android og PC.
+   Unngå: flex-gap, aspect-ratio, clamp(), :is(). Bruk marginer i stedet. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: #fff6ec; color: #1d2330; font: 17px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+h1, h2, .head { font-family: "Fredoka", -apple-system, sans-serif; color: #3b2a5a; font-weight: 700; margin: 0; }
+h1 { font-size: 30px; }
+h2 { font-size: 21px; font-weight: 600; margin: 0 0 10px; }
+.boot { font-size: 80px; text-align: center; padding-top: 30vh; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 110px; }
+.mute { color: #6c7280; font-size: 15px; }
+.card { background: #fff; border-radius: 22px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(120, 79, 40, .08); }
+.row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.row > * + * { margin-left: 10px; }
+.grow { -webkit-flex: 1; flex: 1; min-width: 0; }
+.wrapflex { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.wrapflex > * { margin: 0 8px 8px 0; }
+.hide { display: none !important; }
+
+input, select, textarea { font: inherit; font-size: 17px; color: #1d2330; background: #fff; border: 2px solid #f0e3d4; border-radius: 14px; padding: 11px 14px; width: 100%; -webkit-appearance: none; appearance: none; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #ff6a45; }
+button { font: inherit; font-weight: 600; font-size: 17px; color: #1d2330; background: #fff; border: 2px solid #f0e3d4; border-radius: 14px; padding: 11px 16px; min-height: 48px; cursor: pointer; -webkit-appearance: none; }
+button:active { -webkit-transform: scale(.97); transform: scale(.97); }
+button.pri { background: #ff6a45; border-color: #ff6a45; color: #fff; }
+button.big { width: 100%; font-size: 19px; min-height: 58px; }
+button.ghost { background: transparent; border-color: transparent; color: #6c7280; min-height: 0; padding: 6px 10px; }
+button[disabled] { opacity: .5; }
+.chip { display: inline-block; background: #f3e7da; border: 0; border-radius: 20px; padding: 7px 13px; font-size: 15px; font-weight: 600; min-height: 0; }
+.chip.on { background: #ff6a45; color: #fff; }
+
+.av { display: inline-block; width: 46px; height: 46px; line-height: 46px; border-radius: 50%; text-align: center; font-size: 26px; -webkit-flex: none; flex: none; }
+.av.s { width: 34px; height: 34px; line-height: 34px; font-size: 19px; }
+.av.l { width: 76px; height: 76px; line-height: 76px; font-size: 44px; }
+
+/* Faner nederst */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, .97); border-top: 1px solid #f0e3d4; display: -webkit-flex; display: flex; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 10; }
+.tabs button { -webkit-flex: 1; flex: 1; background: none; border: 0; border-radius: 12px; padding: 4px 0; min-height: 56px; font-size: 12px; color: #6c7280; }
+.tabs button b { display: block; font-size: 25px; line-height: 30px; font-weight: 400; }
+.tabs button.on { color: #ff6a45; background: #fff1ea; }
+.tabs .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; vertical-align: top; margin-left: 2px; }
+
+/* Hjem */
+.calls { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -6px; }
+.call { width: calc(50% - 12px); margin: 0 6px 12px; border-radius: 24px; padding: 18px 10px; text-align: center; text-decoration: none; color: #1d2330; display: block; border: 0; min-height: 0; }
+@media (min-width: 640px) { .call { width: calc(33.33% - 12px); } }
+.call .n { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 21px; margin-top: 6px; }
+.call .b { display: inline-block; margin-top: 8px; border-radius: 18px; padding: 5px 14px; font-weight: 700; font-size: 14px; background: #1f9d63; color: #fff; }
+.call .b.off { background: rgba(0, 0, 0, .12); color: #1d2330; }
+.ev { padding: 8px 0; border-top: 1px solid #f6ece1; }
+.ev:first-child { border-top: 0; }
+.code { font-family: "Fredoka", monospace; font-size: 30px; letter-spacing: 5px; text-align: center; color: #3b2a5a; margin: 6px 0; }
+
+/* Chat */
+.msgs { padding-bottom: 150px; }
+.msg { margin: 6px 0; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; }
+.msg .bub { max-width: 76%; background: #fff; border-radius: 20px 20px 20px 6px; padding: 9px 13px; margin-left: 8px; box-shadow: 0 2px 8px rgba(120, 79, 40, .07); word-wrap: break-word; }
+.msg.mine { -webkit-flex-direction: row-reverse; flex-direction: row-reverse; }
+.msg.mine .bub { background: #ff6a45; color: #fff; border-radius: 20px 20px 6px 20px; margin: 0 8px 0 0; }
+.msg .who { font-size: 12px; color: #6c7280; margin-bottom: 2px; }
+.msg.mine .who { color: rgba(255, 255, 255, .85); }
+.msg .stk { font-size: 58px; line-height: 1.1; background: none; box-shadow: none; padding: 0 4px; }
+.msg img { max-width: 100%; max-height: 340px; border-radius: 14px; display: block; }
+.day { text-align: center; color: #6c7280; font-size: 13px; margin: 14px 0 6px; }
+.composer { position: fixed; left: 0; right: 0; bottom: 68px; bottom: calc(68px + env(safe-area-inset-bottom)); background: #fff6ec; padding: 8px 12px; border-top: 1px solid #f0e3d4; z-index: 9; }
+.composer .inner { max-width: 760px; margin: 0 auto; }
+.stickers { white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 6px; }
+.stickers button { font-size: 28px; background: none; border: 0; padding: 0 5px; min-height: 40px; }
+.writer { margin-bottom: 6px; }
+
+/* Lister */
+.item { padding: 11px 0; border-top: 1px solid #f6ece1; }
+.item:first-child { border-top: 0; }
+.tick { width: 34px; height: 34px; border-radius: 10px; border: 2px solid #f0e3d4; background: #fff; padding: 0; min-height: 0; font-size: 20px; line-height: 28px; -webkit-flex: none; flex: none; }
+.tick.on { background: #1f9d63; border-color: #1f9d63; color: #fff; }
+.item.done .txt { text-decoration: line-through; color: #6c7280; }
+.seg { display: -webkit-flex; display: flex; background: #f3e7da; border-radius: 16px; padding: 4px; margin-bottom: 14px; }
+.seg button { -webkit-flex: 1; flex: 1; border: 0; background: none; min-height: 44px; border-radius: 12px; }
+.seg button.on { background: #fff; color: #ff6a45; box-shadow: 0 2px 6px rgba(0, 0, 0, .06); }
+
+/* Stjerner */
+.jar { height: 22px; background: #f3e7da; border-radius: 12px; overflow: hidden; margin: 10px 0 6px; }
+.jar i { display: block; height: 100%; background: #ffb400; border-radius: 12px; }
+.starbig { font-family: "Fredoka", sans-serif; font-size: 40px; font-weight: 700; color: #3b2a5a; }
+
+.toast { position: fixed; left: 50%; top: 18px; -webkit-transform: translateX(-50%); transform: translateX(-50%); background: #3b2a5a; color: #fff; padding: 11px 18px; border-radius: 16px; z-index: 50; font-weight: 600; max-width: 90%; text-align: center; }
+.offline { background: #ffe9a8; color: #6b4e00; text-align: center; font-size: 14px; padding: 6px; border-radius: 12px; margin-bottom: 10px; }
+.top { margin: 4px 0 16px; }
+.gear { font-size: 26px; background: none; border: 0; min-height: 0; padding: 4px 8px; }
