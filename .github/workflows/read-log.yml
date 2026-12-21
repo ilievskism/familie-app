@@ -1,0 +1,22 @@
+# Leser feilsøkingsloggen fra kamera/seer (siste 2 timer). Brukes til å finne ut hvorfor video ikke kobler til.
+name: Les kamera-logg
+on: workflow_dispatch
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Les logg
+        env:
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          sudo apt-get install -y -qq postgresql-client >/dev/null 2>&1 || true
+          for host in "db.$REF.supabase.co:5432:postgres" "aws-0-eu-north-1.pooler.supabase.com:6543:postgres.$REF" "aws-0-eu-central-1.pooler.supabase.com:6543:postgres.$REF" "aws-1-eu-north-1.pooler.supabase.com:6543:postgres.$REF" "aws-1-eu-central-1.pooler.supabase.com:6543:postgres.$REF"; do
+            H=${host%%:*}; R=${host#*:}; P=${R%%:*}; U=${R#*:}
+            if psql "host=$H port=$P user=$U dbname=postgres sslmode=require connect_timeout=8" -At -c "select 1" >/dev/null 2>&1; then
+              echo "koblet til $H"
+              psql "host=$H port=$P user=$U dbname=postgres sslmode=require" -P pager=off -c "select to_char(at at time zone 'Europe/Oslo','HH24:MI:SS') as tid, src, left(msg,240) as melding from public.client_log where at > now() - interval '2 hours' order by at desc limit 150;"
+              exit 0
+            fi
+          done
+          echo "Fikk ikke koblet til databasen"; exit 1

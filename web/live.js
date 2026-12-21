@@ -46,6 +46,15 @@
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
   var ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
   var myKey = Math.random().toString(36).slice(2, 10);
+  var LOGQ = [], LOGT = null, LOGN = 0;
+  function log(msg) {
+    if (!S.family || !S.me || LOGN > 300) return;
+    LOGN++;
+    LOGQ.push({ family_id: S.family.id, member_id: S.me.id, src: (ST.active ? 'kamera ' : 'seer ') + myKey + (S.embed ? ' app' : ' nett'), msg: String(msg).slice(0, 500) });
+    clearTimeout(LOGT);
+    LOGT = setTimeout(function () { var q = LOGQ; LOGQ = []; F.api('POST', '/rest/v1/client_log', q, { Prefer: 'return=minimal' }).catch(function () {}); }, 1500);
+  }
+  window.addEventListener('error', function (e) { log('JS-feil: ' + (e.message || '') + ' @' + (e.lineno || '')); });
 
   // ================================================================== Sanntidskanal (Supabase Realtime, Phoenix-protokoll)
   var RT = { ws: null, ref: 0, joined: false, queue: [], handlers: [], hb: null, retry: 0, topic: '' };
@@ -65,6 +74,7 @@
       };
       ws.onmessage = function (e) {
         var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m.event === 'phx_reply' && m.topic === RT.topic && m.payload && m.payload.status !== 'ok') log('kanal-FEIL: ' + JSON.stringify(m.payload).slice(0, 200));
         if (m.event === 'phx_reply' && m.topic === RT.topic && m.payload && m.payload.status === 'ok' && !RT.joined) {
           RT.joined = true; var q = RT.queue; RT.queue = []; q.forEach(rtBroadcast); RT.handlers.forEach(function (h) { h({ t: '_joined' }); });
         }
@@ -141,6 +151,7 @@
   }
   function stationStart() {
     audioCtx();
+    log('start ' + ST.mode + ' | ' + navigator.userAgent + ' | addTrack=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTrack) + ' transceiver=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTransceiver));
     var md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { F.toast(t('noMedia')); return; }
     md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
@@ -194,16 +205,17 @@
     if (!ST.active) return;
     if (p.t === 'who') rtBroadcast({ t: 'here', to: p.from, member: S.me.id, name: ST.name, mode: ST.mode });
     else if (p.t === 'offer') stationAnswer(p);
-    else if (p.t === 'ice' && ST.peers[p.from] && p.c) ST.peers[p.from].addIceCandidate(p.c).catch(function () {});
+    else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); ST.peers[p.from].addIceCandidate(new RTCIceCandidate(p.c)).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
     else if (p.t === 'bye') dropViewer(p.from);
     else if (p.t === 'ping') attention(p.name);
     else if (p.t === 'show' || p.t === 'talk') { var v = ST.viewers[p.from]; if (v) { v[p.t] = !!p.on; updateParentBox(); } }
   });
   function stationAnswer(p) {
+    log('fikk offer fra ' + p.from + ' (' + (p.name || '') + ')');
     dropViewer(p.from);
     var pc = new RTCPeerConnection(ICE); ST.peers[p.from] = pc;
     ST.viewers[p.from] = { name: p.name || '', show: false, talk: false, stream: null };
-    pc.onicecandidate = function (e) { if (e.candidate) rtBroadcast({ t: 'ice', to: p.from, c: e.candidate }); };
+    pc.onicecandidate = function (e) { if (e.candidate) { rtBroadcast({ t: 'ice', to: p.from, c: cand(e.candidate) }); log('kandidat ut: ' + candType(e.candidate.candidate)); } };
     var onRemote = function (stream) { if (ST.viewers[p.from]) { ST.viewers[p.from].stream = stream; updateParentBox(); } };
     // Lyd og bilde fra forelderen kommer som to spor: samle dem i én strøm (ellers forsvinner stemmen)
     pc.ontrack = function (e) {
@@ -213,15 +225,17 @@
       v.stream._v = (v.stream._v || 0) + 1; updateParentBox();
     };
     pc.onaddstream = function (e) { onRemote(e.stream); };
-    pc.oniceconnectionstatechange = function () { if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') dropViewer(p.from); };
+    pc.oniceconnectionstatechange = function () { log('ice ' + p.from + ': ' + pc.iceConnectionState); if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') dropViewer(p.from); };
+    pc.onicecandidate0 = null;
     pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).then(function () {
       if (pc.addTrack) ST.stream.getTracks().forEach(function (tr) { pc.addTrack(tr, ST.stream); });
       else pc.addStream(ST.stream);
       return pc.createAnswer();
     }).then(function (a) { return pc.setLocalDescription(a); }).then(function () {
       rtBroadcast({ t: 'answer', to: p.from, sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
+      log('sendte answer (' + pc.localDescription.sdp.length + ' tegn, kandidater: ' + candTypes(pc.localDescription.sdp) + ')');
       updateParentBox();
-    }).catch(function () { dropViewer(p.from); });
+    }).catch(function (e) { log('answer-FEIL: ' + (e && (e.name + ' ' + e.message))); dropViewer(p.from); });
   }
   function dropViewer(k) {
     if (ST.peers[k]) { try { ST.peers[k].close(); } catch (e) {} delete ST.peers[k]; }
@@ -275,19 +289,21 @@
   rtOn(function (p) {
     if (p.t === 'here') { VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() }; if (S.tab === 'cam' && !ST.active) drawStations(); }
     else if (p.t === 'gone') { delete VW.stations[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
-    else if (p.t === 'answer' && VW.pc && p.from === VW.target) { VW.answered = Date.now(); VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function (e) { diag('sdp: ' + (e && e.message)); }); diag(''); }
-    else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c) VW.pc.addIceCandidate(p.c).catch(function () {});
+    else if (p.t === 'answer' && VW.pc && p.from === VW.target) { VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')'); VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function (e) { diag('sdp: ' + (e && e.message)); }); diag(''); }
+    else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); VW.pc.addIceCandidate(p.c).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
   });
   function viewerOpen(key) {
     viewerClose(true);
+    log('åpner ' + key + ' | ' + navigator.userAgent);
     VW.target = key; VW.answered = 0; VW.opened = Date.now(); VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
     var pc = new RTCPeerConnection(ICE); VW.pc = pc;
     pc.addTransceiver('audio', { direction: 'sendrecv' });
     pc.addTransceiver('video', { direction: 'sendrecv' });
-    pc.onicecandidate = function (e) { if (e.candidate) rtBroadcast({ t: 'ice', to: key, c: e.candidate }); };
+    pc.onicecandidate = function (e) { if (e.candidate) { rtBroadcast({ t: 'ice', to: key, c: cand(e.candidate) }); log('kandidat ut: ' + candType(e.candidate.candidate)); } };
     pc.ontrack = function (e) {
+      log('spor inn: ' + e.track.kind);
       VW.stream = e.streams && e.streams[0] ? e.streams[0] : (VW.stream || new MediaStream());
       if (!e.streams || !e.streams[0]) VW.stream.addTrack(e.track);
       var v = $('remotev'); if (v && v.srcObject !== VW.stream) { v.srcObject = VW.stream; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
@@ -295,7 +311,7 @@
     };
     pc.oniceconnectionstatechange = function () {
       var st = $('vstate'); if (!st) return;
-      var s = pc.iceConnectionState;
+      var s = pc.iceConnectionState; log('ice: ' + s);
       st.textContent = s === 'connected' || s === 'completed' ? '' : s === 'failed' ? t('noNet') : t('connecting');
     };
     // Si fra hva som er galt hvis det henger
@@ -310,10 +326,16 @@
     var me = S.me || {};
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
       rtBroadcast({ t: 'offer', to: key, name: me.name || '', sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
-    });
+      log('sendte offer (' + pc.localDescription.sdp.length + ' tegn, sanntid tilkoblet=' + RT.joined + ')');
+    }).catch(function (e) { log('offer-FEIL: ' + (e && e.message)); });
     F.render();
   }
-  function diag(msg) { var st = $('vstate'); if (st && msg) st.innerHTML = esc(msg) + '<br><button class="chip" data-act="vretry" style="margin-top:10px">↻ ' + esc(t('retry')) + '</button>'; }
+  // Gammel Safari gjør kandidaten om til {} i JSON – send feltene eksplisitt
+  function cand(c) { return { candidate: c.candidate, sdpMid: c.sdpMid, sdpMLineIndex: c.sdpMLineIndex }; }
+  function candType(c) { var m = / typ (\w+)/.exec(c || ''); var pr = / (udp|tcp) /i.exec(c || ''); return (m ? m[1] : '?') + (pr ? '/' + pr[1].toLowerCase() : ''); }
+  function candTypes(sdp) { var out = {}; (sdp.match(/a=candidate:[^\r\n]+/g) || []).forEach(function (c) { out[candType(c)] = (out[candType(c)] || 0) + 1; }); return JSON.stringify(out); }
+  function diag(msg) { if (msg) log('diagnose: ' + msg); _diag(msg); }
+  function _diag(msg) { var st = $('vstate'); if (st && msg) st.innerHTML = esc(msg) + '<br><button class="chip" data-act="vretry" style="margin-top:10px">↻ ' + esc(t('retry')) + '</button>'; }
   function viewerClose(silent) {
     if (VW.target) rtBroadcast({ t: 'bye', to: VW.target });
     if (VW.pc) { try { VW.pc.close(); } catch (e) {} }
