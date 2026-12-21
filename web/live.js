@@ -19,7 +19,7 @@
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
       lastSeen: 'sist', ago: 'siden', now: 'nå', min: 'min', h: 't', noLoc: 'Ingen deler posisjon ennå', approve: 'Barn som kan dele posisjon', approved: 'Godkjent', notApproved: 'Ikke godkjent',
       locOff: 'Deling av posisjon er avslått', geoErr: 'Fikk ikke posisjonen. Sjekk at stedstjenester er på.', whereAll: 'Vis alle', keepOpen: 'Posisjonen oppdateres mens denne siden er åpen. Bruk iPhone-appen for deling i bakgrunnen.',
-      home: 'Hjemme', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her'
+      home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -29,7 +29,7 @@
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
-      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука'
+      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -40,7 +40,7 @@
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
-      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here'
+      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
@@ -275,14 +275,14 @@
   rtOn(function (p) {
     if (p.t === 'here') { VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() }; if (S.tab === 'cam' && !ST.active) drawStations(); }
     else if (p.t === 'gone') { delete VW.stations[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
-    else if (p.t === 'answer' && VW.pc && p.from === VW.target) VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function () {});
+    else if (p.t === 'answer' && VW.pc && p.from === VW.target) { VW.answered = Date.now(); VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function (e) { diag('sdp: ' + (e && e.message)); }); diag(''); }
     else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c) VW.pc.addIceCandidate(p.c).catch(function () {});
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
   });
   function viewerOpen(key) {
     viewerClose(true);
-    VW.target = key; VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
+    VW.target = key; VW.answered = 0; VW.opened = Date.now(); VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
     var pc = new RTCPeerConnection(ICE); VW.pc = pc;
     pc.addTransceiver('audio', { direction: 'sendrecv' });
     pc.addTransceiver('video', { direction: 'sendrecv' });
@@ -296,14 +296,24 @@
     pc.oniceconnectionstatechange = function () {
       var st = $('vstate'); if (!st) return;
       var s = pc.iceConnectionState;
-      st.textContent = s === 'connected' || s === 'completed' ? '' : s === 'failed' ? t('failed') : t('connecting');
+      st.textContent = s === 'connected' || s === 'completed' ? '' : s === 'failed' ? t('noNet') : t('connecting');
     };
+    // Si fra hva som er galt hvis det henger
+    clearTimeout(VW.watchdog);
+    VW.watchdog = setTimeout(function check() {
+      if (VW.pc !== pc) return;
+      var s = pc.iceConnectionState;
+      if (s === 'connected' || s === 'completed') return;
+      if (!VW.answered) diag(t('noAnswer')); else diag(t('noNet') + ' (' + s + ')');
+      VW.watchdog = setTimeout(check, 4000);
+    }, 9000);
     var me = S.me || {};
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
       rtBroadcast({ t: 'offer', to: key, name: me.name || '', sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
     });
     F.render();
   }
+  function diag(msg) { var st = $('vstate'); if (st && msg) st.innerHTML = esc(msg) + '<br><button class="chip" data-act="vretry" style="margin-top:10px">↻ ' + esc(t('retry')) + '</button>'; }
   function viewerClose(silent) {
     if (VW.target) rtBroadcast({ t: 'bye', to: VW.target });
     if (VW.pc) { try { VW.pc.close(); } catch (e) {} }
@@ -491,6 +501,7 @@
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
       if (a === 'vtalk') { toggleTalk(); return true; }
+      if (a === 'vretry') { var k = VW.target; if (k) viewerOpen(k); return true; }
       if (a === 'vping') { rtBroadcast({ t: 'ping', to: VW.target, name: (S.me && S.me.name) || '' }); F.toast(t('pingSent')); return true; }
       if (a === 'vshow') { toggleShow(); return true; }
       if (a === 'vnight') { VW.night = !VW.night; var v = $('remotev'); if (v) v.className = VW.night ? 'night' : ''; el.className = 'grow' + (VW.night ? ' pri' : ''); return true; }
