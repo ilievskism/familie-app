@@ -1,6 +1,12 @@
 # Sjekker Apple-nøkkelen uten å vise den: skriver bare ut offentlig fingeravtrykk og om Apple godtar den.
 name: Sjekk Apple-nøkkel
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      add_tester:
+        description: E-post som skal legges til som intern tester
+        required: false
+        default: ""
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -39,3 +45,7 @@ jobs:
           curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G/betaTesters" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]);print('TESTERE',len(d),[t['attributes'].get('email') for t in d])"
           curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G/builds" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]);print('BYGG_I_GRUPPE',[b['attributes'].get('version') for b in d])"
           curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G" | python3 -c "import sys,json;print('GRUPPEINFO',json.load(sys.stdin)['data']['attributes'])"
+          if [ -n "${{ inputs.add_tester }}" ]; then
+            body=$(python3 -c "import json,sys;print(json.dumps({'data':{'type':'betaTesters','attributes':{'email':sys.argv[1],'firstName':'Aleksander','lastName':'Ilievski'},'relationships':{'betaGroups':{'data':[{'type':'betaGroups','id':sys.argv[2]}]}}}}))" "${{ inputs.add_tester }}" "$G")
+            curl -sg -X POST -H "$A" -H "Content-Type: application/json" -d "$body" "https://api.appstoreconnect.apple.com/v1/betaTesters" | python3 -c "import sys,json;d=json.load(sys.stdin);print('LEGG_TIL', d.get('data',{}).get('attributes') or d.get('errors'))"
+          fi
