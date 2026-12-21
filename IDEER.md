@@ -22,6 +22,14 @@ Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygg
 - 💡 **Søvnrapport om morgenen** – når sovnet, oppvåkninger, lydtopper, hoster, søvnsnakk-klipp. *Middels.*
 - ✅ Nattsyn · ✅ Hvit/brun støy · ✅ Gråtvarsel · ✅ «Rop på dem» (blink + pip)
 
+### Liv i appen (ønske 21.12: «interaktiv, ting må skje, ikke kjedelig»)
+- ✅ Klokke og vær på Hjem · ✅ Klem/Elsker deg/Vink/Haha-knapper · ✅ Stjerneregn · ✅ Emoji-reaksjoner begge veier i kamera
+- 💡 **Dagens overraskelse** – hver morgen et nytt lite «kort» på iPaden (vits, dyrefakta, gåte, makedonsk dagens ord). *Lett.*
+- 💡 **Lyder og animasjoner** – små lyder når man trykker, figurer som hopper, maskot som reagerer. *Lett.*
+- 💡 **Mini-spill sammen på avstand** – tre på rad / memory mellom iPaden og pappas telefon. *Middels.*
+- 💡 **Talemelding-knapp** – hold inne og snakk, spilles av på den andre enheten. *Middels.*
+- 💡 **Familie-maskot** (hunden!) som sover, våkner, blir glad når noen får stjerner. *Middels.*
+
 ### Nærhet når man ikke er hjemme (ikke «nanny»)
 - 💡 **Godnatt-hilsen** – spill inn en godnatthistorie/sang som iPaden spiller ved leggetid. *Lett.*
 - 💡 **Tegn sammen** – felles tegneark: barnet tegner på iPaden, pappa ser det live på telefonen. *Middels.*
