@@ -21,6 +21,12 @@ jobs:
     if: ${{ vars.APP_READY == 'true' || github.event_name == 'workflow_dispatch' }}
     env:
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc.p8
+      EXPO_ASC_KEY_ID: 5CJ2BB95NN        # ikke hemmelig (navnet på nøkkelen)
+      EXPO_ASC_ISSUER_ID: ed192da7-5521-4662-b6ca-8e4ab60f85a5   # ikke hemmelig
+      EXPO_APPLE_TEAM_ID: B3VZA53YVZ     # ikke hemmelig
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+      EAS_BUILD_NO_EXPO_GO_WARNING: 'true'
     steps:
       - name: Sjekk at nøklene er lagt inn
         env:
@@ -45,20 +51,22 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Koble til Expo-prosjektet
         run: eas init --non-interactive --force
+      - name: Legg Apple-nøkkelen i en midlertidig fil
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: printf '%s\n' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+      - name: Lag Apple-sertifikat og profil (første gang; senere gjenbrukes de)
+        # eas-cli lar oss bare lage sertifikater i «interaktiv modus». Vi later som vi er en terminal
+        # og svarer standardvalget (Enter = ja) på alle spørsmål.
+        run: |
+          export CI=false
+          timeout 600 bash -c 'yes "" | script -qefc "eas credentials:configure-build -p ios -e production" /dev/null'
       - name: Legg inn App Store-ID (hvis den finnes)
         if: ${{ env.ASC_APP_ID != '' }}
         run: |
           node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios.ascAppId=process.env.ASC_APP_ID;require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
       - name: Bygg (og send til TestFlight)
-        env:
-          EXPO_ASC_API_KEY_PATH: ${{ runner.temp }}/asc.p8
-          EXPO_ASC_KEY_ID: 5CJ2BB95NN        # ikke hemmelig (navnet på nøkkelen)
-          EXPO_ASC_ISSUER_ID: ed192da7-5521-4662-b6ca-8e4ab60f85a5   # ikke hemmelig
-          EXPO_APPLE_TEAM_ID: B3VZA53YVZ     # ikke hemmelig
-          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
-          printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
           SUBMIT=""
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.submit }}" = "true" ]; then
             if [ -n "$ASC_APP_ID" ]; then SUBMIT="--auto-submit"; else echo "Ingen ASC_APP_ID ennå – bygger uten innsending."; fi
