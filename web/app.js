@@ -106,6 +106,7 @@
     clearTimeout(toast.h); toast.h = setTimeout(function () { el.className = 'toast hide'; }, 2600);
   }
   function burst(emoji, n, label) {
+    var mc = document.getElementById('mascot'); if (mc) { mc.setAttribute('class', 'mascot'); setTimeout(function () { mc.setAttribute('class', 'mascot happy'); }, 20); }
     n = Math.min(n || 10, 14);
     for (var i = 0; i < n; i++) (function (i) {
       setTimeout(function () {
@@ -307,8 +308,9 @@
     var callable = S.members.filter(function (m) { return m.id !== S.me.id && m.role !== 'kid' && m.role !== 'home'; });
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
-    var out = '<div class="row top"><div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">⚙️</button></div>';
-    out += '<div class="card hero row"><div class="grow"><div class="clock" id="clock">' + clockTxt() + '</div><div class="mute">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx">' + wxHtml() + '</div></div>';
+    var out = '<div class="row top">' + MASCOT + '<div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">⚙️</button></div>';
+    var night = h >= 19 || h < 7;
+    out += '<div class="card hero row' + (night ? ' night' : '') + '">' + heroArt(night) + '<div class="grow" style="position:relative"><div class="clock" id="clock">' + clockTxt() + '</div><div class="mute">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx" style="position:relative">' + wxHtml() + '</div></div>';
     out += '<div class="hugs"><button class="hug" data-act="hug" data-e="🤗">🤗<b>' + esc(t('hug')) + '</b></button><button class="hug" data-act="hug" data-e="❤️">❤️<b>' + esc(t('love')) + '</b></button><button class="hug" data-act="hug" data-e="👋">👋<b>' + esc(t('wave')) + '</b></button><button class="hug" data-act="hug" data-e="😂">😂<b>' + esc(t('laugh')) + '</b></button></div>';
     if (callable.length) {
       out += '<h2>📞 ' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
@@ -327,6 +329,25 @@
     }
     if (isAdult()) out += inviteCard();
     return out;
+  }
+  var MASCOT = '<svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M28 34 C10 30 6 58 22 66 C26 56 30 46 36 40 Z" fill="#8a5a33" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M92 34 C110 30 114 58 98 66 C94 56 90 46 84 40 Z" fill="#2a2520" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M30 40 C34 18 86 18 90 40 C98 62 94 92 60 100 C26 92 22 62 30 40 Z" fill="#f6efdf" stroke="#2a2520" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M36 40 C40 30 54 28 56 40 C54 50 40 54 36 46 Z" fill="#c9884e"/>' +
+    '<circle cx="47" cy="52" r="10" fill="#fff" stroke="#2a2520" stroke-width="4"/><circle cx="49" cy="53" r="4.5" fill="#2a2520"/>' +
+    '<circle cx="74" cy="52" r="10" fill="#fff" stroke="#2a2520" stroke-width="4"/><circle cx="72" cy="53" r="4.5" fill="#2a2520"/>' +
+    '<path d="M40 38 L54 42 M80 38 L66 42" stroke="#2a2520" stroke-width="4" stroke-linecap="round"/>' +
+    '<ellipse cx="60" cy="72" rx="9" ry="6.5" fill="#2a2520"/>' +
+    '<path d="M50 82 C55 90 65 90 70 82" fill="none" stroke="#2a2520" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M56 86 C57 96 64 96 65 86" fill="#e9707a" stroke="#2a2520" stroke-width="3.5"/></svg>';
+  function heroArt(night) {
+    return '<svg class="hills" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 40 C40 10 90 12 130 34 C170 54 210 16 260 22 C310 28 340 50 405 30 L405 70 L-5 70 Z" fill="' + (night ? '#4b5a3c' : '#a9bb8b') + '" stroke="#2a2520" stroke-width="4"/>' +
+      '<path d="M-5 52 C60 36 120 60 190 48 C260 36 320 62 405 46 L405 70 L-5 70 Z" fill="' + (night ? '#38452c' : '#8ea36f') + '" stroke="#2a2520" stroke-width="4"/></svg>' +
+      '<svg class="doodles" viewBox="0 0 90 60" aria-hidden="true">' + (night
+        ? '<path d="M60 8 C44 10 40 34 58 40 C46 44 30 30 36 16 C40 8 52 4 60 8 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="3"/>'
+        : '<circle cx="62" cy="22" r="13" fill="#e3a33b" stroke="#2a2520" stroke-width="3"/>') +
+      '<path d="M14 14 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="2"/><path d="M30 40 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z" fill="#efe6d2" stroke="#2a2520" stroke-width="2"/></svg>';
   }
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.

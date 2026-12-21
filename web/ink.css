@@ -1,0 +1,89 @@
+/* «Blekk og papir» – tema inspirert av Aleksanders tegnestil: tykke blekkstreker, flate varme farger,
+   kornete papir og myke, litt skjeve former (nordisk eventyrbok-stemning). Lastes etter style.css.
+   Gammel Safari: ingen flex-gap, ingen clamp, ingen :is(). */
+:root { --ink: #2a2520; --paper: #efe6d2; --paper2: #f6efdf; --ochre: #e3a33b; --skin: #e8955a; --sage: #a9bb8b; --sky: #93b6c6; --rose: #e9b3a4; --night: #2e3550; }
+html, body { background: #efe6d2 url(grain.png) repeat; color: #2a2520; }
+h1, h2, .head, .clock, .wxt, .code, .starbig, .call .n, button, .chip, .tabs button, .seg button { font-family: "Patrick Hand", "Fredoka", -apple-system, sans-serif; }
+h1 { font-size: 34px; color: #2a2520; letter-spacing: .3px; }
+h2 { font-size: 24px; color: #2a2520; font-weight: 400; }
+.mute { color: #6b5f52; }
+
+/* Kort: papirlapper med blekkstrek og «trykket» skygge */
+.card { background: #f6efdf url(grain.png) repeat; border: 3px solid #2a2520; border-radius: 22px 18px 24px 16px / 16px 24px 18px 22px; box-shadow: 5px 5px 0 #2a2520; }
+.card:nth-child(2n) { border-radius: 16px 24px 18px 22px / 22px 16px 24px 18px; }
+
+/* Knapper: blekk + hard skygge som «trykkes inn» */
+button, .chip { border: 3px solid #2a2520; background: #f6efdf; color: #2a2520; border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px; box-shadow: 3px 3px 0 #2a2520; font-size: 20px; }
+button:active, .chip:active { -webkit-transform: translate(3px, 3px); transform: translate(3px, 3px); box-shadow: 0 0 0 #2a2520; }
+button.pri, .chip.on { background: #e3a33b; color: #2a2520; border-color: #2a2520; }
+button.ghost { border: 0; box-shadow: none; background: transparent; }
+.chip { padding: 5px 14px; font-size: 18px; }
+input, select, textarea { border: 3px solid #2a2520; border-radius: 14px 18px 12px 16px; background: #fffaf0; }
+input:focus, select:focus, textarea:focus { border-color: #2a2520; box-shadow: 3px 3px 0 #e3a33b; }
+
+/* Faner: papirstripe med blekkstrek, aktiv fane = oker-klatt */
+.tabs { background: #efe6d2 url(grain.png) repeat; border-top: 3px solid #2a2520; }
+.tabs button { border: 0; box-shadow: none; background: none; color: #6b5f52; font-size: 15px; }
+.tabs button b { font-size: 26px; }
+.tabs button.on { background: #e3a33b; color: #2a2520; border: 3px solid #2a2520; border-radius: 18px 14px 20px 12px; }
+.tabs .dot { background: #d9534f; border: 2px solid #2a2520; width: 11px; height: 11px; }
+
+/* Hjem: himmel med blekk-tegnede åser og stjerner */
+.hero { position: relative; overflow: hidden; background: #93b6c6; padding-bottom: 54px; }
+.hero.night { background: #2e3550; color: #efe6d2; }
+.hero.night .clock, .hero.night .wxt, .hero.night .mute { color: #efe6d2; }
+.hero .hills { position: absolute; left: -4px; bottom: -4px; width: calc(100% + 8px); width: -webkit-calc(100% + 8px); height: 64px; }
+.hero .doodles { position: absolute; left: 52%; top: 10px; width: 90px; height: 60px; opacity: .9; }
+@media (max-width: 600px) { .hero .doodles { display: none; } }
+.clock { font-size: 78px; color: #2a2520; letter-spacing: 1px; }
+.wxt { font-size: 34px; color: #2a2520; }
+.hug { border: 3px solid #2a2520; box-shadow: 4px 4px 0 #2a2520; border-radius: 22px 18px 24px 16px; font-size: 36px; }
+.hug:nth-child(1) { background: #e9b3a4; } .hug:nth-child(2) { background: #e3a33b; } .hug:nth-child(3) { background: #a9bb8b; } .hug:nth-child(4) { background: #93b6c6; }
+.hug b { color: #2a2520; font-size: 17px; font-weight: 400; }
+.call { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; }
+.call .n { font-size: 26px; font-weight: 400; }
+.call .b { border: 2px solid #2a2520; background: #a9bb8b; color: #2a2520; font-family: "Patrick Hand", sans-serif; font-size: 17px; font-weight: 400; }
+.call .b.off { background: #efe6d2; }
+.av { border: 3px solid #2a2520; }
+
+/* Maskoten (hunden) */
+.mascot { width: 86px; height: 86px; -webkit-flex: none; flex: none; -webkit-transform-origin: 50% 90%; transform-origin: 50% 90%; -webkit-animation: wobble 4s ease-in-out infinite; animation: wobble 4s ease-in-out infinite; }
+.mascot.happy { -webkit-animation: hop .45s ease-in-out 4; animation: hop .45s ease-in-out 4; }
+@-webkit-keyframes wobble { 0%, 100% { -webkit-transform: rotate(-3deg); } 50% { -webkit-transform: rotate(3deg); } }
+@keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@-webkit-keyframes hop { 0%, 100% { -webkit-transform: translateY(0); } 50% { -webkit-transform: translateY(-18px) rotate(6deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px) rotate(6deg); } }
+
+/* Chat: snakkebobler som i en tegneserie */
+.msg .bub { border: 3px solid #2a2520; box-shadow: 3px 3px 0 #2a2520; background: #f6efdf; border-radius: 20px 20px 20px 6px; }
+.msg.mine .bub { background: #e3a33b; color: #2a2520; border-radius: 20px 20px 6px 20px; margin-right: 8px; }
+.msg.mine .who { color: #5a4a35; }
+.msg .stk { border: 0; box-shadow: none; background: none; }
+.composer { background: #efe6d2 url(grain.png) repeat; border-top: 3px solid #2a2520; }
+.day { font-family: "Patrick Hand", sans-serif; font-size: 17px; }
+
+/* Lister, segmenter, stjerner */
+.seg { background: transparent; border: 3px solid #2a2520; border-radius: 18px; padding: 3px; box-shadow: 3px 3px 0 #2a2520; }
+.seg button { border: 0; box-shadow: none; font-size: 19px; }
+.seg button.on { background: #e3a33b; border: 2px solid #2a2520; }
+.tick { border: 3px solid #2a2520; box-shadow: 2px 2px 0 #2a2520; border-radius: 10px 12px 9px 11px; }
+.tick.on { background: #a9bb8b; color: #2a2520; border-color: #2a2520; }
+.item { border-top: 2px dashed #c9bba0; }
+.jar { border: 3px solid #2a2520; background: #f6efdf; height: 26px; border-radius: 14px; }
+.jar i { background: #e3a33b; border-right: 3px solid #2a2520; border-radius: 0; }
+.starbig { font-size: 44px; color: #2a2520; font-weight: 400; }
+
+/* Kamera og kart */
+.vidwrap { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; background: #2e3550; }
+.vidwrap video { background: #2e3550; }
+.mapbox { border: 3px solid #2a2520; box-shadow: 5px 5px 0 #2a2520; }
+.pin { border: 3px solid #2a2520; }
+.pinname { font-family: "Patrick Hand", sans-serif; font-size: 15px; }
+.reacts button { box-shadow: 2px 2px 0 #2a2520; }
+.toast { background: #2a2520; color: #efe6d2; border: 3px solid #e3a33b; font-family: "Patrick Hand", sans-serif; font-size: 19px; font-weight: 400; }
+.attn .big1, .attn .big2 { font-family: "Patrick Hand", sans-serif; }
+.code { font-size: 36px; color: #2a2520; }
+.gear { border: 0; box-shadow: none; background: none; }
+.offline { border: 2px solid #2a2520; }
+.msg .bub.stk, .msg.mine .bub.stk { background: none; border: 0; box-shadow: none; }
+.stickers button { border: 0; box-shadow: none; background: none; }
