@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect } from 'expo-router';
 import { useFamily } from '../../lib/family';
 import { supabase } from '../../lib/supabase';
 import { WEB_URL } from '../../lib/config';
@@ -14,7 +14,8 @@ export default function Camera() {
   const { family, lang } = useFamily();
   const [src, setSrc] = useState(null);
   const web = useRef(null);
-  const focused = useIsFocused();
+  const [focused, setFocused] = useState(false);
+  useFocusEffect(useCallback(() => { setFocused(true); return () => setFocused(false); }, []));
 
   const token = useCallback(async () => {
     const { data } = await supabase.auth.getSession();

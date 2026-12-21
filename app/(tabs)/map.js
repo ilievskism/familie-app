@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, Pressable, ScrollView, Switch, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker } from 'react-native-maps';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect } from 'expo-router';
 import { useFamily } from '../../lib/family';
 import { supabase } from '../../lib/supabase';
 import { setSharing, foregroundWatch } from '../../lib/location';
@@ -21,7 +21,8 @@ export default function FamilyMap() {
   const [locs, setLocs] = useState([]);
   const [busy, setBusy] = useState(false);
   const map = useRef(null);
-  const focused = useIsFocused();
+  const [focused, setFocused] = useState(false);
+  useFocusEffect(useCallback(() => { setFocused(true); return () => setFocused(false); }, []));
   const { height } = useWindowDimensions();
   const kids = members.filter((m) => m.role === 'kid');
 

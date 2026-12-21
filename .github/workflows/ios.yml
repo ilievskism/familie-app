@@ -45,6 +45,8 @@ jobs:
           npm ci --no-audit --no-fund
           npx expo install --check || echo "::warning::Noen pakker har ikke helt riktig versjon (se over)"
 
+      - name: Sjekk at JavaScript-koden kan pakkes (fanger feil før det lange bygget)
+        run: npx expo export --platform ios --output-dir /tmp/exp-check
       - uses: expo/expo-github-action@v8
         with:
           eas-version: latest
