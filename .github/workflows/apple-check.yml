@@ -31,4 +31,7 @@ jobs:
           print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
           code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $h.$p.$sig" https://api.appstoreconnect.apple.com/v1/apps?limit=1)
           echo "Apple svarer: HTTP $code (200 = godtatt, 401 = feil nøkkel)"
+          A="Authorization: Bearer $h.$p.$sig"
+          curl -s -H "$A" "https://api.appstoreconnect.apple.com/v1/builds?filter[app]=6850091728&limit=5&fields[builds]=version,processingState,expired,usesNonExemptEncryption,uploadedDate" | python3 -c "import sys,json;[print('BYGG',b['attributes']) for b in json.load(sys.stdin).get('data',[])]"
+          curl -s -H "$A" "https://api.appstoreconnect.apple.com/v1/apps/6850091728/betaGroups" | python3 -c "import sys,json;[print('GRUPPE',g['id'],g['attributes'].get('name'),'intern' if g['attributes'].get('isInternalGroup') else 'ekstern') for g in json.load(sys.stdin).get('data',[])]"
           rm -f k.p8
