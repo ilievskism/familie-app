@@ -3,9 +3,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const TXT: Record<string, Record<string, string>> = {
-  no: { photo: '📷 Bilde', family: 'Familiechat', stars: 'fikk stjerner ⭐' },
-  mk: { photo: '📷 Слика', family: 'Семеен чет', stars: 'доби ѕвездички ⭐' },
-  en: { photo: '📷 Photo', family: 'Family chat', stars: 'got stars ⭐' },
+  no: { photo: '📷 Bilde', family: 'Familiechat', stars: 'fikk stjerner ⭐', sound: '🔔 Høy lyd', cry: '🌙 Gråt eller høy lyd', motion: '🐾 Bevegelse', bark: '🐶 Bjeffing', home: 'Hjemme' },
+  mk: { photo: '📷 Слика', family: 'Семеен чет', stars: 'доби ѕвездички ⭐', sound: '🔔 Силен звук', cry: '🌙 Плач или силен звук', motion: '🐾 Движење', bark: '🐶 Лаење', home: 'Дома' },
+  en: { photo: '📷 Photo', family: 'Family chat', stars: 'got stars ⭐', sound: '🔔 Loud sound', cry: '🌙 Crying or loud sound', motion: '🐾 Movement', bark: '🐶 Barking', home: 'Home' },
 };
 
 Deno.serve(async (req) => {
@@ -20,7 +20,9 @@ Deno.serve(async (req) => {
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
     const { type, id } = await req.json();
-    if (type !== 'message' || typeof id !== 'string') return json({ error: 'bad request' }, 400);
+    if (typeof id !== 'string') return json({ error: 'bad request' }, 400);
+    if (type === 'alert') return await sendAlert(admin, u.user.id, id);
+    if (type !== 'message') return json({ error: 'bad request' }, 400);
 
     const { data: msg } = await admin.from('messages').select('id, family_id, sender_id, kind, body').eq('id', id).single();
     if (!msg) return json({ error: 'not found' }, 404);
@@ -64,6 +66,29 @@ Deno.serve(async (req) => {
     return json({ error: String(e) }, 500);
   }
 });
+
+// Varsel fra kamera-iPaden (søvnmonitor / hundevakt) – går til de voksne i familien
+// deno-lint-ignore no-explicit-any
+async function sendAlert(admin: any, uid: string, id: string) {
+  const { data: a } = await admin.from('alerts').select('id, family_id, kind, label, created_at').eq('id', id).single();
+  if (!a) return json({ error: 'not found' }, 404);
+  const { data: me } = await admin.from('members').select('id').eq('family_id', a.family_id).eq('user_id', uid).limit(1);
+  if (!me?.length) return json({ error: 'forbidden' }, 403);
+  const { data: members } = await admin.from('members').select('id, lang, role, push_token, user_id').eq('family_id', a.family_id);
+  const targets = (members ?? []).filter((m: { push_token: string | null; user_id: string | null; role: string }) =>
+    m.push_token && m.user_id && m.user_id !== uid && (m.role === 'adult' || m.role === 'grand'));
+  const messages = targets.map((m: { push_token: string; lang: string }) => {
+    const t = TXT[m.lang] ?? TXT.no;
+    return { to: m.push_token, title: t[a.kind] ?? t.sound, body: a.label || t.home, sound: 'default', priority: 'high', channelId: 'alerts',
+      data: { type: 'alert', familyId: a.family_id, alertId: a.id } };
+  });
+  if (!messages.length) return json({ sent: 0 });
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  const token = Deno.env.get('EXPO_ACCESS_TOKEN');
+  if (token) headers.Authorization = `Bearer ${token}`;
+  await fetch('https://exp.host/--/api/v2/push/send', { method: 'POST', headers, body: JSON.stringify(messages) });
+  return json({ sent: messages.length });
+}
 
 function cors() {
   return { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' };
