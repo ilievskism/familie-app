@@ -86,3 +86,23 @@ button[disabled] { opacity: .5; }
 .offline { background: #ffe9a8; color: #6b4e00; text-align: center; font-size: 14px; padding: 6px; border-radius: 12px; margin-bottom: 10px; }
 .top { margin: 4px 0 16px; }
 .gear { font-size: 26px; background: none; border: 0; min-height: 0; padding: 4px 8px; }
+
+/* Kamera */
+.vidwrap { position: relative; background: #111; border-radius: 22px; overflow: hidden; min-height: 200px; }
+.vidwrap video { display: block; width: 100%; max-height: 70vh; background: #111; -o-object-fit: contain; object-fit: contain; }
+.vidwrap.small video { max-height: 38vh; }
+video.night { -webkit-filter: grayscale(1) brightness(2.2) contrast(1.4); filter: grayscale(1) brightness(2.2) contrast(1.4); }
+.vstate { position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #fff; font-weight: 600; }
+.station.sleep { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; color: #555; padding: 16px; z-index: 20; overflow: auto; }
+.station.sleep h1, .station.sleep .card { background: #0b0b0b; color: #666; box-shadow: none; }
+.station.sleep .vidwrap { opacity: .15; }
+.station.sleep button { background: #111; border-color: #222; color: #777; }
+.parentbox { position: fixed; right: 14px; bottom: 90px; width: 42%; max-width: 360px; background: #3b2a5a; border-radius: 20px; padding: 8px; z-index: 30; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.parentbox video { width: 100%; border-radius: 14px; display: block; }
+.parentbox.audioonly video { height: 2px; }
+/* Kart */
+.mapbox { height: 52vh; min-height: 280px; border-radius: 22px; overflow: hidden; margin-bottom: 14px; background: #e8e2d8; z-index: 1; }
+.pinwrap { background: none; border: 0; }
+.pin { width: 44px; height: 44px; line-height: 40px; border-radius: 50%; border: 3px solid #fff; text-align: center; font-size: 24px; margin: 0 auto; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.pinname { text-align: center; font: 700 12px/1.2 -apple-system, sans-serif; color: #3b2a5a; text-shadow: 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap; margin-top: 2px; }
+.embed .wrap { padding-bottom: 20px; }

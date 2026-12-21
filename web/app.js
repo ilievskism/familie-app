@@ -26,7 +26,7 @@
       welcome: 'Familie', sub: 'Ring hverandre, chat, lister, kalender og stjerner for barna – på alle enheter, nye og gamle.',
       create: 'Lag en ny familie', haveCode: 'Jeg har en invitasjonskode', myName: 'Ditt navn', others: 'Hvem flere er i familien?', addKid: '+ Barn', addAdult: '+ Voksen', addGrand: '+ Besteforelder', go: 'Lag familien',
       find: 'Finn familien', whoAreYou: 'Hvem er du?', newPerson: 'Jeg er ny i familien', join: 'Bli med', isHome: '🏠 Dette er hjemme-iPaden (barna bruker den)', back: 'Tilbake',
-      badCode: 'Fant ingen familie med den koden', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
+      badCode: 'Fant ingen familie med den koden', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
@@ -43,7 +43,7 @@
       welcome: 'Семејство', sub: 'Повикувајте се, чет, листи, календар и ѕвездички – на сите уреди.',
       create: 'Направи ново семејство', haveCode: 'Имам код за покана', myName: 'Твоето име', others: 'Кој уште е во семејството?', addKid: '+ Дете', addAdult: '+ Возрасен', addGrand: '+ Баба/дедо', go: 'Направи семејство',
       find: 'Најди го семејството', whoAreYou: 'Кој си ти?', newPerson: 'Јас сум нов/а', join: 'Приклучи се', isHome: '🏠 Ова е домашниот iPad', back: 'Назад',
-      badCode: 'Нема семејство со тој код', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
+      badCode: 'Нема семејство со тој код', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
@@ -60,7 +60,7 @@
       welcome: 'Family', sub: 'Calls, chat, lists, calendar and stars for the kids – on every device, new and old.',
       create: 'Create a new family', haveCode: 'I have an invite code', myName: 'Your name', others: 'Who else is in the family?', addKid: '+ Child', addAdult: '+ Adult', addGrand: '+ Grandparent', go: 'Create family',
       find: 'Find family', whoAreYou: 'Who are you?', newPerson: 'I\'m new in the family', join: 'Join', isHome: '🏠 This is the home iPad (the kids use it)', back: 'Back',
-      badCode: 'No family found with that code', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
+      badCode: 'No family found with that code', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
   var LANGS = [['no', 'Norsk'], ['mk', 'Македонски'], ['en', 'English']];
@@ -141,6 +141,12 @@
     return req('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: S.sess.refresh_token }).then(saveSess);
   }
   function ensureSession() {
+    if (S.embed) {
+      if (S.sess.expires_at - 60 > Date.now() / 1000) return Promise.resolve();
+      // Be iPhone-appen om en fersk innlogging
+      if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage('token');
+      return new Promise(function (ok) { setTimeout(ok, 1500); });
+    }
     if (S.sess && S.sess.access_token) {
       if (S.sess.expires_at - 120 > Date.now() / 1000) return Promise.resolve();
       return refresh().catch(function (e) { if (e.status >= 400 && e.status < 500) { S.sess = null; ls('sess', null); return ensureSession(); } throw e; });
@@ -204,7 +210,21 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick = 2; poll(); } });
 
   // ------------------------------------------------------------------ Oppstart
+  function jwtSub(at) { try { return JSON.parse(atob(at.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) { return null; } }
+  window.__setToken = function (at) {
+    if (!S.embed || !at) return;
+    S.sess = { access_token: at, refresh_token: null, expires_at: Math.floor(Date.now() / 1000) + 3000, uid: jwtSub(at) };
+    if (window.FHX && FHX.onToken) FHX.onToken(at);
+  };
   function boot() {
+    var em = /#embed=(cam|map)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?/.exec(location.hash);
+    if (em) {
+      S.embed = em[1]; S.tab = em[1]; window.__setToken(decodeURIComponent(em[2]));
+      if (em[4]) S.lang = em[4];
+      document.documentElement.className += ' embed';
+      openFamily(em[3]).catch(function (e) { $('app').innerHTML = '<div class="wrap"><div class="card">' + esc(t('err')) + ' ' + esc(e.message) + '</div></div>'; });
+      return;
+    }
     var m = /[?&#](?:kode|code|join)=([A-Za-z0-9]{6,12})/.exec(location.href);
     if (m) { S.onb = { mode: 'join', code: m[1].toUpperCase() }; }
     ensureSession().then(function () {
@@ -220,7 +240,7 @@
     });
   }
   function openFamily(fid) {
-    S.family = { id: fid }; ls('fid', fid);
+    S.family = { id: fid }; if (!S.embed) ls('fid', fid);
     return Promise.all([loadAll(), loadMessages(false)]).then(function () {
       if (S.me && S.me.lang && !ls('lang')) S.lang = S.me.lang;
       render(); poll();
@@ -231,15 +251,18 @@
   function render() {
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? lists() : S.tab === 'cal' ? calendar() : S.tab === 'stars' ? stars() : S.tab === 'set' ? settings() : home();
-    $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + tabs();
+    var X = window.FHX || {};
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : lists()) : S.tab === 'stars' ? stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     if (S.tab === 'chat') scrollChat(true);
+    if (window.FHX && FHX.after) FHX.after(S.tab);
   }
   // Tegner på nytt uten å ødelegge det man skriver
   function softRender(newMsg) {
     var a = document.activeElement;
     var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT');
     if (typing && S.tab !== 'chat') return;
+    if (S.tab === 'cam' || S.tab === 'map') { if (window.FHX && FHX.soft) FHX.soft(S.tab); var tb0 = document.querySelector('.tabs'); if (tb0) tb0.outerHTML = tabs(); return; }
     if (S.tab === 'chat') {
       var box = $('msgs'); if (!box) { render(); return; }
       var nearBottom = window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 160;
@@ -252,7 +275,7 @@
   }
   function tabs() {
     var unread = S.tab !== 'chat' && S.messages.length && S.messages[S.messages.length - 1].created_at > S.lastSeen && S.messages[S.messages.length - 1].sender_id !== S.me.id;
-    var T = [['home', '🏡'], ['chat', '💬'], ['lists', '📝'], ['cal', '📅'], ['stars', '⭐'], ['set', '⚙️']];
+    var T = [['home', '🏡'], ['chat', '💬'], ['cam', '📷'], ['map', '🗺️'], ['lists', '📝'], ['stars', '⭐']];
     return '<nav class="tabs">' + T.map(function (x) {
       return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] ? 'on' : '') + '"><b>' + x[1] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
     }).join('') + '</nav>';
@@ -265,7 +288,7 @@
     var callable = S.members.filter(function (m) { return m.id !== S.me.id && m.role !== 'kid' && m.role !== 'home'; });
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
-    var out = '<div class="row top"><div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div></div>';
+    var out = '<div class="row top"><div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">⚙️</button></div>';
     if (callable.length) {
       out += '<h2>📞 ' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
         var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
@@ -294,7 +317,7 @@
     var d = parseDay(e.day); var today = ymd(new Date());
     var label = e.day === today ? t('todayW') : dateLong(d);
     return '<div class="ev row">' + (w ? av(w, 's') : '<span class="av s" style="background:#f3e7da">📌</span>') + '<div class="grow"><b>' + esc(e.title) + '</b><div class="mute">' + esc(label) + (e.at_time ? ' · ' + esc(e.at_time.slice(0, 5)) : '') + (w ? ' · ' + esc(w.name) : '') + '</div></div>' +
-      (S.tab === 'cal' ? '<button class="ghost" data-act="delev" data-id="' + e.id + '">✕</button>' : '') + '</div>';
+      (S.tab === 'lists' ? '<button class="ghost" data-act="delev" data-id="' + e.id + '">✕</button>' : '') + '</div>';
   }
 
   // ---------- Chat
@@ -397,7 +420,7 @@
     var L = S.listTab;
     var rows = S.items.filter(function (i) { return i.list === L; });
     rows.sort(function (a, b) { return (a.done - b.done) || (a.created_at < b.created_at ? 1 : -1); });
-    var out = '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">🛒 ' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">✅ ' + esc(t('todo')) + '</button></div>';
+    var out = listSeg();
     out += '<form class="card" id="additem"><div class="row"><input class="grow" id="itemtxt" placeholder="' + esc(t('add')) + '" autocomplete="off"><button class="pri" type="submit">+</button></div>';
     if (L === 'todo' && kids().length) {
       out += '<div style="margin-top:10px"><span class="mute">' + esc(t('forKid')) + '</span><div class="wrapflex" style="margin-top:6px"><button type="button" class="chip on" data-act="pickkid" data-id="">' + esc(t('nobody')) + '</button>' +
@@ -416,6 +439,10 @@
     return out;
   }
   var pick = { kid: '', stars: 1 };
+  function listSeg() {
+    var L = S.listTab;
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">🛒 ' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">✅ ' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">📅 ' + esc(t('cal')) + '</button></div>';
+  }
 
   // ---------- Kalender
   function calendar() {
@@ -453,7 +480,7 @@
 
   // ---------- Innstillinger
   function settings() {
-    var out = '<h1 class="top">⚙️ ' + esc(t('set')) + '</h1>';
+    var out = '<div class="row top"><h1 class="grow">⚙️ ' + esc(t('set')) + '</h1><button class="ghost" data-tab="home">✕</button></div>';
     out += '<div class="card"><h2>' + esc(t('lang')) + '</h2><div class="wrapflex">' + LANGS.map(function (l) { return '<button class="chip ' + (S.lang === l[0] ? 'on' : '') + '" data-act="lang" data-l="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div></div>';
     out += '<form class="card" id="meform"><h2>' + esc(t('me')) + '</h2><div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav" style="padding:0">' + av(S.me, 'l') + '</button><input class="grow" id="myname" value="' + esc(S.me.name) + '"></div>' +
       (S.me.role !== 'home' ? '<div class="mute">' + esc(t('ftLabel')) + '</div><input id="myft" value="' + esc(S.me.facetime || '') + '" style="margin-bottom:10px" inputmode="tel">' : '') +
@@ -477,6 +504,7 @@
       '<input type="hidden" id="mavatar" value="' + esc(m.avatar) + '"><input type="hidden" id="mcolor" value="' + esc(m.color) + '">' +
       '<select id="mrole" style="margin-bottom:10px">' + ['kid', 'adult', 'grand', 'home'].map(function (r) { return '<option value="' + r + '"' + (m.role === r ? ' selected' : '') + '>' + esc(t(r === 'home' ? 'homeR' : r)) + '</option>'; }).join('') + '</select>' +
       '<input id="mft" placeholder="' + esc(t('ftLabel')) + '" value="' + esc(m.facetime || '') + '" style="margin-bottom:10px">' +
+      (m.id && m.role === 'kid' ? '<label class="row" style="margin-bottom:12px"><input type="checkbox" id="mloc" style="width:26px;height:26px"' + (m.loc_allowed ? ' checked' : '') + '><span class="grow">' + esc(t('locAllow')) + '</span></label>' : '') +
       '<div class="row"><button class="pri grow" type="submit">' + esc(t('save')) + '</button>' + (m.id ? '<button type="button" class="grow" data-act="delm" data-id="' + m.id + '">' + esc(t('del')) + '</button>' : '') + '<button type="button" class="grow" data-act="closem">' + esc(t('cancel')) + '</button></div></form>';
   }
 
@@ -534,6 +562,7 @@
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
     ev.preventDefault();
 
+    if (window.FHX && FHX.click && FHX.click(a, el, id, ev) === true) return;
     if (a === 'lang') { S.lang = el.getAttribute('data-l'); ls('lang', S.lang); if (S.me) patch('members', 'id=eq.' + S.me.id, { lang: S.lang }).catch(function () {}); render(); return; }
     if (a === 'mode') { S.onb.mode = el.getAttribute('data-m'); render(); return; }
     if (a === 'addother') { saveOnbFields(); var r = el.getAttribute('data-r'); S.onb.others.push({ name: '', role: r, avatar: r === 'kid' ? '👧' : r === 'grand' ? '👵' : '👩', color: COLORS[(S.onb.others.length + 1) % COLORS.length], lang: S.lang }); render(); return; }
@@ -630,6 +659,7 @@
     } else if (f.id === 'mform') {
       var mid = f.getAttribute('data-id');
       var m = { name: $('mname').value.trim().slice(0, 40), role: $('mrole').value, avatar: $('mavatar').value, color: $('mcolor').value, facetime: $('mft').value.trim() || null };
+      if ($('mloc')) m.loc_allowed = $('mloc').checked;
       if (!m.name) return;
       var p = mid ? patch('members', 'id=eq.' + mid, m) : insert('members', Object.assign({ family_id: S.family.id, lang: S.lang }, m));
       run(p.then(refreshNow));
@@ -639,5 +669,8 @@
     if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; }
   });
 
-  boot();
+  window.FH = { S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
+    render: render, memberById: memberById, isAdult: isAdult, kids: kids, ymd: ymd, run: run, refreshNow: refreshNow, ls: ls, URL0: URL0, KEY: KEY, SELF: SELF,
+    ensureSession: ensureSession, saveSess: saveSess };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
 })();
