@@ -1,0 +1,18 @@
+# Viser status for de siste iPhone-byggene på Expo (og feilmeldingen hvis noe gikk galt).
+name: Byggstatus
+on: workflow_dispatch
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Status
+        run: |
+          eas init --non-interactive --force >/dev/null
+          eas build:list --platform ios --limit 3 --non-interactive --json | node -e '
+            const b=JSON.parse(require("fs").readFileSync(0,"utf8"));
+            for (const x of b) console.log(["STATUS", x.status, x.id, "build", x.appBuildVersion, (x.error&&x.error.message)||"", (x.artifacts&&x.artifacts.buildUrl)||""].join(" | "));'
