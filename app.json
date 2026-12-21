@@ -20,18 +20,46 @@
     },
     "android": {
       "package": "com.ilievskism.familie",
-      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#ff6a45" },
-      "permissions": ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"]
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ff6a45"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "POST_NOTIFICATIONS"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-localization",
-      ["expo-notifications", { "color": "#ff6a45" }],
-      ["expo-image-picker", { "photosPermission": "Du kan velge bilder å sende i familiechatten.", "cameraPermission": "Kameraet brukes til å ta bilder til familien." }],
-      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 180, "backgroundColor": "#fff6ec" }]
+      [
+        "expo-notifications",
+        {
+          "color": "#ff6a45"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Du kan velge bilder å sende i familiechatten.",
+          "cameraPermission": "Kameraet brukes til å ta bilder til familien."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 180,
+          "backgroundColor": "#fff6ec"
+        }
+      ]
     ],
     "extra": {
-      "eas": {}
-    }
+      "eas": {
+        "projectId": "67c34b55-1244-4bda-b3e8-8d6e87bf3f77"
+      }
+    },
+    "owner": "ilievskism"
   }
 }

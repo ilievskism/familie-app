@@ -12,7 +12,6 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Status
         run: |
-          eas init --non-interactive --force >/dev/null
           eas build:list --platform ios --limit 3 --non-interactive --json | node -e '
             const b=JSON.parse(require("fs").readFileSync(0,"utf8"));
             for (const x of b) console.log(["STATUS", x.status, x.id, "build", x.appBuildVersion, (x.error&&x.error.message)||"", (x.artifacts&&x.artifacts.buildUrl)||""].join(" | "));'
