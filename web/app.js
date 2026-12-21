@@ -26,7 +26,7 @@
       welcome: 'Familie', sub: 'Ring hverandre, chat, lister, kalender og stjerner for barna – på alle enheter, nye og gamle.',
       create: 'Lag en ny familie', haveCode: 'Jeg har en invitasjonskode', myName: 'Ditt navn', others: 'Hvem flere er i familien?', addKid: '+ Barn', addAdult: '+ Voksen', addGrand: '+ Besteforelder', go: 'Lag familien',
       find: 'Finn familien', whoAreYou: 'Hvem er du?', newPerson: 'Jeg er ny i familien', join: 'Bli med', isHome: '🏠 Dette er hjemme-iPaden (barna bruker den)', back: 'Tilbake',
-      badCode: 'Fant ingen familie med den koden', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
+      badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
@@ -43,7 +43,7 @@
       welcome: 'Семејство', sub: 'Повикувајте се, чет, листи, календар и ѕвездички – на сите уреди.',
       create: 'Направи ново семејство', haveCode: 'Имам код за покана', myName: 'Твоето име', others: 'Кој уште е во семејството?', addKid: '+ Дете', addAdult: '+ Возрасен', addGrand: '+ Баба/дедо', go: 'Направи семејство',
       find: 'Најди го семејството', whoAreYou: 'Кој си ти?', newPerson: 'Јас сум нов/а', join: 'Приклучи се', isHome: '🏠 Ова е домашниот iPad', back: 'Назад',
-      badCode: 'Нема семејство со тој код', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
+      badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
@@ -60,7 +60,7 @@
       welcome: 'Family', sub: 'Calls, chat, lists, calendar and stars for the kids – on every device, new and old.',
       create: 'Create a new family', haveCode: 'I have an invite code', myName: 'Your name', others: 'Who else is in the family?', addKid: '+ Child', addAdult: '+ Adult', addGrand: '+ Grandparent', go: 'Create family',
       find: 'Find family', whoAreYou: 'Who are you?', newPerson: 'I\'m new in the family', join: 'Join', isHome: '🏠 This is the home iPad (the kids use it)', back: 'Back',
-      badCode: 'No family found with that code', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
+      badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
   var LANGS = [['no', 'Norsk'], ['mk', 'Македонски'], ['en', 'English']];
@@ -104,6 +104,18 @@
   function toast(msg) {
     var el = $('toast'); el.textContent = msg; el.className = 'toast';
     clearTimeout(toast.h); toast.h = setTimeout(function () { el.className = 'toast hide'; }, 2600);
+  }
+  function burst(emoji, n, label) {
+    n = Math.min(n || 10, 14);
+    for (var i = 0; i < n; i++) (function (i) {
+      setTimeout(function () {
+        var el = document.createElement('span'); el.className = 'fly'; el.textContent = emoji;
+        el.style.left = (5 + Math.random() * 85) + '%'; el.style.fontSize = (34 + Math.random() * 34) + 'px';
+        el.style.webkitAnimationDuration = el.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+        document.body.appendChild(el); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+      }, i * 120);
+    })(i);
+    if (label) toast(label);
   }
   function memberById(id) { for (var i = 0; i < S.members.length; i++) if (S.members[i].id === id) return S.members[i]; return null; }
   function isAdult() { return !!S.me && (S.me.role === 'adult' || S.me.role === 'grand'); }
@@ -202,6 +214,12 @@
     if (tick % 3 === 0) jobs.push(loadAll());
     Promise.all(jobs).then(function (r) {
       if (!S.family) { render(); return; }
+      if (r[0] > 0) {
+        var last = S.messages[S.messages.length - 1];
+        if (last && last.kind === 'sticker' && last.sender_id !== S.me.id && Date.now() - new Date(last.created_at).getTime() < 60000) {
+          var who = memberById(last.sender_id); burst(last.body, 10, (who ? who.name + ' ' : '') + last.body);
+        }
+      }
       if (r[0] > 0 || r.length > 1) softRender(r[0] > 0);
     }).catch(function () { softRender(false); }).then(function () {
       pollTimer = setTimeout(poll, fast ? 3500 : 15000);
@@ -256,6 +274,7 @@
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     if (S.tab === 'chat') scrollChat(true);
     if (window.FHX && FHX.after) FHX.after(S.tab);
+    if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
   function softRender(newMsg) {
@@ -289,6 +308,8 @@
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
     var out = '<div class="row top"><div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">⚙️</button></div>';
+    out += '<div class="card hero row"><div class="grow"><div class="clock" id="clock">' + clockTxt() + '</div><div class="mute">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx">' + wxHtml() + '</div></div>';
+    out += '<div class="hugs"><button class="hug" data-act="hug" data-e="🤗">🤗<b>' + esc(t('hug')) + '</b></button><button class="hug" data-act="hug" data-e="❤️">❤️<b>' + esc(t('love')) + '</b></button><button class="hug" data-act="hug" data-e="👋">👋<b>' + esc(t('wave')) + '</b></button><button class="hug" data-act="hug" data-e="😂">😂<b>' + esc(t('laugh')) + '</b></button></div>';
     if (callable.length) {
       out += '<h2>📞 ' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
         var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
@@ -307,6 +328,29 @@
     if (isAdult()) out += inviteCard();
     return out;
   }
+  function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
+  var WX = { t: null, code: null, wind: null, at: 0 };
+  function wxIcon(c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️'; }
+  function wxHtml() { return WX.t == null ? '' : '<div style="font-size:44px;line-height:1">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div><div class="mute" style="font-size:13px">Oslo · ' + Math.round(WX.wind) + ' m/s</div>'; }
+  function loadWx() {
+    if (Date.now() - WX.at < 15 * 60000) return;
+    WX.at = Date.now();
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms').then(function (r) { return r.json(); }).then(function (d) {
+      var c = d && d.current; if (!c) throw new Error('wx');
+      WX.t = c.temperature_2m; WX.code = c.weather_code; WX.wind = c.wind_speed_10m;
+      var el = $('wx'); if (el) el.innerHTML = wxHtml();
+    }).catch(function () {
+      // Reserve: Meteorologisk institutt (yr.no sine data)
+      fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.91&lon=10.75').then(function (r) { return r.json(); }).then(function (d) {
+        var ts = d.properties.timeseries[0].data, det = ts.instant.details, sym = (ts.next_1_hours && ts.next_1_hours.summary.symbol_code) || '';
+        WX.t = det.air_temperature; WX.wind = det.wind_speed;
+        WX.code = /thunder/.test(sym) ? 95 : /snow|sleet/.test(sym) ? 71 : /rain/.test(sym) ? 61 : /fog/.test(sym) ? 45 : /cloudy/.test(sym) ? 3 : /partly|fair/.test(sym) ? 2 : 0;
+        var el = $('wx'); if (el) el.innerHTML = wxHtml();
+      }).catch(function () { WX.at = 0; });
+    });
+  }
+  setInterval(function () { var c = $('clock'); if (c) c.textContent = clockTxt(); }, 10000);
   function inviteLink() { return SELF + '?kode=' + S.family.invite_code; }
   function inviteCard() {
     return '<div class="card"><h2>💌 ' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div><p class="mute">' + esc(t('inviteTxt')) + '</p>' +
@@ -577,7 +621,8 @@
       return;
     }
     if (a === 'newcode') { run(rpc('rotate_invite', { p_family: S.family.id }).then(function (c) { S.family.invite_code = c; render(); })); return; }
-    if (a === 'sticker') { run(sendMessage('sticker', el.getAttribute('data-s'))); return; }
+    if (a === 'hug') { var e = el.getAttribute('data-e'); burst(e, 10, t('hugSent')); run(sendMessage('sticker', e)); return; }
+    if (a === 'sticker') { burst(el.getAttribute('data-s'), 8); run(sendMessage('sticker', el.getAttribute('data-s'))); return; }
     if (a === 'speaker') { S.speaker = id; ls('speaker', id); render(); return; }
     if (a === 'listtab') { S.listTab = el.getAttribute('data-l'); pick = { kid: '', stars: 1 }; render(); return; }
     if (a === 'pickkid') { pick.kid = id || ''; Array.prototype.forEach.call(document.querySelectorAll('[data-act=pickkid]'), function (b) { b.className = 'chip' + (b === el ? ' on' : ''); }); return; }
@@ -586,14 +631,14 @@
       var it = null; S.items.forEach(function (x) { if (x.id === id) it = x; }); if (!it) return;
       var done = !it.done; it.done = done; render();
       run(patch('items', 'id=eq.' + id, { done: done, done_by: done ? S.me.id : null }).then(function () {
-        if (it.kid_id && it.stars) return insert('star_log', { family_id: S.family.id, kid_id: it.kid_id, delta: done ? it.stars : -it.stars, reason: it.text, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); render(); if (done) toast(t('good') + ' +' + it.stars + ' ⭐'); });
+        if (it.kid_id && it.stars) return insert('star_log', { family_id: S.family.id, kid_id: it.kid_id, delta: done ? it.stars : -it.stars, reason: it.text, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); render(); if (done) burst('⭐', 6 + it.stars * 2, t('good') + ' +' + it.stars + ' ⭐'); });
       }).then(refreshNow));
       return;
     }
     if (a === 'delitem') { S.items = S.items.filter(function (x) { return x.id !== id; }); render(); run(remove('items', 'id=eq.' + id)); return; }
     if (a === 'cleardone') { var L = S.listTab; S.items = S.items.filter(function (x) { return !(x.list === L && x.done); }); render(); run(remove('items', 'family_id=eq.' + S.family.id + '&list=eq.' + L + '&done=eq.true')); return; }
     if (a === 'delev') { S.events = S.events.filter(function (x) { return x.id !== id; }); render(); run(remove('events', 'id=eq.' + id)); return; }
-    if (a === 'star') { var n = +el.getAttribute('data-n'); run(insert('star_log', { family_id: S.family.id, kid_id: id, delta: n, reason: '', by_id: S.me.id }).then(function (r) { if (r) { S.log.unshift(r); render(); } if (n > 0) toast(t('good') + ' +' + n + ' ⭐'); return refreshNow(); })); return; }
+    if (a === 'star') { var n = +el.getAttribute('data-n'); run(insert('star_log', { family_id: S.family.id, kid_id: id, delta: n, reason: '', by_id: S.me.id }).then(function (r) { if (r) { S.log.unshift(r); render(); } if (n > 0) burst('⭐', 6 + n * 2, t('good') + ' +' + n + ' ⭐'); return refreshNow(); })); return; }
     if (a === 'savegoal' || a === 'resetgoal') {
       var goal = Math.max(1, Math.min(1000, +$('goal-' + id).value || 20)), prize = $('prize-' + id).value.trim().slice(0, 80);
       run(api('POST', '/rest/v1/star_goals', { kid_id: id, family_id: S.family.id, goal: goal, prize: prize }, { Prefer: 'resolution=merge-duplicates,return=minimal' }).then(function () {
@@ -669,7 +714,7 @@
     if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; }
   });
 
-  window.FH = { S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
+  window.FH = { burst: burst, S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
     render: render, memberById: memberById, isAdult: isAdult, kids: kids, ymd: ymd, run: run, refreshNow: refreshNow, ls: ls, URL0: URL0, KEY: KEY, SELF: SELF,
     ensureSession: ensureSession, saveSess: saveSess };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);

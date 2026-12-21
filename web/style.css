@@ -112,3 +112,16 @@ video.night { -webkit-filter: grayscale(1) brightness(2.2) contrast(1.4); filter
 .attn .big2 { font: 600 26px/1.3 "Fredoka", sans-serif; }
 @-webkit-keyframes attnblink { from { background: #ff6a45; } to { background: #3b2a5a; } }
 @keyframes attnblink { from { background: #ff6a45; } to { background: #3b2a5a; } }
+/* Liv i appen: flyvende emojier, stor klokke, klem-knapper, reaksjoner */
+.fly { position: fixed; bottom: -60px; z-index: 70; pointer-events: none; -webkit-animation: flyup 3s ease-out forwards; animation: flyup 3s ease-out forwards; }
+@-webkit-keyframes flyup { 0% { -webkit-transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { -webkit-transform: translateY(-105vh) rotate(25deg) scale(1.15); opacity: 0; } }
+@keyframes flyup { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-105vh) rotate(25deg) scale(1.15); opacity: 0; } }
+.hero { background: linear-gradient(135deg, #ffe3f0, #e9f1ff); }
+.clock { font: 700 64px/1 "Fredoka", sans-serif; color: #3b2a5a; letter-spacing: -1px; }
+.wx { text-align: center; min-width: 90px; }
+.wxt { font: 700 30px/1.1 "Fredoka", sans-serif; color: #3b2a5a; }
+.hugs { display: -webkit-flex; display: flex; margin: 0 -5px 14px; }
+.hug { -webkit-flex: 1; flex: 1; margin: 0 5px; font-size: 34px; border-radius: 20px; padding: 10px 4px; background: #fff; border: 0; box-shadow: 0 4px 14px rgba(120, 79, 40, .08); }
+.hug b { display: block; font-size: 13px; color: #6c7280; margin-top: 2px; }
+.reacts { display: -webkit-flex; display: flex; margin: 10px -4px 0; }
+.reacts button { -webkit-flex: 1; flex: 1; margin: 0 4px; font-size: 28px; padding: 6px 0; border-radius: 16px; }

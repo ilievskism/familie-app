@@ -208,6 +208,7 @@
     else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); ST.peers[p.from].addIceCandidate(new RTCIceCandidate(p.c)).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
     else if (p.t === 'bye') dropViewer(p.from);
     else if (p.t === 'ping') attention(p.name);
+    else if (p.t === 'react') F.burst(p.e, 12, (p.name || '') + ' ' + p.e);
     else if (p.t === 'show' || p.t === 'talk') { var v = ST.viewers[p.from]; if (v) { v[p.t] = !!p.on; updateParentBox(); } }
   });
   function stationAnswer(p) {
@@ -291,6 +292,7 @@
     else if (p.t === 'gone') { delete VW.stations[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
     else if (p.t === 'answer' && VW.pc && p.from === VW.target) { VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')'); VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function (e) { diag('sdp: ' + (e && e.message)); }); diag(''); }
     else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); VW.pc.addIceCandidate(p.c).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
+    else if (p.t === 'react' && !ST.active) { F.burst(p.e, 12, (p.name || '') + ' ' + p.e); }
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
   });
@@ -408,7 +410,8 @@
       '<div class="vidwrap"><video id="remotev" playsinline autoplay class="' + (VW.night ? 'night' : '') + '"></video><div id="vstate" class="vstate">' + esc(t('connecting')) + '</div></div>' +
       '<div class="jar" style="margin-top:10px"><i id="rlvl" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' +
       '<div class="row" style="margin-top:12px"><button class="grow ' + (VW.talk ? 'pri' : '') + '" data-act="vtalk">🎙️ ' + esc(t('talk')) + '</button><button class="grow ' + (VW.show ? 'pri' : '') + '" data-act="vshow">📹 ' + esc(t('showMe')) + '</button><button class="grow ' + (VW.night ? 'pri' : '') + '" data-act="vnight">🌙</button></div>' +
-      '<button class="big" data-act="vping" style="margin-top:10px">📣 ' + esc(t('ping')) + '</button>';
+      '<button class="big" data-act="vping" style="margin-top:10px">📣 ' + esc(t('ping')) + '</button>' +
+      '<div class="reacts">' + ['❤️', '👋', '😘', '😂', '🐶', '⭐'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>';
   }
   function stationView() {
     var sleep = ST.mode === 'sleep';
@@ -417,6 +420,7 @@
       '<div class="card" style="margin-top:10px"><b>● ' + esc(t('camOn')) + '</b><div id="viewcount" class="mute">' + esc(t('nobodyW')) + '</div>' +
       (ST.mode !== 'normal' ? '<div class="jar"><i id="lvlbar" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' : '') + '</div>' +
       (sleep ? '<button class="big" data-act="noise" style="margin-bottom:10px">🌊 ' + esc(t('noise')) + (ST.noise ? ' ✓' : '') + '</button>' : '') +
+      '<div class="reacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
       '<button class="big" id="stopbtn">⏹ ' + esc(t('holdStop')) + '</button>' +
       '<div id="parentbox" class="parentbox hide"><div class="mute" style="color:#fff">' + esc(t('dad')) + '</div><video id="parentv" playsinline autoplay></video></div></div>';
   }
@@ -522,6 +526,11 @@
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
+      if (a === 'react') {
+        var em = el.getAttribute('data-e'); F.burst(em, 6);
+        rtBroadcast({ t: 'react', to: ST.active ? '*' : VW.target, e: em, name: ST.active ? ST.name : ((S.me && S.me.name) || '') });
+        return true;
+      }
       if (a === 'vtalk') { toggleTalk(); return true; }
       if (a === 'vretry') { var k = VW.target; if (k) viewerOpen(k); return true; }
       if (a === 'vping') { rtBroadcast({ t: 'ping', to: VW.target, name: (S.me && S.me.name) || '' }); F.toast(t('pingSent')); return true; }
