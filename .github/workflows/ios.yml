@@ -56,11 +56,12 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: printf '%s\n' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
       - name: Lag Apple-sertifikat og profil (første gang; senere gjenbrukes de)
+        timeout-minutes: 8
         # eas-cli lar oss bare lage sertifikater i «interaktiv modus». Vi later som vi er en terminal
         # og svarer standardvalget (Enter = ja) på alle spørsmål.
         run: |
           export CI=false
-          timeout 600 bash -c 'yes "" | script -qefc "eas credentials:configure-build -p ios -e production" /dev/null'
+          yes "" | head -n 40 | timeout -k 10 300 script -qefc "eas credentials:configure-build -p ios -e production" /dev/null
       - name: Legg inn App Store-ID (hvis den finnes)
         if: ${{ env.ASC_APP_ID != '' }}
         run: |
