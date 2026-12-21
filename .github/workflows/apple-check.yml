@@ -35,3 +35,7 @@ jobs:
           curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/builds?filter[app]=6850091728&limit=5&fields[builds]=version,processingState,expired,usesNonExemptEncryption,uploadedDate" | python3 -c "import sys,json;[print('BYGG',b['attributes']) for b in json.load(sys.stdin).get('data',[])]"
           curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/apps/6850091728/betaGroups" | python3 -c "import sys,json;[print('GRUPPE',g['id'],g['attributes'].get('name'),'intern' if g['attributes'].get('isInternalGroup') else 'ekstern') for g in json.load(sys.stdin).get('data',[])]"
           rm -f k.p8
+          G=8f236f69-bc28-4454-bda8-a0e7597ada9b
+          curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G/betaTesters" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]);print('TESTERE',len(d),[t['attributes'].get('email') for t in d])"
+          curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G/builds" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]);print('BYGG_I_GRUPPE',[b['attributes'].get('version') for b in d])"
+          curl -sg -H "$A" "https://api.appstoreconnect.apple.com/v1/betaGroups/$G" | python3 -c "import sys,json;print('GRUPPEINFO',json.load(sys.stdin)['data']['attributes'])"
