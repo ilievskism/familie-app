@@ -164,16 +164,32 @@
   var SENS = { low: { snd: 72, mot: 12 }, mid: { snd: 60, mot: 6 }, high: { snd: 48, mot: 3 } };
 
   function audioCtx() { var c = levelMeter.ctx || (AC ? (levelMeter.ctx = new AC()) : null); if (c && c.state === 'suspended' && c.resume) c.resume(); return c; }
-  // «Rop på dem»: iPaden blinker i hele skjermen og piper, så barna merker det selv om lyden er lav
+  // En myk tone med lang utklang, som et spilledåse-anslag
+  function tone(ctx, freq, at, dur, vol) {
+    var t0 = ctx.currentTime + at;
+    var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'sine'; o.frequency.value = freq;
+    f.type = 'lowpass'; f.frequency.value = Math.min(7000, freq * 5);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);        // mykt anslag, ikke et smell
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);      // lang, rolig utklang
+    o.connect(f); f.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  // «Rop på dem»: en vennlig klang (C–E–G–C) spilt to ganger, pluss at skjermen blinker.
+  // Skal merkes i et rom, men ikke skremme noen – derfor sinus og lav styrke, ikke alarmpip.
+  var CHIME = [523.25, 659.25, 783.99, 1046.5];
+  function playChime(ctx, from) {
+    [from, from + 1.45].forEach(function (phrase) {
+      CHIME.forEach(function (f, i) {
+        tone(ctx, f, phrase + i * 0.13, 1.25, 0.2);              // grunntone
+        tone(ctx, f * 2, phrase + i * 0.13, 0.45, 0.035);        // litt glitter over
+      });
+    });
+  }
   function attention(name) {
     var ctx = audioCtx();
-    if (ctx) {
-      [0, 0.35, 0.7, 1.6, 1.95, 2.3].forEach(function (at, i) {
-        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = i % 3 === 2 ? 1320 : 880;
-        g.gain.setValueAtTime(0.0001, ctx.currentTime + at); g.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + at + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 0.3); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.32);
-      });
-    }
+    if (ctx) playChime(ctx, 0);
     var ov = $('attn');
     if (!ov) { ov = document.createElement('div'); ov.id = 'attn'; document.body.appendChild(ov); }
     ov.className = 'attn';
