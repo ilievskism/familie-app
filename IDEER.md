@@ -54,3 +54,14 @@ Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygg
 - 💡 **Dagens ord (norsk ↔ makedonsk)** – Ett nytt ord hver dag på forsiden, med bilde og uttale. Barna gjetter, og riktig svar gir en stjerne. Baba og dedo kan velge ukens ord.
   - *Hvorfor:* Holder makedonsk levende hos barna, gir besteforeldrene en rolle hver uke, og kobler seg rett på stjernesystemet som allerede virker.
   - *Vanskelighet:* middels (ordliste i appen, quiz-logikk og kobling til stjerner på tre språk).
+
+### 22.12.2026
+- 💡 **Hva ser vi i kveld?** – Alle foreslår én film eller serie, og familien stemmer med ett trykk. Hjemme-iPaden viser vinneren stort når avstemningen er ferdig.
+  - *Hvorfor:* Fredagsfilmen blir avgjort uten krangling, Ilina og Matteo får like mye å si som de voksne, og det er det første skrittet mot TV-delen Aleksander ønsker seg.
+  - *Vanskelighet:* lett (ny tabell som ligner handlelista, pluss en enkel stemmeknapp – virker fint i Safari 12).
+- 💡 **Familiepost (send store filer og videoer)** – Legg inn en video eller fil i appen, så lastes den opp og det dukker opp en enkel nedlastingslenke og en QR-kode på iPaden som baba og dedo kan åpne i nettleseren uten app.
+  - *Hvorfor:* Drone- og teleskopfilmer er for store for chat og e-post, og besteforeldrene i Makedonia slipper å installere noe – de skanner eller trykker på lenken.
+  - *Vanskelighet:* middels (Supabase Storage med utløpsdato, opplasting i bakgrunnen, QR-kode tegnet som bilde så gammel Safari klarer den).
+- 💡 **Stjernekikker-kveld** – Et kort på forsiden forteller hva som er synlig på himmelen i kveld (måne, planeter, stjernebilder), med Aleksanders egne DWARF 3-bilder ved siden av. Barna svarer på ett spørsmål og får en stjerne.
+  - *Hvorfor:* Kobler pappas teleskop-hobby rett inn i familieappen, gir en grunn til å gå ut sammen i stedet for å sitte på iPaden, og bruker stjernesystemet som allerede virker.
+  - *Vanskelighet:* middels (ferdig tabell over hva som er synlig gjennom året, bildegalleri og kobling til stjerner på tre språk).
