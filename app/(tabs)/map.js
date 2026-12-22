@@ -87,7 +87,7 @@ export default function FamilyMap() {
                     <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: m.color || '#fff', borderWidth: 3, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
                       <Text style={{ fontSize: 24 }}>{m.avatar || '🙂'}</Text>
                     </View>
-                    <Text style={{ fontWeight: '800', fontSize: 12, color: C.plum, textShadowColor: '#fff', textShadowRadius: 4 }}>{m.name}</Text>
+                    <Text style={{ fontWeight: '800', fontSize: 12, color: C.dark, textShadowColor: '#fff', textShadowRadius: 4 }}>{m.name}</Text>
                   </View>
                 </Marker>
               );
@@ -103,7 +103,7 @@ export default function FamilyMap() {
                 onPress={() => map.current && map.current.animateToRegion({ latitude: l.lat, longitude: l.lng, latitudeDelta: 0.01, longitudeDelta: 0.01 })}>
                 <Avatar m={m} size={38} />
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <Text style={{ fontWeight: '700', fontSize: 16 }}>{m.name}</Text>
+                  <Text style={{ fontWeight: '700', fontSize: 16, color: C.ink }}>{m.name}</Text>
                   <Text style={s.mute}>{ago(l.updated_at, t)}{l.battery != null ? ' · 🔋 ' + Math.round(l.battery * 100) + '%' : ''}</Text>
                 </View>
               </Pressable>
@@ -129,7 +129,7 @@ export default function FamilyMap() {
               <View key={k.id} style={[s.row, { paddingVertical: 6 }]}>
                 <Avatar m={k} size={38} />
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <Text style={{ fontWeight: '700', fontSize: 16 }}>{k.name}</Text>
+                  <Text style={{ fontWeight: '700', fontSize: 16, color: C.ink }}>{k.name}</Text>
                   <Text style={s.mute}>{k.loc_allowed ? t('map.approved') : t('map.notApproved')}</Text>
                 </View>
                 <Switch value={!!k.loc_allowed} onValueChange={(v) => approve(k, v)} trackColor={{ true: C.ok }} />

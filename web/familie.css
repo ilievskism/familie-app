@@ -155,5 +155,8 @@ input:focus, select:focus, textarea:focus { border-color: #ff786d; }
 .jar { background: #191522; } .jar i { background: #ffd166; } .starbig { color: #ffd166; font-weight: 800; }
 .code { color: #ffd166; font-weight: 800; }
 .mapbox { background: #2d2437; } .pinname { color: #191522; }
-.station.sleep { z-index: 40; }
+.station.sleep { z-index: 40; } .station.sleep .jar i { background: #4a3d1c; }
+#darkov { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 45; background: #000; } #darkclock { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font: 700 64px "Bricolage Grotesque", -apple-system, sans-serif; color: #1f1a12; }
+.parentbox { z-index: 50; background: #2d2437; }
+.steps { font-size: 20px; line-height: 1.45; padding-left: 28px; } .steps li { margin-bottom: 18px; }
 @media (prefers-reduced-motion: reduce) { .face.new .av, .land .sts i, .heart.pop svg, .tick.on, .sheet.enter { -webkit-animation: none; animation: none; } .fly { display: none; } }

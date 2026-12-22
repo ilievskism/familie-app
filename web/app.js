@@ -13,7 +13,7 @@
   var D = {
     no: {
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
-      now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
+      full: 'Fullskjerm', fullT: 'Fullskjerm uten adresselinje', full1: 'Trykk på Del-knappen i Safari: firkanten med pil opp, øverst til høyre.', full2: 'Velg «Legg til på Hjem-skjerm», og trykk «Legg til».', full3: 'Åpne Familie fra det nye ikonet. iPaden logger seg inn selv.', fullCam: 'Er dette en kamera-iPad? Da trenger du ikke gjøre dette. Kameraet går i fullskjerm når du trykker på skjermen.', now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
       noFt: 'Mangler FaceTime', ft: 'FaceTime', invite: 'Inviter familien', inviteTxt: 'Del koden eller lenken. iPhone: last ned appen. Alle andre: åpne lenken.',
       write: 'Skriv en melding', empty: 'Ingen meldinger ennå. Si hei! 👋', photo: '📷 Bilde', sending: 'Sender …', whoWrites: 'Hvem skriver?',
       shop: 'Handleliste', todo: 'Gjøremål', add: 'Legg til …', emptyList: 'Tom liste', clear: 'Fjern ferdige', forKid: 'For hvem?', nobody: 'Ingen',
@@ -30,7 +30,7 @@
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
-      now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
+      full: 'Цел екран', fullT: 'Цел екран без лента за адреса', full1: 'Допри го копчето Сподели во Safari: квадрат со стрелка нагоре.', full2: 'Избери „Add to Home Screen“ и потврди.', full3: 'Отвори Familie од новата икона.', fullCam: 'Ако овој iPad е камера, ова не е потребно. Камерата оди на цел екран кога ќе го допреш екранот.', now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
       noFt: 'Нема FaceTime', ft: 'FaceTime', invite: 'Покани го семејството', inviteTxt: 'Сподели го кодот или линкот.',
       write: 'Напиши порака', empty: 'Сè уште нема пораки. Кажи здраво! 👋', photo: '📷 Слика', sending: 'Се праќа …', whoWrites: 'Кој пишува?',
       shop: 'За купување', todo: 'Задачи', add: 'Додај …', emptyList: 'Празна листа', clear: 'Избриши завршени', forKid: 'За кого?', nobody: 'Никој',
@@ -47,7 +47,7 @@
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
-      now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
+      full: 'Full screen', fullT: 'Full screen without the address bar', full1: 'Tap the Share button in Safari: the square with an arrow.', full2: 'Choose “Add to Home Screen”, then “Add”.', full3: 'Open Familie from the new icon. The iPad signs in by itself.', fullCam: 'Is this a camera iPad? Then you can skip this. The camera goes full screen when you tap it.', now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
       noFt: 'No FaceTime yet', ft: 'FaceTime', invite: 'Invite your family', inviteTxt: 'Share the code or the link. iPhone: get the app. Everyone else: open the link.',
       write: 'Write a message', empty: 'No messages yet. Say hi! 👋', photo: '📷 Photo', sending: 'Sending …', whoWrites: 'Who is writing?',
       shop: 'Shopping', todo: 'Chores', add: 'Add …', emptyList: 'Empty list', clear: 'Remove done', forKid: 'For whom?', nobody: 'Nobody',
@@ -239,7 +239,7 @@
     if (window.FHX && FHX.onToken) FHX.onToken(at);
   };
   function boot() {
-    var em = /#embed=(cam|map)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?/.exec(location.hash);
+    var em = /#embed=(cam|map|home)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?/.exec(location.hash);
     if (em) {
       S.embed = em[1]; S.tab = em[1]; window.__setToken(decodeURIComponent(em[2]));
       if (em[4]) S.lang = em[4];
@@ -249,12 +249,16 @@
     }
     var m = /[?&#](?:kode|code|join)=([A-Za-z0-9]{6,12})/.exec(location.href);
     if (m) { S.onb = { mode: 'join', code: m[1].toUpperCase() }; }
+    var app1 = /[?&]app=1/.test(location.search);
     ensureSession().then(function () {
       return rest('members', 'user_id=eq.' + S.sess.uid + '&select=family_id');
     }).then(function (mine) {
       var saved = ls('fid'); var fid = null;
       (mine || []).forEach(function (x) { if (x.family_id === saved) fid = saved; });
       if (!fid && mine && mine[0]) fid = mine[0].family_id;
+      // Åpnet fra det nye ikonet på hjemme-iPaden: bli med i familien av seg selv
+      if (!fid && app1 && navigator.standalone && S.onb.code) return rpc('join_family', { p_code: S.onb.code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } }).then(openFamily);
+      if (fid && app1 && !navigator.standalone) { S.tab = 'home'; return openFamily(fid).then(fullSheet); }
       if (!fid) { S.family = null; render(); if (S.onb.code) findFamily(S.onb.code); return; }
       return openFamily(fid);
     }).catch(function (e) {
@@ -310,6 +314,23 @@
     }).join('') + '</nav>';
   }
 
+  // I iPhone-appen: resten av skjermene er appens egne
+  function goNative(to) { if (S.embed !== 'home' || !window.ReactNativeWebView) return false; window.ReactNativeWebView.postMessage('go:' + to); return true; }
+  // ---------- Fullskjerm
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && 'ontouchend' in document);
+  var APPMODE = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function fsCan() { return !S.embed && !APPMODE && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled); }
+  function fsGo() {
+    if (!fsCan() || fsOn()) return;
+    var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+    try { var p = f.call(d); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function fullSheet() {
+    sheet('<div class="shead"><b class="grow">' + esc(t('fullT')) + '</b><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div><ol class="steps"><li>' + esc(t('full1')) + '</li><li>' + esc(t('full2')) + '</li><li>' + esc(t('full3')) + '</li></ol><p class="mute">' + esc(t('fullCam')) + '</p>', 'compose');
+  }
+  // På iPad/iPhone tilbys knappen på hjemme-iPaden (ikonet får egen innlogging). Ellers: rett i fullskjerm.
+  function fullBtn() { return APPMODE || S.embed || (IOS ? S.me.role !== 'home' : !fsCan()) ? '' : '<button class="gear" data-act="full" aria-label="' + esc(t('full')) + '">' + ICON.full + '</button>'; }
   // ---------- Hjem: familiens egen bildestrøm
   function ago(iso) {
     var d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
@@ -400,7 +421,7 @@
     people.sort(function (a, b) { return a.r - b.r; });
     var now = '<div class="now"><span class="clock" id="clock">' + clockTxt() + '</span><span class="wx" id="wx">' + wxHtml() + '</span></div>';
     var out = '<header class="bar"><div class="grow"><h1>' + esc(S.family.name || t('welcome')) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div>' +
-      '<label class="add" aria-label="' + esc(t('shareNew')) + '">' + ICON.plus + '<input type="file" accept="image/*" class="hide postpic"></label><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
+      '<label class="add" aria-label="' + esc(t('shareNew')) + '">' + ICON.plus + '<input type="file" accept="image/*" class="hide postpic"></label>' + fullBtn() + '<button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
     out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
@@ -480,6 +501,7 @@
     map: ic('<path d="M12 21 C7 15 5.5 12 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12 17 15 12 21 Z"/><circle cx="12" cy="9.5" r="2.2"/>'),
     lists: ic('<path d="M9 6 H20 M9 12 H20 M9 18 H20"/><path d="M4 6 L5 7 L6.5 5 M4 12 L5 13 L6.5 11 M4 18 L5 19 L6.5 17"/>'),
     stars: ic('<path d="M12 3.5 L14.5 9 L20.5 9.6 L16 13.6 L17.3 19.5 L12 16.5 L6.7 19.5 L8 13.6 L3.5 9.6 L9.5 9 Z"/>'),
+    full: ic('<path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15"/>'),
     heart: ic('<path d="M12 20 C5 15 3 11.5 3 8.3 A4.6 4.6 0 0 1 12 6.6 A4.6 4.6 0 0 1 21 8.3 C21 11.5 19 15 12 20 Z"/>'),
     phone: ic('<path d="M5 4 H9 L11 9 L8.5 10.8 A12 12 0 0 0 13.2 15.5 L15 13 L20 15 V19 A1.5 1.5 0 0 1 18.4 20.5 A15.5 15.5 0 0 1 3.5 5.6 A1.5 1.5 0 0 1 5 4 Z"/>'),
     plus: ic('<path d="M12 5 V19 M5 12 H19"/>'),
@@ -761,6 +783,7 @@
     if (!el || el === document) return;
     if (el.getAttribute('data-noft')) { ev.preventDefault(); toast(t('noFt')); return; }
     var tab = el.getAttribute('data-tab');
+    if (tab && goNative(tab)) return;
     if (tab) { S.tab = tab; ls('tab', tab); render(); window.scrollTo(0, 0); if (tab === 'chat') scrollChat(true); return; }
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
     ev.preventDefault();
@@ -780,13 +803,19 @@
       return;
     }
     if (a === 'newcode') { run(rpc('rotate_invite', { p_family: S.family.id }).then(function (c) { S.family.invite_code = c; render(); })); return; }
+    if (a === 'full') {
+      if (!IOS) { if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else fsGo(); return; }
+      location.href = SELF + '?app=1&kode=' + S.family.invite_code; return;
+    }
     if (a === 'person') { openPerson(id, firstUnseen(id)); return; }
     if (a === 'snav') { openPerson(id, +el.getAttribute('data-i')); return; }
-    if (a === 'closesheet') { pend = null; closeSheet(); return; }
+    if (a === 'closesheet') { pend = null; if (/[?&]app=1/.test(location.search) && !navigator.standalone && history.replaceState) history.replaceState(null, '', SELF); closeSheet(); return; }
     if (a === 'hugto') { var he = el.getAttribute('data-e'), hm = memberById(id); clearTimeout(ST.h); burst(he, 12, t('hugSent')); run(sendMessage('text', he + ' ' + hm.name)); return; }
     if (a === 'like') { toggleLike(id); return; }
     if (a === 'pic') { tapPic(el, id); return; }
     if (a === 'sky') { sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button><img class="full" alt="" src="foto/' + el.getAttribute('data-f') + '.jpg">', 'light'); return; }
+    if (a === 'reply' && goNative('chat')) return;
+    if (a === 'gocal' && goNative('cal')) return;
     if (a === 'reply') { S.tab = 'chat'; ls('tab', 'chat'); render(); setTimeout(function () { if ($('txt')) $('txt').focus(); }, 80); return; }
     if (a === 'gocal') { S.tab = 'lists'; S.listTab = 'cal'; render(); window.scrollTo(0, 0); return; }
     if (a === 'pspeaker') { S.speaker = id; ls('speaker', id); Array.prototype.forEach.call(document.querySelectorAll('[data-act=pspeaker]'), function (b) { b.className = 'face' + (b === el ? ' pick' : ''); }); return; }
@@ -889,7 +918,7 @@
     if (c.indexOf(' facepic ') >= 0) run(setFace(fl, ev.target.getAttribute('data-id')));
   });
 
-  window.FH = { burst: burst, S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
+  window.FH = { fsGo: fsGo, fsCan: fsCan, fsOn: fsOn, burst: burst, S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
     render: render, memberById: memberById, isAdult: isAdult, kids: kids, ymd: ymd, run: run, refreshNow: refreshNow, ls: ls, URL0: URL0, KEY: KEY, SELF: SELF,
     ensureSession: ensureSession, saveSess: saveSess };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);

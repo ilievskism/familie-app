@@ -1,13 +1,30 @@
 // Små felles byggeklosser for skjermene
-import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 import { C, s } from '../lib/theme';
+import { supabase } from '../lib/supabase';
+
+// Profilbilder ligger i familiens private lager og trenger en midlertidig lenke
+const faces = {};
+function useFace(path) {
+  const [url, setUrl] = useState(path ? faces[path] || null : null);
+  useEffect(() => {
+    if (!path) { setUrl(null); return; }
+    if (faces[path]) { setUrl(faces[path]); return; }
+    let on = true;
+    supabase.storage.from('chat').createSignedUrl(path, 86400).then(({ data }) => { if (data && data.signedUrl) { faces[path] = data.signedUrl; if (on) setUrl(data.signedUrl); } }).catch(() => {});
+    return () => { on = false; };
+  }, [path]);
+  return url;
+}
 
 export function Avatar({ m, size = 44, dot }) {
+  const url = useFace(m && m.photo);
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: (m && m.color) || '#eee', alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ fontSize: size * 0.58 }}>{(m && m.avatar) || '🙂'}</Text>
-      {dot ? <View style={{ position: 'absolute', right: 0, bottom: 0, width: size * 0.28, height: size * 0.28, borderRadius: size, backgroundColor: C.ok, borderWidth: 2, borderColor: '#fff' }} /> : null}
+      {url ? <Image source={{ uri: url }} style={{ position: 'absolute', width: size, height: size, borderRadius: size / 2 }} /> : null}
+      {dot ? <View style={{ position: 'absolute', right: 0, bottom: 0, width: size * 0.28, height: size * 0.28, borderRadius: size, backgroundColor: C.ok, borderWidth: 2, borderColor: C.bg }} /> : null}
     </View>
   );
 }
@@ -25,7 +42,7 @@ export function Btn({ title, onPress, primary, color, style, disabled, small }) 
 export function Chip({ title, on, onPress }) {
   return (
     <Pressable onPress={onPress} style={[s.chip, on && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: !!on }}>
-      <Text style={[s.chipTxt, on && { color: '#fff' }]}>{title}</Text>
+      <Text style={[s.chipTxt, on && { color: C.dark }]}>{title}</Text>
     </Pressable>
   );
 }
@@ -51,7 +68,7 @@ export function Empty({ emoji, text }) {
 export function Jar({ n, goal, height = 18 }) {
   const pct = Math.max(0, Math.min(100, (n / Math.max(1, goal)) * 100));
   return (
-    <View style={{ height, backgroundColor: '#f3e7da', borderRadius: height, overflow: 'hidden' }}>
+    <View style={{ height, backgroundColor: C.field, borderRadius: height, overflow: 'hidden' }}>
       <View style={{ width: pct + '%', height: '100%', backgroundColor: C.star, borderRadius: height }} />
     </View>
   );

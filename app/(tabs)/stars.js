@@ -27,8 +27,8 @@ export default function Stars() {
               <View style={s.row}>
                 <Avatar m={k} size={64} />
                 <View style={{ marginLeft: 12, flex: 1 }}>
-                  <Text style={{ fontFamily: 'Fredoka_600SemiBold', fontSize: 22, color: C.plum }}>{k.name}</Text>
-                  <Text style={{ fontSize: 40, fontWeight: '800' }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
+                  <Text style={{ fontFamily: 'BricolageGrotesque_700Bold', fontSize: 22, color: C.plum }}>{k.name}</Text>
+                  <Text style={{ fontSize: 40, fontWeight: '800', color: C.star }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
                 </View>
               </View>
               <View style={{ marginVertical: 10 }}><Jar n={n} goal={g.goal} height={24} /></View>
@@ -64,9 +64,9 @@ export default function Stars() {
           <View style={[s.card, { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, marginBottom: 0, padding: 22 }]}>
             <Text style={s.h2}>🎁 {edit ? edit.name : ''}</Text>
             <Text style={s.mute}>{t('stars.goal')}</Text>
-            <TextInput style={[s.input, { marginBottom: 10 }]} value={goal} onChangeText={setGoal} keyboardType="number-pad" />
+            <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 10 }]} value={goal} onChangeText={setGoal} keyboardType="number-pad" />
             <Text style={s.mute}>{t('stars.prize')}</Text>
-            <TextInput style={[s.input, { marginBottom: 14 }]} value={prize} onChangeText={setPrize} placeholder="🍦 🎬 ⚽️" />
+            <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 14 }]} value={prize} onChangeText={setPrize} placeholder="🍦 🎬 ⚽️" />
             <Btn primary title={t('set.save')} onPress={() => save(false)} />
             <View style={{ height: 8 }} />
             <Btn title={t('stars.reset')} onPress={() => save(true)} />

@@ -78,11 +78,11 @@ export default function Onboarding() {
             <View>
               <Text style={[s.h1, { marginBottom: 14 }]}>{t('ob.create')}</Text>
               <Text style={s.mute}>{t('ob.famName')}</Text>
-              <TextInput style={[s.input, { marginBottom: 12 }]} value={famName} onChangeText={setFamName} placeholder="Familien …" />
+              <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 12 }]} value={famName} onChangeText={setFamName} placeholder="Familien …" />
               <Text style={s.mute}>{t('ob.myName')}</Text>
               <View style={[s.row, { marginBottom: 8 }]}>
                 <Pressable onPress={() => setMyAv(AVATARS[(AVATARS.indexOf(myAv) + 1) % AVATARS.length])}><Avatar m={{ avatar: myAv, color: COLORS[0] }} size={50} /></Pressable>
-                <TextInput style={[s.input, { flex: 1, marginLeft: 10 }]} value={myName} onChangeText={setMyName} placeholder="Aleksander" />
+                <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { flex: 1, marginLeft: 10 }]} value={myName} onChangeText={setMyName} placeholder="Aleksander" />
               </View>
               <Text style={[s.h2, { marginTop: 16 }]}>{t('ob.others')}</Text>
               {others.map((o, i) => (
@@ -90,7 +90,7 @@ export default function Onboarding() {
                   <Pressable onPress={() => { const n = others.slice(); n[i] = { ...o, avatar: AVATARS[(AVATARS.indexOf(o.avatar) + 1) % AVATARS.length] }; setOthers(n); }}>
                     <Avatar m={o} size={46} />
                   </Pressable>
-                  <TextInput style={[s.input, { flex: 1, marginHorizontal: 8 }]} value={o.name} placeholder={t('role.' + o.role)}
+                  <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { flex: 1, marginHorizontal: 8 }]} value={o.name} placeholder={t('role.' + o.role)}
                     onChangeText={(v) => { const n = others.slice(); n[i] = { ...o, name: v }; setOthers(n); }} />
                   <Pressable onPress={() => setOthers(others.filter((_, j) => j !== i))} hitSlop={10}><Text style={{ fontSize: 22, color: C.mute }}>×</Text></Pressable>
                 </View>
@@ -110,7 +110,7 @@ export default function Onboarding() {
             <View>
               <Text style={[s.h1, { marginBottom: 14 }]}>{t('ob.join')}</Text>
               <Text style={s.mute}>{t('ob.code')}</Text>
-              <TextInput style={[s.input, { fontSize: 26, letterSpacing: 4, textAlign: 'center', marginBottom: 14 }]} value={code} autoCapitalize="characters" autoCorrect={false}
+              <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { fontSize: 26, letterSpacing: 4, textAlign: 'center', marginBottom: 14 }]} value={code} autoCapitalize="characters" autoCorrect={false}
                 onChangeText={(v) => setCode(v.toUpperCase())} placeholder="ABCD2345" maxLength={12} />
               <Btn primary title={t('ob.find')} onPress={find} disabled={busy || code.trim().length < 6} />
               <View style={{ height: 10 }} />
@@ -130,7 +130,7 @@ export default function Onboarding() {
               ))}
               <Text style={[s.mute, { marginTop: 10 }]}>{t('ob.newPerson')}</Text>
               <View style={[s.row, { marginTop: 6 }]}>
-                <TextInput style={[s.input, { flex: 1, marginRight: 8 }]} value={joinName} onChangeText={setJoinName} placeholder={t('set.name')} />
+                <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { flex: 1, marginRight: 8 }]} value={joinName} onChangeText={setJoinName} placeholder={t('set.name')} />
                 <Btn primary title={t('ob.joinBtn')} onPress={joinNew} disabled={busy || !joinName.trim()} />
               </View>
               <View style={{ height: 14 }} />

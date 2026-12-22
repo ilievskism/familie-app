@@ -9,16 +9,22 @@
 <title>Familie Hjem</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+/* Hjem-skjerm-ikon: Android får fullskjerm rett fram. iPad får det via «Fullskjerm»-knappen (?app=1), fordi ikonet der har egen innlogging. */
+(function(){var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&'ontouchend' in document);
+var f=!ios?'android':/[?&]app=1/.test(location.search)||navigator.standalone?'ipad':'manifest';
+document.write('<link rel="manifest" href="'+f+'.webmanifest">');})();
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="familie.css?v=1">
+<link rel="stylesheet" href="familie.css?v=2">
 </head>
 <body>
 <div id="app"><div class="boot">🏡</div></div>
 <div id="toast" class="toast hide"></div>
-<script src="app.js?v=9"></script>
-<script src="live.js?v=7"></script>
+<script src="app.js?v=10"></script>
+<script src="live.js?v=8"></script>
 </body>
 </html>

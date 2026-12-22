@@ -161,11 +161,29 @@
       var tick = function () { rtBroadcast({ t: 'here', to: '*', member: S.me.id, name: ST.name, mode: ST.mode }); };
       tick(); ST.timers.push(setInterval(tick, 4000));
       F.render();
-      setTimeout(startDetectors, 800);
+      setTimeout(startDetectors, 800); dark(false);
     }).catch(function () { F.toast(t('noMedia')); });
   }
+  // Kameraet: trykk på skjermen = fullskjerm. Søvnmonitoren blir helt mørk etter 25 sekunder.
+  function dark(on) {
+    var d = $('darkov'); clearTimeout(ST.dk);
+    if (!on && d) d.parentNode.removeChild(d);
+    if (on && !d) { d = document.createElement('div'); d.id = 'darkov'; d.innerHTML = '<span id="darkclock"></span>'; document.body.appendChild(d); darkClock(); }
+    if (!on && ST.active && ST.mode === 'sleep') ST.dk = setTimeout(function () { if (ST.active) dark(true); }, 25000);
+  }
+  function darkClock() { var c = $('darkclock'); if (!c) return; var n = new Date(); c.textContent = ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); setTimeout(darkClock, 10000); }
+  function stationTap(ev) {
+    if (!ST.active || S.tab !== 'cam') return;
+    F.fsGo();
+    if ($('darkov')) { ev.preventDefault(); ev.stopPropagation(); }
+    dark(false);
+  }
+  document.addEventListener('touchend', stationTap, true);
+  document.addEventListener('click', stationTap, true);
+  // I fullskjerm lukker et sveip ned fullskjermen på iPad: ikke la kameraskjermen kunne dras
+  document.addEventListener('touchmove', function (ev) { if (ST.active && S.tab === 'cam' && F.fsOn()) ev.preventDefault(); }, { passive: false });
   function stationStop() {
-    ST.active = false;
+    ST.active = false; dark(false);
     ST.timers.forEach(clearInterval); ST.timers = [];
     Object.keys(ST.peers).forEach(function (k) { try { ST.peers[k].close(); } catch (e) {} }); ST.peers = {}; ST.viewers = {};
     if (ST.stream) ST.stream.getTracks().forEach(function (tr) { tr.stop(); }); ST.stream = null;

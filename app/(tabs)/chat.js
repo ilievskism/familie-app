@@ -12,7 +12,7 @@ const urlCache = {};
 function ChatImage({ path, act }) {
   const [url, setUrl] = useState(urlCache[path] || null);
   useEffect(() => { if (!url) act.imageUrl(path).then((u) => { if (u) { urlCache[path] = u; setUrl(u); } }); }, [path]);
-  if (!url) return <View style={{ width: 220, height: 160, borderRadius: 12, backgroundColor: '#f3e7da', alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={C.pri} /></View>;
+  if (!url) return <View style={{ width: 220, height: 160, borderRadius: 12, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={C.pri} /></View>;
   return <Image source={{ uri: url }} style={{ width: 240, height: 240, borderRadius: 12 }} resizeMode="cover" />;
 }
 
@@ -46,11 +46,12 @@ export default function Chat() {
         {m.kind === 'sticker' ? (
           <Text style={{ fontSize: 60, marginHorizontal: 8 }}>{m.body}</Text>
         ) : (
-          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? '#ffe3d8' : '#fff', borderRadius: 18, padding: 10,
+          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10,
             borderBottomLeftRadius: mine ? 18 : 6, borderBottomRightRadius: mine ? 6 : 18 }}>
-            {!mine && <Text style={{ fontWeight: '700', fontSize: 13, marginBottom: 2 }}>{from ? from.name : '?'}</Text>}
-            {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={s.txt}>{m.body}</Text>}
-            <Text style={[s.mute, { fontSize: 11, textAlign: 'right', marginTop: 3 }]}>{String(time.getHours()).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')}</Text>
+            {!mine && <Text style={{ fontWeight: '700', fontSize: 13, marginBottom: 2, color: C.mute }}>{from ? from.name : '?'}</Text>}
+            {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={[s.txt, mine && { color: C.dark }]}>{m.body}</Text>}
+            {m.kind === 'image' && m.body ? <Text style={[s.txt, { marginTop: 6 }, mine && { color: C.dark }]}>{m.body}</Text> : null}
+            <Text style={[s.mute, mine && { color: '#4a3f63' }, { fontSize: 11, textAlign: 'right', marginTop: 3 }]}>{String(time.getHours()).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')}</Text>
           </View>
         )}
       </View>
@@ -70,10 +71,10 @@ export default function Chat() {
         </ScrollView>
         <View style={[s.row, { padding: 10, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.bg }]}>
           <Pressable onPress={() => pick(false)} onLongPress={() => pick(true)} style={circle}><Text style={{ fontSize: 22 }}>📷</Text></Pressable>
-          <TextInput style={[s.input, { flex: 1, marginHorizontal: 8, paddingVertical: 9 }]} value={text} onChangeText={setText} placeholder={t('chat.placeholder')}
+          <TextInput style={[s.input, { flex: 1, marginHorizontal: 8, paddingVertical: 9 }]} value={text} onChangeText={setText} placeholder={t('chat.placeholder')} placeholderTextColor={C.mute} keyboardAppearance="dark"
             multiline maxLength={2000} />
           <Pressable onPress={sendText} disabled={sending} style={[circle, { backgroundColor: C.pri, borderColor: C.pri }]}>
-            {sending ? <ActivityIndicator color="#fff" /> : <Text style={{ fontSize: 20, color: '#fff' }}>➤</Text>}
+            {sending ? <ActivityIndicator color={C.onPri} /> : <Text style={{ fontSize: 20, color: C.onPri }}>➤</Text>}
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -81,4 +82,4 @@ export default function Chat() {
   );
 }
 
-const circle = { width: 46, height: 46, borderRadius: 23, backgroundColor: '#fff', borderWidth: 2, borderColor: C.line, alignItems: 'center', justifyContent: 'center' };
+const circle = { width: 46, height: 46, borderRadius: 23, backgroundColor: C.soft, borderWidth: 2, borderColor: C.line, alignItems: 'center', justifyContent: 'center' };

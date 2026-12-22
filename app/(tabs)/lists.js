@@ -25,17 +25,17 @@ export default function Lists() {
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
         <Text style={[s.h1, { marginBottom: 12 }]}>{t('tab.lists')}</Text>
-        <View style={{ flexDirection: 'row', backgroundColor: '#f3e7da', borderRadius: 14, padding: 4, marginBottom: 14 }}>
+        <View style={{ flexDirection: 'row', backgroundColor: C.card, borderRadius: 14, padding: 4, marginBottom: 14 }}>
           {['shop', 'todo'].map((k) => (
-            <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: list === k ? '#fff' : 'transparent' }}>
-              <Text style={{ fontWeight: '700', color: list === k ? C.ink : C.mute }}>{k === 'shop' ? '🛒 ' + t('lists.shop') : '🧹 ' + t('lists.todo')}</Text>
+            <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: list === k ? C.ink : 'transparent' }}>
+              <Text style={{ fontWeight: '700', color: list === k ? C.dark : C.mute }}>{k === 'shop' ? '🛒 ' + t('lists.shop') : '🧹 ' + t('lists.todo')}</Text>
             </Pressable>
           ))}
         </View>
 
         <Card>
           <View style={s.row}>
-            <TextInput style={[s.input, { flex: 1, marginRight: 8 }]} value={text} onChangeText={setText} placeholder={t('lists.add')} onSubmitEditing={add} returnKeyType="done" />
+            <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { flex: 1, marginRight: 8 }]} value={text} onChangeText={setText} placeholder={t('lists.add')} onSubmitEditing={add} returnKeyType="done" />
             <Btn primary title="+" onPress={add} />
           </View>
           {list === 'todo' && kids.length > 0 && (
@@ -54,8 +54,8 @@ export default function Lists() {
             return (
               <View key={it.id} style={[s.row, { paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }]}>
                 <Pressable onPress={() => act.toggleItem(it)} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: it.done }}
-                  style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 3, borderColor: it.done ? C.ok : '#d9c9b6', backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                  {it.done ? <Text style={{ color: '#fff', fontWeight: '900' }}>✓</Text> : null}
+                  style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 3, borderColor: it.done ? C.ok : '#6b5b7d', backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                  {it.done ? <Text style={{ color: C.dark, fontWeight: '900' }}>✓</Text> : null}
                 </Pressable>
                 <View style={{ flex: 1 }}>
                   <Text style={[s.txt, it.done && { textDecorationLine: 'line-through', color: C.mute }]}>{it.text}{it.stars ? '  +' + it.stars + ' ⭐' : ''}</Text>
