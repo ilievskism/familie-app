@@ -383,10 +383,10 @@
     if (VW.target) return viewerView();
     var saved = F.ls('station') || {};
     ST.mode = ST.mode || saved.mode || 'normal'; ST.name = ST.name || saved.name || t('camNames').split(',')[0]; ST.sens = saved.sens || ST.sens;
-    var out = '<h1 class="top">📷 ' + esc(t('watch')) + '</h1><div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
-    out += '<div class="card"><h2>🔔 ' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
+    var out = '<h1 class="top">' + esc(t('watch')) + '</h1><div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
+    out += '<div class="card"><h2>' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
     if (!S.embed) {
-      out += '<div class="card"><h2>📱 ' + esc(t('beCam')) + '</h2><div class="mute">' + esc(t('camName')) + '</div><div class="wrapflex" style="margin:6px 0 10px">' +
+      out += '<div class="card"><h2>' + esc(t('beCam')) + '</h2><div class="mute">' + esc(t('camName')) + '</div><div class="wrapflex" style="margin:6px 0 10px">' +
         t('camNames').split(',').map(function (n) { return '<button class="chip ' + (ST.name === n ? 'on' : '') + '" data-act="camname" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
         '<div class="mute">' + esc(t('mode')) + '</div><div class="wrapflex" style="margin:6px 0 10px">' +
         [['normal', 'mNormal'], ['sleep', 'mSleep'], ['dog', 'mDog']].map(function (m) { return '<button class="chip ' + (ST.mode === m[0] ? 'on' : '') + '" data-act="cammode" data-m="' + m[0] + '">' + esc(t(m[1])) + '</button>'; }).join('') + '</div>' +
@@ -433,15 +433,15 @@
     return (t('lastSeen') ? t('lastSeen') + ' ' : '') + s + (t('ago') ? ' ' + t('ago') : '');
   }
   function mapView() {
-    var me = S.me, out = '<h1 class="top">🗺️ ' + esc(t('map')) + '</h1><div id="map" class="mapbox"></div><div class="card" id="loclist">' + locListHtml() + '</div>';
+    var me = S.me, out = '<h1 class="top">' + esc(t('map')) + '</h1><div id="map" class="mapbox"></div><div class="card" id="loclist">' + locListHtml() + '</div>';
     if (me.role !== 'home') {
-      out += '<div class="card"><h2>📍 ' + esc(t('share')) + '</h2>';
+      out += '<div class="card"><h2>' + esc(t('share')) + '</h2>';
       if (!me.loc_allowed) out += '<div class="mute">' + esc(t('needApproval')) + '</div>';
       else out += '<label class="row"><input type="checkbox" id="locon" style="width:28px;height:28px"' + (me.loc_on ? ' checked' : '') + '><span class="grow">' + esc(me.loc_on ? t('sharing') : t('notShared')) + '</span></label>' + (me.loc_on && !S.embed ? '<div class="mute" style="margin-top:8px">' + esc(t('keepOpen')) + '</div>' : '');
       out += '</div>';
     }
     if (F.isAdult() && F.kids().length) {
-      out += '<div class="card"><h2>👨‍👩‍👧 ' + esc(t('approve')) + '</h2>' + F.kids().map(function (k) {
+      out += '<div class="card"><h2>' + esc(t('approve')) + '</h2>' + F.kids().map(function (k) {
         return '<label class="item row">' + F.av(k, 's') + '<span class="grow">' + esc(k.name) + '<div class="mute">' + esc(k.loc_allowed ? t('approved') : t('notApproved')) + '</div></span><input type="checkbox" data-kidloc="' + k.id + '" style="width:28px;height:28px"' + (k.loc_allowed ? ' checked' : '') + '></label>';
       }).join('') + '</div>';
     }

@@ -13,7 +13,7 @@
   var D = {
     no: {
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
-      morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
+      photoBy: 'foto: Aleksander', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
       noFt: 'Mangler FaceTime', ft: 'FaceTime', invite: 'Inviter familien', inviteTxt: 'Del koden eller lenken. iPhone: last ned appen. Alle andre: åpne lenken.',
       write: 'Skriv en melding', empty: 'Ingen meldinger ennå. Si hei! 👋', photo: '📷 Bilde', sending: 'Sender …', whoWrites: 'Hvem skriver?',
       shop: 'Handleliste', todo: 'Gjøremål', add: 'Legg til …', emptyList: 'Tom liste', clear: 'Fjern ferdige', forKid: 'For hvem?', nobody: 'Ingen',
@@ -30,7 +30,7 @@
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
-      morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
+      photoBy: 'фото: Александар', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
       noFt: 'Нема FaceTime', ft: 'FaceTime', invite: 'Покани го семејството', inviteTxt: 'Сподели го кодот или линкот.',
       write: 'Напиши порака', empty: 'Сè уште нема пораки. Кажи здраво! 👋', photo: '📷 Слика', sending: 'Се праќа …', whoWrites: 'Кој пишува?',
       shop: 'За купување', todo: 'Задачи', add: 'Додај …', emptyList: 'Празна листа', clear: 'Избриши завршени', forKid: 'За кого?', nobody: 'Никој',
@@ -47,7 +47,7 @@
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
-      morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
+      photoBy: 'photo: Aleksander', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
       noFt: 'No FaceTime yet', ft: 'FaceTime', invite: 'Invite your family', inviteTxt: 'Share the code or the link. iPhone: get the app. Everyone else: open the link.',
       write: 'Write a message', empty: 'No messages yet. Say hi! 👋', photo: '📷 Photo', sending: 'Sending …', whoWrites: 'Who is writing?',
       shop: 'Shopping', todo: 'Chores', add: 'Add …', emptyList: 'Empty list', clear: 'Remove done', forKid: 'For whom?', nobody: 'Nobody',
@@ -293,11 +293,13 @@
     }
     render();
   }
+  function isNight() { var h = new Date().getHours(); var n = h >= 19 || h < 7; document.body.className = n ? 'night' : ''; document.documentElement.className = n ? 'night' : ''; return n; }
   function tabs() {
+    isNight();
     var unread = S.tab !== 'chat' && S.messages.length && S.messages[S.messages.length - 1].created_at > S.lastSeen && S.messages[S.messages.length - 1].sender_id !== S.me.id;
-    var T = [['home', '🏡'], ['chat', '💬'], ['cam', '📷'], ['map', '🗺️'], ['lists', '📝'], ['stars', '⭐']];
+    var T = [['home'], ['chat'], ['cam'], ['map'], ['lists'], ['stars']];
     return '<nav class="tabs">' + T.map(function (x) {
-      return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] ? 'on' : '') + '"><b>' + x[1] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
+      return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] ? 'on' : '') + '"><b>' + ICON[x[0]] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
     }).join('') + '</nav>';
   }
 
@@ -308,59 +310,53 @@
     var callable = S.members.filter(function (m) { return m.id !== S.me.id && m.role !== 'kid' && m.role !== 'home'; });
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
-    var out = '<div class="row top">' + MASCOT + '<div class="grow"><h1>' + esc(hi) + ', ' + esc(S.me.name) + ' ' + esc(S.me.avatar) + '</h1><div class="mute">' + esc(dateLong(new Date())) + ' · ' + esc(S.family.name || '') + '</div></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">⚙️</button></div>';
-    var night = h >= 19 || h < 7;
-    out += '<div class="card hero row' + (night ? ' night' : '') + '">' + heroArt(night) + '<div class="grow" style="position:relative"><div class="clock" id="clock">' + clockTxt() + '</div><div class="mute">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx" style="position:relative">' + wxHtml() + '</div></div>';
+    var out = '<div class="row top">' + MASCOT + '<div class="grow"><div class="kicker">' + esc(S.family.name || 'Familie') + '</div><h1>' + esc(hi) + ', ' + esc(S.me.name) + '</h1></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></div>';
+    var night = isNight();
+    var ph = heroPhoto(night);
+    out += '<div class="hero' + (night ? ' night' : '') + '" style="background-image:url(foto/' + ph.f + '.jpg)"><div class="shade"></div><div class="row heroin"><div class="grow"><div class="clock" id="clock">' + clockTxt() + '</div><div class="hdate">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx">' + wxHtml() + '</div></div><div class="credit">' + esc(ph.t) + ' — ' + esc(t('photoBy')) + '</div></div>';
     out += '<div class="hugs"><button class="hug" data-act="hug" data-e="🤗">🤗<b>' + esc(t('hug')) + '</b></button><button class="hug" data-act="hug" data-e="❤️">❤️<b>' + esc(t('love')) + '</b></button><button class="hug" data-act="hug" data-e="👋">👋<b>' + esc(t('wave')) + '</b></button><button class="hug" data-act="hug" data-e="😂">😂<b>' + esc(t('laugh')) + '</b></button></div>';
     if (callable.length) {
-      out += '<h2>📞 ' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
+      out += '<h2>' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
         var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
         var ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
         var href = ft ? (ios ? 'facetime://' + ft : 'tel:' + ft) : '#';
-        return '<a class="call" href="' + esc(href) + '" ' + (ft ? '' : 'data-noft="1"') + ' style="background:' + esc(m.color) + '">' + av(m, 'l') + '<div class="n">' + esc(m.name) + '</div><span class="b ' + (ft ? '' : 'off') + '">' + (ft ? '📞 ' + esc(t('ft')) : esc(t('noFt'))) + '</span></a>';
+        return '<a class="call" href="' + esc(href) + '" ' + (ft ? '' : 'data-noft="1"') + ' style="background:' + esc(m.color) + '">' + av(m, 'l') + '<div class="n">' + esc(m.name) + '</div><span class="b ' + (ft ? '' : 'off') + '">' + (ft ? esc(t('ft')) : esc(t('noFt'))) + '</span></a>';
       }).join('') + '</div>';
     }
-    out += '<div class="card"><h2>📅 ' + esc(t('today')) + '</h2>' + (evs.length ? evs.map(evRow).join('') : '<div class="mute">' + esc(t('nothing')) + '</div>') + '</div>';
+    out += '<div class="card"><h2>' + esc(t('today')) + '</h2>' + (evs.length ? evs.map(evRow).join('') : '<div class="mute">' + esc(t('nothing')) + '</div>') + '</div>';
     var ks = kids();
     if (ks.length) {
-      out += '<div class="card"><h2>⭐ ' + esc(t('stars')) + '</h2>' + ks.map(function (k) {
+      out += '<div class="card"><h2>' + esc(t('stars')) + '</h2>' + ks.map(function (k) {
         return '<div class="row" style="margin-bottom:8px">' + av(k, 's') + '<div class="grow">' + esc(k.name) + '</div><b>' + starsFor(k.id) + ' ⭐</b></div>';
       }).join('') + '</div>';
     }
     if (isAdult()) out += inviteCard();
     return out;
   }
-  // Maskot: en vennlig, fintegnet terrier (egen figur) – tynn tusj og akvarell
-  var MASCOT = '<svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#33302b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-    '<ellipse cx="60" cy="104" rx="34" ry="5" fill="#33302b" fill-opacity=".07" stroke="none"/>' +
-    '<path d="M34 44 C22 36 16 50 22 62 C26 58 30 54 35 52" fill="#c8a17a" fill-opacity=".85"/>' +
-    '<path d="M86 44 C98 36 104 50 98 62 C94 58 90 54 85 52" fill="#5b4a3c" fill-opacity=".85"/>' +
-    '<path d="M36 46 C38 28 82 28 84 46 C90 64 86 90 60 96 C34 90 30 64 36 46 Z" fill="#fbf7ef"/>' +
-    '<path d="M40 44 C44 34 56 34 57 45 C55 53 44 55 40 50 Z" fill="#c8a17a" fill-opacity=".55" stroke="none"/>' +
-    '<path d="M44 56 C46 53 50 53 52 56" /><path d="M68 56 C70 53 74 53 76 56" />' +
-    '<circle cx="48" cy="60" r="2.6" fill="#33302b" stroke="none"/><circle cx="72" cy="60" r="2.6" fill="#33302b" stroke="none"/>' +
-    '<circle cx="42" cy="70" r="4.5" fill="#e8b4a6" fill-opacity=".45" stroke="none"/><circle cx="78" cy="70" r="4.5" fill="#e8b4a6" fill-opacity=".45" stroke="none"/>' +
-    '<path d="M56 70 C58 68 62 68 64 70 C62 73 58 73 56 70 Z" fill="#33302b"/>' +
-    '<path d="M60 73 L60 77 M53 78 C56 81 64 81 67 78" />' +
-    '<path d="M48 96 C48 100 52 101 54 99 M72 96 C72 100 68 101 66 99" /></svg>';
-  // Fine åser i akvarell bak klokka (natt etter kl. 19)
-  function heroArt(night) {
-    var f1 = night ? '#3e5150' : '#b9c9a3', f2 = night ? '#2f403f' : '#9db38a', f3 = night ? '#26343a' : '#86a07a';
-    return '<svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M0 40 C50 18 100 20 150 36 C200 50 240 22 290 26 C340 30 370 44 400 36 L400 70 L0 70 Z" fill="' + f1 + '" fill-opacity=".85" stroke="#33302b" stroke-opacity=".5" stroke-width="1"/>' +
-      '<path d="M0 54 C70 40 130 62 200 52 C270 42 330 60 400 50 L400 70 L0 70 Z" fill="' + f2 + '" fill-opacity=".9" stroke="#33302b" stroke-opacity=".5" stroke-width="1"/>' +
-      '<path d="M0 64 C90 58 170 68 260 62 C320 58 360 66 400 62 L400 70 L0 70 Z" fill="' + f3 + '" stroke="none"/>' +
-      '<path d="M300 34 L300 22 M296 28 L300 22 L304 28 M294 33 L300 26 L306 33" stroke="#33302b" stroke-opacity=".6" stroke-width="1" fill="none"/>' +
-      '<path d="M318 30 L318 20 M315 25 L318 20 L321 25 M313 29 L318 23 L323 29" stroke="#33302b" stroke-opacity=".6" stroke-width="1" fill="none"/></svg>' +
-      '<svg class="doodles" viewBox="0 0 90 60" aria-hidden="true" fill="none" stroke="' + (night ? '#f4efe4' : '#33302b') + '" stroke-width="1.2" stroke-linecap="round">' + (night
-        ? '<path d="M58 10 C46 12 42 32 56 38 C44 42 32 30 36 18 C40 10 50 6 58 10 Z" fill="#f4efe4" fill-opacity=".9"/><circle cx="16" cy="16" r="1.4" fill="#f4efe4"/><circle cx="26" cy="38" r="1" fill="#f4efe4"/><circle cx="76" cy="44" r="1.2" fill="#f4efe4"/>'
-        : '<path d="M8 30 C14 22 24 22 28 28 C34 24 42 28 40 34 L10 34 C6 34 5 31 8 30 Z" fill="#fffaf1" fill-opacity=".8"/><path d="M52 20 C56 16 62 16 64 20 C68 18 72 21 70 24 L52 24 C50 24 50 21 52 20 Z" fill="#fffaf1" fill-opacity=".8"/>') + '</svg>';
-  }
+  // Merket: Aleksanders eget ILIEVSKISM-merke
+  var MASCOT = '<span class="mascot" id="mascot" aria-hidden="true"></span>';
+  // Bildene er Aleksanders egne: DWARF 3-teleskopet og DJI-dronen
+  var PHOTOS = {
+    day: [{ f: 'hemsedal', t: 'Hemsedal' }, { f: 'ohrid', t: 'Ohrid' }, { f: 'kloster', t: 'Ohrid · klosteret' }],
+    night: [{ f: 'andromeda', t: 'M 31 Andromeda' }, { f: 'nordamerika', t: 'Nord-Amerika-tåken' }, { f: 'manen', t: 'Månen' }, { f: 'ohrid-natt', t: 'Ohrid om natta' }]
+  };
+  function heroPhoto(night) { var L = PHOTOS[night ? 'night' : 'day']; var d = new Date(); var n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); return L[n % L.length]; }
+  // Tynne strek-ikoner (samme penn som merket)
+  function ic(p) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  var ICON = {
+    home: ic('<path d="M3 11 L12 4 L21 11"/><path d="M5.5 9.5 V20 H18.5 V9.5"/><path d="M10 20 V14 H14 V20"/>'),
+    chat: ic('<path d="M4 5 H20 V16 H10 L6 20 V16 H4 Z"/>'),
+    cam: ic('<rect x="3" y="7" width="13" height="11"/><path d="M16 11 L21 8 V17 L16 14"/>'),
+    map: ic('<path d="M12 21 C7 15 5.5 12 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12 17 15 12 21 Z"/><circle cx="12" cy="9.5" r="2.2"/>'),
+    lists: ic('<path d="M9 6 H20 M9 12 H20 M9 18 H20"/><path d="M4 6 L5 7 L6.5 5 M4 12 L5 13 L6.5 11 M4 18 L5 19 L6.5 17"/>'),
+    stars: ic('<path d="M12 3.5 L14.5 9 L20.5 9.6 L16 13.6 L17.3 19.5 L12 16.5 L6.7 19.5 L8 13.6 L3.5 9.6 L9.5 9 Z"/>'),
+    set: ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.3 5.3 L7 7 M17 17 L18.7 18.7 M5.3 18.7 L7 17 M17 7 L18.7 5.3"/>')
+  };
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
   var WX = { t: null, code: null, wind: null, at: 0 };
   function wxIcon(c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️'; }
-  function wxHtml() { return WX.t == null ? '' : '<div style="font-size:44px;line-height:1">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div><div class="mute" style="font-size:13px">Oslo · ' + Math.round(WX.wind) + ' m/s</div>'; }
+  function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div><div class="wxd">Oslo · ' + Math.round(WX.wind) + ' m/s</div>'; }
   function loadWx() {
     if (Date.now() - WX.at < 15 * 60000) return;
     WX.at = Date.now();
@@ -381,7 +377,7 @@
   setInterval(function () { var c = $('clock'); if (c) c.textContent = clockTxt(); }, 10000);
   function inviteLink() { return SELF + '?kode=' + S.family.invite_code; }
   function inviteCard() {
-    return '<div class="card"><h2>💌 ' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div><p class="mute">' + esc(t('inviteTxt')) + '</p>' +
+    return '<div class="card"><h2>' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div><p class="mute">' + esc(t('inviteTxt')) + '</p>' +
       '<div class="mute" style="word-break:break-all;margin-bottom:10px">' + esc(inviteLink()) + '</div><button class="big" data-act="share">🔗 ' + esc(t('share')) + '</button></div>';
   }
   function evRow(e) {
@@ -513,13 +509,13 @@
   var pick = { kid: '', stars: 1 };
   function listSeg() {
     var L = S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">🛒 ' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">✅ ' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">📅 ' + esc(t('cal')) + '</button></div>';
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button></div>';
   }
 
   // ---------- Kalender
   function calendar() {
     var today = ymd(new Date());
-    var out = '<form class="card" id="addev"><h2>📅 ' + esc(t('what')) + '</h2><input id="evtitle" placeholder="' + esc(t('what')) + '" autocomplete="off" style="margin-bottom:10px">' +
+    var out = '<form class="card" id="addev"><h2>' + esc(t('what')) + '</h2><input id="evtitle" placeholder="' + esc(t('what')) + '" autocomplete="off" style="margin-bottom:10px">' +
       '<div class="row" style="margin-bottom:10px"><input class="grow" type="date" id="evday" value="' + today + '"><input class="grow" type="time" id="evtime" placeholder="' + esc(t('time')) + '"></div>' +
       '<select id="evwho" style="margin-bottom:10px"><option value="">' + esc(t('who')) + '</option>' + S.members.filter(function (m) { return m.role !== 'home'; }).map(function (m) { return '<option value="' + m.id + '">' + esc(m.avatar + ' ' + m.name) + '</option>'; }).join('') + '</select>' +
       '<button class="pri big" type="submit">' + esc(t('save')) + '</button></form>';
@@ -565,7 +561,7 @@
       out += inviteCard();
       out += '<button class="big" data-act="newcode" style="margin-bottom:14px">🔄 ' + esc(t('newCode')) + '</button>';
     }
-    out += '<div class="card"><h2>📷 ' + esc(t('camera')) + '</h2><p class="mute">' + esc(t('cameraTxt')) + '</p><a href="' + MONITOR + '"><button class="big">' + esc(t('open')) + ' →</button></a></div>';
+    out += '<div class="card"><h2>' + esc(t('camera')) + '</h2><p class="mute">' + esc(t('cameraTxt')) + '</p><a href="' + MONITOR + '"><button class="big">' + esc(t('open')) + ' →</button></a></div>';
     out += '<button class="big ghost" data-act="leave">' + esc(t('leave')) + '</button>';
     return out;
   }
