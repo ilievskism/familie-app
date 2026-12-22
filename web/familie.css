@@ -254,3 +254,8 @@ a.btnlink { display: block; text-align: center; background: var(--acc); color: v
 .slpgraph i.cgh { background: #c0503a; opacity: 1; }
 html.night .slpgraph i.cgh { background: #ff9a7a; }
 .slpran { font-size: 13px; margin-top: 8px; }
+
+/* Nattskjerm: klokka og en dempet linje som sier hva iPaden faktisk gjør */
+#darkmsg { position: absolute; left: 0; right: 0; top: 58%; text-align: center; font-size: 17px; color: rgba(255, 250, 240, .13); letter-spacing: .4px; }
+#darkmsg.warn { color: rgba(255, 190, 150, .34); }
+button.resume { margin-bottom: 14px; }

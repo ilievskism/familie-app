@@ -14,7 +14,7 @@
       mNormal: '🏠 Vanlig kamera', mSleep: '🌙 Søvnmonitor', mDog: '🐶 Hundevakt', start: 'Start kamera', stop: 'Stopp kamera', holdStop: 'Hold inne i 2 sek for å stoppe',
       camOn: 'Kameraet er på', watching: 'ser på', nobodyW: 'Ingen ser på akkurat nå', talk: 'Snakk', showMe: 'Vis meg', night: 'Nattsyn', close: 'Lukk', connecting: 'Kobler til …',
       noMedia: 'Fikk ikke tilgang til kamera og mikrofon. Sjekk Innstillinger → Safari → Kamera og Mikrofon.', failed: 'Fikk ikke kontakt med kameraet. Prøv igjen.',
-      night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
+      monOn: '🌙 Søvnmonitor på', monDog: '🐶 Hundevakt på', monCam: '📷 Kamera på', notRunning: 'Ikke startet – trykk for å starte', resume: 'Fortsett som', night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
       calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', coughs: 'hoster', cough1: '1 hoste', ranFrom: 'Monitoren gikk', noCough: 'ingen hosting', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
@@ -38,7 +38,7 @@
       mode: 'Што ќе прави камерата?', mNormal: '🏠 Обична камера', mSleep: '🌙 Монитор за спиење', mDog: '🐶 Чувар за кучето', start: 'Вклучи', stop: 'Исклучи', holdStop: 'Држи 2 сек за да исклучиш',
       camOn: 'Камерата е вклучена', watching: 'гледа', nobodyW: 'Никој не гледа', talk: 'Зборувај', showMe: 'Покажи ме', night: 'Ноќен режим', close: 'Затвори', connecting: 'Се поврзува …',
       noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.',
-      night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
+      monOn: '🌙 Мониторот работи', monDog: '🐶 Чуварот работи', monCam: '📷 Камерата работи', notRunning: 'Не е вклучено – допри за да почнеш', resume: 'Продолжи како', night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
       calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', coughs: 'кашлања', cough1: '1 кашлање', ranFrom: 'Мониторот работеше', noCough: 'нема кашлање', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
@@ -58,7 +58,7 @@
       mode: 'What should the camera do?', mNormal: '🏠 Normal camera', mSleep: '🌙 Sleep monitor', mDog: '🐶 Dog watch', start: 'Start camera', stop: 'Stop camera', holdStop: 'Hold for 2 seconds to stop',
       camOn: 'Camera is on', watching: 'watching', nobodyW: 'Nobody is watching', talk: 'Talk', showMe: 'Show me', night: 'Night vision', close: 'Close', connecting: 'Connecting …',
       noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.',
-      night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
+      monOn: '🌙 Sleep monitor on', monDog: '🐶 Dog watch on', monCam: '📷 Camera on', notRunning: 'Not started – tap to start', resume: 'Continue as', night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
       calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', coughs: 'coughs', cough1: '1 cough', ranFrom: 'The monitor ran', noCough: 'no coughing', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
@@ -250,13 +250,25 @@
   function dark(on) {
     var d = $('darkov'); clearTimeout(ST.dk);
     if (!on && d) d.parentNode.removeChild(d);
-    if (on && !d) { d = document.createElement('div'); d.id = 'darkov'; d.innerHTML = '<span id="darkclock"></span>'; document.body.appendChild(d); darkClock(); }
-    if (!on && ST.active && ST.mode === 'sleep') ST.dk = setTimeout(function () { if (ST.active) dark(true); }, 25000);
+    if (on && !d) {
+      d = document.createElement('div'); d.id = 'darkov';
+      var msg = ST.active ? t(ST.mode === 'sleep' ? 'monOn' : ST.mode === 'dog' ? 'monDog' : 'monCam') : t('notRunning');
+      d.innerHTML = '<span id="darkclock"></span><span id="darkmsg"' + (ST.active ? '' : ' class="warn"') + '>' + esc(msg) + '</span>';
+      document.body.appendChild(d); darkClock();
+    }
+    if (!on) darkRearm();
+  }
+  // Skjermen skal bli mørk om natta uansett – også hvis iPaden bare står på kamerasiden uten å være startet
+  function darkRearm() {
+    clearTimeout(ST.dk);
+    if (S.tab !== 'cam' || S.embed) return;
+    if (ST.active && ST.mode === 'sleep') ST.dk = setTimeout(function () { if (ST.active) dark(true); }, 25000);
+    else if (!ST.active && !VW.target && S.me && S.me.role === 'home') ST.dk = setTimeout(function () { if (!ST.active && S.tab === 'cam') dark(true); }, 60000);
   }
   function darkClock() { var c = $('darkclock'); if (!c) return; var n = new Date(); c.textContent = ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); setTimeout(darkClock, 10000); }
   function stationTap(ev) {
-    if (!ST.active || S.tab !== 'cam') return;
-    F.fsGo();
+    if (S.tab !== 'cam') return;
+    if (ST.active) F.fsGo();
     if ($('darkov')) { ev.preventDefault(); ev.stopPropagation(); }
     dark(false);
   }
@@ -712,6 +724,11 @@
     // Si fra med én gang, i stedet for å la dem trykke «Start kamera» forgjeves
     if (!ST.err && !S.embed && navigator.standalone === true && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) ST.err = { kind: 'Standalone', detail: 'hjem-skjerm-ikon' };
     if (ST.err) out += camErrCard();
+    // Sto denne iPaden som kamera sist? Da er det ett trykk tilbake, ikke tre.
+    if (!ST.err && saved.mode && S.me.role === 'home' && !S.embed) {
+      var lbl = saved.mode === 'sleep' ? t('mSleep') : saved.mode === 'dog' ? t('mDog') : t('mNormal');
+      out += '<button class="pri big resume" data-act="camresume">▶️ ' + esc(t('resume') + ' ' + lbl + (saved.name ? ' · ' + saved.name : '')) + '</button>';
+    }
     out += '<div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('sleepRep')) + '</h2><div id="sleepbox">' + sleepInner() + '</div></div>';
@@ -849,6 +866,8 @@
           clearInterval(VW.lvl); VW.lvl = setInterval(function () { var b = $('rlvl'); if (!b) { clearInterval(VW.lvl); return; } b.style.width = (VW.meter ? VW.meter() : 0) + '%'; }, 300);
         }
       }
+      if (tab === 'cam') darkRearm();
+      else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
       if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
@@ -857,6 +876,7 @@
       if (a === 'cammode') { ST.mode = el.getAttribute('data-m'); F.render(); return true; }
       if (a === 'camsens') { ST.sens = el.getAttribute('data-s'); F.render(); return true; }
       if (a === 'camstart') { stationStart(); return true; }
+      if (a === 'camresume') { var sv = F.ls('station') || {}; if (sv.mode) { ST.mode = sv.mode; ST.name = sv.name || ST.name; ST.sens = sv.sens || ST.sens; } stationStart(); return true; }
       if (a === 'playclip') { playClip(id, el.getAttribute('data-p')); return true; }
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
       if (a === 'watch') { viewerOpen(id); return true; }
