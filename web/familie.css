@@ -250,3 +250,7 @@ a.btnlink { display: block; text-align: center; background: var(--acc); color: v
 .clipbtn { width: 46px; height: 46px; border-radius: 50%; background: var(--acc); color: var(--onacc); font-size: 17px; margin-right: 12px; padding: 0; min-height: 0; }
 .newdot { background: var(--acc); color: var(--onacc); font-size: 12px; font-weight: 700; border-radius: 10px; padding: 3px 9px; }
 .recnow { color: var(--acc); font-weight: 700; }
+
+.slpgraph i.cgh { background: #c0503a; opacity: 1; }
+html.night .slpgraph i.cgh { background: #ff9a7a; }
+.slpran { font-size: 13px; margin-top: 8px; }

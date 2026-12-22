@@ -3,9 +3,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const TXT: Record<string, Record<string, string>> = {
-  no: { photo: '📷 Bilde', family: 'Familiechat', stars: 'fikk stjerner ⭐', sound: '🔔 Høy lyd', cry: '🌙 Gråt eller høy lyd', motion: '🐾 Bevegelse', bark: '🐶 Bjeffing', home: 'Hjemme' },
-  mk: { photo: '📷 Слика', family: 'Семеен чет', stars: 'доби ѕвездички ⭐', sound: '🔔 Силен звук', cry: '🌙 Плач или силен звук', motion: '🐾 Движење', bark: '🐶 Лаење', home: 'Дома' },
-  en: { photo: '📷 Photo', family: 'Family chat', stars: 'got stars ⭐', sound: '🔔 Loud sound', cry: '🌙 Crying or loud sound', motion: '🐾 Movement', bark: '🐶 Barking', home: 'Home' },
+  no: { photo: '📷 Bilde', family: 'Familiechat', stars: 'fikk stjerner ⭐', sound: '🔔 Høy lyd', cry: '🌙 Gråt eller høy lyd', motion: '🐾 Bevegelse', bark: '🐶 Bjeffing', cough: '😮‍💨 Hoster mye', home: 'Hjemme' },
+  mk: { photo: '📷 Слика', family: 'Семеен чет', stars: 'доби ѕвездички ⭐', sound: '🔔 Силен звук', cry: '🌙 Плач или силен звук', motion: '🐾 Движење', bark: '🐶 Лаење', cough: '😮‍💨 Кашла многу', home: 'Дома' },
+  en: { photo: '📷 Photo', family: 'Family chat', stars: 'got stars ⭐', sound: '🔔 Loud sound', cry: '🌙 Crying or loud sound', motion: '🐾 Movement', bark: '🐶 Barking', cough: '😮‍💨 Coughing a lot', home: 'Home' },
 };
 
 Deno.serve(async (req) => {

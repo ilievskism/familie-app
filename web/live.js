@@ -15,7 +15,7 @@
       camOn: 'Kameraet er på', watching: 'ser på', nobodyW: 'Ingen ser på akkurat nå', talk: 'Snakk', showMe: 'Vis meg', night: 'Nattsyn', close: 'Lukk', connecting: 'Kobler til …',
       noMedia: 'Fikk ikke tilgang til kamera og mikrofon. Sjekk Innstillinger → Safari → Kamera og Mikrofon.', failed: 'Fikk ikke kontakt med kameraet. Prøv igjen.',
       night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
-      calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
+      calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', coughs: 'hoster', cough1: '1 hoste', ranFrom: 'Monitoren gikk', noCough: 'ingen hosting', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
       errHead: 'Kameraet kunne ikke starte',
@@ -26,7 +26,7 @@
       errInsecure: 'Siden må åpnes med https:// for at kameraet skal virke.',
       errUnknown: 'Kameraet svarte ikke. Prøv å laste siden på nytt.',
       openSafari: 'Åpne i Safari', safariHint: 'Velg «Hjemme-iPad» når Safari spør hvem du er.',
-      alerts: 'Varsler siste døgn', noAlerts: 'Ingen varsler', a_sound: 'Høy lyd', a_cry: 'Gråt eller høy lyd', a_motion: 'Bevegelse', a_bark: 'Bjeffing/høy lyd',
+      alerts: 'Varsler siste døgn', noAlerts: 'Ingen varsler', a_sound: 'Høy lyd', a_cry: 'Gråt eller høy lyd', a_motion: 'Bevegelse', a_bark: 'Bjeffing/høy lyd', a_cough: 'Hoster mye',
       noise: 'Hvit støy', level: 'Lydnivå', sens: 'Følsomhet', low: 'Lav', mid: 'Middels', high: 'Høy', dad: 'Pappa/mamma ser på', paused: 'Varsler er slått av i 1 time',
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
       lastSeen: 'sist', ago: 'siden', now: 'nå', min: 'min', h: 't', noLoc: 'Ingen deler posisjon ennå', approve: 'Barn som kan dele posisjon', approved: 'Godkjent', notApproved: 'Ikke godkjent',
@@ -39,7 +39,7 @@
       camOn: 'Камерата е вклучена', watching: 'гледа', nobodyW: 'Никој не гледа', talk: 'Зборувај', showMe: 'Покажи ме', night: 'Ноќен режим', close: 'Затвори', connecting: 'Се поврзува …',
       noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.',
       night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
-      calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
+      calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', coughs: 'кашлања', cough1: '1 кашлање', ranFrom: 'Мониторот работеше', noCough: 'нема кашлање', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
       errHead: 'Камерата не може да се вклучи',
@@ -47,7 +47,7 @@
       errDenied: 'iPad-от не дозволува камера и микрофон. Вклучи во Поставки → Safari → Камера и микрофон, па освежи ја страницата.',
       errNone: 'Не е најдена камера на овој уред.', errBusy: 'Камерата ја користи друга апликација. Затвори ја и пробај пак.',
       errInsecure: 'Страницата мора да се отвори со https://.', errUnknown: 'Камерата не одговори. Освежи ја страницата.',
-      openSafari: 'Отвори во Safari', safariHint: 'Избери „Домашен iPad“ кога Safari ќе праша кој си.', alerts: 'Известувања денес', noAlerts: 'Нема известувања', a_sound: 'Силен звук', a_cry: 'Плач или силен звук', a_motion: 'Движење', a_bark: 'Лаење/силен звук',
+      openSafari: 'Отвори во Safari', safariHint: 'Избери „Домашен iPad“ кога Safari ќе праша кој си.', alerts: 'Известувања денес', noAlerts: 'Нема известувања', a_sound: 'Силен звук', a_cry: 'Плач или силен звук', a_motion: 'Движење', a_bark: 'Лаење/силен звук', a_cough: 'Кашла многу',
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
@@ -59,7 +59,7 @@
       camOn: 'Camera is on', watching: 'watching', nobodyW: 'Nobody is watching', talk: 'Talk', showMe: 'Show me', night: 'Night vision', close: 'Close', connecting: 'Connecting …',
       noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.',
       night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
-      calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
+      calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', coughs: 'coughs', cough1: '1 cough', ranFrom: 'The monitor ran', noCough: 'no coughing', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
       errHead: 'The camera could not start',
@@ -68,7 +68,7 @@
       errNone: 'No camera found on this device.', errBusy: 'The camera is busy in another app or tab. Close it and try again.',
       errInsecure: 'The page must be opened over https:// for the camera to work.', errUnknown: 'The camera did not respond. Try reloading the page.',
       openSafari: 'Open in Safari', safariHint: 'Pick "Home iPad" when Safari asks who you are.', alerts: 'Alerts last 24 h', noAlerts: 'No alerts',
-      a_sound: 'Loud sound', a_cry: 'Crying or loud sound', a_motion: 'Movement', a_bark: 'Barking/loud sound', noise: 'White noise', level: 'Sound level', sens: 'Sensitivity', low: 'Low', mid: 'Medium', high: 'High',
+      a_sound: 'Loud sound', a_cry: 'Crying or loud sound', a_motion: 'Movement', a_bark: 'Barking/loud sound', a_cough: 'Coughing a lot', noise: 'White noise', level: 'Sound level', sens: 'Sensitivity', low: 'Low', mid: 'Medium', high: 'High',
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
@@ -261,23 +261,15 @@
   }
   function startDetectors() {
     if (!ST.active || ST.mode === 'normal') return;
-    var lv = levelMeter(ST.stream), mv = motionMeter(function () { return $('selfv'); });
-    var loud = 0;
-    if (ST.mode === 'sleep') { recStart(ST.stream); sleepCleanup(); }
+    var mv = motionMeter(function () { return $('selfv'); });
+    DET = { base: 14, burst: 0, bpeak: 0, lastCough: 0, coughs: [], cried: false, peak: 0 };
+    recStart(ST.stream);                       // lytter på hver eneste lydbit
+    if (ST.mode === 'sleep') sleepCleanup();
     ST.timers.push(setInterval(function () {
-      var th = SENS[ST.sens] || SENS.mid, L = lv();
-      var bar = $('lvlbar'); if (bar) bar.style.width = L + '%';
-      if (ST.mode === 'sleep') {
-        nightSample(L);
-        // Søvnsnakk: lyd over terskelen gir et kort opptak (lavere terskel enn gråtvarselet)
-        if (L > th.snd - 6) recTrigger(L);
-        // Gråt: høy lyd som varer litt (ikke bare et enkelt smell)
-        loud = L > th.snd ? loud + 1 : Math.max(0, loud - 1);
-        if (loud >= 4) { raiseAlert('cry'); loud = 0; }
-      } else if (ST.mode === 'dog') {
-        if (L > th.snd + 4) raiseAlert('bark');
-        var M = mv(); if (M > th.mot) raiseAlert('motion');
-      }
+      var th = SENS[ST.sens] || SENS.mid;
+      var bar = $('lvlbar'); if (bar) bar.style.width = DET.peak + '%';
+      DET.peak = Math.max(0, DET.peak - 9);    // la stolpen falle rolig tilbake
+      if (ST.mode === 'dog') { var M = mv(); if (M > th.mot) raiseAlert('motion'); }
     }, 400));
   }
   // ================================================================== Søvnsnakk: korte opptak + nattkurve
@@ -308,6 +300,56 @@
   }
 
   // Lytter hele tiden på de siste sekundene, så opptaket får med starten av lyden
+  // Nivå for en lydbit: deles i små vinduer og tar den høyeste, så korte smell ikke drukner
+  function blockLevel(buf) {
+    var W = 512, best = 0, o, i, sum, rms;
+    for (o = 0; o + W <= buf.length; o += W) {
+      sum = 0;
+      for (i = o; i < o + W; i++) sum += buf[i] * buf[i];
+      rms = Math.sqrt(sum / W);
+      if (rms > best) best = rms;
+    }
+    return Math.max(0, Math.min(100, Math.round((20 * Math.log(best + 1e-6) / Math.LN10 + 60) * 1.8)));
+  }
+
+  // Hoste, gråt og bjeffing kjennes igjen på formen: hvor mye over bakgrunnsnivået, og hvor lenge
+  var DET = { base: 14, burst: 0, bpeak: 0, lastCough: 0, coughs: [], cried: false, peak: 0 };
+  function onAudioLevel(L, ms) {
+    if (L > DET.peak) DET.peak = L;
+    if (ST.mode === 'sleep') nightSample(L);
+    var th = SENS[ST.sens] || SENS.mid;
+    // Bakgrunnsnivået faller raskt og stiger sakte, så stillheten i rommet blir målestokken
+    DET.base += (L - DET.base) * (L < DET.base ? 0.15 : 0.01);
+    var over = Math.max(DET.base + 10, th.snd - 26);
+    if (L > over) {
+      DET.burst += ms;
+      if (L > DET.bpeak) DET.bpeak = L;
+      // Vedvarende lyd = gråt, ikke hoste
+      if (ST.mode === 'sleep' && DET.burst > 2200 && !DET.cried) { DET.cried = true; raiseAlert('cry'); recTrigger(DET.bpeak); }
+    } else if (DET.burst > 0) {
+      var len = DET.burst, pk = DET.bpeak;
+      DET.burst = 0; DET.bpeak = 0; DET.cried = false;
+      // Hoste: kort og kraftig – mellom 0,1 og 1 sekund, godt over bakgrunnen
+      if (len >= 90 && len <= 950 && pk >= DET.base + 14) {
+        if (ST.mode === 'sleep') cough(pk);
+        else if (ST.mode === 'dog') raiseAlert('bark');
+      }
+    }
+  }
+  function cough(pk) {
+    var now = Date.now();
+    if (now - DET.lastCough < 1200) return;   // én hoste av gangen, ikke tre per host
+    DET.lastCough = now;
+    NL.coughs = (NL.coughs || 0) + 1;
+    recTrigger(pk);                            // ta opp lyden, så han kan høre hva det var
+    var win = [];
+    for (var i = 0; i < DET.coughs.length; i++) if (now - DET.coughs[i] < 900000) win.push(DET.coughs[i]);
+    win.push(now); DET.coughs = win;
+    log('hoste ' + pk + ' (bakgrunn ' + Math.round(DET.base) + ', ' + win.length + ' siste 15 min)');
+    // Varsler bare når det hostes mye, ikke ved én enkelt hoste midt på natta
+    if (win.length >= 5) raiseAlert('cough');
+  }
+
   function recStart(stream) {
     if (!AC || REC.tap || !stream.getAudioTracks().length) return;
     try {
@@ -319,6 +361,7 @@
       node.onaudioprocess = function (e) {
         var d = e.inputBuffer.getChannelData(0), copy = new Float32Array(d.length);
         copy.set(d);
+        onAudioLevel(blockLevel(copy), (copy.length / REC.rate) * 1000);
         if (REC.on) {
           REC.chunks.push(copy);
           if (Date.now() > REC.until) recFinish();
@@ -363,13 +406,13 @@
   }
 
   // Nattkurve: ett punkt i minuttet, sendt i bunter
-  var NL = { sum: 0, n: 0, peak: 0, min: 0, rows: [] };
+  var NL = { sum: 0, n: 0, peak: 0, min: 0, rows: [], coughs: 0 };
   function nightSample(L) {
     var m = Math.floor(Date.now() / 60000);
     if (!NL.min) NL.min = m;
     if (m !== NL.min) {
-      NL.rows.push({ family_id: S.family.id, station_id: S.me.id, label: ST.name, at: new Date(NL.min * 60000).toISOString(), lvl: Math.round(NL.sum / Math.max(1, NL.n)), peak: NL.peak });
-      NL.min = m; NL.sum = 0; NL.n = 0; NL.peak = 0;
+      NL.rows.push({ family_id: S.family.id, station_id: S.me.id, label: ST.name, at: new Date(NL.min * 60000).toISOString(), lvl: Math.round(NL.sum / Math.max(1, NL.n)), peak: NL.peak, coughs: NL.coughs || 0 });
+      NL.min = m; NL.sum = 0; NL.n = 0; NL.peak = 0; NL.coughs = 0;
       if (NL.rows.length >= 5) { var send = NL.rows; NL.rows = []; F.api('POST', '/rest/v1/sleep_log', send, { Prefer: 'return=minimal' }).catch(function () { log('nattkurve-feil'); }); }
     }
     NL.sum += L; NL.n++; if (L > NL.peak) NL.peak = L;
@@ -385,9 +428,10 @@
     }).then(function () { return F.remove('sleep_log', 'family_id=eq.' + S.family.id + '&at=lt.' + encodeURIComponent(old)); }).catch(function () {});
   }
 
+  var ALERT_GAP = { cough: 3600000 };   // hoste-varsel maks én gang i timen
   function raiseAlert(kind) {
     var now = Date.now();
-    if (now - (ST.lastAlert[kind] || 0) < 90000) return; // maks ett varsel av samme type per 1,5 min
+    if (now - (ST.lastAlert[kind] || 0) < (ALERT_GAP[kind] || 90000)) return;
     ST.lastAlert[kind] = now;
     rtBroadcast({ t: 'alert', to: '*', kind: kind, name: ST.name });
     F.insert('alerts', { family_id: S.family.id, station_id: S.me.id, kind: kind, label: ST.name }).then(function (r) {
@@ -578,10 +622,11 @@
     // Ett stolpediagram over natta: samler minuttene i 60 like bolker
     var L = SLP.log, first = L.length ? new Date(L[0].at).getTime() : Date.now(), last = L.length ? new Date(L[L.length - 1].at).getTime() : Date.now();
     var span = Math.max(60000, last - first), N = 60, bins = [];
-    for (var i = 0; i < N; i++) bins.push({ p: 0, n: 0 });
+    for (var i = 0; i < N; i++) bins.push({ p: 0, n: 0, c: 0 });
     L.forEach(function (x) {
       var k = Math.min(N - 1, Math.floor((new Date(x.at).getTime() - first) / span * N));
-      if (x.peak > bins[k].p) bins[k].p = x.peak; bins[k].n++;
+      if (x.peak > bins[k].p) bins[k].p = x.peak;
+      bins[k].n++; bins[k].c += (x.coughs || 0);
     });
     var loudest = null;
     L.forEach(function (x) { if (!loudest || x.peak > loudest.peak) loudest = x; });
@@ -592,11 +637,19 @@
       for (var k2 = j; k2 < L.length && new Date(L[k2].at) - new Date(L[j].at) < 1200000; k2++) if (L[k2].peak > 28) { ok = false; break; }
       if (ok && L.length - j > 10) { calm = L[j]; break; }
     }
-    var head = SLP.clips.length ? (SLP.clips.length === 1 ? t('sound1') : SLP.clips.length + ' ' + t('sounds')) + (loudest ? ' · ' + t('loudestAt') + ' ' + hm(new Date(loudest.at)) : '') : t('calmNight');
-    var out = '<div class="slphead"><b>' + esc(head) + '</b>' + (calm ? '<span class="mute"> · ' + esc(t('slept') + ' ' + hm(new Date(calm.at))) + '</span>' : '') + '</div>';
+    var coughs = 0;
+    L.forEach(function (x) { coughs += (x.coughs || 0); });
+    var parts = [];
+    if (coughs) parts.push(coughs === 1 ? t('cough1') : coughs + ' ' + t('coughs'));
+    if (SLP.clips.length) parts.push(SLP.clips.length === 1 ? t('sound1') : SLP.clips.length + ' ' + t('sounds'));
+    if (!parts.length) parts.push(t('calmNight'));
+    if (loudest && loudest.peak > 30) parts.push(t('loudestAt') + ' ' + hm(new Date(loudest.at)));
+    var out = '<div class="slphead"><b>' + esc(parts.join(' · ')) + '</b>' + (calm ? '<span class="mute"> · ' + esc(t('slept') + ' ' + hm(new Date(calm.at))) + '</span>' : '') + '</div>';
+    // Si tydelig at monitoren faktisk gikk, så «ingen lyder» ikke forveksles med «var ikke på»
+    if (L.length) out += '<div class="mute slpran">' + esc(t('ranFrom') + ' ' + hm(new Date(first)) + '–' + hm(new Date(last)) + (coughs ? '' : ' · ' + t('noCough'))) + '</div>';
     if (L.length) {
       out += '<div class="slpgraph">' + bins.map(function (b) {
-        return '<i style="height:' + Math.max(3, b.p) + '%"' + (b.p > 45 ? ' class="hi"' : '') + '></i>';
+        return '<i style="height:' + Math.max(3, b.p) + '%"' + (b.c ? ' class="cgh"' : b.p > 45 ? ' class="hi"' : '') + '></i>';
       }).join('') + '</div><div class="slpax"><span>' + esc(hm(new Date(first))) + '</span><span>' + esc(hm(new Date(last))) + '</span></div>';
     }
     out += '<div class="mute slpclips">' + esc(t('clips')) + '</div>';
