@@ -14,6 +14,14 @@
       mNormal: '🏠 Vanlig kamera', mSleep: '🌙 Søvnmonitor', mDog: '🐶 Hundevakt', start: 'Start kamera', stop: 'Stopp kamera', holdStop: 'Hold inne i 2 sek for å stoppe',
       camOn: 'Kameraet er på', watching: 'ser på', nobodyW: 'Ingen ser på akkurat nå', talk: 'Snakk', showMe: 'Vis meg', night: 'Nattsyn', close: 'Lukk', connecting: 'Kobler til …',
       noMedia: 'Fikk ikke tilgang til kamera og mikrofon. Sjekk Innstillinger → Safari → Kamera og Mikrofon.', failed: 'Fikk ikke kontakt med kameraet. Prøv igjen.',
+      errHead: 'Kameraet kunne ikke starte',
+      errStandalone: 'Denne iPaden kjører Familie fra hjem-skjerm-ikonet, og eldre iPader får ikke lov til å bruke kameraet derfra. Åpne Familie i Safari i stedet, så virker kameraet.',
+      errDenied: 'iPaden sa nei til kamera og mikrofon. Slå det på: Innstillinger → Safari → Kamera og Mikrofon (på nyere iPader: Innstillinger for nettsteder → Kamera → Tillat). Last så siden på nytt.',
+      errNone: 'Fant ikke noe kamera på denne enheten.',
+      errBusy: 'Kameraet er opptatt av en annen app eller en annen fane. Lukk den og prøv igjen.',
+      errInsecure: 'Siden må åpnes med https:// for at kameraet skal virke.',
+      errUnknown: 'Kameraet svarte ikke. Prøv å laste siden på nytt.',
+      openSafari: 'Åpne i Safari', safariHint: 'Velg «Hjemme-iPad» når Safari spør hvem du er.',
       alerts: 'Varsler siste døgn', noAlerts: 'Ingen varsler', a_sound: 'Høy lyd', a_cry: 'Gråt eller høy lyd', a_motion: 'Bevegelse', a_bark: 'Bjeffing/høy lyd',
       noise: 'Hvit støy', level: 'Lydnivå', sens: 'Følsomhet', low: 'Lav', mid: 'Middels', high: 'Høy', dad: 'Pappa/mamma ser på', paused: 'Varsler er slått av i 1 time',
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
@@ -25,7 +33,13 @@
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
       mode: 'Што ќе прави камерата?', mNormal: '🏠 Обична камера', mSleep: '🌙 Монитор за спиење', mDog: '🐶 Чувар за кучето', start: 'Вклучи', stop: 'Исклучи', holdStop: 'Држи 2 сек за да исклучиш',
       camOn: 'Камерата е вклучена', watching: 'гледа', nobodyW: 'Никој не гледа', talk: 'Зборувај', showMe: 'Покажи ме', night: 'Ноќен режим', close: 'Затвори', connecting: 'Се поврзува …',
-      noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.', alerts: 'Известувања денес', noAlerts: 'Нема известувања', a_sound: 'Силен звук', a_cry: 'Плач или силен звук', a_motion: 'Движење', a_bark: 'Лаење/силен звук',
+      noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.',
+      errHead: 'Камерата не може да се вклучи',
+      errStandalone: 'Овој iPad ја отвора Familie од иконата на почетниот екран, а постарите iPad-уреди не смеат да ја користат камерата оттаму. Отвори ја Familie во Safari.',
+      errDenied: 'iPad-от не дозволува камера и микрофон. Вклучи во Поставки → Safari → Камера и микрофон, па освежи ја страницата.',
+      errNone: 'Не е најдена камера на овој уред.', errBusy: 'Камерата ја користи друга апликација. Затвори ја и пробај пак.',
+      errInsecure: 'Страницата мора да се отвори со https://.', errUnknown: 'Камерата не одговори. Освежи ја страницата.',
+      openSafari: 'Отвори во Safari', safariHint: 'Избери „Домашен iPad“ кога Safari ќе праша кој си.', alerts: 'Известувања денес', noAlerts: 'Нема известувања', a_sound: 'Силен звук', a_cry: 'Плач или силен звук', a_motion: 'Движење', a_bark: 'Лаење/силен звук',
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
@@ -35,7 +49,13 @@
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
       mode: 'What should the camera do?', mNormal: '🏠 Normal camera', mSleep: '🌙 Sleep monitor', mDog: '🐶 Dog watch', start: 'Start camera', stop: 'Stop camera', holdStop: 'Hold for 2 seconds to stop',
       camOn: 'Camera is on', watching: 'watching', nobodyW: 'Nobody is watching', talk: 'Talk', showMe: 'Show me', night: 'Night vision', close: 'Close', connecting: 'Connecting …',
-      noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.', alerts: 'Alerts last 24 h', noAlerts: 'No alerts',
+      noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.',
+      errHead: 'The camera could not start',
+      errStandalone: 'This iPad runs Familie from the Home Screen icon, and older iPads are not allowed to use the camera there. Open Familie in Safari instead.',
+      errDenied: 'The iPad said no to camera and microphone. Turn it on: Settings → Safari → Camera and Microphone, then reload the page.',
+      errNone: 'No camera found on this device.', errBusy: 'The camera is busy in another app or tab. Close it and try again.',
+      errInsecure: 'The page must be opened over https:// for the camera to work.', errUnknown: 'The camera did not respond. Try reloading the page.',
+      openSafari: 'Open in Safari', safariHint: 'Pick "Home iPad" when Safari asks who you are.', alerts: 'Alerts last 24 h', noAlerts: 'No alerts',
       a_sound: 'Loud sound', a_cry: 'Crying or loud sound', a_motion: 'Movement', a_bark: 'Barking/loud sound', noise: 'White noise', level: 'Sound level', sens: 'Sensitivity', low: 'Low', mid: 'Medium', high: 'High',
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
@@ -152,9 +172,16 @@
   function stationStart() {
     audioCtx();
     log('start ' + ST.mode + ' | ' + navigator.userAgent + ' | addTrack=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTrack) + ' transceiver=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTransceiver));
+    ST.err = null;
     var md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia) { F.toast(t('noMedia')); return; }
+    if (!md || !md.getUserMedia) {
+      // Gammel iPad: hjem-skjerm-ikonet (standalone) får ikke bruke kameraet i det hele tatt – bare Safari kan.
+      if (navigator.standalone === true) return camFail('Standalone', 'mediaDevices mangler i hjem-skjerm-appen');
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost') return camFail('Insecure', location.protocol);
+      return camFail('Unknown', 'mediaDevices mangler');
+    }
     md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
+      ST.err = null;
       ST.stream = stream; ST.active = true;
       F.ls('station', { mode: ST.mode, name: ST.name, sens: ST.sens });
       rtConnect(); keepAwake(true);
@@ -162,7 +189,34 @@
       tick(); ST.timers.push(setInterval(tick, 4000));
       F.render();
       setTimeout(startDetectors, 800); dark(false);
-    }).catch(function () { F.toast(t('noMedia')); });
+    }).catch(function (e) {
+      var n = (e && e.name) || '', msg = (e && e.message) || '';
+      if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') camFail('Denied', n);
+      else if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') camFail('None', n);
+      else if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') camFail('Busy', n);
+      else camFail('Unknown', (n ? n + ' ' : '') + msg);
+    });
+  }
+  // Sier tydelig hva som er galt, i stedet for én melding som passer alt
+  function camFail(kind, detail) {
+    ST.err = { kind: kind, detail: detail || '' };
+    log('kamerafeil ' + kind + ' | ' + (detail || '') + ' | hjemskjerm=' + (navigator.standalone === true) + ' | protokoll=' + location.protocol + ' | mediaDevices=' + !!navigator.mediaDevices);
+    F.render();
+  }
+  // Safari har egen innlogging, så lenken tar med invitasjonskoden
+  function safariLink() {
+    var code = S.family && S.family.invite_code;
+    return F.SELF + (code ? '?kode=' + encodeURIComponent(code) : '');
+  }
+  function camErrCard() {
+    var e = ST.err, key = 'err' + e.kind;
+    var standalone = navigator.standalone === true;
+    var out = '<div class="card camerr"><h2>⚠️ ' + esc(t('errHead')) + '</h2><p>' + esc(t(key)) + '</p>';
+    if (standalone) out += '<a class="btnlink" href="' + esc(safariLink()) + '" target="_blank" rel="noopener">' + esc(t('openSafari')) + '</a>' +
+      '<div class="mute" style="margin-top:8px">' + esc(t('safariHint')) + '</div>';
+    else out += '<button class="pri big" data-act="camstart">▶️ ' + esc(t('retry')) + '</button>';
+    out += '<div class="mute errdet">' + esc(e.kind + (e.detail ? ' · ' + e.detail : '')) + '</div></div>';
+    return out;
   }
   // Kameraet: trykk på skjermen = fullskjerm. Søvnmonitoren blir helt mørk etter 25 sekunder.
   function dark(on) {
@@ -401,7 +455,11 @@
     if (VW.target) return viewerView();
     var saved = F.ls('station') || {};
     ST.mode = ST.mode || saved.mode || 'normal'; ST.name = ST.name || saved.name || t('camNames').split(',')[0]; ST.sens = saved.sens || ST.sens;
-    var out = '<h1 class="top">' + esc(t('watch')) + '</h1><div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
+    var out = '<h1 class="top">' + esc(t('watch')) + '</h1>';
+    // Si fra med én gang, i stedet for å la dem trykke «Start kamera» forgjeves
+    if (!ST.err && !S.embed && navigator.standalone === true && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) ST.err = { kind: 'Standalone', detail: 'hjem-skjerm-ikon' };
+    if (ST.err) out += camErrCard();
+    out += '<div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
     if (!S.embed) {
       out += '<div class="card"><h2>' + esc(t('beCam')) + '</h2><div class="mute">' + esc(t('camName')) + '</div><div class="wrapflex" style="margin:6px 0 10px">' +

@@ -190,3 +190,9 @@ html.night .say, html.night .smid { color: #2b2622; }
 .tvbar { height: 10px; margin: 10px 0 6px; }
 .tvwho .av.s { margin-right: 4px; }
 .tvwho .mute { font-size: 14px; margin-left: 4px; }
+
+/* Når kameraet ikke kan starte: si tydelig hva som er galt */
+.camerr { background: var(--soft); }
+.camerr p { font-size: 17px; line-height: 1.45; margin: 0 0 14px; }
+.camerr .errdet { font-size: 12px; margin-top: 12px; opacity: .75; }
+a.btnlink { display: block; text-align: center; background: var(--acc); color: var(--onacc); border-radius: 16px; padding: 16px 12px; font-size: 19px; font-weight: 700; text-decoration: none; }
