@@ -80,6 +80,8 @@ async function sendAlert(admin: any, uid: string, id: string) {
   const messages = targets.map((m: { push_token: string; lang: string }) => {
     const t = TXT[m.lang] ?? TXT.no;
     return { to: m.push_token, title: t[a.kind] ?? t.sound, body: a.label || t.home, sound: 'default', priority: 'high', channelId: 'alerts',
+      // Slipper gjennom «Søvn» og «Ikke forstyrr» når appen har lov til tidskritiske varsler
+      interruptionLevel: 'time-sensitive',
       data: { type: 'alert', familyId: a.family_id, alertId: a.id } };
   });
   if (!messages.length) return json({ sent: 0 });

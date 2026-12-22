@@ -1,0 +1,22 @@
+# Varsler: installerer Apple-nøkkelen hos Expo (hvis key_id er oppgitt), viser status, og kan sende et testvarsel til de voksne.
+name: Varsler (nøkkel og test)
+on:
+  workflow_dispatch:
+    inputs:
+      key_id: { description: 'Nøkkel-ID fra Apple (10 tegn)', required: false, default: '' }
+      send: { description: 'Send testvarsel til de voksne', type: boolean, default: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/push-key.mjs
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+          KEY_ID: ${{ inputs.key_id }}
+          SEND: ${{ inputs.send }}
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SB_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
