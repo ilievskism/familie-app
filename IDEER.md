@@ -15,6 +15,10 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - ✅ **Lykta** – hjemme-iPaden blir en lampe familien styrer fra telefonen: rolig pust, regnbue, nattlys,
   fest og stjernehimmel med Aleksanders egne DWARF 3-bilder. Hilsen vises stort på iPaden. *22.12.2026*
 - ✅ **Hva ser vi i kveld?** – forslag og avstemning, vinneren vises stort. *22.12.2026*
+- ✅ **Søvnsnakk-opptak** – iPaden tar opp 12 sekunder (med 3 sekunder før lyden startet) når det blir lyd om natta,
+  koder WAV selv fordi gammel Safari mangler MediaRecorder, og rydder bort klipp eldre enn 3 døgn. *22.12.2026*
+- ✅ **Nattkurve og søvnrapport** – lydnivå minutt for minutt, stolpediagram over natta, når det roet seg,
+  når det var høyest, og klippene til avspilling. *22.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
@@ -25,11 +29,10 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygghet, nærhet og læring, ikke mer skjermtid.
 
 ### Søvn og trygghet (kamera-iPaden)
-- 💡 **dB-måler** – live lydnivå i desibel (omtrentlig) + graf over natta. *Lett.*
-- 💡 **Søvnsnakk-opptak** – tar opp korte klipp (10–20 s) når det blir lyd om natta; spill av i appen om morgenen. Gammel iPad mangler MediaRecorder, så lyden kodes selv (WAV). *Middels.*
+- 💡 **dB-måler** – vis nivået i omtrentlige desibel i tillegg til kurven som nå finnes. *Lett.*
 - 💡 **Hostealarm** – kjenner igjen hoste (korte, kraftige lyd-støt) og teller hoster per natt; varsel ved mye hosting. Enkel versjon med lydmønster nå, KI-versjon (lydklassifisering) på nyere enheter. *Middels/stor.*
 - 💡 **«Maaammaaa!»/«Pappaaa!»-alarm** – reagerer når barnet roper mamma eller pappa, og varsler riktig forelder. Krever talegjenkjenning: gjøres på telefonen/serveren fra korte opptak (gammel iPad kan ikke selv). *Stor.*
-- 💡 **Søvnrapport om morgenen** – når sovnet, oppvåkninger, lydtopper, hoster, søvnsnakk-klipp. *Middels.*
+- 💡 **Søvnrapport: utvid** – tell oppvåkninger og hoster i rapporten som allerede finnes. *Middels.*
 - ✅ Nattsyn · ✅ Hvit/brun støy · ✅ Gråtvarsel · ✅ «Rop på dem» (blink + pip)
 
 ### Liv i appen (ønske 21.12: «interaktiv, ting må skje, ikke kjedelig»)
