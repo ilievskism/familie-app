@@ -13,7 +13,7 @@
   var D = {
     no: {
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
-      photoBy: 'foto: Aleksander', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
+      now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
       noFt: 'Mangler FaceTime', ft: 'FaceTime', invite: 'Inviter familien', inviteTxt: 'Del koden eller lenken. iPhone: last ned appen. Alle andre: åpne lenken.',
       write: 'Skriv en melding', empty: 'Ingen meldinger ennå. Si hei! 👋', photo: '📷 Bilde', sending: 'Sender …', whoWrites: 'Hvem skriver?',
       shop: 'Handleliste', todo: 'Gjøremål', add: 'Legg til …', emptyList: 'Tom liste', clear: 'Fjern ferdige', forKid: 'For hvem?', nobody: 'Ingen',
@@ -30,7 +30,7 @@
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
-      photoBy: 'фото: Александар', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
+      now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
       noFt: 'Нема FaceTime', ft: 'FaceTime', invite: 'Покани го семејството', inviteTxt: 'Сподели го кодот или линкот.',
       write: 'Напиши порака', empty: 'Сè уште нема пораки. Кажи здраво! 👋', photo: '📷 Слика', sending: 'Се праќа …', whoWrites: 'Кој пишува?',
       shop: 'За купување', todo: 'Задачи', add: 'Додај …', emptyList: 'Празна листа', clear: 'Избриши завршени', forKid: 'За кого?', nobody: 'Никој',
@@ -47,7 +47,7 @@
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
-      photoBy: 'photo: Aleksander', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
+      now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
       noFt: 'No FaceTime yet', ft: 'FaceTime', invite: 'Invite your family', inviteTxt: 'Share the code or the link. iPhone: get the app. Everyone else: open the link.',
       write: 'Write a message', empty: 'No messages yet. Say hi! 👋', photo: '📷 Photo', sending: 'Sending …', whoWrites: 'Who is writing?',
       shop: 'Shopping', todo: 'Chores', add: 'Add …', emptyList: 'Empty list', clear: 'Remove done', forKid: 'For whom?', nobody: 'Nobody',
@@ -122,7 +122,8 @@
   function isAdult() { return !!S.me && (S.me.role === 'adult' || S.me.role === 'grand'); }
   function kids() { return S.members.filter(function (m) { return m.role === 'kid'; }); }
   function starsFor(id) { var n = 0; S.log.forEach(function (x) { if (x.kid_id === id) n += x.delta; }); return n; }
-  function av(m, cls) { m = m || {}; return '<span class="av ' + (cls || '') + '" style="background:' + esc(m.color || '#eee') + '">' + esc(m.avatar || '🙂') + '</span>'; }
+  function av(m, cls) { m = m || {}; return '<span class="av ' + (cls || '') + '" style="background:' + esc(m.color || '#eee') + '">' + esc(m.avatar || '🙂') + (m.photo ? pimg(m.photo, 'avp') : '') + '</span>'; }
+  function pimg(path, cls) { var u = S.imgCache[path]; return '<img class="' + cls + '" data-path="' + esc(path) + '" alt=""' + (u ? ' src="' + esc(u) + '"' : '') + '>'; }
 
   // ------------------------------------------------------------------ Server (Supabase REST)
   function req(method, path, body, extra) {
@@ -183,10 +184,12 @@
       rest('items', 'family_id=eq.' + fid + '&select=*&order=created_at.desc'),
       rest('events', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*&order=day,at_time'),
       rest('star_goals', 'family_id=eq.' + fid + '&select=*'),
-      rest('star_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=5000')
+      rest('star_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=5000'),
+      rest('messages', 'family_id=eq.' + fid + '&kind=eq.image&select=*&order=created_at.desc&limit=40').catch(function () { return []; }),
+      rest('reactions', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return []; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
-      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || [];
+      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || [];
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -271,13 +274,16 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : lists()) : S.tab === 'stars' ? stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
+    lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
+    if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
     if (S.tab === 'chat') scrollChat(true);
     if (window.FHX && FHX.after) FHX.after(S.tab);
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
+  var lastHome = '';
   function softRender(newMsg) {
     var a = document.activeElement;
     var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT');
@@ -291,58 +297,182 @@
       if (newMsg && nearBottom) scrollChat(false);
       return;
     }
+    // Ikke tegn hjemskjermen på nytt når ingenting er endret (ellers blinker bildene)
+    if (S.tab === 'home' && S.online && S.me && lastHome === bare(home())) { var th = document.querySelector('.tabs'); if (th) th.outerHTML = tabs(); return; }
     render();
   }
-  function isNight() { var h = new Date().getHours(); var n = h >= 19 || h < 7; document.body.className = n ? 'night' : ''; document.documentElement.className = n ? 'night' : ''; return n; }
+  function isNight() { var h = new Date().getHours(); return h >= 19 || h < 7; }
   function tabs() {
-    isNight();
     var unread = S.tab !== 'chat' && S.messages.length && S.messages[S.messages.length - 1].created_at > S.lastSeen && S.messages[S.messages.length - 1].sender_id !== S.me.id;
-    var T = [['home'], ['chat'], ['cam'], ['map'], ['lists'], ['stars']];
+    var T = [['home'], ['chat'], ['cam'], ['map'], ['lists']];
     return '<nav class="tabs">' + T.map(function (x) {
-      return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] ? 'on' : '') + '"><b>' + ICON[x[0]] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
+      return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] || (x[0] === 'lists' && S.tab === 'stars') ? 'on' : '') + '"><b>' + ICON[x[0]] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
     }).join('') + '</nav>';
   }
 
-  // ---------- Hjem
-  function home() {
-    var h = new Date().getHours();
-    var hi = h < 10 ? t('morning') : h < 18 ? t('day') : t('evening');
-    var callable = S.members.filter(function (m) { return m.id !== S.me.id && m.role !== 'kid' && m.role !== 'home'; });
-    var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
-    var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
-    var out = '<div class="row top">' + MASCOT + '<div class="grow"><div class="kicker">' + esc(S.family.name || 'Familie') + '</div><h1>' + esc(hi) + ', ' + esc(S.me.name) + '</h1></div><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></div>';
-    var night = isNight();
-    var ph = heroPhoto(night);
-    out += '<div class="hero' + (night ? ' night' : '') + '" style="background-image:url(foto/' + ph.f + '.jpg)"><div class="shade"></div><div class="row heroin"><div class="grow"><div class="clock" id="clock">' + clockTxt() + '</div><div class="hdate">' + esc(dateLong(new Date())) + '</div></div><div class="wx" id="wx">' + wxHtml() + '</div></div><div class="credit">' + esc(ph.t) + ' — ' + esc(t('photoBy')) + '</div></div>';
-    out += '<div class="hugs"><button class="hug" data-act="hug" data-e="🤗">🤗<b>' + esc(t('hug')) + '</b></button><button class="hug" data-act="hug" data-e="❤️">❤️<b>' + esc(t('love')) + '</b></button><button class="hug" data-act="hug" data-e="👋">👋<b>' + esc(t('wave')) + '</b></button><button class="hug" data-act="hug" data-e="😂">😂<b>' + esc(t('laugh')) + '</b></button></div>';
-    if (callable.length) {
-      out += '<h2>' + esc(t('call')) + '</h2><div class="calls">' + callable.map(function (m) {
-        var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
-        var ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
-        var href = ft ? (ios ? 'facetime://' + ft : 'tel:' + ft) : '#';
-        return '<a class="call" href="' + esc(href) + '" ' + (ft ? '' : 'data-noft="1"') + ' style="background:' + esc(m.color) + '">' + av(m, 'l') + '<div class="n">' + esc(m.name) + '</div><span class="b ' + (ft ? '' : 'off') + '">' + (ft ? esc(t('ft')) : esc(t('noFt'))) + '</span></a>';
-      }).join('') + '</div>';
-    }
-    out += '<div class="card"><h2>' + esc(t('today')) + '</h2>' + (evs.length ? evs.map(evRow).join('') : '<div class="mute">' + esc(t('nothing')) + '</div>') + '</div>';
-    var ks = kids();
-    if (ks.length) {
-      out += '<div class="card"><h2>' + esc(t('stars')) + '</h2>' + ks.map(function (k) {
-        return '<div class="row" style="margin-bottom:8px">' + av(k, 's') + '<div class="grow">' + esc(k.name) + '</div><b>' + starsFor(k.id) + ' ⭐</b></div>';
-      }).join('') + '</div>';
-    }
-    if (isAdult()) out += inviteCard();
-    return out;
+  // ---------- Hjem: familiens egen bildestrøm
+  function ago(iso) {
+    var d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
+    if (s < 90) return t('now');
+    if (s < 3600) return Math.round(s / 60) + ' min';
+    if (ymd(d) === ymd(new Date())) return Math.round(s / 3600) + (S.lang === 'mk' ? ' ч' : S.lang === 'en' ? ' h' : ' t');
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    if (ymd(d) === ymd(y)) return t('yest');
+    return dateLong(d).replace(/^\S+ /, '');
   }
-  // Merket: Aleksanders eget ILIEVSKISM-merke
-  var MASCOT = '<span class="mascot" id="mascot" aria-hidden="true"></span>';
-  // Bildene er Aleksanders egne: DWARF 3-teleskopet og DJI-dronen
+  // Det personen har delt siste døgn
+  function fresh(m) {
+    var from = Date.now() - 864e5;
+    return S.messages.filter(function (x) { return x.sender_id === m.id && new Date(x.created_at).getTime() > from; });
+  }
+  function unseen(m) { var f = fresh(m), s = (ls('seenBy') || {})[m.id] || ''; return m.id !== S.me.id && f.length > 0 && f[f.length - 1].created_at > s; }
+  function firstUnseen(id) { var L = fresh(memberById(id)).slice(-12), s = (ls('seenBy') || {})[id] || ''; for (var i = 0; i < L.length; i++) if (L[i].created_at > s) return i; return 0; }
+  // Saturn-ringen: ansiktet er planeten. Bakre halvdel ligger bak, fremre foran.
+  function ring(front) {
+    var f = front ? 0 : 1;
+    return '<svg class="ring ' + (front ? 'rf' : 'rb') + '" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-17 60 74)" fill="none" stroke-linecap="round">' +
+      '<path d="M4 74 A56 15 0 0 ' + f + ' 116 74" stroke="#ffd166" stroke-width="5"/>' +
+      '<path d="M13 74 A47 10 0 0 ' + f + ' 107 74" stroke="#ff786d" stroke-width="3"/></g></svg>';
+  }
+  function face(m) {
+    var n = unseen(m);
+    return '<button class="face' + (n ? ' new' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + '</span><span class="fname">' + esc(m.name) + '</span></button>';
+  }
+  function likesFor(id) { return (S.likes || []).filter(function (l) { return l.message_id === id; }); }
+  function likeRow(id) {
+    var L = likesFor(id), me = speaker().id, mine = L.some(function (l) { return l.member_id === me; });
+    var who = L.map(function (l) { var m = memberById(l.member_id); return m ? m.name : ''; }).filter(Boolean);
+    return '<div class="acts" id="acts-' + id + '"><button class="heart' + (mine ? ' on' : '') + '" data-act="like" data-id="' + id + '" aria-label="❤️">' + ICON.heart + '</button><button class="rep" data-act="reply" data-id="' + id + '" aria-label="' + esc(t('reply')) + '">' + ICON.chat + '</button>' +
+      '<span class="who2">' + (who.length ? esc(who.length > 2 ? who.slice(0, 2).join(', ') + ' +' + (who.length - 2) : who.join(' & ')) + ' ' + esc(t('likes')) : '') + '</span></div>';
+  }
+  function phead(m, when, extra) { return '<div class="phead">' + av(m, 'm') + '<div class="grow"><b>' + esc(m.name) + '</b><span>' + esc(extra || '') + (extra && when ? ' · ' : '') + esc(when) + '</span></div></div>'; }
+  var NOBODY = { name: '?', avatar: '🙂', color: '#bfa8ff' };
+  function postPic(m) {
+    var s = memberById(m.sender_id) || NOBODY;
+    return '<article class="post">' + phead(s, ago(m.created_at)) + '<div class="pic" data-act="pic" data-id="' + m.id + '" data-path0="' + esc(m.image_path) + '">' + pimg(m.image_path, 'pimg') + '</div>' + likeRow(m.id) + (m.body ? '<p class="cap"><b>' + esc(s.name) + '</b> ' + esc(m.body) + '</p>' : '') + '</article>';
+  }
+  function postText(m) {
+    var s = memberById(m.sender_id) || NOBODY, n = m.body.length;
+    return '<article class="post">' + phead(s, ago(m.created_at)) + '<div class="say ' + (n < 28 ? 's1' : n < 90 ? 's2' : 's3') + '" style="background:' + esc(s.color) + '"><p>' + esc(m.body.slice(0, 260)) + '</p></div>' + likeRow(m.id) + '</article>';
+  }
+  var starDone = {};
+  function postStar(x) {
+    var k = memberById(x.kid_id); if (!k) return '';
+    var st = x.delta > 5 ? '<i>+' + x.delta + '</i>' : ''; for (var i = 0; i < (x.delta > 5 ? 1 : x.delta); i++) st += '<i style="-webkit-animation-delay:' + (i * 0.12) + 's;animation-delay:' + (i * 0.12) + 's">★</i>';
+    return '<article class="post">' + phead(k, ago(x.created_at), t('gotStars')) + '<div class="starpost' + (starDone[x.id] ? '' : ' land') + '" data-tab="stars" data-star="' + x.id + '"><div class="sts">' + st + '</div><p>' + esc(x.reason || t('good')) + '</p></div></article>';
+  }
+  // Aleksanders egne bilder: DWARF 3-teleskopet og DJI-dronen. Ett nytt hver dag.
   var PHOTOS = {
-    day: [{ f: 'hemsedal', t: 'Hemsedal' }, { f: 'ohrid', t: 'Ohrid' }, { f: 'kloster', t: 'Ohrid · klosteret' }],
-    night: [{ f: 'andromeda', t: 'M 31 Andromeda' }, { f: 'nordamerika', t: 'Nord-Amerika-tåken' }, { f: 'manen', t: 'Månen' }, { f: 'ohrid-natt', t: 'Ohrid om natta' }]
+    day: [
+      { f: 'hemsedal', t: 'Hemsedal', x: { no: 'Hyttene på fjellet, sett fra drona.', mk: 'Куќички на планина, од дрон.', en: 'Mountain cabins, seen from the drone.' } },
+      { f: 'kloster', t: 'Ohrid', x: { no: 'Røde tak i skogen ved Ohrid, sett fra drona.', mk: 'Црвени покриви во шумата кај Охрид, од дрон.', en: 'Red roofs in the forest near Ohrid, seen from the drone.' } }],
+    night: [
+      { f: 'andromeda', t: 'Andromeda', x: { no: 'Lyset du ser her, startet reisen for omtrent 2,5 millioner år siden.', mk: 'Оваа светлина тргнала пред околу 2,5 милиони години.', en: 'This light set off about 2.5 million years ago.' } },
+      { f: 'nordamerika', t: 'Nord-Amerika-tåken', x: { no: 'En sky av glødende gass i Svanen. Ser du kartet over Amerika?', mk: 'Облак од светлечки гас во Лебед. Ја гледаш ли Америка?', en: 'A cloud of glowing gas in Cygnus. Can you spot the continent?' } },
+      { f: 'manen', t: 'Månen', x: { no: 'De mørke flekkene kalles hav, men de er størknet lava.', mk: 'Темните дамки се викаат мориња, но се стврдната лава.', en: 'The dark patches are called seas, but they are old lava.' } },
+      { f: 'ohrid-natt', t: 'Ohrid', x: { no: 'Byen ved sjøen om natta, sett fra drona.', mk: 'Градот крај езерото ноќе, од дрон.', en: 'The town by the lake at night, from the drone.' } }]
   };
   function heroPhoto(night) { var L = PHOTOS[night ? 'night' : 'day']; var d = new Date(); var n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); return L[n % L.length]; }
-  // Tynne strek-ikoner (samme penn som merket)
-  function ic(p) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  function postSky() {
+    var p = heroPhoto(isNight());
+    return '<article class="post"><div class="phead"><span class="av m sky" style="background-image:url(foto/' + p.f + '.jpg)"></span><div class="grow"><b>' + esc(p.t) + '</b><span>' + esc(t('skyDay')) + '</span></div></div><div class="pic" data-act="sky" data-f="' + p.f + '"><img class="pimg" alt="' + esc(p.t) + '" src="foto/' + p.f + '.jpg"></div><p class="cap">' + esc(p.x[S.lang] || p.x.no) + '</p></article>';
+  }
+  function feed() {
+    var P = [], seen = {}, week = Date.now() - 7 * 864e5, texts = 0;
+    (S.pics || []).concat(S.messages.filter(function (m) { return m.kind === 'image'; })).forEach(function (m) { if (!seen[m.id]) { seen[m.id] = 1; P.push({ at: m.created_at, h: postPic(m) }); } });
+    // De siste ordene fra andre blir egne innlegg (resten hører hjemme i chatten)
+    for (var i = S.messages.length - 1; i >= 0 && texts < 3; i--) {
+      var m = S.messages[i];
+      if (m.kind === 'text' && m.body && m.sender_id !== S.me.id && Date.now() - new Date(m.created_at).getTime() < 864e5) { texts++; P.push({ at: m.created_at, h: postText(m) }); }
+    }
+    S.log.filter(function (x) { return x.delta > 0 && new Date(x.created_at).getTime() > week; }).slice(0, 4).forEach(function (x) { P.push({ at: x.created_at, h: postStar(x) }); });
+    P.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    var H = P.slice(0, 40).map(function (p) { return p.h; });
+    if (!P.length) H.unshift('<div class="first"><h2>' + esc(t('firstT')) + '</h2><p>' + esc(t('firstS')) + '</p><label class="cta">' + esc(t('shareNew')) + '<input type="file" accept="image/*" class="hide postpic"></label></div>');
+    H.splice(Math.min(2, H.length), 0, postSky());
+    return H.join('');
+  }
+  function home() {
+    var wide = window.innerWidth >= 900;
+    var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
+    var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
+    var people = S.members.filter(function (m) { return m.role !== 'home'; }).map(function (m, i) { return { m: m, r: (unseen(m) ? 0 : m.id === S.me.id ? 200 : 100) + i }; });
+    people.sort(function (a, b) { return a.r - b.r; });
+    var now = '<div class="now"><span class="clock" id="clock">' + clockTxt() + '</span><span class="wx" id="wx">' + wxHtml() + '</span></div>';
+    var out = '<header class="bar"><div class="grow"><h1>' + esc(S.family.name || t('welcome')) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div>' +
+      '<label class="add" aria-label="' + esc(t('shareNew')) + '">' + ICON.plus + '<input type="file" accept="image/*" class="hide postpic"></label><button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
+    out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
+    var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
+    var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
+    if (wide) {
+      out += '<div class="cols"><main class="feed">' + feed() + '</main><aside class="side">' + now + '<div class="sdate">' + esc(dateLong(new Date())) + '</div>' + (evHtml ? '<h2>' + esc(t('upNext')) + '</h2>' + evHtml : '') + alone + '</aside></div>';
+    } else out += (evHtml ? '<div class="nexts">' + evHtml + '</div>' : '') + alone + '<main class="feed">' + feed() + '</main>';
+    return out;
+  }
+  // Sammenligner hjemskjermen uten klokke og midlertidige bildelenker
+  function bare(h) { return h.replace(/id="clock">[^<]*/, '').replace(/ src="https[^"]*"/g, '').replace(/ land"/g, '"'); }
+
+  // ---------- Fullskjerm-ark: person, bilde og «del et øyeblikk»
+  var ST = { h: null };
+  function closeSheet() { clearTimeout(ST.h); var o = $('sheet'); if (o) o.parentNode.removeChild(o); document.body.style.overflow = ''; if (S.tab === 'home') render(); }
+  function sheet(html, cls) {
+    clearTimeout(ST.h);
+    var o = $('sheet'), again = !!o && o.className.indexOf(cls) >= 0; if (o) o.parentNode.removeChild(o);
+    o = document.createElement('div'); o.id = 'sheet'; o.className = 'sheet ' + cls + (again ? '' : ' enter'); o.innerHTML = html;
+    document.body.appendChild(o); document.body.style.overflow = 'hidden'; loadImages(); return o;
+  }
+  function openPerson(id, i) {
+    var m = memberById(id); if (!m) return;
+    var L = fresh(m).slice(-12); i = Math.max(0, i || 0);
+    if (L.length && i >= L.length) { closeSheet(); return; }
+    var it = L[i], mid;
+    if (!it) mid = '<div class="squiet"><span class="planet">' + av(m, 'xxl') + '</span><p><b>' + esc(m.name) + '</b>' + (m.id === S.me.id ? '' : ' ' + esc(t('quiet'))) + '</p></div>';
+    else if (it.kind === 'image') mid = pimg(it.image_path, 'simg') + (it.body ? '<p class="scap">' + esc(it.body) + '</p>' : '');
+    else if (it.kind === 'sticker') mid = '<div class="sstk">' + esc(it.body) + '</div>';
+    else mid = '<p class="ssay">' + esc((it.body || '').slice(0, 300)) + '</p>';
+    if (it) { var sb = ls('seenBy') || {}; if (!(sb[id] > it.created_at)) sb[id] = it.created_at; ls('seenBy', sb); }
+    var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
+    var href = ft ? (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) ? 'facetime://' + ft : 'tel:' + ft) : '#';
+    var call = m.id === S.me.id || (m.role === 'kid' && !ft) ? '' : '<a class="ringbtn' + (ft ? '' : ' off') + '" href="' + esc(href) + '"' + (ft ? '' : ' data-noft="1"') + '>' + ICON.phone + '<span>' + esc(t('ring')) + ' ' + esc(m.name) + '</span></a>';
+    sheet('<div class="sbars">' + L.map(function (x, n) { return '<i class="' + (n < i ? 'done' : n === i ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="shead">' + av(m, 'm') + '<div class="grow"><b>' + esc(m.name) + '</b><span>' + (it ? esc(ago(it.created_at)) : '') + '</span></div><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="smid"' + (it && it.kind !== 'image' ? ' style="background:' + esc(m.color) + '"' : '') + '>' + mid + (it ? '<button class="sprev" data-act="snav" data-id="' + id + '" data-i="' + (i - 1) + '" aria-label="‹"></button><button class="snext" data-act="snav" data-id="' + id + '" data-i="' + (i + 1) + '" aria-label="›"></button>' : '') + '</div>' +
+      '<div class="sfoot">' + (m.id === S.me.id ? '' : '<div class="sr">' + ['🤗', '❤️', '👋', '😂', '😘'].map(function (e) { return '<button data-act="hugto" data-id="' + id + '" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>') + call + '</div>', 'story');
+    if (it) ST.h = setTimeout(function () { if ($('sheet')) openPerson(id, i + 1); }, 6000);
+  }
+  var pend = null;
+  function composePost(file) {
+    pend = file; var url = (window.URL || window.webkitURL).createObjectURL(file);
+    var who = S.me.role === 'home' ? '<div class="mute">' + esc(t('whoShares')) + '</div><div class="faces mini">' + kids().concat([S.me]).map(function (m) { return '<button class="face' + (speaker().id === m.id ? ' pick' : '') + '" data-act="pspeaker" data-id="' + m.id + '">' + av(m, 'm') + '<span class="fname">' + esc(m.name) + '</span></button>'; }).join('') + '</div>' : '';
+    sheet('<div class="shead"><b class="grow">' + esc(t('shareNew')) + '</b><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div><div class="cprev"><img src="' + url + '" alt=""></div>' + who + '<form id="postform"><textarea id="ptxt" rows="2" maxlength="300" placeholder="' + esc(t('caption')) + '"></textarea><button class="pri big" type="submit">' + esc(t('post')) + '</button></form>', 'compose');
+  }
+  function toggleLike(id, only) {
+    var me = speaker().id, had = likesFor(id).some(function (l) { return l.member_id === me; });
+    if (only && had) return;
+    S.liking = true;
+    S.likes = (S.likes || []).filter(function (l) { return !(l.message_id === id && l.member_id === me); });
+    if (!had) S.likes.push({ message_id: id, member_id: me, family_id: S.family.id });
+    var a = $('acts-' + id); if (a) { a.outerHTML = likeRow(id); if (!had) $('acts-' + id).querySelector('.heart').className += ' pop'; }
+    (had ? remove('reactions', 'message_id=eq.' + id + '&member_id=eq.' + me) : insert('reactions', { message_id: id, member_id: me, family_id: S.family.id }))
+      .catch(function () { toast(t('err')); }).then(function () { S.liking = false; });
+  }
+  function bigHeart(box) { var h = document.createElement('span'); h.className = 'bigheart'; h.textContent = '♥'; box.appendChild(h); setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 900); }
+  var lastTap = { id: null, at: 0, h: null };
+  function tapPic(el, id) {
+    // To raske trykk = hjerte, ett trykk = stort bilde
+    clearTimeout(lastTap.h);
+    if (lastTap.id === id && Date.now() - lastTap.at < 320) { lastTap.id = null; bigHeart(el); toggleLike(id, true); return; }
+    lastTap.id = id; lastTap.at = Date.now();
+    lastTap.h = setTimeout(function () { sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button>' + pimg(el.getAttribute('data-path0'), 'full'), 'light'); }, 330);
+  }
+  function setFace(file, memberId) {
+    toast(t('sending'));
+    var path = S.family.id + '/face-' + memberId + '-' + Date.now() + '.jpg';
+    return shrink(file, 480).then(function (b) { return api('POST', '/storage/v1/object/chat/' + path, b, { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }); })
+      .then(function () { return patch('members', 'id=eq.' + memberId, { photo: path }); }).then(refreshNow);
+  }
+  // Strek-ikoner
+  function ic(p) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var ICON = {
     home: ic('<path d="M3 11 L12 4 L21 11"/><path d="M5.5 9.5 V20 H18.5 V9.5"/><path d="M10 20 V14 H14 V20"/>'),
     chat: ic('<path d="M4 5 H20 V16 H10 L6 20 V16 H4 Z"/>'),
@@ -350,13 +480,17 @@
     map: ic('<path d="M12 21 C7 15 5.5 12 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12 17 15 12 21 Z"/><circle cx="12" cy="9.5" r="2.2"/>'),
     lists: ic('<path d="M9 6 H20 M9 12 H20 M9 18 H20"/><path d="M4 6 L5 7 L6.5 5 M4 12 L5 13 L6.5 11 M4 18 L5 19 L6.5 17"/>'),
     stars: ic('<path d="M12 3.5 L14.5 9 L20.5 9.6 L16 13.6 L17.3 19.5 L12 16.5 L6.7 19.5 L8 13.6 L3.5 9.6 L9.5 9 Z"/>'),
-    set: ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.3 5.3 L7 7 M17 17 L18.7 18.7 M5.3 18.7 L7 17 M17 7 L18.7 5.3"/>')
+    heart: ic('<path d="M12 20 C5 15 3 11.5 3 8.3 A4.6 4.6 0 0 1 12 6.6 A4.6 4.6 0 0 1 21 8.3 C21 11.5 19 15 12 20 Z"/>'),
+    phone: ic('<path d="M5 4 H9 L11 9 L8.5 10.8 A12 12 0 0 0 13.2 15.5 L15 13 L20 15 V19 A1.5 1.5 0 0 1 18.4 20.5 A15.5 15.5 0 0 1 3.5 5.6 A1.5 1.5 0 0 1 5 4 Z"/>'),
+    plus: ic('<path d="M12 5 V19 M5 12 H19"/>'),
+    bell: ic('<path d="M4 6 H20 V20 H4 Z M4 10 H20 M8 3.5 V7 M16 3.5 V7"/>'),
+    set: ic('<path d="M4 7 H13 M19 7 H20 M4 17 H5 M11 17 H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>')
   };
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
   var WX = { t: null, code: null, wind: null, at: 0 };
   function wxIcon(c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️'; }
-  function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div><div class="wxd">Oslo · ' + Math.round(WX.wind) + ' m/s</div>'; }
+  function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div>'; }
   function loadWx() {
     if (Date.now() - WX.at < 15 * 60000) return;
     WX.at = Date.now();
@@ -450,17 +584,17 @@
     var who = speaker();
     return insert('messages', { family_id: S.family.id, sender_id: who.id, kind: kind, body: body || null, image_path: path || null }).then(function (row) {
       if (row && !S.messages.some(function (x) { return x.id === row.id; })) S.messages.push(row);
-      softRender(true); scrollChat(true);
+      if (S.tab === 'chat') { softRender(true); scrollChat(true); } else softRender(true);
       if (row) api('POST', '/functions/v1/notify', { type: 'message', id: row.id }).catch(function () {});
     });
   }
   // Gjør bildet mindre før opplasting (gamle iPader har lite minne og treg linje)
-  function shrink(file) {
+  function shrink(file, size) {
     return new Promise(function (ok, bad) {
       var url = (window.URL || window.webkitURL).createObjectURL(file);
       var img = new Image();
       img.onload = function () {
-        var max = 1280, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+        var max = size || 1280, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
         var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         (window.URL || window.webkitURL).revokeObjectURL(url);
@@ -475,12 +609,12 @@
       img.src = url;
     });
   }
-  function sendPhoto(file) {
+  function sendPhoto(file, cap) {
     toast(t('sending'));
     var path = S.family.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
     return shrink(file).then(function (blob) {
       return api('POST', '/storage/v1/object/chat/' + path, blob, { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' });
-    }).then(function () { return sendMessage('image', null, path); });
+    }).then(function () { return sendMessage('image', cap || null, path); });
   }
 
   // ---------- Lister
@@ -508,8 +642,8 @@
   }
   var pick = { kid: '', stars: 1 };
   function listSeg() {
-    var L = S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button></div>';
+    var L = S.tab === 'stars' ? '' : S.listTab;
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Kalender
@@ -548,9 +682,9 @@
 
   // ---------- Innstillinger
   function settings() {
-    var out = '<div class="row top"><h1 class="grow">⚙️ ' + esc(t('set')) + '</h1><button class="ghost" data-tab="home">✕</button></div>';
+    var out = '<div class="row top"><h1 class="grow">' + esc(t('set')) + '</h1><button class="ghost" data-tab="home">✕</button></div>';
     out += '<div class="card"><h2>' + esc(t('lang')) + '</h2><div class="wrapflex">' + LANGS.map(function (l) { return '<button class="chip ' + (S.lang === l[0] ? 'on' : '') + '" data-act="lang" data-l="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div></div>';
-    out += '<form class="card" id="meform"><h2>' + esc(t('me')) + '</h2><div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav" style="padding:0">' + av(S.me, 'l') + '</button><input class="grow" id="myname" value="' + esc(S.me.name) + '"></div>' +
+    out += '<form class="card" id="meform"><h2>' + esc(t('me')) + '</h2><div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav" style="padding:0">' + av(S.me, 'l') + '</button><input class="grow" id="myname" value="' + esc(S.me.name) + '"></div>' + facePick(S.me) +
       (S.me.role !== 'home' ? '<div class="mute">' + esc(t('ftLabel')) + '</div><input id="myft" value="' + esc(S.me.facetime || '') + '" style="margin-bottom:10px" inputmode="tel">' : '') +
       '<button class="pri big" type="submit">' + esc(t('save')) + '</button></form>';
     if (isAdult()) {
@@ -565,10 +699,11 @@
     out += '<button class="big ghost" data-act="leave">' + esc(t('leave')) + '</button>';
     return out;
   }
+  function facePick(m) { return m.id ? '<label class="facepick">' + esc(t('facePic')) + '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' : ''; }
   function memberForm(m) {
     m = m || { name: '', role: 'kid', avatar: '👧', facetime: '', color: COLORS[S.members.length % COLORS.length] };
-    return '<form id="mform" data-id="' + (m.id || '') + '" style="margin-top:12px;padding-top:12px;border-top:2px solid #f0e3d4">' +
-      '<div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav2" style="padding:0">' + av(m, 'l') + '</button><input class="grow" id="mname" placeholder="' + esc(t('name')) + '" value="' + esc(m.name) + '"></div>' +
+    return '<form id="mform" data-id="' + (m.id || '') + '" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,243,231,.15)">' +
+      '<div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav2" style="padding:0">' + av(m, 'l') + '</button><input class="grow" id="mname" placeholder="' + esc(t('name')) + '" value="' + esc(m.name) + '"></div>' + facePick(m) +
       '<input type="hidden" id="mavatar" value="' + esc(m.avatar) + '"><input type="hidden" id="mcolor" value="' + esc(m.color) + '">' +
       '<select id="mrole" style="margin-bottom:10px">' + ['kid', 'adult', 'grand', 'home'].map(function (r) { return '<option value="' + r + '"' + (m.role === r ? ' selected' : '') + '>' + esc(t(r === 'home' ? 'homeR' : r)) + '</option>'; }).join('') + '</select>' +
       '<input id="mft" placeholder="' + esc(t('ftLabel')) + '" value="' + esc(m.facetime || '') + '" style="margin-bottom:10px">' +
@@ -645,10 +780,20 @@
       return;
     }
     if (a === 'newcode') { run(rpc('rotate_invite', { p_family: S.family.id }).then(function (c) { S.family.invite_code = c; render(); })); return; }
+    if (a === 'person') { openPerson(id, firstUnseen(id)); return; }
+    if (a === 'snav') { openPerson(id, +el.getAttribute('data-i')); return; }
+    if (a === 'closesheet') { pend = null; closeSheet(); return; }
+    if (a === 'hugto') { var he = el.getAttribute('data-e'), hm = memberById(id); clearTimeout(ST.h); burst(he, 12, t('hugSent')); run(sendMessage('text', he + ' ' + hm.name)); return; }
+    if (a === 'like') { toggleLike(id); return; }
+    if (a === 'pic') { tapPic(el, id); return; }
+    if (a === 'sky') { sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button><img class="full" alt="" src="foto/' + el.getAttribute('data-f') + '.jpg">', 'light'); return; }
+    if (a === 'reply') { S.tab = 'chat'; ls('tab', 'chat'); render(); setTimeout(function () { if ($('txt')) $('txt').focus(); }, 80); return; }
+    if (a === 'gocal') { S.tab = 'lists'; S.listTab = 'cal'; render(); window.scrollTo(0, 0); return; }
+    if (a === 'pspeaker') { S.speaker = id; ls('speaker', id); Array.prototype.forEach.call(document.querySelectorAll('[data-act=pspeaker]'), function (b) { b.className = 'face' + (b === el ? ' pick' : ''); }); return; }
     if (a === 'hug') { var e = el.getAttribute('data-e'); burst(e, 10, t('hugSent')); run(sendMessage('sticker', e)); return; }
     if (a === 'sticker') { burst(el.getAttribute('data-s'), 8); run(sendMessage('sticker', el.getAttribute('data-s'))); return; }
     if (a === 'speaker') { S.speaker = id; ls('speaker', id); render(); return; }
-    if (a === 'listtab') { S.listTab = el.getAttribute('data-l'); pick = { kid: '', stars: 1 }; render(); return; }
+    if (a === 'listtab') { S.listTab = el.getAttribute('data-l'); S.tab = 'lists'; ls('tab', 'lists'); pick = { kid: '', stars: 1 }; render(); return; }
     if (a === 'pickkid') { pick.kid = id || ''; Array.prototype.forEach.call(document.querySelectorAll('[data-act=pickkid]'), function (b) { b.className = 'chip' + (b === el ? ' on' : ''); }); return; }
     if (a === 'pickstars') { pick.stars = +el.getAttribute('data-n'); Array.prototype.forEach.call(document.querySelectorAll('[data-act=pickstars]'), function (b) { b.className = 'chip' + (b === el ? ' on' : ''); }); return; }
     if (a === 'toggle') {
@@ -712,6 +857,9 @@
       var txt = $('txt').value.trim(); if (!txt) return;
       $('txt').value = '';
       run(sendMessage('text', txt.slice(0, 4000)));
+    } else if (f.id === 'postform') {
+      var pf = pend, cap = $('ptxt').value.trim(); if (!pf) return; pend = null; S.tab = 'home'; closeSheet(); window.scrollTo(0, 0);
+      run(sendPhoto(pf, cap).then(refreshNow).then(function () { toast(t('hugSent')); }));
     } else if (f.id === 'additem') {
       var v = $('itemtxt').value.trim(); if (!v) return;
       var row = { family_id: S.family.id, list: S.listTab, text: v.slice(0, 200), kid_id: S.listTab === 'todo' && pick.kid ? pick.kid : null, stars: S.listTab === 'todo' && pick.kid ? pick.stars : 0, created_by: S.me.id };
@@ -735,7 +883,10 @@
     }
   });
   document.addEventListener('change', function (ev) {
-    if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; }
+    if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; return; }
+    var c = ' ' + ev.target.className + ' ', fl = ev.target.files && ev.target.files[0]; if (!fl) return;
+    if (c.indexOf(' postpic ') >= 0) composePost(fl);
+    if (c.indexOf(' facepic ') >= 0) run(setFace(fl, ev.target.getAttribute('data-id')));
   });
 
   window.FH = { burst: burst, S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
