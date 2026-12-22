@@ -26,6 +26,12 @@
       welcome: 'Familie', sub: 'Ring hverandre, chat, lister, kalender og stjerner for barna – på alle enheter, nye og gamle.',
       create: 'Lag en ny familie', haveCode: 'Jeg har en invitasjonskode', myName: 'Ditt navn', others: 'Hvem flere er i familien?', addKid: '+ Barn', addAdult: '+ Voksen', addGrand: '+ Besteforelder', go: 'Lag familien',
       find: 'Finn familien', whoAreYou: 'Hvem er du?', newPerson: 'Jeg er ny i familien', join: 'Bli med', isHome: '🏠 Dette er hjemme-iPaden (barna bruker den)', back: 'Tilbake',
+      lampTab: '💡 Lykta', lampTitle: 'Lykta', lampSub: 'Gjør iPaden hjemme om til en lampe. Alle i familien kan styre den.',
+      lampOn: 'Slå på lykta', lampOff: 'Slå av lykta', lampLit: 'Lykta lyser', lampDark: 'Lykta er av',
+      lampMode: 'Hvordan skal den lyse?', mCalm: '🌙 Rolig', mRainbow: '🌈 Regnbue', mNight: '🛏 Nattlys', mParty: '🎉 Fest', mStars: '✨ Stjernehimmel',
+      lampColor: 'Farge', lampNote: 'Skriv en hilsen (valgfritt)', lampSend: 'Send hilsen', lampFrom: 'fra',
+      lampHint: 'Lykta lyser på hjemme-iPaden. Trykk på skjermen der for å slå den av.', lampNoHome: 'Ingen hjemme-iPad ennå. Den som står hjemme må bli med som «Hjemme-iPad».',
+      lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
@@ -44,6 +50,12 @@
       welcome: 'Семејство', sub: 'Повикувајте се, чет, листи, календар и ѕвездички – на сите уреди.',
       create: 'Направи ново семејство', haveCode: 'Имам код за покана', myName: 'Твоето име', others: 'Кој уште е во семејството?', addKid: '+ Дете', addAdult: '+ Возрасен', addGrand: '+ Баба/дедо', go: 'Направи семејство',
       find: 'Најди го семејството', whoAreYou: 'Кој си ти?', newPerson: 'Јас сум нов/а', join: 'Приклучи се', isHome: '🏠 Ова е домашниот iPad', back: 'Назад',
+      lampTab: '💡 Светилка', lampTitle: 'Светилка', lampSub: 'Направи го iPad-от дома светилка. Секој во семејството може да ја менува.',
+      lampOn: 'Вклучи ја', lampOff: 'Исклучи ја', lampLit: 'Светилката свети', lampDark: 'Светилката е исклучена',
+      lampMode: 'Како да свети?', mCalm: '🌙 Мирно', mRainbow: '🌈 Виножито', mNight: '🛏 Ноќно светло', mParty: '🎉 Забава', mStars: '✨ Ѕвездено небо',
+      lampColor: 'Боја', lampNote: 'Напиши поздрав (по избор)', lampSend: 'Прати поздрав', lampFrom: 'од',
+      lampHint: 'Светилката свети на домашниот iPad. Допри го екранот таму за да ја исклучиш.', lampNoHome: 'Сè уште нема домашен iPad.',
+      lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
@@ -62,6 +74,12 @@
       welcome: 'Family', sub: 'Calls, chat, lists, calendar and stars for the kids – on every device, new and old.',
       create: 'Create a new family', haveCode: 'I have an invite code', myName: 'Your name', others: 'Who else is in the family?', addKid: '+ Child', addAdult: '+ Adult', addGrand: '+ Grandparent', go: 'Create family',
       find: 'Find family', whoAreYou: 'Who are you?', newPerson: 'I\'m new in the family', join: 'Join', isHome: '🏠 This is the home iPad (the kids use it)', back: 'Back',
+      lampTab: '💡 The Lamp', lampTitle: 'The Lamp', lampSub: 'Turn the iPad at home into a lamp. Everyone in the family can change it.',
+      lampOn: 'Turn the lamp on', lampOff: 'Turn the lamp off', lampLit: 'The lamp is on', lampDark: 'The lamp is off',
+      lampMode: 'How should it glow?', mCalm: '🌙 Calm', mRainbow: '🌈 Rainbow', mNight: '🛏 Night light', mParty: '🎉 Party', mStars: '✨ Starry sky',
+      lampColor: 'Colour', lampNote: 'Write a greeting (optional)', lampSend: 'Send greeting', lampFrom: 'from',
+      lampHint: 'The lamp glows on the home iPad. Tap its screen to turn it off.', lampNoHome: 'No home iPad yet.',
+      lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
@@ -90,7 +108,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [],
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -191,10 +209,11 @@
       rest('messages', 'family_id=eq.' + fid + '&kind=eq.image&select=*&order=created_at.desc&limit=40').catch(function () { return []; }),
       rest('reactions', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return []; }),
       rest('tv_picks', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*&order=created_at').catch(function () { return []; }),
-      rest('tv_votes', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*').catch(function () { return []; })
+      rest('tv_votes', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*').catch(function () { return []; }),
+      rest('lamp', 'family_id=eq.' + fid + '&select=*').catch(function () { return []; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
-      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; }
+      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp;
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -285,12 +304,13 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
     if (S.tab === 'chat') scrollChat(true);
     if (window.FHX && FHX.after) FHX.after(S.tab);
+    lampOverlay();
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
@@ -300,6 +320,7 @@
     var a = document.activeElement;
     var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT');
     if (typing && S.tab !== 'chat') return;
+    lampOverlay();
     if (S.tab === 'cam' || S.tab === 'map') { if (window.FHX && FHX.soft) FHX.soft(S.tab); var tb0 = document.querySelector('.tabs'); if (tb0) tb0.outerHTML = tabs(); return; }
     if (S.tab === 'chat') {
       var box = $('msgs'); if (!box) { render(); return; }
@@ -684,7 +705,73 @@
   var pick = { kid: '', stars: 1 };
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+  }
+
+  // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
+  var LAMP_MODES = [['calm', 'mCalm'], ['rainbow', 'mRainbow'], ['night', 'mNight'], ['party', 'mParty'], ['stars', 'mStars']];
+  var LAMP_COLORS = ['#ffb36b', '#ff8fb1', '#7bc6ff', '#8ce0b0', '#c79bff', '#fff2d9'];
+  var SKYPIC = { stars: 'andromeda', calm: 'nordamerika', night: 'manen', party: 'ohrid-natt', rainbow: 'kloster' };
+  function lamp() { return S.lamp || { is_on: false, mode: 'calm', color: LAMP_COLORS[0], note: null, by_id: null }; }
+  function lampBg(L) { return L.mode === 'stars' ? '#0b0a12' : L.color; }
+  function lampSkyHtml(L) {
+    if (L.mode !== 'stars' && L.mode !== 'party') return '';
+    var c = esc(L.color);
+    return '<span class="lampsky" style="background-image:url(foto/' + SKYPIC[L.mode] + '.jpg)"></span>' +
+      '<span class="lampwarm" style="background:-webkit-radial-gradient(circle at 50% 108%, ' + c + ', rgba(0,0,0,0) 62%);background:radial-gradient(circle at 50% 108%, ' + c + ', rgba(0,0,0,0) 62%)"></span>';
+  }
+  function lampSave(patchObj) {
+    var L = lamp(), next = {};
+    for (var k in L) if (L.hasOwnProperty(k)) next[k] = L[k];
+    for (var k2 in patchObj) if (patchObj.hasOwnProperty(k2)) next[k2] = patchObj[k2];
+    next.family_id = S.family.id; next.by_id = speaker().id;
+    S.lamp = next; S.lamping = true; render();
+    var row = { family_id: next.family_id, is_on: !!next.is_on, mode: next.mode, color: next.color, note: next.note || null, by_id: next.by_id };
+    run(api('POST', '/rest/v1/lamp', row, { Prefer: 'resolution=merge-duplicates,return=minimal' })
+      .then(function () { S.lamping = false; return refreshNow(); }, function (e) { S.lamping = false; throw e; }));
+  }
+  function lampView() {
+    var L = lamp(), hasHome = S.members.some(function (m) { return m.role === 'home'; });
+    var by = L.by_id ? memberById(L.by_id) : null;
+    var out = '<h1 class="top">' + esc(t('lampTitle')) + '</h1><p class="mute lampsub">' + esc(t('lampSub')) + '</p>';
+    out += '<div class="card lampcard"><div class="lampprev lamp-' + esc(L.mode) + (L.is_on ? ' lit' : '') + '" style="background-color:' + esc(lampBg(L)) + '">' +
+      lampSkyHtml(L) + '<span class="lampglow"></span>' +
+      '<span class="lampttl">' + esc(L.is_on ? t('lampLit') : t('lampDark')) + '</span></div>' +
+      '<button class="pri big lampbtn" data-act="lamptoggle">' + esc(L.is_on ? t('lampOff') : t('lampOn')) + '</button></div>';
+
+    out += '<div class="card"><div class="mute">' + esc(t('lampMode')) + '</div><div class="wrapflex" style="margin-top:8px">' +
+      LAMP_MODES.map(function (m) { return '<button class="chip ' + (L.mode === m[0] ? 'on' : '') + '" data-act="lampmode" data-m="' + m[0] + '">' + esc(t(m[1])) + '</button>'; }).join('') + '</div>' +
+      '<div class="mute" style="margin-top:14px">' + esc(t('lampColor')) + '</div><div class="swatches">' +
+      LAMP_COLORS.map(function (c) { return '<button class="sw ' + (L.color === c ? 'on' : '') + '" data-act="lampcolor" data-c="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>'; }).join('') + '</div></div>';
+
+    out += '<form class="card" id="lampnote"><div class="mute">' + esc(t('lampNote')) + '</div>' +
+      '<div class="row" style="margin-top:8px"><input class="grow" id="lampmsg" maxlength="60" autocomplete="off" value="' + esc(L.note || '') + '" placeholder="Godnatt, Ilina 💛"></div>' +
+      '<button class="pri big" type="submit" style="margin-top:10px">' + esc(t('lampSend')) + '</button>' +
+      (by ? '<div class="mute" style="margin-top:8px">' + esc(t('lampFrom') + ' ' + by.avatar + ' ' + by.name) + '</div>' : '') + '</form>';
+
+    out += '<div class="card mute">' + esc(hasHome ? t('lampHint') : t('lampNoHome')) + '</div>';
+    return out;
+  }
+  // Hjemme-iPaden: lyser opp hele skjermen når lykta er på
+  function lampOverlay() {
+    var el = $('lampov'), L = S.lamp;
+    var busy = window.FHX && FHX.busy && FHX.busy();
+    var show = !!(L && L.is_on) && S.me && S.me.role === 'home' && !S.embed && !busy;
+    if (!show) { if (el) el.parentNode.removeChild(el); return; }
+    var by = L.by_id ? memberById(L.by_id) : null;
+    var html = lampSkyHtml(L) + '<span class="lampglow"></span>' +
+      '<div class="lampmid">' + (L.note ? '<p class="lampnote">' + esc(L.note) + '</p>' : '') +
+      (by && L.note ? '<p class="lampby">' + esc(t('lampFrom') + ' ' + by.avatar + ' ' + by.name) + '</p>' : '') + '</div>' +
+      '<span class="lamptap">' + esc(t('lampTapOff')) + '</span>';
+    if (!el) {
+      el = document.createElement('div'); el.id = 'lampov';
+      el.onclick = function () { lampSave({ is_on: false, note: null }); };
+      document.body.appendChild(el);
+    }
+    var cls = 'lampov lamp-' + L.mode;
+    if (el.className !== cls) el.className = cls;
+    el.style.backgroundColor = lampBg(L);
+    if (el.getAttribute('data-sig') !== (L.mode + L.color + (L.note || ''))) { el.innerHTML = html; el.setAttribute('data-sig', L.mode + L.color + (L.note || '')); }
   }
 
   // ---------- Hva ser vi i kveld?
@@ -898,6 +985,9 @@
     if (a === 'hug') { var e = el.getAttribute('data-e'); burst(e, 10, t('hugSent')); run(sendMessage('sticker', e)); return; }
     if (a === 'sticker') { burst(el.getAttribute('data-s'), 8); run(sendMessage('sticker', el.getAttribute('data-s'))); return; }
     if (a === 'speaker') { S.speaker = id; ls('speaker', id); render(); return; }
+    if (a === 'lamptoggle') { var L0 = lamp(); if (!L0.is_on) burst('💡', 6); lampSave({ is_on: !L0.is_on }); return; }
+    if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
+    if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'tvday') { tvDay = el.getAttribute('data-d'); render(); return; }
     if (a === 'pspeaker2') { S.speaker = id; ls('speaker', id); render(); return; }
     if (a === 'tvvote') {
@@ -993,6 +1083,10 @@
       var row = { family_id: S.family.id, list: S.listTab, text: v.slice(0, 200), kid_id: S.listTab === 'todo' && pick.kid ? pick.kid : null, stars: S.listTab === 'todo' && pick.kid ? pick.stars : 0, created_by: S.me.id };
       $('itemtxt').value = '';
       run(insert('items', row).then(function (r) { if (r) S.items.unshift(r); render(); $('itemtxt').focus(); }));
+    } else if (f.id === 'lampnote') {
+      var ln = $('lampmsg').value.trim().slice(0, 60);
+      $('lampmsg').blur(); burst('💛', 6, t('hugSent'));
+      lampSave({ note: ln || null, is_on: true });
     } else if (f.id === 'addpick') {
       var pv = $('picktxt').value.trim(); if (!pv) { $('picktxt').focus(); return; }
       var pw = $('pickwhere').value.trim();

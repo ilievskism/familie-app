@@ -35,6 +35,9 @@ export default function Lists() {
           <Pressable onPress={() => router.navigate('/tonight')} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center' }}>
             <Text style={{ fontWeight: '700', color: C.mute }}>{t('tv.tab')}</Text>
           </Pressable>
+          <Pressable onPress={() => router.navigate('/lamp')} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center' }}>
+            <Text style={{ fontWeight: '700', color: C.mute }}>{t('lamp.tab')}</Text>
+          </Pressable>
         </View>
 
         <Card>

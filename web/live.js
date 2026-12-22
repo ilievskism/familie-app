@@ -578,6 +578,8 @@
   window.FHX = {
     cam: camView,
     map: mapView,
+    // Lykta skal ikke legge seg oppå et kamera som går
+    busy: function () { return !!(ST.active || VW.target); },
     after: function (tab) {
       if (S.me && S.me.loc_on && S.me.loc_allowed && !S.embed) geoStart(); else geoStop();
       if (tab === 'cam') {

@@ -4,7 +4,17 @@
 TV, musikk, sende filer/bilder/videoer til hverandre, morsomme interaksjoner når man ikke er sammen,
 nyttige og hjelpsomme ting, og smarte og lærerike ting for barna.
 
+**Designregel (22.12.2026, fra Aleksander): alt skal føles HIGH TECH, men søtt.**
+Ikke kjedelige lister og skjemaer. Ting skal lyse, bevege seg og svare – men varmt og familievennlig,
+ikke kaldt og sterilt. Hver ny funksjon skal ha minst én ting som føles som magi.
+Hver idé under skal vurderes mot dette før den lages.
+
 Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
+
+## Ferdig
+- ✅ **Lykta** – hjemme-iPaden blir en lampe familien styrer fra telefonen: rolig pust, regnbue, nattlys,
+  fest og stjernehimmel med Aleksanders egne DWARF 3-bilder. Hilsen vises stort på iPaden. *22.12.2026*
+- ✅ **Hva ser vi i kveld?** – forslag og avstemning, vinneren vises stort. *22.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
@@ -40,6 +50,17 @@ Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygg
 - 💡 **Dagens oppdrag** – små oppgaver (rydde, lese 10 min, hjelpe til) som gir stjerner, foreslått etter alder. *Lett.*
 - 💡 **Skjermtid-bevisst iPad** – iPaden viser klokke, vær og «hva skjer i dag» i stedet for spill; låser seg til familiesiden. *Lett.*
 - 💡 **Lyd- og språklek** – lære makedonske ord med baba og dedo (lydopptak + bilder). *Middels.*
+
+## Dingser i huset (high tech, men søtt)
+Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-appen. Målet: én app for hele huset.
+- 💡 **Lys i huset** – skru av/på og dempe Xiaomi-pærene fra familieappen. Barna får «sitt» lys de kan styre selv.
+  Krever Xiaomi-pålogging (sky-token) eller en liten bro hjemme. *Stor.*
+- 💡 **Varme** – se og endre temperatur på ovnene (Smart Life / Tuya). «Skru på varmen i stua når vi er 20 min unna.» *Stor.*
+- 💡 **Hjemme-scener** – ett trykk: «Godnatt» (lys ned, lykta på nattlys, varme ned), «Vi kommer hjem»,
+  «Filmkveld» (lys dempes når avstemningen er avgjort). Dette er limet mellom dingsene. *Middels, når lys og varme virker.*
+- 💡 **TV-fjernkontroll** – start kveldens vinnerfilm rett på TV-en (AirPlay/Chromecast-lenke). *Middels.*
+- 💡 **Musikk i huset** – felles kø som spilles av på høyttaleren hjemme, ikke bare som lenke. *Middels/stor.*
+- 💡 **Dørklokke-blink** – når noen ringer på eller kommer hjem, blinker Lykta i familiefargen deres. *Middels.*
 
 ## Ideer
 <!-- Den daglige oppgaven legger nye ideer under her, med dato. Ikke gjenta ideer som allerede står her. -->
