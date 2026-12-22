@@ -6,10 +6,10 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { useFonts, BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
+import { useFonts, SourceSerif4_500Medium } from '@expo-google-fonts/source-serif-4';
 import { FamilyProvider, useFamily } from '../lib/family';
 import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registreres ved oppstart
-import { C, s } from '../lib/theme';
+import { C, s, NIGHT } from '../lib/theme';
 import { Btn } from '../components/ui';
 import Onboarding from '../components/Onboarding';
 
@@ -51,11 +51,11 @@ function Gate() {
 }
 
 export default function Root() {
-  const [loaded] = useFonts({ BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold });
+  const [loaded] = useFonts({ SourceSerif4_500Medium });
   if (!loaded) return null;
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
+      <StatusBar style={NIGHT ? 'light' : 'dark'} />
       <FamilyProvider>
         <Gate />
       </FamilyProvider>

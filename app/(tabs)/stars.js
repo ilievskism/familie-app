@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Modal, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
-import { C, s } from '../../lib/theme';
+import { C, s, NIGHT } from '../../lib/theme';
 import { Avatar, Btn, Card, Empty, Jar } from '../../components/ui';
 
 export default function Stars() {
@@ -27,7 +27,7 @@ export default function Stars() {
               <View style={s.row}>
                 <Avatar m={k} size={64} />
                 <View style={{ marginLeft: 12, flex: 1 }}>
-                  <Text style={{ fontFamily: 'BricolageGrotesque_700Bold', fontSize: 22, color: C.plum }}>{k.name}</Text>
+                  <Text style={{ fontFamily: 'SourceSerif4_500Medium', fontSize: 22, color: C.plum }}>{k.name}</Text>
                   <Text style={{ fontSize: 40, fontWeight: '800', color: C.star }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
                 </View>
               </View>
@@ -64,9 +64,9 @@ export default function Stars() {
           <View style={[s.card, { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, marginBottom: 0, padding: 22 }]}>
             <Text style={s.h2}>🎁 {edit ? edit.name : ''}</Text>
             <Text style={s.mute}>{t('stars.goal')}</Text>
-            <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 10 }]} value={goal} onChangeText={setGoal} keyboardType="number-pad" />
+            <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginBottom: 10 }]} value={goal} onChangeText={setGoal} keyboardType="number-pad" />
             <Text style={s.mute}>{t('stars.prize')}</Text>
-            <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 14 }]} value={prize} onChangeText={setPrize} placeholder="🍦 🎬 ⚽️" />
+            <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginBottom: 14 }]} value={prize} onChangeText={setPrize} placeholder="🍦 🎬 ⚽️" />
             <Btn primary title={t('set.save')} onPress={() => save(false)} />
             <View style={{ height: 8 }} />
             <Btn title={t('stars.reset')} onPress={() => save(true)} />

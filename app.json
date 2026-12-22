@@ -3,11 +3,11 @@
     "name": "Familie Hjem",
     "slug": "familie-app",
     "scheme": "familie",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#191522",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f8f4ec",
     "ios": {
       "bundleIdentifier": "com.ilievskism.familie",
       "supportsTablet": true,
@@ -61,7 +61,7 @@
         {
           "image": "./assets/splash.png",
           "imageWidth": 180,
-          "backgroundColor": "#191522"
+          "backgroundColor": "#f8f4ec"
         }
       ],
       [

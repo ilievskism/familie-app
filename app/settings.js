@@ -8,7 +8,7 @@ import { WEB_URL } from '../lib/config';
 import { useFamily } from '../lib/family';
 import { LANGS } from '../lib/i18n';
 import { pushAllowed } from '../lib/push';
-import { AVATARS, C, s } from '../lib/theme';
+import { AVATARS, C, s, NIGHT } from '../lib/theme';
 import { Avatar, Btn, Card, Chip } from '../components/ui';
 
 const ROLES = ['adult', 'kid', 'grand', 'home'];
@@ -64,7 +64,7 @@ export default function Settings() {
           {isAdult && (
             <View style={{ marginBottom: 12 }}>
               <Text style={s.mute}>{t('set.famName')}</Text>
-              <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={s.input} value={famName} onChangeText={setFamName} onEndEditing={() => famName.trim() && act.renameFamily(famName.trim())} />
+              <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={s.input} value={famName} onChangeText={setFamName} onEndEditing={() => famName.trim() && act.renameFamily(famName.trim())} />
             </View>
           )}
           {members.map((m) => (
@@ -104,7 +104,7 @@ export default function Settings() {
             <ScrollView style={{ maxHeight: '88%' }} contentContainerStyle={[s.card, { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, marginBottom: 0, padding: 22 }]} keyboardShouldPersistTaps="handled">
               <Text style={s.h2}>{edit.avatar} {edit.name || '…'}</Text>
               <Text style={s.mute}>{t('set.name')}</Text>
-              <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 10 }]} value={edit.name} onChangeText={(v) => setEdit({ ...edit, name: v })} />
+              <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginBottom: 10 }]} value={edit.name} onChangeText={(v) => setEdit({ ...edit, name: v })} />
               <Text style={s.mute}>{t('set.avatar')}</Text>
               <View style={[s.row, { flexWrap: 'wrap', marginVertical: 6 }]}>
                 {AVATARS.map((a) => <Pressable key={a} onPress={() => setEdit({ ...edit, avatar: a })} style={{ padding: 6, borderRadius: 12, backgroundColor: edit.avatar === a ? C.soft : 'transparent' }}><Text style={{ fontSize: 28 }}>{a}</Text></Pressable>)}
@@ -120,7 +120,7 @@ export default function Settings() {
               {edit.role !== 'kid' && (
                 <>
                   <Text style={s.mute}>{t('set.ft')}</Text>
-                  <TextInput placeholderTextColor="#9d90a8" keyboardAppearance="dark" style={[s.input, { marginBottom: 12 }]} value={edit.facetime || ''} onChangeText={(v) => setEdit({ ...edit, facetime: v })} autoCapitalize="none" keyboardType="email-address" placeholder="+47 …" />
+                  <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginBottom: 12 }]} value={edit.facetime || ''} onChangeText={(v) => setEdit({ ...edit, facetime: v })} autoCapitalize="none" keyboardType="email-address" placeholder="+47 …" />
                 </>
               )}
               <Btn primary title={t('set.save')} onPress={save} />

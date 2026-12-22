@@ -42,7 +42,7 @@ export function Btn({ title, onPress, primary, color, style, disabled, small }) 
 export function Chip({ title, on, onPress }) {
   return (
     <Pressable onPress={onPress} style={[s.chip, on && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: !!on }}>
-      <Text style={[s.chipTxt, on && { color: C.dark }]}>{title}</Text>
+      <Text style={[s.chipTxt, on && { color: C.bg }]}>{title}</Text>
     </Pressable>
   );
 }
@@ -68,7 +68,7 @@ export function Empty({ emoji, text }) {
 export function Jar({ n, goal, height = 18 }) {
   const pct = Math.max(0, Math.min(100, (n / Math.max(1, goal)) * 100));
   return (
-    <View style={{ height, backgroundColor: C.field, borderRadius: height, overflow: 'hidden' }}>
+    <View style={{ height, backgroundColor: C.soft, borderRadius: height, overflow: 'hidden' }}>
       <View style={{ width: pct + '%', height: '100%', backgroundColor: C.star, borderRadius: height }} />
     </View>
   );

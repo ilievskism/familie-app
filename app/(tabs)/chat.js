@@ -4,7 +4,7 @@ import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Platform, Pre
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { useFamily } from '../../lib/family';
-import { C, STICKERS, s } from '../../lib/theme';
+import { C, STICKERS, s, NIGHT } from '../../lib/theme';
 import { Avatar, Empty } from '../../components/ui';
 
 const urlCache = {};
@@ -49,9 +49,9 @@ export default function Chat() {
           <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10,
             borderBottomLeftRadius: mine ? 18 : 6, borderBottomRightRadius: mine ? 6 : 18 }}>
             {!mine && <Text style={{ fontWeight: '700', fontSize: 13, marginBottom: 2, color: C.mute }}>{from ? from.name : '?'}</Text>}
-            {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={[s.txt, mine && { color: C.dark }]}>{m.body}</Text>}
-            {m.kind === 'image' && m.body ? <Text style={[s.txt, { marginTop: 6 }, mine && { color: C.dark }]}>{m.body}</Text> : null}
-            <Text style={[s.mute, mine && { color: '#4a3f63' }, { fontSize: 11, textAlign: 'right', marginTop: 3 }]}>{String(time.getHours()).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')}</Text>
+            {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={[s.txt, mine && { color: C.ink }]}>{m.body}</Text>}
+            {m.kind === 'image' && m.body ? <Text style={[s.txt, { marginTop: 6 }, mine && { color: C.ink }]}>{m.body}</Text> : null}
+            <Text style={[s.mute, null, { fontSize: 11, textAlign: 'right', marginTop: 3 }]}>{String(time.getHours()).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')}</Text>
           </View>
         )}
       </View>
@@ -71,7 +71,7 @@ export default function Chat() {
         </ScrollView>
         <View style={[s.row, { padding: 10, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.bg }]}>
           <Pressable onPress={() => pick(false)} onLongPress={() => pick(true)} style={circle}><Text style={{ fontSize: 22 }}>📷</Text></Pressable>
-          <TextInput style={[s.input, { flex: 1, marginHorizontal: 8, paddingVertical: 9 }]} value={text} onChangeText={setText} placeholder={t('chat.placeholder')} placeholderTextColor={C.mute} keyboardAppearance="dark"
+          <TextInput style={[s.input, { flex: 1, marginHorizontal: 8, paddingVertical: 9 }]} value={text} onChangeText={setText} placeholder={t('chat.placeholder')} placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'}
             multiline maxLength={2000} />
           <Pressable onPress={sendText} disabled={sending} style={[circle, { backgroundColor: C.pri, borderColor: C.pri }]}>
             {sending ? <ActivityIndicator color={C.onPri} /> : <Text style={{ fontSize: 20, color: C.onPri }}>➤</Text>}

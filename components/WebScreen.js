@@ -7,7 +7,7 @@ import { router } from 'expo-router';
 import { useFamily } from '../lib/family';
 import { supabase } from '../lib/supabase';
 import { WEB_URL } from '../lib/config';
-import { C, s } from '../lib/theme';
+import { C, s, NIGHT } from '../lib/theme';
 import { Btn } from './ui';
 
 const GO = { set: '/settings', chat: '/chat', cal: '/calendar', stars: '/stars', lists: '/lists', map: '/map', cam: '/camera' };
@@ -27,7 +27,7 @@ export default function WebScreen({ mode, active = true }) {
   const open = useCallback(() => {
     setFailed(false);
     token().then((at) => {
-      if (at) setSrc(WEB_URL + '?v=' + Date.now() + '#embed=' + mode + '&at=' + encodeURIComponent(at) + '&fid=' + fid + '&lang=' + lang);
+      if (at) setSrc(WEB_URL + '?v=' + Date.now() + '#embed=' + mode + '&at=' + encodeURIComponent(at) + '&fid=' + fid + '&lang=' + lang + '&tema=' + (NIGHT ? 'night' : 'day'));
       else setFailed(true);
     }).catch(() => setFailed(true));
   }, [token, mode, fid, lang]);
