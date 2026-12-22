@@ -173,3 +173,20 @@ html.night .say, html.night .smid { color: #2b2622; }
 .quick .qsend { width: 44px; min-height: 44px; padding: 0; margin-left: auto; border-radius: 50%; background: var(--acc); color: var(--onacc); line-height: 0; } .quick .qsend svg { display: inline-block; }
 .quick .qwho { margin-left: 6px; max-width: 170px; } .quick .qwho select { height: 40px; padding: 0 12px; font-size: 15px; border-radius: 20px; background: var(--soft); border: 0; }
 @media (min-width: 900px) { .hello { padding: 8px 0 24px; } .hello h1 { font-size: 46px; } .quick { max-width: 680px; margin: 0 auto 28px; } .faces { text-align: center; margin-bottom: 26px; } }
+
+/* Hva ser vi i kveld? Avstemning med stor vinner-plakat. */
+.seg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.seg button { white-space: nowrap; font-size: 13px; padding: 9px 7px; }
+.tvdays { max-width: 320px; } .tvdays button { font-size: 15px; }
+.tvwin { text-align: center; background: var(--soft); margin-bottom: 14px; }
+.tvwin b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1.2; margin: 2px 0 4px; }
+.tvwin .mute { display: block; font-size: 14px; }
+.tvpop { font-size: 46px; line-height: 1.1; }
+.tvwait { margin-top: 10px; }
+.tvrow { padding: 14px 0; border-top: 1px solid var(--line); }
+.tvrow:first-child { border-top: 0; padding-top: 2px; }
+.tvname { font-size: 18px; font-weight: 600; }
+.tvbtn { min-height: 44px; padding: 0 16px; margin: 0 0 0 8px; font-weight: 600; }
+.tvbar { height: 10px; margin: 10px 0 6px; }
+.tvwho .av.s { margin-right: 4px; }
+.tvwho .mute { font-size: 14px; margin-left: 4px; }

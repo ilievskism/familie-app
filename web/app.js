@@ -26,6 +26,7 @@
       welcome: 'Familie', sub: 'Ring hverandre, chat, lister, kalender og stjerner for barna – på alle enheter, nye og gamle.',
       create: 'Lag en ny familie', haveCode: 'Jeg har en invitasjonskode', myName: 'Ditt navn', others: 'Hvem flere er i familien?', addKid: '+ Barn', addAdult: '+ Voksen', addGrand: '+ Besteforelder', go: 'Lag familien',
       find: 'Finn familien', whoAreYou: 'Hvem er du?', newPerson: 'Jeg er ny i familien', join: 'Bli med', isHome: '🏠 Dette er hjemme-iPaden (barna bruker den)', back: 'Tilbake',
+      tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -43,6 +44,7 @@
       welcome: 'Семејство', sub: 'Повикувајте се, чет, листи, календар и ѕвездички – на сите уреди.',
       create: 'Направи ново семејство', haveCode: 'Имам код за покана', myName: 'Твоето име', others: 'Кој уште е во семејството?', addKid: '+ Дете', addAdult: '+ Возрасен', addGrand: '+ Баба/дедо', go: 'Направи семејство',
       find: 'Најди го семејството', whoAreYou: 'Кој си ти?', newPerson: 'Јас сум нов/а', join: 'Приклучи се', isHome: '🏠 Ова е домашниот iPad', back: 'Назад',
+      tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -60,6 +62,7 @@
       welcome: 'Family', sub: 'Calls, chat, lists, calendar and stars for the kids – on every device, new and old.',
       create: 'Create a new family', haveCode: 'I have an invite code', myName: 'Your name', others: 'Who else is in the family?', addKid: '+ Child', addAdult: '+ Adult', addGrand: '+ Grandparent', go: 'Create family',
       find: 'Find family', whoAreYou: 'Who are you?', newPerson: 'I\'m new in the family', join: 'Join', isHome: '🏠 This is the home iPad (the kids use it)', back: 'Back',
+      tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -87,7 +90,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [],
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [],
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -186,10 +189,12 @@
       rest('star_goals', 'family_id=eq.' + fid + '&select=*'),
       rest('star_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=5000'),
       rest('messages', 'family_id=eq.' + fid + '&kind=eq.image&select=*&order=created_at.desc&limit=40').catch(function () { return []; }),
-      rest('reactions', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return []; })
+      rest('reactions', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return []; }),
+      rest('tv_picks', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*&order=created_at').catch(function () { return []; }),
+      rest('tv_votes', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*').catch(function () { return []; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
-      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || [];
+      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; }
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -280,7 +285,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -679,7 +684,64 @@
   var pick = { kid: '', stars: 1 };
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+  }
+
+  // ---------- Hva ser vi i kveld?
+  var tvDay = null;
+  function tvToday() { return ymd(new Date()); }
+  function tvTomorrow() { return ymd(new Date(Date.now() + 864e5)); }
+  function tvPicks() { var d = tvDay || tvToday(); return S.picks.filter(function (p) { return p.day === d; }); }
+  function tvVotes() { var d = tvDay || tvToday(); return S.votes.filter(function (v) { return v.day === d; }); }
+  function tvCount(id) { var n = 0; tvVotes().forEach(function (v) { if (v.pick_id === id) n++; }); return n; }
+  function tonight() {
+    var day = tvDay || tvToday();
+    var V = tvVotes(), voters = S.members.filter(function (m) { return m.role !== 'home'; });
+    var rows = tvPicks().slice().sort(function (a, b) { return tvCount(b.id) - tvCount(a.id); });
+    var meId = speaker().id;
+    var mine = null; V.forEach(function (v) { if (v.member_id === meId) mine = v; });
+    var top = rows.length ? tvCount(rows[0].id) : 0;
+    var leaders = rows.filter(function (p) { return tvCount(p.id) === top && top > 0; });
+    var missing = voters.filter(function (m) { return !V.some(function (v) { return v.member_id === m.id; }); });
+
+    var out = '<div class="seg tvdays"><button data-act="tvday" data-d="' + tvToday() + '" class="' + (day === tvToday() ? 'on' : '') + '">' + esc(t('tvTonight')) + '</button>' +
+      '<button data-act="tvday" data-d="' + tvTomorrow() + '" class="' + (day === tvTomorrow() ? 'on' : '') + '">' + esc(t('tvTomorrow')) + '</button></div>';
+
+    if (leaders.length === 1) {
+      out += '<div class="card tvwin"><span class="mute">' + esc(t('tvWinner')) + '</span><div class="tvpop">🍿</div><b>' + esc(leaders[0].title) + '</b>' +
+        (leaders[0].where_at ? '<span class="mute">' + esc(leaders[0].where_at) + '</span>' : '') +
+        '<span class="mute tvwait">' + esc(missing.length ? t('tvWaiting') + ' ' + missing.map(function (m) { return m.name; }).join(', ') : t('tvAllVoted')) + '</span></div>';
+    } else if (leaders.length > 1) {
+      out += '<div class="card tvwin"><b>🤝 ' + esc(t('tvTie')) + '</b></div>';
+    }
+
+    if (S.me.role === 'home') {
+      out += '<div class="card"><span class="mute">' + esc(t('tvWhoVotes')) + '</span><div class="wrapflex" style="margin-top:6px">' +
+        kids().concat([S.me]).map(function (m) { return '<button class="chip ' + (meId === m.id ? 'on' : '') + '" data-act="pspeaker2" data-id="' + m.id + '">' + esc(m.avatar + ' ' + m.name) + '</button>'; }).join('') + '</div></div>';
+    }
+
+    out += '<form class="card" id="addpick"><div class="row"><input class="grow" id="picktxt" placeholder="' + esc(t('tvAdd')) + '" maxlength="100" autocomplete="off"></div>' +
+      '<div class="row" style="margin-top:8px"><input class="grow" id="pickwhere" placeholder="' + esc(t('tvWhere')) + '" maxlength="40" autocomplete="off"></div>' +
+      '<button class="pri big" type="submit" style="margin-top:10px">' + esc(t('tvSave')) + '</button></form>';
+
+    out += '<div class="card">';
+    if (!rows.length) out += '<div class="mute">' + esc(t('tvEmpty')) + '</div>';
+    rows.forEach(function (p) {
+      var n = tvCount(p.id), isMine = !!mine && mine.pick_id === p.id;
+      var who = p.created_by ? memberById(p.created_by) : null;
+      var them = V.filter(function (v) { return v.pick_id === p.id; }).map(function (v) { return memberById(v.member_id); }).filter(function (m) { return !!m; });
+      var pct = Math.round((n / Math.max(1, voters.length)) * 100);
+      out += '<div class="tvrow"><div class="row"><div class="grow"><b class="tvname">' + esc(p.title) + '</b>' +
+        '<div class="mute">' + esc((p.where_at ? p.where_at + ' \u00b7 ' : '') + (who ? t('tvBy') + ' ' + who.avatar + ' ' + who.name : '')) + '</div></div>' +
+        '<button class="chip tvbtn ' + (isMine ? 'on' : '') + '" data-act="tvvote" data-id="' + p.id + '">' + (isMine ? '\u2713 ' + esc(t('tvVoted')) : esc(t('tvVote'))) + '</button>' +
+        (isAdult() ? '<button class="ghost" data-act="tvdel" data-id="' + p.id + '">\u2715</button>' : '') + '</div>' +
+        '<div class="jar tvbar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="row tvwho">' + them.map(function (m) { return av(m, 's'); }).join('') +
+        '<span class="mute">' + esc(n === 0 ? t('tvNoVotes') : n === 1 ? t('tvVote1') : n + ' ' + t('tvVotes')) + '</span></div></div>';
+    });
+    out += '</div>';
+    if (isAdult() && rows.length) out += '<button class="big" data-act="tvclear">\ud83e\uddf9 ' + esc(t('tvClear')) + '</button>';
+    return out;
   }
 
   // ---------- Kalender
@@ -836,6 +898,24 @@
     if (a === 'hug') { var e = el.getAttribute('data-e'); burst(e, 10, t('hugSent')); run(sendMessage('sticker', e)); return; }
     if (a === 'sticker') { burst(el.getAttribute('data-s'), 8); run(sendMessage('sticker', el.getAttribute('data-s'))); return; }
     if (a === 'speaker') { S.speaker = id; ls('speaker', id); render(); return; }
+    if (a === 'tvday') { tvDay = el.getAttribute('data-d'); render(); return; }
+    if (a === 'pspeaker2') { S.speaker = id; ls('speaker', id); render(); return; }
+    if (a === 'tvvote') {
+      var day0 = tvDay || tvToday(), voter = speaker().id, had = null;
+      S.votes.forEach(function (v) { if (v.day === day0 && v.member_id === voter) had = v; });
+      var off = !!had && had.pick_id === id;
+      S.voting = true;
+      S.votes = S.votes.filter(function (v) { return !(v.day === day0 && v.member_id === voter); });
+      if (!off) { S.votes.push({ family_id: S.family.id, member_id: voter, day: day0, pick_id: id }); burst('🍿', 6); }
+      render();
+      var q = 'family_id=eq.' + S.family.id + '&member_id=eq.' + voter + '&day=eq.' + day0;
+      var job = off ? remove('tv_votes', q)
+        : api('POST', '/rest/v1/tv_votes', { family_id: S.family.id, member_id: voter, day: day0, pick_id: id }, { Prefer: 'resolution=merge-duplicates,return=minimal' });
+      run(job.then(function () { S.voting = false; return refreshNow(); }, function (e) { S.voting = false; throw e; }));
+      return;
+    }
+    if (a === 'tvdel') { S.picks = S.picks.filter(function (x) { return x.id !== id; }); render(); run(remove('tv_picks', 'id=eq.' + id).then(refreshNow)); return; }
+    if (a === 'tvclear') { var dc = tvDay || tvToday(); S.picks = S.picks.filter(function (x) { return x.day !== dc; }); render(); run(remove('tv_picks', 'family_id=eq.' + S.family.id + '&day=eq.' + dc).then(refreshNow)); return; }
     if (a === 'listtab') { S.listTab = el.getAttribute('data-l'); S.tab = 'lists'; ls('tab', 'lists'); pick = { kid: '', stars: 1 }; render(); return; }
     if (a === 'pickkid') { pick.kid = id || ''; Array.prototype.forEach.call(document.querySelectorAll('[data-act=pickkid]'), function (b) { b.className = 'chip' + (b === el ? ' on' : ''); }); return; }
     if (a === 'pickstars') { pick.stars = +el.getAttribute('data-n'); Array.prototype.forEach.call(document.querySelectorAll('[data-act=pickstars]'), function (b) { b.className = 'chip' + (b === el ? ' on' : ''); }); return; }
@@ -913,6 +993,12 @@
       var row = { family_id: S.family.id, list: S.listTab, text: v.slice(0, 200), kid_id: S.listTab === 'todo' && pick.kid ? pick.kid : null, stars: S.listTab === 'todo' && pick.kid ? pick.stars : 0, created_by: S.me.id };
       $('itemtxt').value = '';
       run(insert('items', row).then(function (r) { if (r) S.items.unshift(r); render(); $('itemtxt').focus(); }));
+    } else if (f.id === 'addpick') {
+      var pv = $('picktxt').value.trim(); if (!pv) { $('picktxt').focus(); return; }
+      var pw = $('pickwhere').value.trim();
+      $('picktxt').value = ''; $('pickwhere').value = '';
+      run(insert('tv_picks', { family_id: S.family.id, day: tvDay || tvToday(), title: pv.slice(0, 100), where_at: pw.slice(0, 40) || null, created_by: S.me.id })
+        .then(function (r) { if (r) S.picks.push(r); render(); $('picktxt').focus(); }));
     } else if (f.id === 'addev') {
       var title = $('evtitle').value.trim(), day = $('evday').value; if (!title || !day) return;
       var tm = $('evtime').value;

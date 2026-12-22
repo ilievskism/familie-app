@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Avatar, Btn, Card, Chip, Empty } from '../../components/ui';
@@ -31,6 +32,9 @@ export default function Lists() {
               <Text style={{ fontWeight: '700', color: list === k ? C.bg : C.mute }}>{k === 'shop' ? '🛒 ' + t('lists.shop') : '🧹 ' + t('lists.todo')}</Text>
             </Pressable>
           ))}
+          <Pressable onPress={() => router.navigate('/tonight')} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center' }}>
+            <Text style={{ fontWeight: '700', color: C.mute }}>{t('tv.tab')}</Text>
+          </Pressable>
         </View>
 
         <Card>

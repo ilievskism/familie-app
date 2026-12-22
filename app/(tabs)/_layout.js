@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
-const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star' };
+const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv' };
 
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
@@ -26,6 +26,7 @@ export default function TabsLayout() {
       {/* Kalender og stjerner åpnes fra Hjem (for å holde fanelinja enkel) */}
       <Tabs.Screen name="calendar" options={{ title: t('tab.cal'), href: null }} />
       <Tabs.Screen name="stars" options={{ title: t('tab.stars'), href: null }} />
+      <Tabs.Screen name="tonight" options={{ title: t('tv.tonight'), href: null }} />
     </Tabs>
   );
 }
