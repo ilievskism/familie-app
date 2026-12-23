@@ -89,3 +89,17 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
 - 💡 **Stjernekikker-kveld** – Et kort på forsiden forteller hva som er synlig på himmelen i kveld (måne, planeter, stjernebilder), med Aleksanders egne DWARF 3-bilder ved siden av. Barna svarer på ett spørsmål og får en stjerne.
   - *Hvorfor:* Kobler pappas teleskop-hobby rett inn i familieappen, gir en grunn til å gå ut sammen i stedet for å sitte på iPaden, og bruker stjernesystemet som allerede virker.
   - *Vanskelighet:* middels (ferdig tabell over hva som er synlig gjennom året, bildegalleri og kobling til stjerner på tre språk).
+
+### 23.12.2026
+- 💡 **Middagshjulet** – Familien legger inn middagene de faktisk spiser. Ett trykk snurrer hjulet på iPaden, det lander på kveldens middag med lyd og lys, og ingrediensene legger seg rett i handlelista som allerede finnes.
+  - *Hvorfor:* «Hva skal vi ha til middag?» er den daglige diskusjonen, og Ilina og Matteo får være med å bestemme uten at det blir pølser hver dag. Kobler seg direkte på handlelista, så den sparer et ekstra steg i butikken.
+  - *Magien:* hjulet som snurrer og bremser på iPaden, med trommevirvel.
+  - *Vanskelighet:* lett/middels (ny tabell som ligner `tv_picks`, snurr tegnet med `-webkit-transform` og en enkel «trekk»-knapp som reserveløsning i Safari 12).
+- 💡 **Dagens utfordring** – Hver morgen får alle samme lille oppdrag («vis fram sokkene dine», «finn noe blått», «tegn hunden»). Alle sender ett bilde i løpet av dagen, og klokka 20 viser iPaden alle bildene samtidig som kveldens familiekollasj.
+  - *Hvorfor:* Gir baba og dedo en grunn til å være med hver eneste dag, ikke bare når noen ringer. Barna får noe å glede seg til, og det blir latter på tvers av 2 000 km uten at noen må finne på noe selv.
+  - *Magien:* bildene som faller på plass ett etter ett i kollasjen om kvelden.
+  - *Vanskelighet:* lett/middels (bygger på bildestrømmen som alt virker; ny tabell for dagens oppdrag og en enkel rutenettvisning – ingen nye rettigheter).
+- 💡 **Naturdetektiven** – Barna tar bilde av en plante, et insekt eller en stein ute, og appen svarer med et kort: hva det er, tre fakta og en stjerne for funnet. Funnene samles i en «samling» de kan bla i.
+  - *Hvorfor:* Lærerikt og får dem **ut** i stedet for mer skjermtid – akkurat det Aleksander ba om. Perfekt på tur med hunden, og samlingen vokser så det blir noe å vise baba og dedo.
+  - *Magien:* kortet som «fremkalles» på skjermen mens svaret kommer.
+  - *Vanskelighet:* middels/stor (bildegjenkjenning må kjøres i en Supabase-funksjon mot en bilde-API, og nettversjonen kan bare vise samlingen – gammel Safari tar ikke bilder godt).
