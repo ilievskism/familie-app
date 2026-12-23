@@ -259,3 +259,8 @@ html.night .slpgraph i.cgh { background: #ff9a7a; }
 #darkmsg { position: absolute; left: 0; right: 0; top: 58%; text-align: center; font-size: 17px; color: rgba(255, 250, 240, .13); letter-spacing: .4px; }
 #darkmsg.warn { color: rgba(255, 190, 150, .34); }
 button.resume { margin-bottom: 14px; }
+
+/* Invitasjon: stor kode og QR man kan holde telefonen mot */
+.qrbox { background: #fff; border-radius: 16px; padding: 12px; margin: 14px auto 8px; max-width: 280px; }
+.qrbox svg.qr { display: block; width: 100%; height: auto; }
+.qrhint { text-align: center; margin: 0 0 14px; }

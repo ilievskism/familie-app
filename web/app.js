@@ -26,7 +26,7 @@
       welcome: 'Familie', sub: 'Ring hverandre, chat, lister, kalender og stjerner for barna – på alle enheter, nye og gamle.',
       create: 'Lag en ny familie', haveCode: 'Jeg har en invitasjonskode', myName: 'Ditt navn', others: 'Hvem flere er i familien?', addKid: '+ Barn', addAdult: '+ Voksen', addGrand: '+ Besteforelder', go: 'Lag familien',
       find: 'Finn familien', whoAreYou: 'Hvem er du?', newPerson: 'Jeg er ny i familien', join: 'Bli med', isHome: '🏠 Dette er hjemme-iPaden (barna bruker den)', back: 'Tilbake',
-      lampTab: '💡 Lykta', lampTitle: 'Lykta', lampSub: 'Gjør iPaden hjemme om til en lampe. Alle i familien kan styre den.',
+      scanHint: 'Hold iPhone-kameraet mot koden – da kobler den seg av seg selv.', lampTab: '💡 Lykta', lampTitle: 'Lykta', lampSub: 'Gjør iPaden hjemme om til en lampe. Alle i familien kan styre den.',
       lampOn: 'Slå på lykta', lampOff: 'Slå av lykta', lampLit: 'Lykta lyser', lampDark: 'Lykta er av',
       lampMode: 'Hvordan skal den lyse?', mCalm: '🌙 Rolig', mRainbow: '🌈 Regnbue', mNight: '🛏 Nattlys', mParty: '🎉 Fest', mStars: '✨ Stjernehimmel',
       lampColor: 'Farge', lampNote: 'Skriv en hilsen (valgfritt)', lampSend: 'Send hilsen', lampFrom: 'fra',
@@ -50,7 +50,7 @@
       welcome: 'Семејство', sub: 'Повикувајте се, чет, листи, календар и ѕвездички – на сите уреди.',
       create: 'Направи ново семејство', haveCode: 'Имам код за покана', myName: 'Твоето име', others: 'Кој уште е во семејството?', addKid: '+ Дете', addAdult: '+ Возрасен', addGrand: '+ Баба/дедо', go: 'Направи семејство',
       find: 'Најди го семејството', whoAreYou: 'Кој си ти?', newPerson: 'Јас сум нов/а', join: 'Приклучи се', isHome: '🏠 Ова е домашниот iPad', back: 'Назад',
-      lampTab: '💡 Светилка', lampTitle: 'Светилка', lampSub: 'Направи го iPad-от дома светилка. Секој во семејството може да ја менува.',
+      scanHint: 'Насочи ја камерата од iPhone кон кодот – ќе се поврзе само.', lampTab: '💡 Светилка', lampTitle: 'Светилка', lampSub: 'Направи го iPad-от дома светилка. Секој во семејството може да ја менува.',
       lampOn: 'Вклучи ја', lampOff: 'Исклучи ја', lampLit: 'Светилката свети', lampDark: 'Светилката е исклучена',
       lampMode: 'Како да свети?', mCalm: '🌙 Мирно', mRainbow: '🌈 Виножито', mNight: '🛏 Ноќно светло', mParty: '🎉 Забава', mStars: '✨ Ѕвездено небо',
       lampColor: 'Боја', lampNote: 'Напиши поздрав (по избор)', lampSend: 'Прати поздрав', lampFrom: 'од',
@@ -74,7 +74,7 @@
       welcome: 'Family', sub: 'Calls, chat, lists, calendar and stars for the kids – on every device, new and old.',
       create: 'Create a new family', haveCode: 'I have an invite code', myName: 'Your name', others: 'Who else is in the family?', addKid: '+ Child', addAdult: '+ Adult', addGrand: '+ Grandparent', go: 'Create family',
       find: 'Find family', whoAreYou: 'Who are you?', newPerson: 'I\'m new in the family', join: 'Join', isHome: '🏠 This is the home iPad (the kids use it)', back: 'Back',
-      lampTab: '💡 The Lamp', lampTitle: 'The Lamp', lampSub: 'Turn the iPad at home into a lamp. Everyone in the family can change it.',
+      scanHint: 'Point the iPhone camera at the code – it connects by itself.', lampTab: '💡 The Lamp', lampTitle: 'The Lamp', lampSub: 'Turn the iPad at home into a lamp. Everyone in the family can change it.',
       lampOn: 'Turn the lamp on', lampOff: 'Turn the lamp off', lampLit: 'The lamp is on', lampDark: 'The lamp is off',
       lampMode: 'How should it glow?', mCalm: '🌙 Calm', mRainbow: '🌈 Rainbow', mNight: '🛏 Night light', mParty: '🎉 Party', mStars: '✨ Starry sky',
       lampColor: 'Colour', lampNote: 'Write a greeting (optional)', lampSend: 'Send greeting', lampFrom: 'from',
@@ -573,8 +573,11 @@
   setInterval(function () { var c = $('clock'); if (c) c.textContent = clockTxt(); }, 10000);
   function inviteLink() { return SELF + '?kode=' + S.family.invite_code; }
   function inviteCard() {
-    return '<div class="card"><h2>' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div><p class="mute">' + esc(t('inviteTxt')) + '</p>' +
-      '<div class="mute" style="word-break:break-all;margin-bottom:10px">' + esc(inviteLink()) + '</div><button class="big" data-act="share">🔗 ' + esc(t('share')) + '</button></div>';
+    var link = inviteLink(), qr = window.QR ? QR.svg(link) : '';
+    return '<div class="card"><h2>' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div>' +
+      (qr ? '<div class="qrbox">' + qr + '</div><p class="mute qrhint">' + esc(t('scanHint')) + '</p>' : '') +
+      '<p class="mute">' + esc(t('inviteTxt')) + '</p>' +
+      '<div class="mute" style="word-break:break-all;margin-bottom:10px">' + esc(link) + '</div><button class="big" data-act="share">🔗 ' + esc(t('share')) + '</button></div>';
   }
   function evRow(e) {
     var w = e.who_id ? memberById(e.who_id) : null;
@@ -877,7 +880,9 @@
         return '<div class="item row">' + av(m, 's') + '<div class="grow"><b>' + esc(m.name) + '</b> <span class="mute">' + esc(t(m.role === 'home' ? 'homeR' : m.role)) + (m.facetime ? ' · 📞' : '') + '</span></div>' +
           (m.id !== S.me.id ? '<button class="ghost" data-act="editm" data-id="' + m.id + '">✏️</button>' : '') + '</div>';
       }).join('') + '<div id="editbox"></div><button class="big" data-act="newm" style="margin-top:10px">' + esc(t('addPerson')) + '</button></div>';
-      out += inviteCard();
+    }
+    if (isAdult() || S.me.role === 'home') out += inviteCard();
+    if (isAdult()) {
       out += '<button class="big" data-act="newcode" style="margin-bottom:14px">🔄 ' + esc(t('newCode')) + '</button>';
     }
     out += '<div class="card"><h2>' + esc(t('camera')) + '</h2><p class="mute">' + esc(t('cameraTxt')) + '</p><a href="' + MONITOR + '"><button class="big">' + esc(t('open')) + ' →</button></a></div>';
