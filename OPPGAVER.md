@@ -21,6 +21,14 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       ligger alle som skjulte ruter man når fra Lister. Lag én oversiktsskjerm i stedet,
       i tråd med designregelen: store, levende kort – ikke en liste med lenker.
 
+- [ ] **A5. Middagshjulet i iPhone-appen.** Nettversjonen har det (`dinner()`, `dnSpin()`, `dnSeen()` i `web/app.js`).
+      Tabeller: `dinners` (name, emoji, ingredients som kommaliste) og `dinner_spins` (én rad per familie per dag,
+      upsert med `resolution=merge-duplicates`). Lag `app/(tabs)/dinner.js`: hjul med emoji-felt som snurrer ~4,6 s og
+      bremser (`react-native-reanimated`), tikkelyd + fanfare, haptikk når det stopper. Ser appen en ny `spun_at` fra
+      en annen enhet, skal hjulet snurre der også. Knappen «Legg ingrediensene i handlelista» legger inn det som mangler
+      i `items` (list = 'shop'). Tekstene finnes som `dn*`-nøkler i `D` i `web/app.js` – kopier dem til `lib/i18n.js`
+      på alle tre språk. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to

@@ -20,6 +20,10 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - ✅ **Nattkurve og søvnrapport** – lydnivå minutt for minutt, stolpediagram over natta, når det roet seg,
   når det var høyest, og klippene til avspilling. *22.12.2026*
 
+- ✅ **Middagshjulet** – snurr hjulet, det lander på kveldens middag med tikkelyd, fanfare og konfetti. Snurrer noen på telefonen,
+  snurrer hjulet på iPaden også. Ingrediensene legges i handlelista med ett trykk, og Hjem viser «… til middag i kveld».
+  8 forslag å starte med (også tavče gravče). Konfetti fra canvas-confetti (ISC-lisens). *23.12.2026*
+
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)
@@ -109,7 +113,7 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
   - *Vanskelighet:* middels (ferdig tabell over hva som er synlig gjennom året, bildegalleri og kobling til stjerner på tre språk).
 
 ### 23.12.2026
-- 💡 **Middagshjulet** – Familien legger inn middagene de faktisk spiser. Ett trykk snurrer hjulet på iPaden, det lander på kveldens middag med lyd og lys, og ingrediensene legger seg rett i handlelista som allerede finnes.
+- ✅ **Middagshjulet** – Familien legger inn middagene de faktisk spiser. Ett trykk snurrer hjulet på iPaden, det lander på kveldens middag med lyd og lys, og ingrediensene legger seg rett i handlelista som allerede finnes.
   - *Hvorfor:* «Hva skal vi ha til middag?» er den daglige diskusjonen, og Ilina og Matteo får være med å bestemme uten at det blir pølser hver dag. Kobler seg direkte på handlelista, så den sparer et ekstra steg i butikken.
   - *Magien:* hjulet som snurrer og bremser på iPaden, med trommevirvel.
   - *Vanskelighet:* lett/middels (ny tabell som ligner `tv_picks`, snurr tegnet med `-webkit-transform` og en enkel «trekk»-knapp som reserveløsning i Safari 12).

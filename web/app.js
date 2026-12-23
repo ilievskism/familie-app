@@ -33,6 +33,7 @@
       lampHint: 'Lykta lyser på hjemme-iPaden. Trykk på skjermen der for å slå den av.', lampNoHome: 'Ingen hjemme-iPad ennå. Den som står hjemme må bli med som «Hjemme-iPad».',
       lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
+      dnTab: '🍽️ Middag', dnTitle: 'Middagshjulet', dnSpin: 'Snurr!', dnSpinning: 'Snurrer …', dnResult: 'I kveld blir det', dnBy: 'snurret av', dnAgain: 'Snurr igjen', dnToShop: 'Legg ingrediensene i handlelista', dnOnList: 'Alt står på handlelista ✅', dnAdded: 'Lagt i handlelista 🛒', dnAdd: 'Ny middag, f.eks. Taco', dnIngr: 'Ingredienser, skill med komma', dnSave: 'Legg på hjulet', dnEmpty: 'Hjulet er tomt. Legg inn middagene dere liker – eller start med forslagene.', dnStarter: 'Start med 8 forslag', dnMeals: 'På hjulet', dnNeedTwo: 'Legg inn minst to middager for å snurre.', dnHome: 'til middag i kveld', dnWho: 'Hvem snurrer?', dnNews: 'Hjulet har bestemt:', dnFull: 'Hjulet er fullt (16). Fjern en for å legge til ny.',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -57,6 +58,7 @@
       lampHint: 'Светилката свети на домашниот iPad. Допри го екранот таму за да ја исклучиш.', lampNoHome: 'Сè уште нема домашен iPad.',
       lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
+      dnTab: '🍽️ Вечера', dnTitle: 'Тркалото за вечера', dnSpin: 'Заврти!', dnSpinning: 'Се врти …', dnResult: 'Вечерва јадеме', dnBy: 'заврте', dnAgain: 'Заврти пак', dnToShop: 'Додај ги состојките во листата за купување', dnOnList: 'Сè е на листата ✅', dnAdded: 'Додадено во листата 🛒', dnAdd: 'Нов оброк, на пр. Тавче гравче', dnIngr: 'Состојки, одделени со запирка', dnSave: 'Стави на тркалото', dnEmpty: 'Тркалото е празно. Додајте ги оброците што ги сакате – или почнете со предлозите.', dnStarter: 'Почни со 8 предлози', dnMeals: 'На тркалото', dnNeedTwo: 'Додај барем два оброка за да вртиш.', dnHome: 'за вечера вечерва', dnWho: 'Кој врти?', dnNews: 'Тркалото одлучи:', dnFull: 'Тркалото е полно (16). Избриши еден за да додадеш нов.',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -81,6 +83,7 @@
       lampHint: 'The lamp glows on the home iPad. Tap its screen to turn it off.', lampNoHome: 'No home iPad yet.',
       lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
+      dnTab: '🍽️ Dinner', dnTitle: 'The dinner wheel', dnSpin: 'Spin!', dnSpinning: 'Spinning …', dnResult: "Tonight we're having", dnBy: 'spun by', dnAgain: 'Spin again', dnToShop: 'Add the ingredients to the shopping list', dnOnList: 'Everything is on the list ✅', dnAdded: 'Added to the shopping list 🛒', dnAdd: 'New dinner, e.g. Tacos', dnIngr: 'Ingredients, separated by commas', dnSave: 'Put it on the wheel', dnEmpty: 'The wheel is empty. Add the dinners you like – or start with the suggestions.', dnStarter: 'Start with 8 suggestions', dnMeals: 'On the wheel', dnNeedTwo: 'Add at least two dinners to spin.', dnHome: 'for dinner tonight', dnWho: 'Who is spinning?', dnNews: 'The wheel has decided:', dnFull: 'The wheel is full (16). Remove one to add a new one.',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -108,7 +111,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -210,10 +213,12 @@
       rest('reactions', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return []; }),
       rest('tv_picks', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*&order=created_at').catch(function () { return []; }),
       rest('tv_votes', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*').catch(function () { return []; }),
-      rest('lamp', 'family_id=eq.' + fid + '&select=*').catch(function () { return []; })
+      rest('lamp', 'family_id=eq.' + fid + '&select=*').catch(function () { return []; }),
+      rest('dinners', 'family_id=eq.' + fid + '&select=*&order=created_at').catch(function () { return null; }),
+      rest('dinner_spins', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
-      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp;
+      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -304,13 +309,14 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
     if (S.tab === 'chat') scrollChat(true);
     if (window.FHX && FHX.after) FHX.after(S.tab);
     lampOverlay();
+    if (S.tab === 'lists' && S.listTab === 'dinner') dnAfter();
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
@@ -320,6 +326,7 @@
     var a = document.activeElement;
     var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT');
     if (typing && S.tab !== 'chat') return;
+    if (S.spinning && !S.dnPending) return;
     lampOverlay();
     if (S.tab === 'cam' || S.tab === 'map') { if (window.FHX && FHX.soft) FHX.soft(S.tab); var tb0 = document.querySelector('.tabs'); if (tb0) tb0.outerHTML = tabs(); return; }
     if (S.tab === 'chat') {
@@ -462,6 +469,8 @@
     out += '<form class="quick" id="quick"><textarea id="qtxt" rows="1" maxlength="1000" placeholder="' + esc(t('quickPh')) + '"></textarea><div class="qrow"><label class="qpic">' + ICON.photo + esc(t('pic')) + '<input type="file" accept="image/*" class="hide postpic"></label>' + qwho + '<button class="qsend" type="submit" aria-label="' + esc(t('post')) + '">' + ICON.up + '</button></div></form>';
     out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
+    var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
+    if (dm) evHtml = '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' + evHtml;
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
     if (wide) {
       out += '<div class="cols"><main class="feed">' + feed() + '</main><aside class="side">' + now + '<div class="sdate">' + esc(dateLong(new Date())) + '</div>' + (evHtml ? '<h2>' + esc(t('upNext')) + '</h2>' + evHtml : '') + alone + '</aside></div>';
@@ -708,7 +717,7 @@
   var pick = { kid: '', stars: 1 };
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -832,6 +841,140 @@
     out += '</div>';
     if (isAdult() && rows.length) out += '<button class="big" data-act="tvclear">\ud83e\uddf9 ' + esc(t('tvClear')) + '</button>';
     return out;
+  }
+
+
+  // ---------- Middagshjulet: snurr, kveldens middag, ingrediensene rett i handlelista
+  var DN_COL = ['#ffb36b', '#ff8fb1', '#7bc6ff', '#8ce0b0', '#c79bff', '#ffd66b', '#ff9e7a', '#9ad8e8'];
+  var DN_START = {
+    no: [['🌮', 'Taco', 'tortillalefser, kjøttdeig, tacokrydder, salsa, rømme, revet ost, agurk, mais'], ['🍝', 'Spaghetti bolognese', 'spaghetti, kjøttdeig, hakkede tomater, løk, hvitløk'], ['🍕', 'Hjemmelaget pizza', 'pizzadeig, tomatsaus, revet ost, skinke, paprika'], ['🥞', 'Pannekaker', 'hvetemel, melk, egg, smør, syltetøy'], ['🐟', 'Laks med poteter', 'laks, poteter, brokkoli, rømme'], ['🍲', 'Tavče gravče', 'hvite bønner, løk, paprikapulver, tørket mynte'], ['🍛', 'Kyllinggryte med ris', 'kyllingfilet, ris, kokosmelk, paprika, løk'], ['🌭', 'Pølser i lompe', 'pølser, lomper, ketchup, sennep, sprøstekt løk']],
+    mk: [['🌮', 'Тако', 'тортиљи, мелено месо, зачин за тако, салса, павлака, рендано сирење, краставица, пченка'], ['🍝', 'Шпагети болоњезе', 'шпагети, мелено месо, сецкани домати, кромид, лук'], ['🍕', 'Домашна пица', 'тесто за пица, сос од домати, рендано сирење, шунка, пиперка'], ['🥞', 'Палачинки', 'брашно, млеко, јајца, путер, џем'], ['🐟', 'Лосос со компири', 'лосос, компири, брокула, павлака'], ['🍲', 'Тавче гравче', 'бел грав, кромид, црвен пипер, сува нане'], ['🍛', 'Пилешко со ориз', 'пилешко филе, ориз, кокосово млеко, пиперка, кромид'], ['🌭', 'Виршли', 'виршли, лепчиња, кечап, сенф, пржен кромид']],
+    en: [['🌮', 'Tacos', 'tortillas, minced beef, taco spice, salsa, sour cream, grated cheese, cucumber, sweetcorn'], ['🍝', 'Spaghetti bolognese', 'spaghetti, minced beef, chopped tomatoes, onion, garlic'], ['🍕', 'Homemade pizza', 'pizza dough, tomato sauce, grated cheese, ham, bell pepper'], ['🥞', 'Pancakes', 'flour, milk, eggs, butter, jam'], ['🐟', 'Salmon and potatoes', 'salmon, potatoes, broccoli, sour cream'], ['🍲', 'Tavče gravče', 'white beans, onion, paprika, dried mint'], ['🍛', 'Chicken curry with rice', 'chicken breast, rice, coconut milk, bell pepper, onion'], ['🌭', 'Hot dogs', 'sausages, flatbreads, ketchup, mustard, crispy onions']]
+  };
+  var DN_EMO = ['🍽️', '🌮', '🍝', '🍕', '🥞', '🐟', '🍲', '🍛', '🌭', '🍔', '🥗', '🍜', '🍣', '🥘', '🍗', '🥙'];
+  var dnEmoPick = 0;
+  function mealById(id) { var r = null; S.meals.forEach(function (m) { if (m.id === id) r = m; }); return r; }
+  function wheelMeals() { return S.meals.slice(0, 16); }
+  function ingList(m) { return String((m && m.ingredients) || '').split(',').map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(function (x) { return !!x; }).slice(0, 15); }
+  function onShop(txt) { var low = txt.toLowerCase(); return S.items.some(function (i) { return i.list === 'shop' && !i.done && String(i.text).toLowerCase() === low; }); }
+  // Ser etter ny snurr fra en annen enhet: da snurrer hjulet her også
+  function dnSeen(sp) {
+    var key = sp ? sp.spun_at + sp.dinner_id : '';
+    if (S.spinKey === undefined || (S.spinning && !S.dnPending)) { S.spinKey = key; S.spin = sp; return; }
+    if (key === S.spinKey) { S.spin = sp; return; }
+    S.spinKey = key; S.spin = sp;
+    if (!sp) return;
+    if (S.tab === 'lists' && S.listTab === 'dinner') { S.spinning = true; S.dnPending = true; }
+    else if (S.tab !== 'cam') { var m = mealById(sp.dinner_id); if (m) toast(t('dnNews') + ' ' + m.emoji + ' ' + m.name); }
+  }
+  function wheelSvg(L) {
+    var n = L.length, R = 140, c = 150, out = '';
+    if (n === 1) out = '<circle cx="150" cy="150" r="140" fill="' + DN_COL[0] + '"/>';
+    for (var i = 0; n > 1 && i < n; i++) {
+      var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+      var x0 = c + R * Math.cos(a0), y0 = c + R * Math.sin(a0), x1 = c + R * Math.cos(a1), y1 = c + R * Math.sin(a1);
+      var col = DN_COL[i % DN_COL.length]; if (n % DN_COL.length === 1 && i === n - 1) col = DN_COL[3];
+      out += '<path d="M150 150L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + 'A140 140 0 ' + (1 / n > 0.5 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'Z" fill="' + col + '"/>';
+    }
+    for (var j = 0; j < n; j++) {
+      var am = ((j + 0.5) / n) * 360, rr = n > 10 ? 112 : 100, fs = n > 10 ? 22 : n > 6 ? 28 : 34;
+      var rad = (am - 90) * Math.PI / 180;
+      out += '<text x="' + (c + rr * Math.cos(rad)).toFixed(1) + '" y="' + (c + rr * Math.sin(rad)).toFixed(1) + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + am.toFixed(1) + ' ' + (c + rr * Math.cos(rad)).toFixed(1) + ' ' + (c + rr * Math.sin(rad)).toFixed(1) + ')">' + esc(L[j].emoji) + '</text>';
+    }
+    return '<svg viewBox="0 0 300 300" width="100%" height="100%">' + out + '<circle cx="150" cy="150" r="141" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3"/></svg>';
+  }
+  function rotCss(deg, anim) {
+    var tr = anim ? 'transform 4.6s cubic-bezier(.12,.75,.1,1)' : 'none';
+    return '-webkit-transition:' + (anim ? '-webkit-' : '') + tr + ';transition:' + tr + ';-webkit-transform:rotate(' + deg + 'deg);transform:rotate(' + deg + 'deg)';
+  }
+  function dinner() {
+    var L = wheelMeals(), meId = speaker().id;
+    var out = '';
+    var m = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
+    if (m) {
+      var by = S.spin.spun_by ? memberById(S.spin.spun_by) : null, ing = ingList(m);
+      var missing = ing.filter(function (x) { return !onShop(x); });
+      out += '<div class="card tvwin dnwin"><span class="mute">' + esc(t('dnResult')) + '</span><div class="tvpop dnpop">' + esc(m.emoji) + '</div><b>' + esc(m.name) + '</b>' +
+        (by ? '<span class="mute">' + esc(t('dnBy') + ' ' + by.avatar + ' ' + by.name) + '</span>' : '') +
+        (ing.length ? '<div class="dning">' + ing.map(function (x) { return '<span class="chip' + (onShop(x) ? ' on' : '') + '">' + esc(x) + '</span>'; }).join('') + '</div>' +
+          (missing.length ? '<button class="pri big" data-act="dnshop" style="margin-top:12px">🛒 ' + esc(t('dnToShop')) + '</button>' : '<span class="mute">' + esc(t('dnOnList')) + '</span>') : '') + '</div>';
+    }
+    if (S.me.role === 'home') {
+      out += '<div class="card"><span class="mute">' + esc(t('dnWho')) + '</span><div class="wrapflex" style="margin-top:6px">' +
+        kids().concat([S.me]).map(function (k) { return '<button class="chip ' + (meId === k.id ? 'on' : '') + '" data-act="pspeaker2" data-id="' + k.id + '">' + esc(k.avatar + ' ' + k.name) + '</button>'; }).join('') + '</div></div>';
+    }
+    if (L.length) {
+      out += '<div class="card dncard"><h2>' + esc(t('dnTitle')) + '</h2><div class="wheel"><div class="wptr"></div><div class="wrot" id="wrot" style="' + rotCss(S.wheelRot, false) + '">' + wheelSvg(L) + '</div>' +
+        '<button class="whub" data-act="dnspin"' + (L.length < 2 ? ' disabled' : '') + '>' + esc(S.spinning ? '…' : m ? t('dnAgain') : t('dnSpin')) + '</button></div>' +
+        (L.length < 2 ? '<div class="mute" style="text-align:center">' + esc(t('dnNeedTwo')) + '</div>' : '<div class="mute dnstat" id="dnstat">' + (S.spinning ? esc(t('dnSpinning')) : '&nbsp;') + '</div>') + '</div>';
+    } else {
+      out += '<div class="card dncard"><h2>' + esc(t('dnTitle')) + '</h2><div class="mute">' + esc(t('dnEmpty')) + '</div><button class="pri big" data-act="dnstart" style="margin-top:12px">✨ ' + esc(t('dnStarter')) + '</button></div>';
+    }
+    if (S.meals.length < 16) {
+      out += '<form class="card" id="adddinner"><div class="row"><button type="button" class="chip dnemobtn" data-act="dnemo" id="dnemo">' + DN_EMO[dnEmoPick] + '</button><input class="grow" id="dntxt" placeholder="' + esc(t('dnAdd')) + '" maxlength="60" autocomplete="off"></div>' +
+        '<div class="row" style="margin-top:8px"><input class="grow" id="dning" placeholder="' + esc(t('dnIngr')) + '" maxlength="500" autocomplete="off"></div>' +
+        '<button class="pri big" type="submit" style="margin-top:10px">' + esc(t('dnSave')) + '</button></form>';
+    } else out += '<div class="card mute">' + esc(t('dnFull')) + '</div>';
+    if (S.meals.length) {
+      out += '<div class="card"><h2>' + esc(t('dnMeals')) + '</h2>' + S.meals.map(function (x) {
+        return '<div class="item row dnrow"><span class="dnemo">' + esc(x.emoji) + '</span><div class="grow"><b>' + esc(x.name) + '</b>' + (x.ingredients ? '<div class="mute">' + esc(ingList(x).join(', ')) + '</div>' : '') + '</div>' +
+          (isAdult() ? '<button class="ghost" data-act="dndel" data-id="' + x.id + '">✕</button>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    return out;
+  }
+  // Tikk-lyd som roer seg ned, og en liten fanfare når hjulet stopper
+  function dnSound(dur) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var c = dnSound.c || (dnSound.c = new AC()); if (c.resume) c.resume();
+      var t0 = c.currentTime + 0.05, tt = 0, gap = 0.04;
+      var beep = function (at, f, len, vol, type) {
+        var o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+        o.connect(g); g.connect(c.destination); o.start(at); o.stop(at + len + 0.02);
+      };
+      while (tt < dur - 0.35) { beep(t0 + tt, 1500, 0.03, 0.06, 'square'); tt += gap; gap *= 1.09; }
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { beep(t0 + dur + i * 0.09, f, 0.5, 0.12, 'triangle'); });
+    } catch (e) {}
+  }
+  function dnAnimate(idx) {
+    var L = wheelMeals(), n = L.length; if (!n) return;
+    var seg = 360 / n, mid = (idx + 0.5) * seg + (Math.random() - 0.5) * seg * 0.6;
+    var cur = S.wheelRot, base = cur - (cur % 360);
+    var target = base + 360 * 5 + (360 - mid);
+    if (target - cur < 360 * 4) target += 360;
+    S.wheelRot = target; S.spinning = true;
+    var w = $('wrot'), st = $('dnstat'), hub = document.querySelector('.whub');
+    if (st) st.innerHTML = esc(t('dnSpinning')); if (hub) hub.innerHTML = '…';
+    if (w) { void w.offsetWidth; w.setAttribute('style', rotCss(target, true)); }
+    dnSound(4.4);
+    clearTimeout(dnAnimate.h);
+    dnAnimate.h = setTimeout(function () {
+      S.spinning = false; S.dnPending = false; render();
+      var m = S.spin ? mealById(S.spin.dinner_id) : null;
+      if (window.confetti) { try { window.confetti({ particleCount: 130, spread: 85, origin: { y: 0.55 }, disableForReducedMotion: true }); } catch (e) {} }
+      if (m) burst(m.emoji, 8);
+    }, 4750);
+  }
+  function dnAfter() {
+    if (!S.dnPending || !S.spin) return;
+    var L = wheelMeals(), idx = -1;
+    L.forEach(function (x, i) { if (x.id === S.spin.dinner_id) idx = i; });
+    S.dnPending = false; // fra nå av står S.spinning på, så poll tegner ikke over hjulet
+    if (idx < 0) { S.spinning = false; return; }
+    setTimeout(function () { dnAnimate(idx); }, 30);
+  }
+  function dnSpin() {
+    var L = wheelMeals(); if (L.length < 2 || S.spinning) return;
+    var prev = S.spin ? S.spin.dinner_id : null, idx;
+    do { idx = Math.floor(Math.random() * L.length); } while (L.length > 2 && L[idx].id === prev);
+    var day = ymd(new Date()), row = { family_id: S.family.id, day: day, dinner_id: L[idx].id, spun_by: speaker().id, spun_at: new Date().toISOString() };
+    S.spin = row; S.spinKey = row.spun_at + row.dinner_id;
+    dnAnimate(idx);
+    api('POST', '/rest/v1/dinner_spins', row, { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (r) {
+      if (r && r[0]) { S.spinKey = r[0].spun_at + r[0].dinner_id; if (!S.spinning) S.spin = r[0]; }
+    }).catch(function () { toast(t('err')); });
   }
 
   // ---------- Kalender
@@ -993,6 +1136,21 @@
     if (a === 'lamptoggle') { var L0 = lamp(); if (!L0.is_on) burst('💡', 6); lampSave({ is_on: !L0.is_on }); return; }
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
+    if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'godinner') { S.tab = 'lists'; S.listTab = 'dinner'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'dnemo') { dnEmoPick = (dnEmoPick + 1) % DN_EMO.length; el.innerHTML = DN_EMO[dnEmoPick]; return; }
+    if (a === 'dndel') { S.meals = S.meals.filter(function (x) { return x.id !== id; }); if (S.spin && S.spin.dinner_id === id) S.spin = null; render(); run(remove('dinners', 'id=eq.' + id).then(refreshNow)); return; }
+    if (a === 'dnstart') {
+      var st0 = DN_START[S.lang] || DN_START.en;
+      run(api('POST', '/rest/v1/dinners', st0.map(function (x) { return { family_id: S.family.id, emoji: x[0], name: x[1], ingredients: x[2], created_by: S.me.id }; })).then(function () { burst('✨', 10); return refreshNow(); }));
+      return;
+    }
+    if (a === 'dnshop') {
+      var dm0 = S.spin ? mealById(S.spin.dinner_id) : null; if (!dm0) return;
+      var need = ingList(dm0).filter(function (x) { return !onShop(x); }); if (!need.length) return;
+      run(api('POST', '/rest/v1/items', need.map(function (x) { return { family_id: S.family.id, list: 'shop', text: x.slice(0, 200), kid_id: null, stars: 0, created_by: S.me.id }; })).then(function () { burst('🛒', 8, t('dnAdded')); return refreshNow(); }));
+      return;
+    }
     if (a === 'tvday') { tvDay = el.getAttribute('data-d'); render(); return; }
     if (a === 'pspeaker2') { S.speaker = id; ls('speaker', id); render(); return; }
     if (a === 'tvvote') {
@@ -1092,6 +1250,12 @@
       var ln = $('lampmsg').value.trim().slice(0, 60);
       $('lampmsg').blur(); burst('💛', 6, t('hugSent'));
       lampSave({ note: ln || null, is_on: true });
+    } else if (f.id === 'adddinner') {
+      var dv = $('dntxt').value.trim(); if (!dv) { $('dntxt').focus(); return; }
+      var di = $('dning').value.split(',').map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(function (x) { return !!x; }).slice(0, 15).join(', ').slice(0, 500);
+      $('dntxt').value = ''; $('dning').value = '';
+      run(insert('dinners', { family_id: S.family.id, name: dv.slice(0, 60), emoji: DN_EMO[dnEmoPick], ingredients: di || null, created_by: S.me.id })
+        .then(function (r) { if (r) S.meals.push(r); burst(DN_EMO[dnEmoPick], 5); render(); }));
     } else if (f.id === 'addpick') {
       var pv = $('picktxt').value.trim(); if (!pv) { $('picktxt').focus(); return; }
       var pw = $('pickwhere').value.trim();

@@ -269,3 +269,24 @@ button.resume { margin-bottom: 14px; }
 .nights { white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: -4px 0 14px; padding-bottom: 4px; }
 .nights .chip { display: inline-block; margin-right: 6px; }
 .nights .chip b { font-weight: 700; opacity: .6; }
+
+/* Middagshjulet: lysende hjul, pil på toppen og en «Snurr!»-knapp som puster i midten */
+.dncard h2 { text-align: center; }
+.wheel { position: relative; width: 290px; height: 290px; max-width: 100%; margin: 4px auto 0; }
+.wrot { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 6px var(--card), 0 0 0 8px var(--line), 0 0 34px rgba(255, 170, 90, .55); }
+.wrot svg { display: block; }
+.wptr { position: absolute; left: 50%; top: -10px; margin-left: -15px; width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 26px solid var(--acc); z-index: 2; -webkit-filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.whub { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; padding: 0; background: var(--card); color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1.1; z-index: 3; box-shadow: 0 0 0 4px rgba(255, 255, 255, .8), 0 6px 18px rgba(0, 0, 0, .22); -webkit-animation: dnpulse 2.2s ease-in-out infinite; animation: dnpulse 2.2s ease-in-out infinite; }
+.whub[disabled] { opacity: .55; -webkit-animation: none; animation: none; }
+@-webkit-keyframes dnpulse { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.07); } }
+@keyframes dnpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.dnstat { text-align: center; min-height: 20px; margin-top: 10px; }
+.dnpop { -webkit-animation: dnbounce .7s ease-out; animation: dnbounce .7s ease-out; }
+@-webkit-keyframes dnbounce { 0% { -webkit-transform: scale(.2); } 60% { -webkit-transform: scale(1.25); } 100% { -webkit-transform: scale(1); } }
+@keyframes dnbounce { 0% { transform: scale(.2); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.dning { margin-top: 10px; }
+.dning .chip { display: inline-block; margin: 3px; font-size: 14px; }
+.dnrow .dnemo { font-size: 28px; width: 40px; text-align: center; margin-right: 8px; }
+.dnemobtn { font-size: 24px; margin-right: 8px; padding: 4px 10px; }
+.dnnext .dnemo { font-size: 18px; line-height: 28px; padding: 0; text-align: center; }
+.dnwin .dning .chip { background: var(--card); } .dnwin .dning .chip.on { background: var(--ink); color: var(--bg); }
