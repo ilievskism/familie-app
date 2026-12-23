@@ -14,7 +14,7 @@
       mNormal: '🏠 Vanlig kamera', mSleep: '🌙 Søvnmonitor', mDog: '🐶 Hundevakt', start: 'Start kamera', stop: 'Stopp kamera', holdStop: 'Hold inne i 2 sek for å stoppe',
       camOn: 'Kameraet er på', watching: 'ser på', nobodyW: 'Ingen ser på akkurat nå', talk: 'Snakk', showMe: 'Vis meg', night: 'Nattsyn', close: 'Lukk', connecting: 'Kobler til …',
       noMedia: 'Fikk ikke tilgang til kamera og mikrofon. Sjekk Innstillinger → Safari → Kamera og Mikrofon.', failed: 'Fikk ikke kontakt med kameraet. Prøv igjen.',
-      monOn: '🌙 Søvnmonitor på', monDog: '🐶 Hundevakt på', monCam: '📷 Kamera på', notRunning: 'Ikke startet – trykk for å starte', resume: 'Fortsett som', night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
+      nights: 'Netter', thisNight: 'I natt', lastNight: 'I går natt', noNights: 'Ingen netter lagret ennå', keptFor: 'Opptak tas vare på i 14 dager.', monOn: '🌙 Søvnmonitor på', monDog: '🐶 Hundevakt på', monCam: '📷 Kamera på', notRunning: 'Ikke startet – trykk for å starte', resume: 'Fortsett som', night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
       calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', coughs: 'hoster', cough1: '1 hoste', ranFrom: 'Monitoren gikk', noCough: 'ingen hosting', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
@@ -38,7 +38,7 @@
       mode: 'Што ќе прави камерата?', mNormal: '🏠 Обична камера', mSleep: '🌙 Монитор за спиење', mDog: '🐶 Чувар за кучето', start: 'Вклучи', stop: 'Исклучи', holdStop: 'Држи 2 сек за да исклучиш',
       camOn: 'Камерата е вклучена', watching: 'гледа', nobodyW: 'Никој не гледа', talk: 'Зборувај', showMe: 'Покажи ме', night: 'Ноќен режим', close: 'Затвори', connecting: 'Се поврзува …',
       noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.',
-      monOn: '🌙 Мониторот работи', monDog: '🐶 Чуварот работи', monCam: '📷 Камерата работи', notRunning: 'Не е вклучено – допри за да почнеш', resume: 'Продолжи како', night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
+      nights: 'Ноќи', thisNight: 'Ноќва', lastNight: 'Синоќа', noNights: 'Сè уште нема зачувани ноќи', keptFor: 'Снимките се чуваат 14 дена.', monOn: '🌙 Мониторот работи', monDog: '🐶 Чуварот работи', monCam: '📷 Камерата работи', notRunning: 'Не е вклучено – допри за да почнеш', resume: 'Продолжи како', night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
       calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', coughs: 'кашлања', cough1: '1 кашлање', ranFrom: 'Мониторот работеше', noCough: 'нема кашлање', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
@@ -58,7 +58,7 @@
       mode: 'What should the camera do?', mNormal: '🏠 Normal camera', mSleep: '🌙 Sleep monitor', mDog: '🐶 Dog watch', start: 'Start camera', stop: 'Stop camera', holdStop: 'Hold for 2 seconds to stop',
       camOn: 'Camera is on', watching: 'watching', nobodyW: 'Nobody is watching', talk: 'Talk', showMe: 'Show me', night: 'Night vision', close: 'Close', connecting: 'Connecting …',
       noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.',
-      monOn: '🌙 Sleep monitor on', monDog: '🐶 Dog watch on', monCam: '📷 Camera on', notRunning: 'Not started – tap to start', resume: 'Continue as', night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
+      nights: 'Nights', thisNight: 'Tonight', lastNight: 'Last night', noNights: 'No nights saved yet', keptFor: 'Recordings are kept for 14 days.', monOn: '🌙 Sleep monitor on', monDog: '🐶 Dog watch on', monCam: '📷 Camera on', notRunning: 'Not started – tap to start', resume: 'Continue as', night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
       calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', coughs: 'coughs', cough1: '1 cough', ranFrom: 'The monitor ran', noCough: 'no coughing', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
@@ -448,7 +448,7 @@
 
   // Rydder bort gamle opptak, så lageret ikke fylles opp
   function sleepCleanup() {
-    var old = new Date(Date.now() - 3 * 86400000).toISOString();
+    var old = new Date(Date.now() - 14 * 86400000).toISOString();
     F.rest('sleep_clips', 'family_id=eq.' + S.family.id + '&at=lt.' + encodeURIComponent(old) + '&select=id,path&limit=50').then(function (rows) {
       if (!rows || !rows.length) return;
       rows.forEach(function (r) { F.api('DELETE', '/storage/v1/object/chat/' + r.path, null).catch(function () {}); });
@@ -612,6 +612,16 @@
     VW.pc = null; VW.target = null; VW.stream = null; VW.mic = null; VW.cam = null; VW.meter = null;
     if (!silent) F.render();
   }
+  // Hva skal stå i statusfeltet akkurat nå? (Tegnes skjermen på nytt, må den vite dette.)
+  function vstateText() {
+    if (!VW.pc) return t('connecting');
+    var s2 = VW.pc.iceConnectionState;
+    return (s2 === 'connected' || s2 === 'completed') ? '' : s2 === 'failed' ? t('noNet') : t('connecting');
+  }
+  function vstateSync() { var st = $('vstate'); if (st && !/<button/.test(st.innerHTML)) st.textContent = vstateText(); }
+  // Oppdater bare knappen, ikke hele skjermen – ellers mister vi bildet og statusen
+  function vbtn(act, on) { var b = document.querySelector('[data-act="' + act + '"]'); if (b) b.className = 'grow' + (on ? ' pri' : ''); }
+
   function sender(kind) { var r = null; if (VW.pc) VW.pc.getTransceivers().forEach(function (x) { if (x.receiver && x.receiver.track && x.receiver.track.kind === kind) r = x.sender; }); return r; }
   function toggleTalk() {
     VW.talk = !VW.talk;
@@ -619,8 +629,8 @@
     go.then(function () {
       var snd = sender('audio'); if (snd) snd.replaceTrack(VW.talk && VW.mic ? VW.mic.getAudioTracks()[0] : null);
       rtBroadcast({ t: 'talk', to: VW.target, on: VW.talk });
-      F.render();
-    }).catch(function () { VW.talk = false; F.toast(t('noMedia')); });
+      vbtn('vtalk', VW.talk);
+    }).catch(function () { VW.talk = false; vbtn('vtalk', false); F.toast(t('noMedia')); });
   }
   function toggleShow() {
     VW.show = !VW.show;
@@ -628,25 +638,59 @@
     go.then(function () {
       var snd = sender('video'); if (snd) snd.replaceTrack(VW.show && VW.cam ? VW.cam.getVideoTracks()[0] : null);
       rtBroadcast({ t: 'show', to: VW.target, on: VW.show });
-      F.render();
-    }).catch(function () { VW.show = false; F.toast(t('noMedia')); });
+      vbtn('vshow', VW.show);
+    }).catch(function () { VW.show = false; vbtn('vshow', false); F.toast(t('noMedia')); });
   }
   // ---------------------------------------------------------------- Søvnrapport
-  var SLP = { log: [], clips: [], at: 0, urls: {} };
-  function loadSleep() {
+  var SLP = { log: [], clips: [], all: [], night: null, at: 0, urls: {} };
+  var SHORTDAY = { no: ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'], mk: ['нед', 'пон', 'вто', 'сре', 'чет', 'пет', 'саб'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+  // En natt regnes fra kl. 12 til kl. 12 neste dag, så klokka 02 hører til kvelden før
+  function nightKey(d) { var x = new Date(d.getTime()); if (x.getHours() < 12) x.setDate(x.getDate() - 1); return F.ymd(x); }
+  function nightFrom(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0); }
+  function nightLabel(key) {
+    var today = nightKey(new Date());
+    if (key === today) return t('thisNight');
+    var y = nightFrom(today); y.setDate(y.getDate() - 1);
+    if (key === F.ymd(y)) return t('lastNight');
+    var d = nightFrom(key), day = (SHORTDAY[S.lang] || SHORTDAY.en)[d.getDay()];
+    return day + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  }
+  function loadSleep(key) {
     if (!S.family) return;
-    var since = new Date(Date.now() - 16 * 3600000).toISOString();
+    SLP.night = key || SLP.night || nightKey(new Date());
+    var from = nightFrom(SLP.night), to = new Date(from.getTime() + 86400000);
+    var since = new Date(Date.now() - 14 * 86400000).toISOString();
     Promise.all([
-      F.rest('sleep_log', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=*&order=at&limit=1200').catch(function () { return []; }),
-      F.rest('sleep_clips', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=*&order=at.desc&limit=40').catch(function () { return []; })
+      F.rest('sleep_log', 'family_id=eq.' + S.family.id + '&at=gte.' + encodeURIComponent(from.toISOString()) + '&at=lt.' + encodeURIComponent(to.toISOString()) + '&select=*&order=at&limit=1500').catch(function () { return []; }),
+      F.rest('sleep_clips', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=*&order=at.desc&limit=400').catch(function () { return []; })
     ]).then(function (r) {
-      SLP.log = r[0] || []; SLP.clips = r[1] || []; SLP.at = Date.now();
+      SLP.log = r[0] || []; SLP.all = r[1] || []; SLP.at = Date.now();
+      SLP.clips = SLP.all.filter(function (c) { var at = new Date(c.at); return at >= from && at < to; });
       if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); }
     });
   }
+  // Hvilke netter finnes i arkivet?
+  function nightList() {
+    var seen = {}, out = [], cur = nightKey(new Date());
+    seen[cur] = 0; out.push(cur);
+    SLP.all.forEach(function (c) {
+      var k = nightKey(new Date(c.at));
+      if (!(k in seen)) { seen[k] = 0; out.push(k); }
+      seen[k]++;
+    });
+    out.sort(function (a, b) { return a < b ? 1 : -1; });
+    return out.map(function (k) { return { key: k, n: seen[k] || 0 }; });
+  }
   function hm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function sleepInner() {
-    if (!SLP.log.length && !SLP.clips.length) return '<div class="mute">' + esc(t('noNight')) + '</div>';
+    var nights = nightList();
+    var picker = nights.length > 1 ? '<div class="nights">' + nights.map(function (x) {
+      return '<button class="chip ' + (x.key === SLP.night ? 'on' : '') + '" data-act="night" data-k="' + x.key + '">' + esc(nightLabel(x.key)) + (x.n ? ' <b>' + x.n + '</b>' : '') + '</button>';
+    }).join('') + '</div>' : '';
+    if (!SLP.log.length && !SLP.clips.length) return picker + '<div class="mute">' + esc(t('noNight')) + '</div>';
+    return picker + sleepBody();
+  }
+  function sleepBody() {
     // Ett stolpediagram over natta: samler minuttene i 60 like bolker
     var L = SLP.log, first = L.length ? new Date(L[0].at).getTime() : Date.now(), last = L.length ? new Date(L[L.length - 1].at).getTime() : Date.now();
     var span = Math.max(60000, last - first), N = 60, bins = [];
@@ -687,7 +731,7 @@
         '<div class="grow"><b>' + esc(hm(new Date(c.at))) + '</b> <span class="mute">' + esc((c.label || '') + ' · ' + c.secs + ' s') + '</span></div>' +
         (c.heard ? '<span class="mute">' + esc(t('heard')) + '</span>' : '<span class="newdot">' + esc(t('newClip')) + '</span>') + '</div>';
     });
-    out += '<div class="mute slphint">' + esc(t('recHint')) + '</div>';
+    out += '<div class="mute slphint">' + esc(t('recHint')) + ' ' + esc(t('keptFor')) + '</div>';
     return out;
   }
   function playClip(id, path) {
@@ -754,7 +798,7 @@
   function viewerView() {
     var s = VW.stations[VW.target] || { name: '', mode: 'normal' };
     return '<div class="row top"><h1 class="grow">' + (s.mode === 'sleep' ? '🌙 ' : s.mode === 'dog' ? '🐶 ' : '📷 ') + esc(s.name) + '</h1><button class="ghost" data-act="vclose">✕ ' + esc(t('close')) + '</button></div>' +
-      '<div class="vidwrap"><video id="remotev" playsinline autoplay class="' + (VW.night ? 'night' : '') + '"></video><div id="vstate" class="vstate">' + esc(t('connecting')) + '</div></div>' +
+      '<div class="vidwrap"><video id="remotev" playsinline autoplay class="' + (VW.night ? 'night' : '') + '"></video><div id="vstate" class="vstate">' + esc(vstateText()) + '</div></div>' +
       '<div class="jar" style="margin-top:10px"><i id="rlvl" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' +
       '<div class="row" style="margin-top:12px"><button class="grow ' + (VW.talk ? 'pri' : '') + '" data-act="vtalk">🎙️ ' + esc(t('talk')) + '</button><button class="grow ' + (VW.show ? 'pri' : '') + '" data-act="vshow">📹 ' + esc(t('showMe')) + '</button><button class="grow ' + (VW.night ? 'pri' : '') + '" data-act="vnight">🌙</button></div>' +
       '<button class="big" data-act="vping" style="margin-top:10px">📣 ' + esc(t('ping')) + '</button>' +
@@ -863,6 +907,7 @@
           bindStop(); updateParentBox();
         } else if (VW.target) {
           var rv = $('remotev'); if (rv && VW.stream) { rv.srcObject = VW.stream; var p2 = rv.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+          vstateSync();
           clearInterval(VW.lvl); VW.lvl = setInterval(function () { var b = $('rlvl'); if (!b) { clearInterval(VW.lvl); return; } b.style.width = (VW.meter ? VW.meter() : 0) + '%'; }, 300);
         }
       }
@@ -878,6 +923,7 @@
       if (a === 'camstart') { stationStart(); return true; }
       if (a === 'camresume') { var sv = F.ls('station') || {}; if (sv.mode) { ST.mode = sv.mode; ST.name = sv.name || ST.name; ST.sens = sv.sens || ST.sens; } stationStart(); return true; }
       if (a === 'playclip') { playClip(id, el.getAttribute('data-p')); return true; }
+      if (a === 'night') { loadSleep(el.getAttribute('data-k')); return true; }
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }

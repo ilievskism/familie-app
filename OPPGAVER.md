@@ -23,6 +23,11 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 
 ## Klare til å tas – nettversjonen (Claude)
 
+- [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
+      nettlesere, og kamerafeil har kommet igjen og igjen. Lag en testrigg: lokal WebSocket som
+      hermer Supabase sin Phoenix-kanal, to Chromium-faner med falske kamera/mikrofoner, og sjekk
+      at bildet kommer fram, at «Snakk» og «Vis meg» virker, og at statusteksten stemmer.
+
 - [ ] **C1. dB-tall ved siden av nattkurven.**
 - [ ] **C2. Hostealarm** – kjenner igjen korte, kraftige lyd-støt og teller hoster per natt.
 - [ ] **C3. Oppvåkninger i søvnrapporten** – tell periodene med lyd, ikke bare toppen.

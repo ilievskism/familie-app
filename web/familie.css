@@ -264,3 +264,8 @@ button.resume { margin-bottom: 14px; }
 .qrbox { background: #fff; border-radius: 16px; padding: 12px; margin: 14px auto 8px; max-width: 280px; }
 .qrbox svg.qr { display: block; width: 100%; height: auto; }
 .qrhint { text-align: center; margin: 0 0 14px; }
+
+/* Arkiv: velg natt */
+.nights { white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: -4px 0 14px; padding-bottom: 4px; }
+.nights .chip { display: inline-block; margin-right: 6px; }
+.nights .chip b { font-weight: 700; opacity: .6; }

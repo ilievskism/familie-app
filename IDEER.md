@@ -54,6 +54,24 @@ Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygg
 - 💡 **Skjermtid-bevisst iPad** – iPaden viser klokke, vær og «hva skjer i dag» i stedet for spill; låser seg til familiesiden. *Lett.*
 - 💡 **Lyd- og språklek** – lære makedonske ord med baba og dedo (lydopptak + bilder). *Middels.*
 
+## Åpen kildekode vi kan bygge på (nyskapende, ikke hjemmesnekret)
+Aleksander 23.12: appen skal bruke alt mulig nyttig som finnes i åpen kildekode, og være nyskapende.
+Dette er byggeklossene som faktisk gir et hopp – ikke bare pynt.
+
+- 💡 **YAMNet via TensorFlow.js** (Apache 2.0) – ferdigtrent lydgjenkjenning som kjenner igjen 521 lyder:
+  hoste, gråt, bjeffing, snorking, dørklokke, røykvarsler, tale. Kjører på enheten, ingen lyd forlater huset.
+  Ville erstattet dagens hjemmelagde «kort og kraftig lyd»-regel med noe som faktisk vet hva det hører.
+  Går på iPhone og PC; gammel iPad er for treg, så den sender til en nyere enhet eller kjører regelen som i dag. *Stor.*
+- 💡 **whisper.cpp eller Vosk** (MIT / Apache 2.0) – skriver ut hva som ble sagt i søvnsnakk-klippene,
+  og gir «Maaammaaa!»-alarmen. Kan kjøre på Aleksanders PC som en liten tjeneste, eller i nettleseren på nyere enheter. *Stor.*
+- 💡 **Home Assistant** (Apache 2.0) – den ene åpne broen som snakker med både Xiaomi-pærene og
+  Smart Life/Tuya-ovnene lokalt. Da slipper appen å integrere hver produsent for seg: den snakker med
+  Home Assistant over hjemmenettet. Dette er nøkkelen til hele «Dingser i huset» under. *Middels, når HA står.*
+- 💡 **Leaflet + OpenStreetMap** (BSD / ODbL) – kartet bruker dette allerede.
+- 💡 **Open-Meteo** (CC BY 4.0) – været på forsiden bruker dette allerede, gratis og uten nøkkel.
+- ✅ **Egen QR-kode** – skrevet fra bunnen i `web/qr.js` i stedet for et bibliotek, fordi den må virke i Safari 12
+  uten nett. Verifisert mot en uavhengig implementasjon.
+
 ## Dingser i huset (high tech, men søtt)
 Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-appen. Målet: én app for hele huset.
 - 💡 **Lys i huset** – skru av/på og dempe Xiaomi-pærene fra familieappen. Barna får «sitt» lys de kan styre selv.
