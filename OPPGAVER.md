@@ -45,6 +45,15 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       og ett kl. 20 når kollasjen åpner («5 bilder venter på deg»). Bruk `supabase/functions/notify` som alt finnes.
       Ikke send varsel til dem som alt har levert.
 
+- [ ] **A8. «Hva finner vi på i dag?» i iPhone-appen.** Nettversjonen har den (`TIPS`, `tipToday()`,
+      `tipPool()`, `tipMap()`, `FIND` i `web/app.js`). Ingen tabell – alt ligger i koden.
+      Lag `app/(tabs)/tips.js`: dagens forslag stort øverst med emoji og været, knapp som åpner kartet,
+      «Gi meg et annet», filter ute/inne/hjemme, og «Sett det i kalenderen» som skriver til `events`.
+      Kopier `TIPS`-lista (40 forslag × 3 språk) og `FIND`-ordlista til `lib/i18n.js` eller en egen
+      `lib/tips.js`. Posisjon med `expo-location`, kart med `Linking.openURL` mot
+      `maps://?q=<søk>&sll=<lat>,<lon>` på iOS. Været hentes alt i appen – bruk samme kilde.
+      Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -64,3 +73,8 @@ Se «Dingser i huset» i `IDEER.md` for hva de skal gjøre.
 - [ ] **D1. Xiaomi-lys** – trenger sky-token eller en bro hjemme.
 - [ ] **D2. Smart Life / Tuya-ovner** – trenger utviklerkonto hos Tuya.
 - [ ] **D3. TV** – AirPlay/Chromecast fra kveldens vinnerfilm.
+
+- [ ] **C4. Ekte steder fra OpenStreetMap i «Finn på».** Se beskrivelsen i `IDEER.md` under 24.12.2026.
+      Kort: ny tabell `place_cache` (family_id, lat, lon, places jsonb, updated_at, RLS på `my_family_ids()`),
+      liten Overpass-spørring med en liste av speil som prøves i rekkefølge, resultatet caches i en uke,
+      og dagens kartsøk beholdes som fallback når Overpass svarer 504 – noe de gjør ofte.

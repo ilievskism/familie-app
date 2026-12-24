@@ -28,6 +28,14 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   da faller hele kveldens kollasj på plass ett bilde om gangen, med konfetti. 24 oppdrag som går på rundgang, og familien
   kan bytte oppdrag eller skrive sitt eget. Konfetti fra canvas-confetti (ISC-lisens). *24.12.2026*
 
+- ✅ **Hva finner vi på i dag?** – 40 forslag til ting å gjøre med barna, på tre språk. Appen ser på været der
+  familien faktisk er (posisjon fra enheten) og årstida, og foreslår ute når det er pent, inne når det er vått,
+  og noe hjemme når det er kaldt. «Vis det på kartet» åpner Apple Kart eller Google Maps med søkeordet på riktig
+  språk og posisjonen som midtpunkt, så de finner nærmeste bålplass, lekeplass eller bibliotek. Forslaget kan
+  legges rett i familiekalenderen. Ligger under Lister → «Finn på», og som kort øverst på Hjem. *24.12.2026*
+- ✅ **Tilbake til Hjem overalt, og AirDrop-deling** – «‹ Hjem»-knapp på alle underskjermer (viktigst i
+  iPhone-appen, der nettsiden ligger inni uten fanelinje), «Del invitasjonen» som åpner iPhone sin delingsmeny
+  med AirDrop, og «Inviter»-knapp per person som ikke har blitt med ennå. *24.12.2026*
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)
@@ -145,3 +153,25 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
     Barna får velge sang uten å få hele telefonen i hendene.
   - *Magien:* platespilleren som snurrer på iPaden mens sangen står for tur.
   - *Vanskelighet:* lett/middels (ny tabell som ligner `tv_picks`, lenke åpnes – ingen nye rettigheter).
+
+### 24.12.2026 – etter samtale med Aleksander
+Aleksander ba om daglige anbefalinger til ting man kan gjøre med familie og barn i omegn. Det er bygget i dag
+(«Hva finner vi på i dag?»), men to deler står igjen:
+
+- 💡 **Ekte steder i nærheten, hentet fra kartet** – I dag åpner forslaget et kartsøk («bålplass nær deg»).
+  Neste steg er å hente de faktiske stedene fra OpenStreetMap (ODbL-lisens) via Overpass, så kortet kan si
+  «Bjørnsletta lekeplass, 800 m unna» i stedet for bare «finn en lekeplass».
+  - *Hvorfor:* Da slipper man å lete i kartet, og barna ser navnet på stedet de skal til.
+  - *Viktig:* Overpass-speilene er hardt ratebegrenset og ofte overbelastet. Spørringen må være liten (én
+    kategori om gangen, node-er, kort radius), og svaret må caches i en Supabase-tabell per familie og
+    fornyes ca. én gang i uka – ellers vil hver iPad hamre mot tjenesten og få tomt svar.
+  - *Vanskelighet:* middels (ny tabell `place_cache`, Overpass-spørring med reserveliste av speil, og
+    fallback til dagens kartsøk når det feiler).
+- 💡 **Hva skjer i helga** – arrangementer, kino og konserter i nærheten.
+  - *Ærlig vurdering:* det finnes ingen god åpen datakilde for dette i Norge. Alternativene er å skrape
+    kommunens og bibliotekets «hva skjer»-sider, som endrer seg uten varsel, eller at familien selv legger
+    inn faste ting. Den svakeste av Aleksanders fire ønsker – bør gjøres sist, og helst som en liten liste
+    over 5–10 faste steder familien bryr seg om, ikke som et generelt arrangementsøk.
+  - *Vanskelighet:* stor, og skjør.
+- 💡 **Dagens forslag i morgenmeldingen** – forslaget skal også stå i varselet Aleksander får hver morgen,
+  sammen med været, så han ser det uten å åpne appen. *Lett – endres i den daglige oppgaven, ikke i koden.*
