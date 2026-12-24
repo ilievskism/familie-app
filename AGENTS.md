@@ -50,6 +50,10 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
 | `supabase/migrations/` | begge – én ny fil hver, aldri endre en som alt er kjørt |
 | `IDEER.md`, `OPPGAVER.md` | begge – legg til nederst, ikke skriv om andres linjer |
 
+Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]` eller
+`[Claude]` – og pushe **før** du begynner å kode. Ta aldri en oppgave som alt har et navn bak seg.
+Codex sin egen oppstartsprompt ligger i `PROMPT-CODEX.md`.
+
 Før push: `git pull --rebase origin main`. Nye migrasjoner får nytt tidsstempel i filnavnet
 (`YYYYMMDDHHMMSS_navn.sql`), aldri samme som en annen.
 
