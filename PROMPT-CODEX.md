@@ -59,10 +59,14 @@ Ta aldri en oppgave som alt har et navn bak seg.
    ```
    npx expo-doctor
    npx tsc --noEmit        # hvis prosjektet har typer
-   npx expo start          # åpne skjermen i Expo Go og se at den faktisk tegnes
+   node --test tests/sleep.test.mjs
+   npx expo export --platform ios
    ```
    Sjekk at nye tekstnøkler finnes i alle tre språk.
-8. **Ikke start iOS-bygg** (`eas build`) uten at Aleksander ber om det. **Ikke slett data i databasen.**
+   Test skjermen i Expo Go når en enhet er tilgjengelig. Ellers bruk en lokal skjermtest med testdata,
+   og oppgi hva som ikke er testet på en fysisk telefon. Ikke vent på manuell bekreftelse.
+8. **Oppdater iPhone-appen hver gang en endring er ferdig.** Push av appkode til main starter
+   TestFlight-jobben. Følg jobben og sjekk at innsendingen lyktes. **Ikke slett data i databasen.**
 9. **Push:** `git pull --rebase origin main`, kort commit-melding på norsk, push til `main`.
 
 ## Legg igjen arbeid til Claude

@@ -25,7 +25,10 @@ export default function Lists() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
-        <Text style={[s.h1, { marginBottom: 12 }]}>{t('tab.lists')}</Text>
+        <View style={[s.row, { flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 }]}>
+          <Text style={s.h1}>{t('tab.lists')}</Text>
+          <Btn small title={t('sleep.sleepRep')} color={NIGHT ? '#bcb3ff' : '#39345f'} onPress={() => router.navigate('/sleep')} />
+        </View>
         <View style={{ flexDirection: 'row', backgroundColor: C.card, borderRadius: 14, padding: 4, marginBottom: 14 }}>
           {['shop', 'todo'].map((k) => (
             <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: list === k ? C.ink : 'transparent' }}>

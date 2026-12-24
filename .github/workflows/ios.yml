@@ -11,9 +11,11 @@ on:
         default: true
   push:
     branches: [main]
-    paths: ['app/**', 'components/**', 'lib/**', 'assets/**', 'app.json', 'eas.json', 'package.json']
+    paths: ['app/**', 'components/**', 'lib/**', 'assets/**', 'app.json', 'eas.json', 'package.json', 'package-lock.json']
 
-concurrency: { group: ios-build, cancel-in-progress: true }
+concurrency: { group: ios-build, cancel-in-progress: false }
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -40,10 +42,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Installer pakker og juster til riktig Expo-versjon
+      - name: Installer låste pakker og test appen
         run: |
           npm ci --no-audit --no-fund
-          npx expo install --check || echo "::warning::Noen pakker har ikke helt riktig versjon (se over)"
+          npx expo install --check
+          node --test tests/sleep.test.mjs
 
       - name: Sjekk at JavaScript-koden kan pakkes (fanger feil før det lange bygget)
         run: npx expo export --platform ios --output-dir /tmp/exp-check
@@ -68,10 +71,17 @@ jobs:
         if: ${{ env.ASC_APP_ID != '' }}
         run: |
           node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios.ascAppId=process.env.ASC_APP_ID;require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
-      - name: Bygg (og send til TestFlight)
+      - name: Bygg iPhone-appen og vent på resultatet
+        id: ios
         run: |
-          SUBMIT=""
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.submit }}" = "true" ]; then
-            if [ -n "$ASC_APP_ID" ]; then SUBMIT="--auto-submit"; else echo "Ingen ASC_APP_ID ennå – bygger uten innsending."; fi
-          fi
-          eas build --platform ios --profile production --non-interactive --no-wait $SUBMIT
+          eas build --platform ios --profile production --non-interactive --wait --json > "$RUNNER_TEMP/ios.json"
+          id=$(jq -er 'if type == "array" then .[0] else . end | select(.status == "FINISHED") | .id' "$RUNNER_TEMP/ios.json")
+          echo "build_id=$id" >> "$GITHUB_OUTPUT"
+      - name: Send dette bygget til TestFlight
+        if: github.event_name == 'push' || inputs.submit
+        env:
+          BUILD_ID: ${{ steps.ios.outputs.build_id }}
+        run: |
+          # eas.json har app-ID og forventer nøkkelen her. Legg den på plass først etter bygging.
+          install -m 600 "$EXPO_ASC_API_KEY_PATH" ./asc.p8
+          eas submit --platform ios --profile production --id "$BUILD_ID" --non-interactive --wait

@@ -28,6 +28,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="stars" options={{ title: t('tab.stars'), href: null }} />
       <Tabs.Screen name="tonight" options={{ title: t('tv.tonight'), href: null }} />
       <Tabs.Screen name="lamp" options={{ title: t('lamp.title'), href: null }} />
+      <Tabs.Screen name="sleep" options={{ title: t('sleep.sleepRep'), href: null }} />
     </Tabs>
   );
 }

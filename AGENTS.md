@@ -38,7 +38,9 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
 5. **Endrer du `web/`, speil det.** Kopier endrede filer til `familie/` i repoet
    `ilievskism/hjemmemonitor-` og push der også, ellers får ikke iPadene det.
    Hev `?v=`-nummeret i `web/index.html` for filene du endret, ellers cacher iPaden gammel kode.
-6. **Ikke start iOS-bygg** uten at Aleksander ber om det.
+6. **Oppdater iPhone-appen etter hver ferdige endring.** Aleksander ga fast beskjed 24.12.2026.
+   Etter beståtte tester starter push av appkode på main automatisk bygg og innsending til TestFlight.
+   Astra følger jobben til Apple har mottatt bygget. Unngå dobbeltbygg. App Store-utgivelse er separat.
 7. Commit-meldinger på norsk, kort og i klartekst – han leser dem.
 
 ## Hvem gjør hva (så vi ikke tråkker på hverandre)

@@ -36,6 +36,10 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - ✅ **Tilbake til Hjem overalt, og AirDrop-deling** – «‹ Hjem»-knapp på alle underskjermer (viktigst i
   iPhone-appen, der nettsiden ligger inni uten fanelinje), «Del invitasjonen» som åpner iPhone sin delingsmeny
   med AirDrop, og «Inviter»-knapp per person som ikke har blitt med ennå. *24.12.2026*
+- ✅ **Søvnrapport på iPhone (A1)** – Lister → 🌙 Søvnrapport. Dra over nattkurven for å se
+  lydtoppene, se hostetall og spill av søvnsnakk. Bruker expo-audio, expo-asset og expo-haptics
+  (MIT). *24.12.2026*
+
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)

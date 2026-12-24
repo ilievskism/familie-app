@@ -5,7 +5,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 
 ## Klare til å tas – iPhone-appen (Astra / Codex)
 
-- [ ] **A1. Søvnrapport i appen.** Nettversjonen har den (`sleepInner()` i `web/live.js`):
+- [x] **A1. Søvnrapport i appen.** Nettversjonen har den (`sleepInner()` i `web/live.js`):
       nattkurve, når det roet seg, når det var høyest, og klipp til avspilling.
       iPhone-appen har den ikke. Lag `app/(tabs)/sleep.js` som leser `sleep_log` og
       `sleep_clips` via `lib/family.js`, med samme tall og samme ordlyd på tre språk.
@@ -64,6 +64,16 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 - [ ] **C1. dB-tall ved siden av nattkurven.**
 - [ ] **C2. Hostealarm** – kjenner igjen korte, kraftige lyd-støt og teller hoster per natt.
 - [ ] **C3. Oppvåkninger i søvnrapporten** – tell periodene med lyd, ikke bare toppen.
+- [ ] **C5. Vis «hørt» først når lyden spiller.** I `web/live.js` setter `playClip()` nå
+      `sleep_clips.heard` før avspilling er bekreftet. Speil `Playback` i `app/(tabs)/sleep.js`.
+      Vent til lyden har kommet i gang, behold «ny» ved feil og la brukeren prøve igjen.
+      Må virke i Safari 12.
+- [ ] **C6. Vis hentefeil i søvnrapporten.** `loadSleep()` i `web/live.js` tolker feil fra
+      `sleep_log` og `sleep_clips` som tomme svar. Vis en feilmelding og «Prøv igjen» som i
+      `app/(tabs)/sleep.js`, så en nettfeil ikke ser ut som en rolig natt. Tre språk og Safari 12.
+- [ ] **C7. Utforsk nattkurven med fingeren.** Speil `NightGraph` i `app/(tabs)/sleep.js` i
+      `web/live.js`. Vis tidspunkt og nivå (0–100) for høyeste måling i valgt stolpe,
+      antall hoster og en egen tekst ved hull i dataene. Bruk `sleep_log`, tre språk og Safari 12.
 
 ## Dingser i huset – må avklares med Aleksander først
 
