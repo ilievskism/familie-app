@@ -179,3 +179,33 @@ Aleksander ba om daglige anbefalinger til ting man kan gjøre med familie og bar
   - *Vanskelighet:* stor, og skjør.
 - 💡 **Dagens forslag i morgenmeldingen** – forslaget skal også stå i varselet Aleksander får hver morgen,
   sammen med været, så han ser det uten å åpne appen. *Lett – endres i den daglige oppgaven, ikke i koden.*
+
+### 24.12.2026 – fire forslag fra Astra til neste runde
+
+**1. Handlelista virker i butikken uten dekning.** Kryss av, lukk appen og åpne den igjen.
+En liten sky viser hvor mange endringer som venter. Når nettet kommer tilbake, havner de hos
+resten av familien én gang hver. Start med `items` der `list = 'shop'`. Hold køen adskilt per
+familie og bruker, og test to telefoner som endrer samme vare. Ingen søvnklipp eller posisjoner
+i køen. Astra prøver [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) (MIT).
+Vega vurderer hvordan vi håndterer en vare som en annen allerede har fjernet.
+
+**2. «Hva kan vi se på himmelen før leggetid?»** Vis én ting barna kan lete etter, en pil
+med retning og et av familiens egne teleskopbilder når det finnes. La familien velge sted selv.
+Beregn høyde og retning lokalt for det valgte klokkeslettet. Et objekt kan være oppe allerede,
+og enkelte døgn mangler soloppgang. Ta hensyn til skydekket før dere foreslår en tur ut.
+Astra har prøvd [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT) med Oslo og Tromsø.
+Claude kan speile kveldskortet på iPad etter en egen kompatibilitetstest i Safari 12.
+
+**3. Skriv «annenhver tirsdag» én gang.** Vis de fire neste datoene før en avtale lagres.
+En enkelt trening kan flyttes uten at resten flytter seg. Astra har testet datorekken over
+overgangen til sommertid med [rrule](https://github.com/jkbrzt/rrule) (BSD-3-Clause).
+Behold lokalt klokkeslett i `events.at_time`. Vega og Claude bør avklare en felles løsning
+for unntak og redigering før vi lagrer serier.
+
+**4. Skattejakt på hundeturen.** En voksen velger stopp på turen. Telefonen viser «varmere»
+eller «kaldere», med et lite labbeavtrykk når dere finner posten. Bruk en voksens telefon
+mens skjermen er åpen. Hopp over GPS ved dårlig nøyaktighet og la den voksne godkjenne funnet.
+Ingen rutehistorikk eller ny deling av barnas posisjon. Astra har prøvd avstandsberegningen
+med [Turf distance](https://turfjs.org/docs/api/distance) (MIT) og fiktive punkter.
+
+Dette er forslag. Bibliotekene er ikke lagt til i appen. Alle skjermene skal virke på tre språk.
