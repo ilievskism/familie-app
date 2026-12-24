@@ -9,7 +9,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       nattkurve, når det roet seg, når det var høyest, og klipp til avspilling.
       iPhone-appen har den ikke. Lag `app/(tabs)/sleep.js` som leser `sleep_log` og
       `sleep_clips` via `lib/family.js`, med samme tall og samme ordlyd på tre språk.
-      Lyd spilles med `expo-audio`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+      Lyd spilles med `expo-audio`. Inngang: knapp i `app/(tabs)/lists.js` som de andre. [Astra]
 - [ ] **A2. Varsel når et søvnsnakk-klipp kommer.** `alerts` sender allerede push via
       `supabase/functions/notify`. Legg på et stille varsel for nye klipp, slik at det
       står «Ilina sa noe kl. 02:14 – trykk for å høre» på telefonen. Ikke vekk dem om natta:
