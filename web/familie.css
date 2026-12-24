@@ -322,3 +322,7 @@ button.resume { margin-bottom: 14px; }
 .chsoon { text-align: center; margin-top: 10px; }
 .chnext .dnemo { font-size: 18px; line-height: 28px; padding: 0; text-align: center; }
 @media (min-width: 700px) { .chslot { width: -webkit-calc(33.33% - 10px); width: calc(33.33% - 10px); } }
+
+/* Tilbake til Hjem – synlig på alle underskjermer, også i iPhone-appen der det ikke er fanelinje */
+.backhome { display: inline-block; width: auto; margin: 0 0 10px; padding: 9px 18px 9px 13px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.backhome:active { -webkit-transform: scale(.96); transform: scale(.96); }

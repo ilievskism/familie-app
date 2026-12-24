@@ -34,6 +34,7 @@
       lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       dnTab: '🍽️ Middag', dnTitle: 'Middagshjulet', dnSpin: 'Snurr!', dnSpinning: 'Snurrer …', dnResult: 'I kveld blir det', dnBy: 'snurret av', dnAgain: 'Snurr igjen', dnToShop: 'Legg ingrediensene i handlelista', dnOnList: 'Alt står på handlelista ✅', dnAdded: 'Lagt i handlelista 🛒', dnAdd: 'Ny middag, f.eks. Taco', dnIngr: 'Ingredienser, skill med komma', dnSave: 'Legg på hjulet', dnEmpty: 'Hjulet er tomt. Legg inn middagene dere liker – eller start med forslagene.', dnStarter: 'Start med 8 forslag', dnMeals: 'På hjulet', dnNeedTwo: 'Legg inn minst to middager for å snurre.', dnHome: 'til middag i kveld', dnWho: 'Hvem snurrer?', dnNews: 'Hjulet har bestemt:', dnFull: 'Hjulet er fullt (16). Fjern en for å legge til ny.',
+      backHome: 'Hjem', shareInv: 'Del invitasjonen', shareHow: 'Åpner delingsmenyen – AirDrop, melding eller e-post.', copyCode: 'Kopier koden', invPerson: 'Inviter', invMsg: 'Bli med i familien vår i Familie Hjem', noShare: 'Denne nettleseren har ikke AirDrop – koden er kopiert i stedet.',
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
@@ -60,6 +61,7 @@
       lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       dnTab: '🍽️ Вечера', dnTitle: 'Тркалото за вечера', dnSpin: 'Заврти!', dnSpinning: 'Се врти …', dnResult: 'Вечерва јадеме', dnBy: 'заврте', dnAgain: 'Заврти пак', dnToShop: 'Додај ги состојките во листата за купување', dnOnList: 'Сè е на листата ✅', dnAdded: 'Додадено во листата 🛒', dnAdd: 'Нов оброк, на пр. Тавче гравче', dnIngr: 'Состојки, одделени со запирка', dnSave: 'Стави на тркалото', dnEmpty: 'Тркалото е празно. Додајте ги оброците што ги сакате – или почнете со предлозите.', dnStarter: 'Почни со 8 предлози', dnMeals: 'На тркалото', dnNeedTwo: 'Додај барем два оброка за да вртиш.', dnHome: 'за вечера вечерва', dnWho: 'Кој врти?', dnNews: 'Тркалото одлучи:', dnFull: 'Тркалото е полно (16). Избриши еден за да додадеш нов.',
+      backHome: 'Дома', shareInv: 'Сподели ја поканата', shareHow: 'Го отвора менито за споделување – AirDrop, порака или е-пошта.', copyCode: 'Копирај го кодот', invPerson: 'Покани', invMsg: 'Придружи се на нашето семејство во Familie Hjem', noShare: 'Овој прелистувач нема AirDrop – кодот е копиран наместо тоа.',
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
@@ -86,6 +88,7 @@
       lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       dnTab: '🍽️ Dinner', dnTitle: 'The dinner wheel', dnSpin: 'Spin!', dnSpinning: 'Spinning …', dnResult: "Tonight we're having", dnBy: 'spun by', dnAgain: 'Spin again', dnToShop: 'Add the ingredients to the shopping list', dnOnList: 'Everything is on the list ✅', dnAdded: 'Added to the shopping list 🛒', dnAdd: 'New dinner, e.g. Tacos', dnIngr: 'Ingredients, separated by commas', dnSave: 'Put it on the wheel', dnEmpty: 'The wheel is empty. Add the dinners you like – or start with the suggestions.', dnStarter: 'Start with 8 suggestions', dnMeals: 'On the wheel', dnNeedTwo: 'Add at least two dinners to spin.', dnHome: 'for dinner tonight', dnWho: 'Who is spinning?', dnNews: 'The wheel has decided:', dnFull: 'The wheel is full (16). Remove one to add a new one.',
+      backHome: 'Home', shareInv: 'Share the invitation', shareHow: 'Opens the share menu – AirDrop, message or e-mail.', copyCode: 'Copy the code', invPerson: 'Invite', invMsg: 'Join our family in Familie Hjem', noShare: 'This browser has no AirDrop – the code was copied instead.',
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
@@ -608,7 +611,9 @@
     return '<div class="card"><h2>' + esc(t('invite')) + '</h2><div class="code">' + esc(S.family.invite_code) + '</div>' +
       (qr ? '<div class="qrbox">' + qr + '</div><p class="mute qrhint">' + esc(t('scanHint')) + '</p>' : '') +
       '<p class="mute">' + esc(t('inviteTxt')) + '</p>' +
-      '<div class="mute" style="word-break:break-all;margin-bottom:10px">' + esc(link) + '</div><button class="big" data-act="share">🔗 ' + esc(t('share')) + '</button></div>';
+      '<button class="pri big" data-act="share">📤 ' + esc(t('shareInv')) + '</button>' +
+      '<p class="mute" style="margin:8px 0 10px">' + esc(t('shareHow')) + '</p>' +
+      '<button class="big" data-act="copycode">📋 ' + esc(t('copyCode')) + '</button></div>';
   }
   function evRow(e) {
     var w = e.who_id ? memberById(e.who_id) : null;
@@ -737,9 +742,10 @@
     return out;
   }
   var pick = { kid: '', stars: 1 };
+  function backBar() { return '<button class="backhome" data-act="gohome">\u2039 ' + esc(t('backHome')) + '</button>'; }
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -1154,6 +1160,7 @@
     if (isAdult()) {
       out += '<div class="card"><h2>' + esc(t('family')) + '</h2>' + S.members.map(function (m) {
         return '<div class="item row">' + av(m, 's') + '<div class="grow"><b>' + esc(m.name) + '</b> <span class="mute">' + esc(t(m.role === 'home' ? 'homeR' : m.role)) + (m.facetime ? ' · 📞' : '') + '</span></div>' +
+          (!m.user_id && m.role !== 'home' ? '<button class="chip" data-act="invitem" data-id="' + m.id + '">📤 ' + esc(t('invPerson')) + '</button>' : '') +
           (m.id !== S.me.id ? '<button class="ghost" data-act="editm" data-id="' + m.id + '">✏️</button>' : '') + '</div>';
       }).join('') + '<div id="editbox"></div><button class="big" data-act="newm" style="margin-top:10px">' + esc(t('addPerson')) + '</button></div>';
     }
@@ -1240,12 +1247,18 @@
     if (a === 'joinas') { run(rpc('join_family', { p_code: S.onb.code, p_member_id: id, p_me: null }).then(joined)); return; }
     if (a === 'joinhome') { run(rpc('join_family', { p_code: S.onb.code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } }).then(joined)); return; }
 
-    if (a === 'share') {
-      var link = inviteLink(), txt = t('invite') + ': ' + S.family.invite_code + '\n' + link;
+    if (a === 'gohome') {
+      if (S.embed) { S.tab = S.embed; S.listTab = 'shop'; } else { S.tab = 'home'; ls('tab', 'home'); }
+      render(); window.scrollTo(0, 0); return;
+    }
+    if (a === 'share' || a === 'invitem') {
+      var link = inviteLink(), who = a === 'invitem' ? memberById(id) : null;
+      var txt = (who ? who.name + ': ' + t('invMsg') : t('invite')) + '\n' + t('code') + ': ' + S.family.invite_code + '\n' + link;
       if (navigator.share) { navigator.share({ title: 'Familie Hjem', text: txt, url: link }).catch(function () {}); }
-      else { copy(link); }
+      else { copy(txt); toast(t('noShare')); }
       return;
     }
+    if (a === 'copycode') { copy(S.family.invite_code); return; }
     if (a === 'newcode') { run(rpc('rotate_invite', { p_family: S.family.id }).then(function (c) { S.family.invite_code = c; render(); })); return; }
     if (a === 'full') {
       if (!IOS) { if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else fsGo(); return; }
