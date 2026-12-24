@@ -43,16 +43,25 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
 
 ## Hvem gjør hva (så vi ikke tråkker på hverandre)
 
+Tre agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
+
 | Mappe | Eier |
 |---|---|
-| `app/`, `lib/`, `components/` (iPhone-appen) | **Astra (Codex)** |
+| `app/`, `lib/`, `components/` (iPhone-appen) | **Astra** (Codex / ChatGPT) |
 | `web/` (nettversjonen) | **Claude** |
-| `supabase/migrations/` | begge – én ny fil hver, aldri endre en som alt er kjørt |
-| `IDEER.md`, `OPPGAVER.md` | begge – legg til nederst, ikke skriv om andres linjer |
+| `supabase/` (database, tilgangsregler, varsler) | **Vega** (Gemini Pro) |
+| `supabase/migrations/` | alle tre – én **ny** fil hver, aldri endre en som alt er kjørt |
+| `IDEER.md`, `OPPGAVER.md` | alle tre – legg til nederst, ikke skriv om andres linjer |
 
-Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]` eller
-`[Claude]` – og pushe **før** du begynner å kode. Ta aldri en oppgave som alt har et navn bak seg.
-Codex sin egen oppstartsprompt ligger i `PROMPT-CODEX.md`.
+Vega går i tillegg gjennom det de to andre har pushet siste døgn og skriver funn som
+**G-oppgaver** i `OPPGAVER.md` – særlig manglende tilgangsregler og syntaks som knekker Safari 12.
+Finner du noe i en annens mappe: **skriv en oppgave, ikke fiks det selv.**
+
+Oppstartspromptene ligger i `PROMPT-CODEX.md` (Astra) og `PROMPT-GEMINI.md` (Vega).
+
+Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]`,
+`[Claude]` eller `[Vega]` – og pushe **før** du begynner å kode.
+Ta aldri en oppgave som alt har et navn bak seg.
 
 Før push: `git pull --rebase origin main`. Nye migrasjoner får nytt tidsstempel i filnavnet
 (`YYYYMMDDHHMMSS_navn.sql`), aldri samme som en annen.
