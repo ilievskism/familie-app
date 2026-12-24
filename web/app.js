@@ -34,6 +34,7 @@
       lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       dnTab: '🍽️ Middag', dnTitle: 'Middagshjulet', dnSpin: 'Snurr!', dnSpinning: 'Snurrer …', dnResult: 'I kveld blir det', dnBy: 'snurret av', dnAgain: 'Snurr igjen', dnToShop: 'Legg ingrediensene i handlelista', dnOnList: 'Alt står på handlelista ✅', dnAdded: 'Lagt i handlelista 🛒', dnAdd: 'Ny middag, f.eks. Taco', dnIngr: 'Ingredienser, skill med komma', dnSave: 'Legg på hjulet', dnEmpty: 'Hjulet er tomt. Legg inn middagene dere liker – eller start med forslagene.', dnStarter: 'Start med 8 forslag', dnMeals: 'På hjulet', dnNeedTwo: 'Legg inn minst to middager for å snurre.', dnHome: 'til middag i kveld', dnWho: 'Hvem snurrer?', dnNews: 'Hjulet har bestemt:', dnFull: 'Hjulet er fullt (16). Fjern en for å legge til ny.',
+      chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -59,6 +60,7 @@
       lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       dnTab: '🍽️ Вечера', dnTitle: 'Тркалото за вечера', dnSpin: 'Заврти!', dnSpinning: 'Се врти …', dnResult: 'Вечерва јадеме', dnBy: 'заврте', dnAgain: 'Заврти пак', dnToShop: 'Додај ги состојките во листата за купување', dnOnList: 'Сè е на листата ✅', dnAdded: 'Додадено во листата 🛒', dnAdd: 'Нов оброк, на пр. Тавче гравче', dnIngr: 'Состојки, одделени со запирка', dnSave: 'Стави на тркалото', dnEmpty: 'Тркалото е празно. Додајте ги оброците што ги сакате – или почнете со предлозите.', dnStarter: 'Почни со 8 предлози', dnMeals: 'На тркалото', dnNeedTwo: 'Додај барем два оброка за да вртиш.', dnHome: 'за вечера вечерва', dnWho: 'Кој врти?', dnNews: 'Тркалото одлучи:', dnFull: 'Тркалото е полно (16). Избриши еден за да додадеш нов.',
+      chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -84,6 +86,7 @@
       lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       dnTab: '🍽️ Dinner', dnTitle: 'The dinner wheel', dnSpin: 'Spin!', dnSpinning: 'Spinning …', dnResult: "Tonight we're having", dnBy: 'spun by', dnAgain: 'Spin again', dnToShop: 'Add the ingredients to the shopping list', dnOnList: 'Everything is on the list ✅', dnAdded: 'Added to the shopping list 🛒', dnAdd: 'New dinner, e.g. Tacos', dnIngr: 'Ingredients, separated by commas', dnSave: 'Put it on the wheel', dnEmpty: 'The wheel is empty. Add the dinners you like – or start with the suggestions.', dnStarter: 'Start with 8 suggestions', dnMeals: 'On the wheel', dnNeedTwo: 'Add at least two dinners to spin.', dnHome: 'for dinner tonight', dnWho: 'Who is spinning?', dnNews: 'The wheel has decided:', dnFull: 'The wheel is full (16). Remove one to add a new one.',
+      chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -111,7 +114,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [],
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -215,10 +218,13 @@
       rest('tv_votes', 'family_id=eq.' + fid + '&day=gte.' + ymd(y) + '&select=*').catch(function () { return []; }),
       rest('lamp', 'family_id=eq.' + fid + '&select=*').catch(function () { return []; }),
       rest('dinners', 'family_id=eq.' + fid + '&select=*&order=created_at').catch(function () { return null; }),
-      rest('dinner_spins', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; })
+      rest('dinner_spins', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
+      rest('challenges', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
+      rest('challenge_shots', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*&order=created_at').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
       S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
+      if (r[13]) S.chall = r[13][0] || null; if (r[14]) S.shots = r[14];
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -309,7 +315,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -317,6 +323,7 @@
     if (window.FHX && FHX.after) FHX.after(S.tab);
     lampOverlay();
     if (S.tab === 'lists' && S.listTab === 'dinner') dnAfter();
+    if (S.tab === 'lists' && S.listTab === 'chall') chAfter();
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
@@ -470,6 +477,9 @@
     out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
+    var ct = chTask(), cn = chCount(), cp = chPeople().length;
+    evHtml = '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
+      esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>' + evHtml;
     if (dm) evHtml = '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' + evHtml;
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
     if (wide) {
@@ -513,6 +523,18 @@
     pend = file; var url = (window.URL || window.webkitURL).createObjectURL(file);
     var who = S.me.role === 'home' ? '<div class="mute">' + esc(t('whoShares')) + '</div><div class="faces mini">' + kids().concat([S.me]).map(function (m) { return '<button class="face' + (speaker().id === m.id ? ' pick' : '') + '" data-act="pspeaker" data-id="' + m.id + '">' + av(m, 'm') + '<span class="fname">' + esc(m.name) + '</span></button>'; }).join('') + '</div>' : '';
     sheet('<div class="shead"><b class="grow">' + esc(t('shareNew')) + '</b><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div><div class="cprev"><img src="' + url + '" alt=""></div>' + who + '<form id="postform"><textarea id="ptxt" rows="2" maxlength="300" placeholder="' + esc(t('caption')) + '"></textarea><button class="pri big" type="submit">' + esc(t('post')) + '</button></form>', 'compose');
+  }
+  // Dagens utfordring: forhåndsvisning og en liten tekst før bildet sendes
+  var chPend = null;
+  function chCompose(file) {
+    chPend = file; var url = (window.URL || window.webkitURL).createObjectURL(file);
+    var who = S.me.role === 'home' && kids().length ? '<div class="mute">' + esc(t('chWho')) + '</div><div class="faces mini">' +
+      kids().concat([S.me]).map(function (m) { return '<button class="face' + (speaker().id === m.id ? ' pick' : '') + '" data-act="pspeaker" data-id="' + m.id + '">' + av(m, 'm') + '<span class="fname">' + esc(m.name) + '</span></button>'; }).join('') + '</div>' : '';
+    sheet('<div class="shead"><b class="grow">' + esc(chTask().emoji + ' ' + chTask().txt) + '</b><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">\u2715</button></div>' +
+      '<div class="cprev"><img src="' + url + '" alt=""></div>' + who +
+      '<form id="chpostform"><textarea id="chcap" rows="2" maxlength="200" placeholder="' + esc(t('chCap')) + '"></textarea>' +
+      '<div class="mute" style="margin-bottom:8px">' + esc(t('chLocked')) + '</div>' +
+      '<button class="pri big" type="submit">' + esc(t('chSend')) + '</button></form>', 'compose');
   }
   function toggleLike(id, only) {
     var me = speaker().id, had = likesFor(id).some(function (l) { return l.member_id === me; });
@@ -717,7 +739,7 @@
   var pick = { kid: '', stars: 1 };
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -977,6 +999,117 @@
     }).catch(function () { toast(t('err')); });
   }
 
+  // ---------- Dagens utfordring: samme lille oppdrag til alle, bildene avsløres om kvelden
+  // Oppdragene er skrevet for denne familien. Konfetti ved avsløringen kommer fra
+  // canvas-confetti (ISC-lisens), som alt ligger i web/vendor/confetti.js.
+  var CH_HOUR = 20;
+  var CH = [
+    ['🧦', { no: 'Vis fram sokkene dine', mk: 'Покажи ги чорапите', en: 'Show us your socks' }],
+    ['🔵', { no: 'Finn noe blått', mk: 'Најди нешто сино', en: 'Find something blue' }],
+    ['🐶', { no: 'Tegn hunden', mk: 'Нацртај го кучето', en: 'Draw the dog' }],
+    ['🪟', { no: 'Ta et bilde ut av vinduet', mk: 'Сликај низ прозорецот', en: 'Take a picture out of your window' }],
+    ['😜', { no: 'Lag det rareste ansiktet du kan', mk: 'Направи најсмешна гримаса', en: 'Pull the silliest face you can' }],
+    ['🌳', { no: 'Finn noe som vokser', mk: 'Најди нешто што расте', en: 'Find something that grows' }],
+    ['👟', { no: 'Vis fram skoene du har på deg i dag', mk: 'Покажи ги чевлите од денес', en: 'Show the shoes you are wearing today' }],
+    ['📚', { no: 'Vis fram boka du leser', mk: 'Покажи ја книгата што ја читаш', en: 'Show the book you are reading' }],
+    ['🍎', { no: 'Vis fram noe du har spist i dag', mk: 'Покажи нешто што го јадеше денес', en: 'Show something you ate today' }],
+    ['❤️', { no: 'Ta et bilde av noe du er glad i', mk: 'Сликај нешто што го сакаш', en: 'Take a picture of something you love' }],
+    ['🧸', { no: 'Vis fram det eldste du eier', mk: 'Покажи го најстарото што го имаш', en: 'Show the oldest thing you own' }],
+    ['✋', { no: 'Ta et bilde av hendene dine', mk: 'Сликај ги своите раце', en: 'Take a picture of your hands' }],
+    ['🌈', { no: 'Få med fem farger i ett bilde', mk: 'Фати пет бои на една слика', en: 'Get five colours into one picture' }],
+    ['🪑', { no: 'Vis fram favorittplassen din hjemme', mk: 'Покажи го омиленото катче дома', en: 'Show your favourite spot at home' }],
+    ['🌙', { no: 'Ta et bilde av himmelen akkurat nå', mk: 'Сликај го небото сега', en: 'Take a picture of the sky right now' }],
+    ['🎵', { no: 'Vis fram noe som lager lyd', mk: 'Покажи нешто што прави звук', en: 'Show something that makes a sound' }],
+    ['🧹', { no: 'Vis fram noe du har ryddet i dag', mk: 'Покажи нешто што го расчисти денес', en: 'Show something you tidied up today' }],
+    ['🕶', { no: 'Ta et bilde av skyggen din', mk: 'Сликај ја својата сенка', en: 'Take a picture of your shadow' }],
+    ['🍽️', { no: 'Vis fram middagen din', mk: 'Покажи ја вечерата', en: 'Show us your dinner' }],
+    ['⚪️', { no: 'Finn noe helt rundt', mk: 'Најди нешто сосема тркалезно', en: 'Find something perfectly round' }],
+    ['🧤', { no: 'Vis fram det varmeste du eier', mk: 'Покажи го најтоплото што го имаш', en: 'Show the warmest thing you own' }],
+    ['🖼', { no: 'Ta et bilde av noe gammelt og fint', mk: 'Сликај нешто старо и убаво', en: 'Take a picture of something old and lovely' }],
+    ['🐾', { no: 'Finn et spor etter noen: fot, pote eller hjul', mk: 'Најди траг: стапало, шепа или тркало', en: 'Find a track: a foot, a paw or a wheel' }],
+    ['🤗', { no: 'Ta et bilde sammen med noen', mk: 'Сликај се со некого', en: 'Take a picture together with someone' }]
+  ];
+  function chDayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  function chTask() {
+    var r = S.chall;
+    if (r && r.text) return { emoji: '✨', txt: r.text, own: true };
+    var i = r ? r.idx : chDayNum(), n = CH.length, c = CH[((i % n) + n) % n];
+    return { emoji: c[0], txt: c[1][S.lang] || c[1].no, own: false };
+  }
+  function chPeople() { return S.members.filter(function (m) { return m.role !== 'home'; }); }
+  function chShot(id) { var r = null; (S.shots || []).forEach(function (x) { if (x.member_id === id) r = x; }); return r; }
+  function chOpen() { return !!S.chShow || new Date().getHours() >= CH_HOUR; }
+  var chLanded = {}, chFresh = 0;
+  function chCount() { return (S.shots || []).length; }
+  // Lagrer dagens oppdrag for hele familien (samme oppdrag på alle enheter)
+  function chSaveTask(row) {
+    S.chall = { family_id: S.family.id, day: ymd(new Date()), idx: row.idx === undefined ? (S.chall ? S.chall.idx : chDayNum()) : row.idx, text: row.text === undefined ? null : row.text };
+    render();
+    return api('POST', '/rest/v1/challenges', { family_id: S.family.id, day: ymd(new Date()), idx: S.chall.idx, text: S.chall.text, created_by: S.me.id },
+      { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (r) { if (r && r[0]) S.chall = r[0]; return refreshNow(); });
+  }
+  function chSlot(m, i) {
+    var sh = chShot(m.id), mine = m.id === speaker().id, open = chOpen();
+    var show = sh && (open || mine);
+    var land = show && !chLanded[sh.id], dl = '';
+    if (land) { dl = ';-webkit-animation-delay:' + (chFresh * 0.28).toFixed(2) + 's;animation-delay:' + (chFresh * 0.28).toFixed(2) + 's'; chFresh++; }
+    var inner;
+    if (show) inner = '<span class="chpic">' + pimg(sh.image_path, 'chimg') + '</span>';
+    else if (sh) inner = '<span class="chback">' + esc(m.avatar) + '<b>✓</b></span>';
+    else inner = '<span class="chback dim">' + esc(m.avatar) + '</span>';
+    return '<div class="chslot' + (sh ? ' has' : '') + (land ? ' reveal' : '') + '" style="background:' + esc(m.color || '#eee') + dl + '"' +
+      (show ? ' data-act="chbig" data-id="' + m.id + '"' : '') + '>' + inner +
+      '<span class="chname">' + esc(m.name) + (sh && sh.caption && show ? ' <span class="mute">' + esc(sh.caption) + '</span>' : '') + '</span></div>';
+  }
+  function challenge() {
+    var task = chTask(), P = chPeople(), n = chCount(), open = chOpen(), meId = speaker().id, mine = chShot(meId);
+    chFresh = 0;
+    var out = '<div class="card chcard"><span class="mute">' + esc(t('chTitle')) + '</span><div class="chemo">' + esc(task.emoji) + '</div><b>' + esc(task.txt) + '</b>' +
+      '<div class="mute chsub">' + esc(t('chSub')) + '</div>' +
+      '<div class="chbar">' + P.map(function (m) { return '<span class="chdot' + (chShot(m.id) ? ' on' : '') + '" title="' + esc(m.name) + '">' + esc(m.avatar) + '</span>'; }).join('') + '</div>' +
+      '<div class="mute">' + n + ' ' + esc(t('chOfW')) + ' ' + P.length + ' ' + esc(t('chDone')) + (n && n === P.length ? ' · ' + esc(t('chAll')) : '') + '</div></div>';
+    if (S.me.role === 'home' && kids().length) {
+      out += '<div class="card"><span class="mute">' + esc(t('chWho')) + '</span><div class="wrapflex" style="margin-top:6px">' +
+        kids().concat([S.me]).map(function (k) { return '<button class="chip ' + (meId === k.id ? 'on' : '') + '" data-act="pspeaker2" data-id="' + k.id + '">' + esc(k.avatar + ' ' + k.name) + '</button>'; }).join('') + '</div></div>';
+    }
+    out += '<div class="card chsend"><label class="cta chcta">' + ICON.photo + ' ' + esc(mine ? t('chChange') : t('chSend')) +
+      '<input type="file" accept="image/*" class="hide chpicin"></label>' +
+      (mine ? '<div class="mute chmineline">' + esc(t('chMine')) + (open ? '' : ' · ' + esc(t('chLocked'))) + '</div>' : '') + '</div>';
+    if (n) {
+      out += '<div class="card chgridcard"><h2>' + esc(open ? t('chCollage') : t('chHidden')) + '</h2>' +
+        '<div class="chgrid">' + P.map(chSlot).join('') + '</div>' +
+        (n < P.length ? '<div class="mute chsoon">' + esc(t('chWaiting')) + ' ' + esc(P.filter(function (m) { return !chShot(m.id); }).map(function (m) { return m.name; }).join(', ')) + '</div>' : '') +
+        (open ? '' : '<div class="mute chsoon">' + esc(t('chSoon')) + '</div>' +
+          (isAdult() && n > 1 ? '<button class="pri big" data-act="chreveal" style="margin-top:10px">✨ ' + esc(t('chReveal')) + '</button>' : '')) + '</div>';
+    } else out += '<div class="card mute">' + esc(t('chNone')) + '</div>';
+    if (isAdult()) {
+      out += '<form class="card" id="chown"><h2>' + esc(t('chOwn')) + '</h2><div class="row"><input class="grow" id="chtxt" maxlength="120" placeholder="' + esc(t('chOwnPh')) + '" autocomplete="off"></div>' +
+        '<div class="row" style="margin-top:10px"><button class="pri grow" type="submit">' + esc(t('chOwnSave')) + '</button><button type="button" class="ghost" data-act="chnew" style="margin-left:8px">🎲 ' + esc(t('chNew')) + '</button></div></form>';
+    }
+    return out;
+  }
+  // Avsløringen: bildene faller på plass ett etter ett, og så kommer konfettien
+  function chAfter() {
+    var open = chOpen(), meId = speaker().id, slots = chFresh;
+    (S.shots || []).forEach(function (sh) { if (open || sh.member_id === meId) chLanded[sh.id] = 1; });
+    if (!open || !slots || chCount() < 2) return;
+    clearTimeout(chAfter.h);
+    chAfter.h = setTimeout(function () {
+      if (window.confetti) { try { window.confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 }, disableForReducedMotion: true }); } catch (e) {} }
+    }, 300 + slots * 280);
+  }
+  function chSendPhoto(file, cap) {
+    var who = speaker(), day = ymd(new Date());
+    toast(t('sending'));
+    var path = S.family.id + '/ch-' + day + '-' + who.id + '-' + Date.now() + '.jpg';
+    return shrink(file).then(function (blob) {
+      return api('POST', '/storage/v1/object/chat/' + path, blob, { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' });
+    }).then(function () {
+      return api('POST', '/rest/v1/challenge_shots', { family_id: S.family.id, day: day, member_id: who.id, image_path: path, caption: cap || null },
+        { Prefer: 'resolution=merge-duplicates,return=representation' });
+    }).then(function () { burst('📸', 8, t('chSent')); return refreshNow(); });
+  }
+
   // ---------- Kalender
   function calendar() {
     var today = ymd(new Date());
@@ -1120,7 +1253,7 @@
     }
     if (a === 'person') { openPerson(id, firstUnseen(id)); return; }
     if (a === 'snav') { openPerson(id, +el.getAttribute('data-i')); return; }
-    if (a === 'closesheet') { pend = null; if (/[?&]app=1/.test(location.search) && !navigator.standalone && history.replaceState) history.replaceState(null, '', SELF); closeSheet(); return; }
+    if (a === 'closesheet') { pend = null; chPend = null; if (/[?&]app=1/.test(location.search) && !navigator.standalone && history.replaceState) history.replaceState(null, '', SELF); closeSheet(); return; }
     if (a === 'hugto') { var he = el.getAttribute('data-e'), hm = memberById(id); clearTimeout(ST.h); burst(he, 12, t('hugSent')); run(sendMessage('text', he + ' ' + hm.name)); return; }
     if (a === 'like') { toggleLike(id); return; }
     if (a === 'pic') { tapPic(el, id); return; }
@@ -1137,6 +1270,15 @@
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'gochall') { S.tab = 'lists'; S.listTab = 'chall'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'chreveal') { S.chShow = true; render(); window.scrollTo(0, 0); return; }
+    if (a === 'chnew') { run(chSaveTask({ idx: (S.chall ? S.chall.idx : chDayNum()) + 1, text: null })); return; }
+    if (a === 'chbig') {
+      var cm = memberById(id), cs = cm ? chShot(cm.id) : null; if (!cs) return;
+      sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">\u2715</button>' + pimg(cs.image_path, 'full') +
+        '<p class="scap"><b>' + esc(cm.name) + '</b>' + (cs.caption ? ' ' + esc(cs.caption) : '') + '</p>', 'light');
+      return;
+    }
     if (a === 'godinner') { S.tab = 'lists'; S.listTab = 'dinner'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'dnemo') { dnEmoPick = (dnEmoPick + 1) % DN_EMO.length; el.innerHTML = DN_EMO[dnEmoPick]; return; }
     if (a === 'dndel') { S.meals = S.meals.filter(function (x) { return x.id !== id; }); if (S.spin && S.spin.dinner_id === id) S.spin = null; render(); run(remove('dinners', 'id=eq.' + id).then(refreshNow)); return; }
@@ -1256,6 +1398,13 @@
       $('dntxt').value = ''; $('dning').value = '';
       run(insert('dinners', { family_id: S.family.id, name: dv.slice(0, 60), emoji: DN_EMO[dnEmoPick], ingredients: di || null, created_by: S.me.id })
         .then(function (r) { if (r) S.meals.push(r); burst(DN_EMO[dnEmoPick], 5); render(); }));
+    } else if (f.id === 'chown') {
+      var cv = $('chtxt').value.trim(); if (!cv) { $('chtxt').focus(); return; }
+      $('chtxt').value = ''; $('chtxt').blur(); burst('\u2728', 6);
+      run(chSaveTask({ text: cv.slice(0, 120) }));
+    } else if (f.id === 'chpostform') {
+      var cf = chPend, ccap = $('chcap').value.trim(); if (!cf) return; chPend = null; closeSheet();
+      run(chSendPhoto(cf, ccap.slice(0, 200)));
     } else if (f.id === 'addpick') {
       var pv = $('picktxt').value.trim(); if (!pv) { $('picktxt').focus(); return; }
       var pw = $('pickwhere').value.trim();
@@ -1284,6 +1433,7 @@
     if (ev.target.id === 'qwho') { S.speaker = ev.target.value; ls('speaker', S.speaker); ev.target.blur(); return; }
     if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; return; }
     var c = ' ' + ev.target.className + ' ', fl = ev.target.files && ev.target.files[0]; if (!fl) return;
+    if (c.indexOf(' chpicin ') >= 0) { chCompose(fl); ev.target.value = ''; return; }
     if (c.indexOf(' postpic ') >= 0) composePost(fl);
     if (c.indexOf(' facepic ') >= 0) run(setFace(fl, ev.target.getAttribute('data-id')));
   });

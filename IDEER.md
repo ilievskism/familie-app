@@ -23,6 +23,10 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - ✅ **Middagshjulet** – snurr hjulet, det lander på kveldens middag med tikkelyd, fanfare og konfetti. Snurrer noen på telefonen,
   snurrer hjulet på iPaden også. Ingrediensene legges i handlelista med ett trykk, og Hjem viser «… til middag i kveld».
   8 forslag å starte med (også tavče gravče). Konfetti fra canvas-confetti (ISC-lisens). *23.12.2026*
+- ✅ **Dagens utfordring** – Samme lille oppdrag til hele familien hver morgen («Vis fram sokkene dine», «Finn noe blått»,
+  «Ta et bilde av skyggen din»). Alle sender ett bilde i løpet av dagen, men bildene ligger med ryggen opp til kl. 20 –
+  da faller hele kveldens kollasj på plass ett bilde om gangen, med konfetti. 24 oppdrag som går på rundgang, og familien
+  kan bytte oppdrag eller skrive sitt eget. Konfetti fra canvas-confetti (ISC-lisens). *24.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
@@ -117,11 +121,27 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
   - *Hvorfor:* «Hva skal vi ha til middag?» er den daglige diskusjonen, og Ilina og Matteo får være med å bestemme uten at det blir pølser hver dag. Kobler seg direkte på handlelista, så den sparer et ekstra steg i butikken.
   - *Magien:* hjulet som snurrer og bremser på iPaden, med trommevirvel.
   - *Vanskelighet:* lett/middels (ny tabell som ligner `tv_picks`, snurr tegnet med `-webkit-transform` og en enkel «trekk»-knapp som reserveløsning i Safari 12).
-- 💡 **Dagens utfordring** – Hver morgen får alle samme lille oppdrag («vis fram sokkene dine», «finn noe blått», «tegn hunden»). Alle sender ett bilde i løpet av dagen, og klokka 20 viser iPaden alle bildene samtidig som kveldens familiekollasj.
-  - *Hvorfor:* Gir baba og dedo en grunn til å være med hver eneste dag, ikke bare når noen ringer. Barna får noe å glede seg til, og det blir latter på tvers av 2 000 km uten at noen må finne på noe selv.
-  - *Magien:* bildene som faller på plass ett etter ett i kollasjen om kvelden.
-  - *Vanskelighet:* lett/middels (bygger på bildestrømmen som alt virker; ny tabell for dagens oppdrag og en enkel rutenettvisning – ingen nye rettigheter).
 - 💡 **Naturdetektiven** – Barna tar bilde av en plante, et insekt eller en stein ute, og appen svarer med et kort: hva det er, tre fakta og en stjerne for funnet. Funnene samles i en «samling» de kan bla i.
   - *Hvorfor:* Lærerikt og får dem **ut** i stedet for mer skjermtid – akkurat det Aleksander ba om. Perfekt på tur med hunden, og samlingen vokser så det blir noe å vise baba og dedo.
   - *Magien:* kortet som «fremkalles» på skjermen mens svaret kommer.
   - *Vanskelighet:* middels/stor (bildegjenkjenning må kjøres i en Supabase-funksjon mot en bilde-API, og nettversjonen kan bare vise samlingen – gammel Safari tar ikke bilder godt).
+
+### 24.12.2026
+- 💡 **Godnatt-stemmen** – Pappa eller baba leser inn en godnatthistorie eller en sang i appen. Hjemme-iPaden spiller den av ved leggetid
+  (du setter klokkeslettet), med stjernehimmel på skjermen mens den spiller.
+  - *Hvorfor:* Aleksander er ikke alltid hjemme til leggetid, og baba og dedo kan være med å legge barna selv om de er 2 000 km unna.
+    Søvnmonitoren står allerede på iPaden om natta, så dette er samme skjerm – bare omvendt vei.
+  - *Magien:* lyset dempes og stjernene kommer fram av seg selv når stemmen begynner.
+  - *Vanskelighet:* middels (WAV-opptak finnes alt i `web/live.js`, ny tabell for klipp + leggetid; gammel Safari kan spille av).
+- 💡 **Hjerteknappen** – Et stort, pustende hjerte på iPaden. Barnet trykker, og telefonen til den som er borte vibrerer og viser
+  «Ilina sender en klem». Trykker du tilbake, blinker hjertet hjemme.
+  - *Hvorfor:* Det minste barnet kan bruke den uten å kunne skrive, og det koster ingenting å sende. Klem-knappene finnes alt i appen,
+    men de er små og gjemt – dette gjør det til hovedsaken på iPaden.
+  - *Magien:* hjertet slår i takt begge veier når to trykker samtidig.
+  - *Vanskelighet:* lett (bruker `messages`/`reactions` som alt virker, pluss varsel via `supabase/functions/notify`).
+- 💡 **Familiens jukeboks på TV-en** – Alle legger inn én sang i en felles kø. Hjemme-iPaden viser «nå står for tur» med albumbilde,
+  og ett trykk åpner sangen i YouTube eller Spotify på den store skjermen.
+  - *Hvorfor:* Musikk er en av tingene Aleksander ba om, og dette er den versjonen som faktisk kan bygges uten pålogging mot noen tjeneste.
+    Barna får velge sang uten å få hele telefonen i hendene.
+  - *Magien:* platespilleren som snurrer på iPaden mens sangen står for tur.
+  - *Vanskelighet:* lett/middels (ny tabell som ligner `tv_picks`, lenke åpnes – ingen nye rettigheter).

@@ -29,6 +29,22 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       i `items` (list = 'shop'). Tekstene finnes som `dn*`-nøkler i `D` i `web/app.js` – kopier dem til `lib/i18n.js`
       på alle tre språk. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
+- [ ] **A6. Dagens utfordring i iPhone-appen.** Nettversjonen har den (`challenge()`, `chSlot()`, `chSendPhoto()`,
+      `chAfter()` i `web/app.js`). Tabeller: `challenges` (family_id, day, idx, text – én rad per familie per dag,
+      upsert med `resolution=merge-duplicates`) og `challenge_shots` (family_id, day, member_id, image_path, caption –
+      unik på family_id+day+member_id, så nytt bilde erstatter det gamle). Bildene lastes opp til Storage-bøtta `chat`
+      på stien `<family_id>/ch-<dag>-<member_id>-<tid>.jpg`, akkurat som bildene i chatten.
+      Lag `app/(tabs)/challenge.js`: oppdraget stort øverst, kamera-/bildeknapp (`expo-image-picker`), og kollasjen
+      som et rutenett. Viktig regel: andres bilder skal ligge **med ryggen opp** (avatar + hake) til klokka 20 –
+      først da faller de på plass ett etter ett. Ditt eget bilde ser du hele tiden. Bruk `react-native-reanimated`
+      til fallet og haptikk når kollasjen åpner.
+      Oppdragslista på tre språk ligger som `CH` i `web/app.js` (24 stk) – kopier den, og `ch*`-nøklene i `D`, til
+      `lib/i18n.js`. Dagens oppdrag regnes ut av dato: `Math.round(Date.UTC(år, mnd, dag) / 864e5) % CH.length`,
+      med mindre `challenges`-raden har egen `idx` eller `text`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+- [ ] **A7. Varsel om morgenen: «Dagens utfordring er …».** Ett stille varsel ca. kl. 08 med dagens oppdrag,
+      og ett kl. 20 når kollasjen åpner («5 bilder venter på deg»). Bruk `supabase/functions/notify` som alt finnes.
+      Ikke send varsel til dem som alt har levert.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
