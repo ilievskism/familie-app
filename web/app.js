@@ -34,6 +34,7 @@
       lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       dnTab: '🍽️ Middag', dnTitle: 'Middagshjulet', dnSpin: 'Snurr!', dnSpinning: 'Snurrer …', dnResult: 'I kveld blir det', dnBy: 'snurret av', dnAgain: 'Snurr igjen', dnToShop: 'Legg ingrediensene i handlelista', dnOnList: 'Alt står på handlelista ✅', dnAdded: 'Lagt i handlelista 🛒', dnAdd: 'Ny middag, f.eks. Taco', dnIngr: 'Ingredienser, skill med komma', dnSave: 'Legg på hjulet', dnEmpty: 'Hjulet er tomt. Legg inn middagene dere liker – eller start med forslagene.', dnStarter: 'Start med 8 forslag', dnMeals: 'På hjulet', dnNeedTwo: 'Legg inn minst to middager for å snurre.', dnHome: 'til middag i kveld', dnWho: 'Hvem snurrer?', dnNews: 'Hjulet har bestemt:', dnFull: 'Hjulet er fullt (16). Fjern en for å legge til ny.',
+      tpTab: '🏞 Finn på', tpTitle: 'Hva finner vi på i dag?', tpMap: 'Vis det på kartet', tpNext: 'Gi meg et annet', tpCal: 'Sett det i kalenderen', tpMore: 'Flere forslag', tpAll: 'Alt', tpOut: '🌳 Ute', tpIn: '🏛 Inne', tpHome: '🏠 Hjemme', tpOutWhy: 'Været passer til å være ute nå.', tpInWhy: 'Det er vått eller kaldt – dette er innendørs.', tpHomeWhy: 'Dette trenger dere ikke dra noe sted for.', tpNone: 'Fant ingen forslag akkurat nå.', tpNoGeo: 'Uten posisjon viser kartet bare søket, ikke hvor nærmest er. Du kan skru på posisjon for Safari i Innstillinger på enheten.', tpAdded: 'Satt i kalenderen 📅', tpHomeCard: 'Forslag i dag',
       backHome: 'Hjem', shareInv: 'Del invitasjonen', shareHow: 'Åpner delingsmenyen – AirDrop, melding eller e-post.', copyCode: 'Kopier koden', invPerson: 'Inviter', invMsg: 'Bli med i familien vår i Familie Hjem', noShare: 'Denne nettleseren har ikke AirDrop – koden er kopiert i stedet.',
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
@@ -61,6 +62,7 @@
       lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       dnTab: '🍽️ Вечера', dnTitle: 'Тркалото за вечера', dnSpin: 'Заврти!', dnSpinning: 'Се врти …', dnResult: 'Вечерва јадеме', dnBy: 'заврте', dnAgain: 'Заврти пак', dnToShop: 'Додај ги состојките во листата за купување', dnOnList: 'Сè е на листата ✅', dnAdded: 'Додадено во листата 🛒', dnAdd: 'Нов оброк, на пр. Тавче гравче', dnIngr: 'Состојки, одделени со запирка', dnSave: 'Стави на тркалото', dnEmpty: 'Тркалото е празно. Додајте ги оброците што ги сакате – или почнете со предлозите.', dnStarter: 'Почни со 8 предлози', dnMeals: 'На тркалото', dnNeedTwo: 'Додај барем два оброка за да вртиш.', dnHome: 'за вечера вечерва', dnWho: 'Кој врти?', dnNews: 'Тркалото одлучи:', dnFull: 'Тркалото е полно (16). Избриши еден за да додадеш нов.',
+      tpTab: '🏞 Излез', tpTitle: 'Што да правиме денес?', tpMap: 'Покажи на карта', tpNext: 'Дај ми друго', tpCal: 'Стави во календар', tpMore: 'Повеќе предлози', tpAll: 'Сè', tpOut: '🌳 Надвор', tpIn: '🏛 Внатре', tpHome: '🏠 Дома', tpOutWhy: 'Времето е добро за надвор.', tpInWhy: 'Врне или е студено – ова е внатре.', tpHomeWhy: 'За ова не треба да одите никаде.', tpNone: 'Нема предлози во моментов.', tpNoGeo: 'Без локација картата го покажува само пребарувањето, не што е најблиску. Вклучи локација за Safari во поставките на уредот.', tpAdded: 'Ставено во календарот 📅', tpHomeCard: 'Предлог за денес',
       backHome: 'Дома', shareInv: 'Сподели ја поканата', shareHow: 'Го отвора менито за споделување – AirDrop, порака или е-пошта.', copyCode: 'Копирај го кодот', invPerson: 'Покани', invMsg: 'Придружи се на нашето семејство во Familie Hjem', noShare: 'Овој прелистувач нема AirDrop – кодот е копиран наместо тоа.',
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
@@ -88,6 +90,7 @@
       lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       dnTab: '🍽️ Dinner', dnTitle: 'The dinner wheel', dnSpin: 'Spin!', dnSpinning: 'Spinning …', dnResult: "Tonight we're having", dnBy: 'spun by', dnAgain: 'Spin again', dnToShop: 'Add the ingredients to the shopping list', dnOnList: 'Everything is on the list ✅', dnAdded: 'Added to the shopping list 🛒', dnAdd: 'New dinner, e.g. Tacos', dnIngr: 'Ingredients, separated by commas', dnSave: 'Put it on the wheel', dnEmpty: 'The wheel is empty. Add the dinners you like – or start with the suggestions.', dnStarter: 'Start with 8 suggestions', dnMeals: 'On the wheel', dnNeedTwo: 'Add at least two dinners to spin.', dnHome: 'for dinner tonight', dnWho: 'Who is spinning?', dnNews: 'The wheel has decided:', dnFull: 'The wheel is full (16). Remove one to add a new one.',
+      tpTab: '🏞 Things to do', tpTitle: 'What shall we do today?', tpMap: 'Show it on the map', tpNext: 'Give me another', tpCal: 'Put it in the calendar', tpMore: 'More ideas', tpAll: 'All', tpOut: '🌳 Outdoors', tpIn: '🏛 Indoors', tpHome: '🏠 At home', tpOutWhy: 'The weather suits being outside right now.', tpInWhy: 'It is wet or cold – this one is indoors.', tpHomeWhy: 'You do not have to go anywhere for this one.', tpNone: 'No ideas right now.', tpNoGeo: 'Without your position the map only shows the search, not what is nearest. You can allow location for Safari in the device settings.', tpAdded: 'Added to the calendar 📅', tpHomeCard: 'Idea for today',
       backHome: 'Home', shareInv: 'Share the invitation', shareHow: 'Opens the share menu – AirDrop, message or e-mail.', copyCode: 'Copy the code', invPerson: 'Invite', invMsg: 'Join our family in Familie Hjem', noShare: 'This browser has no AirDrop – the code was copied instead.',
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
@@ -117,7 +120,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [],
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -318,7 +321,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -327,6 +330,7 @@
     lampOverlay();
     if (S.tab === 'lists' && S.listTab === 'dinner') dnAfter();
     if (S.tab === 'lists' && S.listTab === 'chall') chAfter();
+    if (S.tab === 'lists' && S.listTab === 'tips') tipGeo();
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
@@ -480,6 +484,8 @@
     out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
+    var tx = tipToday();
+    if (tx) evHtml = '<button class="next tpnext" data-act="gotips"><span class="av s nx dnemo">' + esc(tx[0]) + '</span><span><b>' + esc(tipTxt(tx)) + '</b> ' + esc(t('tpHomeCard')) + '</span></button>' + evHtml;
     var ct = chTask(), cn = chCount(), cp = chPeople().length;
     evHtml = '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
       esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>' + evHtml;
@@ -590,13 +596,14 @@
   function loadWx() {
     if (Date.now() - WX.at < 15 * 60000) return;
     WX.at = Date.now();
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms').then(function (r) { return r.json(); }).then(function (d) {
+    var g0 = S.geo || { lat: 59.91, lon: 10.75 };
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g0.lat + '&longitude=' + g0.lon + '&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms').then(function (r) { return r.json(); }).then(function (d) {
       var c = d && d.current; if (!c) throw new Error('wx');
       WX.t = c.temperature_2m; WX.code = c.weather_code; WX.wind = c.wind_speed_10m;
       var el = $('wx'); if (el) el.innerHTML = wxHtml();
     }).catch(function () {
       // Reserve: Meteorologisk institutt (yr.no sine data)
-      fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.91&lon=10.75').then(function (r) { return r.json(); }).then(function (d) {
+      fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + g0.lat + '&lon=' + g0.lon + '').then(function (r) { return r.json(); }).then(function (d) {
         var ts = d.properties.timeseries[0].data, det = ts.instant.details, sym = (ts.next_1_hours && ts.next_1_hours.summary.symbol_code) || '';
         WX.t = det.air_temperature; WX.wind = det.wind_speed;
         WX.code = /thunder/.test(sym) ? 95 : /snow|sleet/.test(sym) ? 71 : /rain/.test(sym) ? 61 : /fog/.test(sym) ? 45 : /cloudy/.test(sym) ? 3 : /partly|fair/.test(sym) ? 2 : 0;
@@ -745,7 +752,7 @@
   function backBar() { return '<button class="backhome" data-act="gohome">\u2039 ' + esc(t('backHome')) + '</button>'; }
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="tips" class="' + (L === 'tips' ? 'on' : '') + '">' + esc(t('tpTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -1116,6 +1123,152 @@
     }).then(function () { burst('📸', 8, t('chSent')); return refreshNow(); });
   }
 
+  // ---------- Hva finner vi på i dag? Forslag som passer været, årstida og nærområdet.
+  // Været kommer fra Open-Meteo (CC BY 4.0) med Meteorologisk institutt som reserve – begge er alt i bruk.
+  // Kartlenka åpner Apple Kart på iPhone/iPad og Google Maps ellers, med posisjonen din som midtpunkt.
+  // u = ute, i = inne, h = hjemme. s: 0 = hele året, 1 = vinter, 2 = vår, 3 = sommer, 4 = høst.
+  // v: 0 = uansett vær, 1 = pent, 2 = vått, 3 = kaldt/snø. f = hva kartet skal lete etter.
+  var TIPS = [
+    ['⛄', 'u', 1, 3, 'playground', { no: 'Ake i nærmeste bakke', mk: 'Санкајте се на најблиската падина', en: 'Go sledding on the nearest hill' }],
+    ['❄️', 'u', 1, 3, 'park', { no: 'Lag en snølykt i parken og tenn den når det blir mørkt', mk: 'Направете снежен фенер во паркот и запалете го кога ќе се стемни', en: 'Build a snow lantern in the park and light it at dusk' }],
+    ['⛸', 'u', 1, 3, 'ice rink', { no: 'Finn en skøytebane og gå på skøyter', mk: 'Најдете лизгалиште и лизгајте се', en: 'Find an ice rink and go skating' }],
+    ['🐾', 'u', 0, 1, 'nature reserve', { no: 'Ta hunden med på en ny tursti dere aldri har gått', mk: 'Однесете го кучето на нова патека што никогаш не сте ја поминале', en: 'Take the dog on a trail you have never walked' }],
+    ['🔥', 'u', 0, 1, 'bbq picnic site', { no: 'Grill pølser på nærmeste bålplass', mk: 'Испечете колбаси на најблиското место за оган', en: 'Grill sausages at the nearest fire pit' }],
+    ['🔭', 'u', 0, 1, 'viewpoint', { no: 'Ta med teleskopet til et utsiktspunkt og se på månen', mk: 'Земете го телескопот на видиковец и гледајте ја месечината', en: 'Take the telescope to a viewpoint and look at the moon' }],
+    ['🏖', 'u', 3, 1, 'beach', { no: 'Bad på nærmeste badeplass', mk: 'Капете се на најблиската плажа', en: 'Swim at the nearest beach' }],
+    ['🛝', 'u', 0, 1, 'playground', { no: 'Finn en lekeplass dere aldri har vært på før', mk: 'Најдете игралиште на кое никогаш не сте биле', en: 'Find a playground you have never been to' }],
+    ['🍂', 'u', 4, 0, 'park', { no: 'Samle de fineste bladene dere finner, og press dem hjemme', mk: 'Соберете ги најубавите лисја и пресувајте ги дома', en: 'Collect the prettiest leaves you can find and press them at home' }],
+    ['🪨', 'u', 0, 0, 'park', { no: 'Mal ansikter på steiner dere finner ute, og legg dem tilbake til noen andre', mk: 'Насликајте лица на камчиња и вратете ги за некој друг да ги најде', en: 'Paint faces on stones you find, then leave them for someone else' }],
+    ['🚲', 'u', 2, 1, 'park', { no: 'Sykle et sted dere aldri har syklet, og ta med noe å spise', mk: 'Возете велосипед на ново место и понесете нешто за јадење', en: 'Cycle somewhere new and bring something to eat' }],
+    ['🦆', 'u', 0, 0, 'park', { no: 'Finn vann med fugler, og tell hvor mange arter dere ser', mk: 'Најдете вода со птици и избројте колку видови гледате', en: 'Find water with birds and count how many species you see' }],
+    ['🧭', 'u', 0, 1, 'park', { no: 'Skattejakt: en voksen gjemmer ti ting i parken, barna leter', mk: 'Потрага по богатство: возрасен крие десет работи во паркот, децата бараат', en: 'Treasure hunt: a grown-up hides ten things in the park, the kids look' }],
+    ['🌲', 'u', 0, 1, 'nature reserve', { no: 'Gå til et sted i skogen og sitt helt stille i fem minutter. Hva hører dere?', mk: 'Одете во шума и седете сосема тивко пет минути. Што слушате?', en: 'Walk into the woods and sit perfectly still for five minutes. What can you hear?' }],
+    ['⚽️', 'u', 0, 1, 'pitch', { no: 'Spill fotball på nærmeste bane – voksne mot barn', mk: 'Играјте фудбал на најблиското игралиште – возрасни против деца', en: 'Play football at the nearest pitch – grown-ups against kids' }],
+    ['📷', 'u', 0, 0, 'viewpoint', { no: 'Fotojakt: alle tar fem bilder av noe vakkert, og dere kårer vinneren hjemme', mk: 'Фото-лов: секој слика пет убави работи, победникот го избирате дома', en: 'Photo hunt: everyone takes five pictures of something beautiful, pick a winner at home' }],
+    ['🌧', 'u', 0, 2, 'park', { no: 'Regnklær på, og finn den største sølepytten dere kan hoppe i', mk: 'Облечете се за дожд и најдете ја најголемата бара за скокање', en: 'Rain gear on, and find the biggest puddle you can jump in' }],
+    ['📚', 'i', 0, 2, 'library', { no: 'Gå på biblioteket, og alle låner én bok til hverandre', mk: 'Одете во библиотека и секој позајмува по една книга за некој друг', en: 'Go to the library, and everyone borrows one book for someone else' }],
+    ['🏛', 'i', 0, 2, 'museum', { no: 'Besøk et museum dere aldri har vært på', mk: 'Посетете музеј во кој никогаш не сте биле', en: 'Visit a museum you have never been to' }],
+    ['🏊', 'i', 0, 2, 'swimming pool', { no: 'Dra i svømmehallen', mk: 'Одете на базен', en: 'Go to the swimming pool' }],
+    ['🧗', 'i', 0, 2, 'climbing gym', { no: 'Prøv en klatrehall', mk: 'Пробајте сала за качување', en: 'Try a climbing gym' }],
+    ['🎳', 'i', 0, 2, 'bowling', { no: 'Bowling – lag to lag og hold poeng', mk: 'Боулинг – направете два тима и водете резултат', en: 'Bowling – two teams, keep score' }],
+    ['🎬', 'i', 0, 2, 'cinema', { no: 'Kino på dagtid, det er nesten tomt', mk: 'Кино наутро, речиси е празно', en: 'Daytime cinema, it is nearly empty' }],
+    ['🍰', 'i', 0, 2, 'cafe', { no: 'Finn en kafé dere aldri har vært på, og del en kake', mk: 'Најдете ново кафуле и поделете торта', en: 'Find a café you have never been to and share a cake' }],
+    ['🥐', 'h', 0, 0, '', { no: 'Bak noe sammen – la barna bestemme hva', mk: 'Испечете нешто заедно – децата одлучуваат што', en: 'Bake something together – let the kids decide what' }],
+    ['🥞', 'h', 0, 0, '', { no: 'Pannekakefredag: alle lager sin egen med det de vil ha oppå', mk: 'Палачинки: секој прави своја со тоа што сака', en: 'Pancake day: everyone makes their own with whatever they like on top' }],
+    ['🧪', 'h', 0, 0, '', { no: 'Vulkan på kjøkkenet: natron, eddik og litt rødfarge', mk: 'Вулкан во кујната: сода бикарбона, оцет и малку црвена боја', en: 'Kitchen volcano: baking soda, vinegar and a drop of red colour' }],
+    ['🎈', 'h', 0, 0, '', { no: 'Ballongen må ikke treffe gulvet – hele stua er banen', mk: 'Балонот не смее да падне на подот – целата дневна е терен', en: 'The balloon must not touch the floor – the whole living room is the pitch' }],
+    ['🏕', 'h', 0, 2, '', { no: 'Bygg hule av tepper og stoler, og spis middagen der inne', mk: 'Направете куќичка од ќебиња и столчиња и вечерајте внатре', en: 'Build a blanket fort and eat dinner inside it' }],
+    ['🎭', 'h', 0, 0, '', { no: 'Sett opp et teaterstykke og spill det på video til baba og dedo', mk: 'Поставете претстава и снимете ја за баба и дедо', en: 'Put on a play and film it for the grandparents' }],
+    ['🧦', 'h', 0, 0, '', { no: 'Sokkekrig: alle kaster sammenrullede sokker, siste med tørre føtter vinner', mk: 'Војна со чорапи: сите фрлаат завиткани чорапи', en: 'Sock war: everyone throws rolled-up socks' }],
+    ['🗺', 'h', 0, 0, '', { no: 'Finn Makedonia på kartet, og la baba og dedo fortelle om stedet de vokste opp', mk: 'Најдете ја Македонија на картата и нека баба и дедо раскажат за своето место', en: 'Find North Macedonia on the map and let the grandparents tell you about where they grew up' }],
+    ['🎨', 'h', 0, 0, '', { no: 'Tegn hverandre uten å se på arket', mk: 'Цртајте се меѓусебно без да гледате во листот', en: 'Draw each other without looking at the paper' }],
+    ['🍲', 'h', 0, 0, '', { no: 'Lag en makedonsk rett sammen – tavče gravče eller ajvar', mk: 'Згответе македонско јадење заедно – тавче гравче или ајвар', en: 'Cook a Macedonian dish together – tavče gravče or ajvar' }],
+    ['🧩', 'h', 0, 2, '', { no: 'Legg et puslespill ferdig før dere legger dere', mk: 'Завршете сложувалка пред спиење', en: 'Finish a jigsaw before bedtime' }],
+    ['📻', 'h', 0, 0, '', { no: 'Lag en radiosending: alle har hvert sitt innslag, og dere tar den opp', mk: 'Направете радио-емисија: секој со своја точка, и снимете ја', en: 'Make a radio show: everyone has a segment, and you record it' }],
+    ['🌟', 'h', 0, 0, '', { no: 'Rydd ett rom sammen på ti minutter – ta tida', mk: 'Расчистете една соба заедно за десет минути – мерете време', en: 'Tidy one room together in ten minutes – take the time' }],
+    ['💌', 'h', 0, 0, '', { no: 'Skriv et brev til baba og dedo, og send bilde av det i appen', mk: 'Напишете писмо за баба и дедо и пратете слика во апликацијата', en: 'Write a letter to the grandparents and send a photo of it in the app' }],
+    ['🌙', 'h', 0, 3, '', { no: 'Slå av alle lysene, tenn stearinlys og fortell historier', mk: 'Изгаснете ги светлата, запалете свеќи и раскажувајте приказни', en: 'Turn off all the lights, light candles and tell stories' }],
+    ['🪴', 'h', 2, 0, '', { no: 'Så frø i en potte, og la barna passe den', mk: 'Посејте семе во саксија и нека децата се грижат за неа', en: 'Sow seeds in a pot and let the kids look after it' }]
+  ];
+  // Kartet skal lete på språket familien bruker, ikke på engelsk
+  var FIND = {
+    'playground': { no: 'lekeplass', mk: 'игралиште', en: 'playground' },
+    'park': { no: 'park', mk: 'парк', en: 'park' },
+    'ice rink': { no: 'skøytebane', mk: 'лизгалиште', en: 'ice rink' },
+    'nature reserve': { no: 'tursti', mk: 'планинарска патека', en: 'hiking trail' },
+    'bbq picnic site': { no: 'bålplass', mk: 'место за пикник', en: 'barbecue site' },
+    'viewpoint': { no: 'utsiktspunkt', mk: 'видиковец', en: 'viewpoint' },
+    'beach': { no: 'badeplass', mk: 'плажа', en: 'beach' },
+    'pitch': { no: 'fotballbane', mk: 'фудбалско игралиште', en: 'football pitch' },
+    'library': { no: 'bibliotek', mk: 'библиотека', en: 'library' },
+    'museum': { no: 'museum', mk: 'музеј', en: 'museum' },
+    'swimming pool': { no: 'svømmehall', mk: 'базен', en: 'swimming pool' },
+    'climbing gym': { no: 'klatrehall', mk: 'сала за качување', en: 'climbing gym' },
+    'bowling': { no: 'bowling', mk: 'боулинг', en: 'bowling' },
+    'cinema': { no: 'kino', mk: 'кино', en: 'cinema' },
+    'cafe': { no: 'kafé', mk: 'кафуле', en: 'cafe' }
+  };
+  function findTerm(k) { var f = FIND[k]; return f ? (f[S.lang] || f.no) : k; }
+  function tipSeason() { var m = new Date().getMonth() + 1; return m <= 3 || m >= 11 ? 1 : m <= 5 ? 2 : m <= 8 ? 3 : 4; }
+  // 1 = pent, 2 = vått, 3 = kaldt eller snø
+  function tipWeather() {
+    if (WX.code == null) return 1;
+    var c = WX.code;
+    if (c >= 71 && c <= 77 || c === 85 || c === 86 || (WX.t != null && WX.t <= -3)) return 3;
+    if (c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95) return 2;
+    if (c >= 45 && c <= 48) return 2;
+    return 1;
+  }
+  function tipFits(x) {
+    var s = x[2], v = x[3], w = tipWeather();
+    if (s !== 0 && s !== tipSeason()) return false;
+    if (v === 0) return true;
+    if (v === 1) return w === 1;
+    if (v === 2) return w !== 1;
+    if (v === 3) return w === 3;
+    return true;
+  }
+  function tipList() {
+    var L = [], f = S.tipFilter || '';
+    TIPS.forEach(function (x) { if ((!f || x[1] === f) && tipFits(x)) L.push(x); });
+    if (!L.length) TIPS.forEach(function (x) { if (!f || x[1] === f) L.push(x); });
+    return L;
+  }
+  // Er det pent, skal hovedforslaget være ute. Er det vått, inne eller hjemme.
+  // Er det snø og kulde, enten snøleker ute eller noe innendørs.
+  function tipPool() {
+    var w = tipWeather(), pri = [];
+    tipList().forEach(function (x) {
+      var ok = w === 1 ? x[1] === 'u' : w === 3 ? ((x[1] === 'u' && x[3] === 3) || x[1] !== 'u') : x[1] !== 'u';
+      if (ok) pri.push(x);
+    });
+    return pri.length ? pri : tipList();
+  }
+  function tipToday() { var L = S.tipFilter ? tipList() : tipPool(); if (!L.length) return null; return L[(chDayNum() + (S.tipSkip || 0)) % L.length]; }
+  function tipTxt(x) { return x[5][S.lang] || x[5].no; }
+  // Kartlenke: Apple Kart på iPhone og iPad, Google Maps ellers. Ingen nøkkel, ingen tjeneste – bare en lenke.
+  function tipMap(x) {
+    var q = encodeURIComponent(findTerm(x[4] || '')), g = S.geo;
+    if (!x[4]) return '';
+    if (IOS) return 'https://maps.apple.com/?q=' + q + (g ? '&sll=' + g.lat + ',' + g.lon + '&z=13' : '');
+    return 'https://www.google.com/maps/search/' + q + (g ? '/@' + g.lat + ',' + g.lon + ',13z' : '');
+  }
+  // Posisjonen brukes bare til å sentrere kartet og hente været der dere faktisk er
+  function tipGeo() {
+    if (S.geoAsked || !navigator.geolocation) return;
+    S.geoAsked = true;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      S.geo = { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4) };
+      ls('geo', S.geo); WX.at = 0; loadWx(); render();
+    }, function () { S.geoDenied = true; render(); }, { timeout: 8000, maximumAge: 36e5, enableHighAccuracy: false });
+  }
+  function tipWx() {
+    if (WX.t == null) return '';
+    return wxIcon(WX.code) + ' ' + Math.round(WX.t) + '°' + (WX.wind != null ? ' · ' + Math.round(WX.wind) + ' m/s' : '');
+  }
+  function tips() {
+    var x = tipToday(), out = backBar();
+    if (!x) return out + '<div class="card mute">' + esc(t('tpNone')) + '</div>';
+    var map = tipMap(x), kinds = [['', 'tpAll'], ['u', 'tpOut'], ['i', 'tpIn'], ['h', 'tpHome']];
+    out += '<div class="card tpcard"><span class="mute">' + esc(t('tpTitle')) + (tipWx() ? ' · ' + esc(tipWx()) : '') + '</span>' +
+      '<div class="tpemo">' + esc(x[0]) + '</div><b>' + esc(tipTxt(x)) + '</b>' +
+      '<div class="mute tpwhy">' + esc(t(x[1] === 'u' ? 'tpOutWhy' : x[1] === 'i' ? 'tpInWhy' : 'tpHomeWhy')) + '</div>' +
+      (map ? '<a class="pri big tpmap" href="' + esc(map) + '" target="_blank" rel="noopener">🗺 ' + esc(t('tpMap')) + '</a>' : '') +
+      '<div class="row tprow"><button class="grow" data-act="tpnext">🔄 ' + esc(t('tpNext')) + '</button>' +
+      '<button class="grow" data-act="tpcal" style="margin-left:8px">📅 ' + esc(t('tpCal')) + '</button></div></div>';
+    if (S.geoDenied && !S.geo) out += '<div class="card mute">' + esc(t('tpNoGeo')) + '</div>';
+    out += '<div class="card"><h2>' + esc(t('tpMore')) + '</h2><div class="wrapflex">' +
+      kinds.map(function (k) { return '<button class="chip ' + ((S.tipFilter || '') === k[0] ? 'on' : '') + '" data-act="tpfilter" data-f="' + k[0] + '">' + esc(t(k[1])) + '</button>'; }).join('') + '</div>';
+    var L = tipList(), seen = {};
+    out += '<div class="tplist">' + L.slice(0, 14).map(function (y, n) {
+      if (y === x || seen[tipTxt(y)]) return ''; seen[tipTxt(y)] = 1;
+      var m2 = tipMap(y);
+      return '<div class="item row tpitem"><span class="tpemo2">' + esc(y[0]) + '</span><div class="grow">' + esc(tipTxt(y)) + '</div>' +
+        (m2 ? '<a class="chip" href="' + esc(m2) + '" target="_blank" rel="noopener">🗺</a>' : '') + '</div>';
+    }).join('') + '</div></div>';
+    return out;
+  }
+
   // ---------- Kalender
   function calendar() {
     var today = ymd(new Date());
@@ -1283,6 +1436,15 @@
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'gotips') { S.tab = 'lists'; S.listTab = 'tips'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'tpnext') { S.tipSkip = (S.tipSkip || 0) + 1; render(); window.scrollTo(0, 0); return; }
+    if (a === 'tpfilter') { S.tipFilter = el.getAttribute('data-f'); S.tipSkip = 0; render(); return; }
+    if (a === 'tpcal') {
+      var tt = tipToday(); if (!tt) return;
+      burst(tt[0], 8, t('tpAdded'));
+      run(insert('events', { family_id: S.family.id, title: (tt[0] + ' ' + tipTxt(tt)).slice(0, 120), day: ymd(new Date()), at_time: null, who_id: null, created_by: S.me.id }).then(refreshNow));
+      return;
+    }
     if (a === 'gochall') { S.tab = 'lists'; S.listTab = 'chall'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'chreveal') { S.chShow = true; render(); window.scrollTo(0, 0); return; }
     if (a === 'chnew') { run(chSaveTask({ idx: (S.chall ? S.chall.idx : chDayNum()) + 1, text: null })); return; }
