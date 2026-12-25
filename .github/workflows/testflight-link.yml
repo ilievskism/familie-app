@@ -1,0 +1,67 @@
+# Slår den offentlige TestFlight-lenken av eller på for testgruppa, og skriver ut lenken.
+# Med en offentlig lenke kan hvem som helst som får den installere appen – uten at
+# e-postadressen deres må legges inn først. Kan slås av igjen når som helst.
+name: TestFlight-lenke
+on:
+  workflow_dispatch:
+    inputs:
+      enabled:
+        description: 'Offentlig lenke på?'
+        type: boolean
+        default: true
+      limit:
+        description: 'Øvre grense for hvor mange som kan bruke den (tomt = ingen grense)'
+        required: false
+        default: ""
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sett lenken
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          GROUP: 8f236f69-bc28-4454-bda8-a0e7597ada9b
+          ON: ${{ inputs.enabled }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+600))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          A="Authorization: Bearer $h.$p.$sig"
+          BODY=$(python3 -c "
+          import json,os
+          on = os.environ['ON'] == 'true'
+          lim = os.environ.get('LIMIT','').strip()
+          attrs = {'publicLinkEnabled': on}
+          if on:
+              attrs['publicLinkLimitEnabled'] = bool(lim)
+              if lim: attrs['publicLinkLimit'] = int(lim)
+          else:
+              attrs['publicLinkLimitEnabled'] = False
+          print(json.dumps({'data':{'type':'betaGroups','id':os.environ['GROUP'],'attributes':attrs}}))")
+          echo "Sender: $BODY"
+          curl -sg -X PATCH -H "$A" -H "Content-Type: application/json" -d "$BODY" \
+            "https://api.appstoreconnect.apple.com/v1/betaGroups/$GROUP" \
+            | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          if 'errors' in d:
+              print('FEIL', json.dumps(d['errors'], ensure_ascii=False)); sys.exit(1)
+          a=d['data']['attributes']
+          print('GRUPPE', a.get('name'))
+          print('OFFENTLIG_LENKE_PA', a.get('publicLinkEnabled'))
+          print('GRENSE', a.get('publicLinkLimit'), '(aktiv:', a.get('publicLinkLimitEnabled'), ')')
+          print('LENKE', a.get('publicLink') or '(Apple lager den – kjør arbeidsflyten en gang til om noen sekunder)')"
