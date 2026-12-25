@@ -1,0 +1,122 @@
+# Lager en EKSTERN testgruppe, slik at folk utenfor Apple-teamet (kona, baba, dedo)
+# kan få appen. Interne grupper tar bare folk som alt har tilgang til App Store Connect.
+# Eksterne grupper tar opptil 10 000, men første bygg må gjennom Apples beta-vurdering.
+name: TestFlight-gruppe (ekstern)
+on:
+  workflow_dispatch:
+    inputs:
+      navn:
+        description: 'Navn på gruppa'
+        default: 'Familien'
+      offentlig_lenke:
+        description: 'Lag offentlig lenke?'
+        type: boolean
+        default: true
+      legg_til_bygg:
+        description: 'Legg nyeste bygg i gruppa (utløser Apples beta-vurdering)'
+        type: boolean
+        default: false
+      epost:
+        description: 'E-post som skal legges til som tester (valgfritt)'
+        default: ""
+jobs:
+  gruppe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lag gruppa
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          APP: '6850091728'
+          NAVN: ${{ inputs.navn }}
+          LENKE: ${{ inputs.offentlig_lenke }}
+          MEDBYGG: ${{ inputs.legg_til_bygg }}
+          EPOST: ${{ inputs.epost }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+900))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          export TOKEN="$h.$p.$sig"
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          API = 'https://api.appstoreconnect.apple.com/v1/'
+          H = {'Authorization': 'Bearer ' + os.environ['TOKEN'], 'Content-Type': 'application/json'}
+          APP = os.environ['APP']
+
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, headers=H, method=method)
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  return {'FEIL': e.code, 'detalj': json.loads(e.read() or b'{}')}
+
+              
+          # 1. Finnes gruppa fra før?
+          navn = os.environ['NAVN']
+          grupper = call('GET', 'apps/%s/betaGroups?limit=50' % APP).get('data', [])
+          for g in grupper:
+              a = g['attributes']
+              print('FINNES', g['id'], repr(a.get('name')), 'intern' if a.get('isInternalGroup') else 'EKSTERN')
+          ekstern = next((g for g in grupper if g['attributes'].get('name') == navn and not g['attributes'].get('isInternalGroup')), None)
+
+          if not ekstern:
+              body = {'data': {'type': 'betaGroups', 'attributes': {
+                  'name': navn,
+                  'publicLinkEnabled': os.environ['LENKE'] == 'true',
+                  'publicLinkLimitEnabled': False,
+                  'hasAccessToAllBuilds': False,
+              }, 'relationships': {'app': {'data': {'type': 'apps', 'id': APP}}}}}
+              r = call('POST', 'betaGroups', body)
+              if 'FEIL' in r:
+                  print('KUNNE_IKKE_LAGE', r['FEIL'], json.dumps(r['detalj'], ensure_ascii=False)[:600])
+                  raise SystemExit(1)
+              ekstern = r['data']
+              print('LAGET', ekstern['id'])
+
+          gid = ekstern['id']
+          a = ekstern['attributes']
+          print('GRUPPE', repr(a.get('name')), '| ekstern:', not a.get('isInternalGroup'))
+          print('OFFENTLIG_LENKE_PA', a.get('publicLinkEnabled'))
+          print('LENKE', a.get('publicLink') or '(kommer n\u00e5r Apple har laget den)')
+
+          # 2. Nyeste bygg
+          b = call('GET', 'builds?filter[app]=%s&limit=1&sort=-uploadedDate' % APP).get('data', [])
+          if b:
+              bid, bv = b[0]['id'], b[0]['attributes'].get('version')
+              print('NYESTE_BYGG', bv, bid)
+              if os.environ['MEDBYGG'] == 'true':
+                  r = call('POST', 'betaGroups/%s/relationships/builds' % gid, {'data': [{'type': 'builds', 'id': bid}]})
+                  print('LEGG_BYGG_I_GRUPPE', 'ok' if 'FEIL' not in r else json.dumps(r, ensure_ascii=False)[:600])
+              # Hva sier Apple om beta-vurdering?
+              rev = call('GET', 'builds/%s/betaAppReviewSubmission' % bid)
+              print('BETA_VURDERING', json.dumps(rev.get('data') or rev, ensure_ascii=False)[:400])
+
+          # 3. Tester
+          epost = os.environ.get('EPOST', '').strip()
+          if epost:
+              body = {'data': {'type': 'betaTesters', 'attributes': {'email': epost},
+                      'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': gid}]}}}}
+              r = call('POST', 'betaTesters', body)
+              print('TESTER', epost, 'ok' if 'FEIL' not in r else json.dumps(r, ensure_ascii=False)[:400])
+
+          # 4. Hva mangler for beta-vurdering?
+          d = call('GET', 'apps/%s/betaAppReviewDetail' % APP)
+          print('KONTAKT_FOR_VURDERING', json.dumps(d.get('data', {}).get('attributes', d), ensure_ascii=False)[:400])
+          loc = call('GET', 'apps/%s/betaAppLocalizations' % APP).get('data', [])
+          print('BESKRIVELSE', [(x['attributes'].get('locale'), bool(x['attributes'].get('description')), bool(x['attributes'].get('feedbackEmail'))) for x in loc])
+          PY
