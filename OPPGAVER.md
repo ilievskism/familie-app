@@ -54,6 +54,22 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `maps://?q=<søk>&sll=<lat>,<lon>` på iOS. Været hentes alt i appen – bruk samme kilde.
       Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
+- [ ] **A9. «Himmelen i kveld» i iPhone-appen.** Nettversjonen har den (`skyView()`, `skyScan()`, `skyPick()`,
+      `skyRose()`, `skyHome()` i `web/app.js`, og regnestykkene i `web/sky.js`). Ingen tabell – alt regnes på enheten.
+      Lag `app/(tabs)/sky.js`: kveldens objekt stort øverst med emoji, navn, «Se mot sørøst, 32° over horisonten –
+      3 knyttnever på strak arm», kompassrose og høydemåler, når det er synlig og høyest, månefase, skydekke, og
+      lista «Hva mer er oppe i natt» med retning og høyde akkurat nå.
+      Port `web/sky.js` til `lib/sky.js` (den er ren ES5 og kan kopieres som den er – eller bruk
+      [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) i appen, der vekten ikke er noe problem.
+      Velger du biblioteket: sjekk mot `tests/sky.test.mjs`, som har fasit fra samme bibliotek, så appen og iPaden
+      viser samme tall). Katalogen `SKYOBJ` (16 objekter med navn og fakta på tre språk) og alle `sk*`-nøklene i `D`
+      ligger i `web/app.js` – kopier dem til `lib/i18n.js`.
+      Appens fordeler framfor nettversjonen: ekte kompass med `expo-sensors` (`Magnetometer`/`DeviceMotion`) så pila
+      peker mens man snur seg, haptikk når man treffer objektet, og `expo-location` for posisjon.
+      «Vi så den!» skriver +1 stjerne til `star_log` med `reason` = 🔭 + objektnavn, akkurat som i nettversjonen.
+      Stedsvelgeren har to valg: der man er, og hos baba og dedo i Ohrid (41.1172, 20.8016).
+      Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to

@@ -40,6 +40,14 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   lydtoppene, se hostetall og spill av søvnsnakk. Bruker expo-audio, expo-asset og expo-haptics
   (MIT). *24.12.2026*
 
+- ✅ **Himmelen i kveld** – én ting å lete etter på himmelen før leggetid, med retning («se mot sørøst»),
+  høyde både i grader og i knyttnever på strak arm, kompassrose som snurrer når du snur telefonen og lyser grønt
+  når du peker rett på den, månefase, skydekke for kvelden og lista over hva mer som er oppe akkurat nå.
+  16 objekter: planetene, Andromeda, Orion, Sjustjerna, Karlsvogna, Polarstjerna og flere – og pappas egne
+  DWARF 3-bilder dukker opp når kveldens objekt er et av dem. «Vi så den!» gir en stjerne til barnet som fant den.
+  Regnestykkene ligger i `web/sky.js`, skrevet i ren ES5 for Safari 12 og verifisert mot astronomy-engine (MIT)
+  til under 0,1 grads avvik. Skydekke fra Open-Meteo (CC BY 4.0). *25.12.2026*
+
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)
@@ -124,7 +132,7 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
 - 💡 **Familiepost (send store filer og videoer)** – Legg inn en video eller fil i appen, så lastes den opp og det dukker opp en enkel nedlastingslenke og en QR-kode på iPaden som baba og dedo kan åpne i nettleseren uten app.
   - *Hvorfor:* Drone- og teleskopfilmer er for store for chat og e-post, og besteforeldrene i Makedonia slipper å installere noe – de skanner eller trykker på lenken.
   - *Vanskelighet:* middels (Supabase Storage med utløpsdato, opplasting i bakgrunnen, QR-kode tegnet som bilde så gammel Safari klarer den).
-- 💡 **Stjernekikker-kveld** – Et kort på forsiden forteller hva som er synlig på himmelen i kveld (måne, planeter, stjernebilder), med Aleksanders egne DWARF 3-bilder ved siden av. Barna svarer på ett spørsmål og får en stjerne.
+- ✅ **Stjernekikker-kveld** (bygget 25.12.2026 som «Himmelen i kveld») – Et kort på forsiden forteller hva som er synlig på himmelen i kveld (måne, planeter, stjernebilder), med Aleksanders egne DWARF 3-bilder ved siden av. Barna svarer på ett spørsmål og får en stjerne.
   - *Hvorfor:* Kobler pappas teleskop-hobby rett inn i familieappen, gir en grunn til å gå ut sammen i stedet for å sitte på iPaden, og bruker stjernesystemet som allerede virker.
   - *Vanskelighet:* middels (ferdig tabell over hva som er synlig gjennom året, bildegalleri og kobling til stjerner på tre språk).
 
@@ -209,3 +217,26 @@ Ingen rutehistorikk eller ny deling av barnas posisjon. Astra har prøvd avstand
 med [Turf distance](https://turfjs.org/docs/api/distance) (MIT) og fiktive punkter.
 
 Dette er forslag. Bibliotekene er ikke lagt til i appen. Alle skjermene skal virke på tre språk.
+
+### 25.12.2026
+- 💡 **Stjernejakten** – Himmelen i kveld husker hva familien har sett. Hvert nye objekt de huker av blir et kort i
+  en samling, med dato, hvem som fant det og pappas bilde hvis han har tatt et. 16 kort å fylle, og et merke når
+  alle planetene er funnet.
+  - *Hvorfor:* Gir en grunn til å gå ut igjen i morgen og i overmorgen, i stedet for å se én ting én gang. Barna
+    samler på noe som finnes på ekte, og samlingen er noe å vise baba og dedo.
+  - *Magien:* kortet som vendes og får stjerneglans når det låses opp.
+  - *Vanskelighet:* lett/middels (ny tabell `sky_finds` som ligner `challenge_shots`, resten finnes alt i `web/sky.js`).
+- 💡 **Romværvarsel** – Et lite kort som sier fra når det er sjanse for nordlys der familien er, og når den
+  internasjonale romstasjonen går over huset. Begge deler er korte, konkrete varsler: «ISS over dere kl. 17:42,
+  fra vest mot sørøst, 4 minutter».
+  - *Hvorfor:* Det er de to tingene på himmelen som faktisk haster – du må ut nå. Perfekt grunn til å ta hunden ut.
+    NOAA sin Kp-indeks er åpen og gratis, og ISS-banen kan regnes ut på enheten.
+  - *Magien:* varselet som kommer akkurat tidsnok til at dere rekker ut døra.
+  - *Vanskelighet:* middels (nordlys er lett – én åpen kilde; ISS trenger baneelementer som må hentes med noen dagers
+    mellomrom og regnes ut lokalt).
+- 💡 **Teleskopkveld sammen** – Når pappa er ute med DWARF-en, trykker han «Vi kikker nå». Hjemme-iPaden slår
+  seg i stjernemodus, viser hva han peker på, og barna kan sende «vis oss Månen» eller en klem rett ut til ham.
+  - *Hvorfor:* Pappas hobby blir noe familien er med på selv om de sitter inne i varmen. Lykta og chatten finnes
+    allerede – dette er å koble dem sammen rundt én ting.
+  - *Magien:* iPaden som går i stjernemodus av seg selv når teleskopet startes.
+  - *Vanskelighet:* middels (ny tabell `scope_session`, gjenbruker `lamp`-modusen `stars` og `reactions`).
