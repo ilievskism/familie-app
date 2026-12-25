@@ -54,7 +54,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `maps://?q=<søk>&sll=<lat>,<lon>` på iOS. Været hentes alt i appen – bruk samme kilde.
       Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
-- [ ] **A9. «Himmelen i kveld» i iPhone-appen.** Nettversjonen har den (`skyView()`, `skyScan()`, `skyPick()`,
+- [x] **A9. «Himmelen i kveld» i iPhone-appen.** Nettversjonen har den (`skyView()`, `skyScan()`, `skyPick()`,
       `skyRose()`, `skyHome()` i `web/app.js`, og regnestykkene i `web/sky.js`). Ingen tabell – alt regnes på enheten.
       Lag `app/(tabs)/sky.js`: kveldens objekt stort øverst med emoji, navn, «Se mot sørøst, 32° over horisonten –
       3 knyttnever på strak arm», kompassrose og høydemåler, når det er synlig og høyest, månefase, skydekke, og
@@ -69,7 +69,10 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       «Vi så den!» skriver +1 stjerne til `star_log` med `reason` = 🔭 + objektnavn, akkurat som i nettversjonen.
       Stedsvelgeren har to valg: der man er, og hos baba og dedo i Ohrid (41.1172, 20.8016).
       Inngang: knapp i `app/(tabs)/lists.js` som de andre. [Claude]
-      (Aleksander ba 25.12 om at Claude tar denne selv, i stedet for å vente på Astra.)
+      **Ferdig 25.12.2026.** `app/(tabs)/sky.js` + `lib/sky.js` (laget fra `web/sky.js`, så appen og iPaden
+      viser samme tall – `tests/sky.test.mjs` sjekker at de to er like). Ekte kompass med
+      `Location.watchHeadingAsync`, haptikk når pila treffer, grafikk med `react-native-svg`.
+      Ingen ny avhengighet. Astronomy-engine er brukt som fasit i testene, ikke tatt inn i appen.
 
 ## Klare til å tas – nettversjonen (Claude)
 

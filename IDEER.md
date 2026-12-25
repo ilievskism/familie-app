@@ -46,7 +46,9 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   16 objekter: planetene, Andromeda, Orion, Sjustjerna, Karlsvogna, Polarstjerna og flere – og pappas egne
   DWARF 3-bilder dukker opp når kveldens objekt er et av dem. «Vi så den!» gir en stjerne til barnet som fant den.
   Regnestykkene ligger i `web/sky.js`, skrevet i ren ES5 for Safari 12 og verifisert mot astronomy-engine (MIT)
-  til under 0,1 grads avvik. Skydekke fra Open-Meteo (CC BY 4.0). *25.12.2026*
+  til under 0,1 grads avvik. Skydekke fra Open-Meteo (CC BY 4.0).
+  Samme skjerm i iPhone-appen samme dag (Lister → 🔭 Himmelen), der kompasset er et ekte kompass:
+  pila peker mens du snur deg, og det kiler når du treffer objektet. *25.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
