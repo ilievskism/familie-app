@@ -27,7 +27,10 @@ export default function Lists() {
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
         <View style={[s.row, { flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 }]}>
           <Text style={s.h1}>{t('tab.lists')}</Text>
-          <Btn small title={t('sleep.sleepRep')} color={NIGHT ? '#bcb3ff' : '#39345f'} onPress={() => router.navigate('/sleep')} />
+          <View style={s.row}>
+            <Btn small title={t('sky.tab')} color={NIGHT ? '#9ab6ff' : '#1f2a52'} style={{ marginRight: 8 }} onPress={() => router.navigate('/sky')} />
+            <Btn small title={t('sleep.sleepRep')} color={NIGHT ? '#bcb3ff' : '#39345f'} onPress={() => router.navigate('/sleep')} />
+          </View>
         </View>
         <View style={{ flexDirection: 'row', backgroundColor: C.card, borderRadius: 14, padding: 4, marginBottom: 14 }}>
           {['shop', 'todo'].map((k) => (

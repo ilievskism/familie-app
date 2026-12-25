@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
-const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb' };
+const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb', sky: 'telescope' };
 
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
@@ -29,6 +29,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="tonight" options={{ title: t('tv.tonight'), href: null }} />
       <Tabs.Screen name="lamp" options={{ title: t('lamp.title'), href: null }} />
       <Tabs.Screen name="sleep" options={{ title: t('sleep.sleepRep'), href: null }} />
+      <Tabs.Screen name="sky" options={{ title: t('sky.tab'), href: null }} />
     </Tabs>
   );
 }

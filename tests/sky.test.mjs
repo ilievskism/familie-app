@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 globalThis.window = {};
 new Function(readFileSync(new URL('../web/sky.js', import.meta.url), 'utf8')).call(globalThis);
 const SKY = globalThis.window.SKY;
+// lib/sky.js er laget fra web/sky.js, og brukes av iPhone-appen
+const APP = await import('../lib/sky.js');
 
 const OSLO = [59.91, 10.75];
 const OHRID = [41.1172, 20.8016];
@@ -61,4 +63,46 @@ test('Jupiter står høyest midt på natta, og «best» finner vinduet', () => {
   assert.ok(b.top.alt > 30);
   assert.ok(b.top.az > 160 && b.top.az < 200, 'kulminerer i sør');
   assert.ok(b.from <= b.top.at && b.top.at <= b.to);
+});
+
+test('iPhone-appen og iPaden regner likt', () => {
+  const steder = [OSLO, OHRID, TROMSO];
+  const tider = ['2026-12-25T20:00:00Z', '2027-03-14T22:30:00Z', '2027-07-02T01:00:00Z'];
+  const ting = ['sun', 'moon', ...APP.PLANETS, { ra: 10.685, dec: 41.269 }];
+  for (const iso of tider) {
+    for (const [lat, lon] of steder) {
+      for (const id of ting) {
+        const a = SKY.look(id, lat, lon, new Date(iso));
+        const b = APP.look(id, lat, lon, new Date(iso));
+        assert.ok(Math.abs(a.alt - b.alt) < 1e-9 && Math.abs(a.az - b.az) < 1e-9,
+          'ulik h\u00f8yde/retning for ' + JSON.stringify(id) + ' ' + iso);
+      }
+    }
+  }
+  assert.equal(SKY.moonPhase(new Date('2027-01-22T12:18:00Z')).lit, APP.moonPhase(new Date('2027-01-22T12:18:00Z')).lit);
+});
+
+test('Katalogen har navn og fakta p\u00e5 alle tre spr\u00e5k', () => {
+  assert.equal(APP.OBJECTS.length, 16);
+  for (const o of APP.OBJECTS) {
+    for (const lang of ['no', 'mk', 'en']) {
+      assert.ok(o.n[lang] && o.n[lang].length > 1, 'mangler navn ' + lang);
+      assert.ok(o.f[lang] && o.f[lang].length > 20, 'mangler fakta ' + lang);
+    }
+    assert.ok(o.e, 'mangler emoji');
+  }
+});
+
+test('Alle tekstn\u00f8kler finnes p\u00e5 norsk, makedonsk og engelsk', () => {
+  const src = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
+  const blokk = src.match(/^const D = \{[\s\S]*?\n\};/m);
+  assert.ok(blokk, 'fant ikke tekstene');
+  // eslint-disable-next-line no-new-func
+  const D = new Function('return ' + blokk[0].replace(/^const D = /, '').replace(/;$/, ''))();
+  const base = Object.keys(D.no);
+  assert.ok(base.filter((k) => k.startsWith('sky.')).length > 40, 'mangler sky-n\u00f8kler');
+  for (const lang of ['mk', 'en']) {
+    const mangler = base.filter((k) => D[lang][k] === undefined);
+    assert.deepEqual(mangler, [], lang + ' mangler: ' + mangler.join(', '));
+  }
 });
