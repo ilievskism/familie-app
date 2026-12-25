@@ -74,7 +74,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `Location.watchHeadingAsync`, haptikk når pila treffer, grafikk med `react-native-svg`.
       Ingen ny avhengighet. Astronomy-engine er brukt som fasit i testene, ikke tatt inn i appen.
 
-- [ ] **A10. Koble Nova (Grok) til repoet.** Aleksander 26.12: *«Send det til codex. Han kan gjøre det.»*
+- [ ] **A10. Koble Nova (Grok) til repoet.** Aleksander 26.12: *«Send det til codex. Han kan gjøre det.»* [Astra]
       Claude kjører i skyen og når ikke PC-en hans. Du gjør det, siden du kjører der.
 
       **1. Gi Nova prompten.** Hele oppstartsprompten ligger i `PROMPT-GROK.md` i dette repoet.
