@@ -340,3 +340,46 @@ a.tpmap:active { -webkit-transform: scale(.97); transform: scale(.97); }
 .tplist { margin-top: 10px; }
 .tpitem .tpemo2 { font-size: 26px; width: 38px; text-align: center; margin-right: 8px; }
 .tpnext .dnemo { font-size: 18px; line-height: 28px; padding: 0; text-align: center; }
+
+/* Himmelen i kveld – kveldens mål med kompassrose og høydemåler */
+.skcard { text-align: center; background: #0d1020; border-color: #1d2340; color: #eef1ff; position: relative; overflow: hidden; }
+html.night .skcard { background: #090b16; border-color: #1a2038; }
+.skcard .mute { display: block; font-size: 14px; color: #a7b0d8; }
+.skcard:before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 120px; background: -webkit-radial-gradient(50% 0%, 70% 100%, rgba(120, 160, 255, .22), rgba(13, 16, 32, 0)); background: radial-gradient(70% 100% at 50% 0%, rgba(120, 160, 255, .22), rgba(13, 16, 32, 0)); pointer-events: none; }
+.skemo { font-size: 50px; line-height: 1.15; position: relative; -webkit-animation: sktwinkle 3.4s ease-in-out infinite; animation: sktwinkle 3.4s ease-in-out infinite; }
+@-webkit-keyframes sktwinkle { 0%, 100% { -webkit-transform: scale(1); opacity: .92; } 50% { -webkit-transform: scale(1.09); opacity: 1; } }
+@keyframes sktwinkle { 0%, 100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.09); opacity: 1; } }
+.skname { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 25px; font-weight: 500; line-height: 1.25; margin: 2px 8px 6px; color: #fff; }
+.skwhere { font-size: 17px; line-height: 1.45; margin: 0 4px 10px; color: #dfe4ff; }
+.skwhere b { color: #ffd98a; }
+.skwhen { margin-top: 6px; }
+.skfact { font-size: 15px; line-height: 1.5; color: #c3cbf0; margin: 12px 4px 4px; text-align: left; }
+.skmini { margin-top: 10px; font-size: 13px; }
+.skdials { text-align: center; margin: 4px 0 2px; font-size: 0; }
+.skrose, .skalt { display: inline-block; vertical-align: middle; margin: 0 4px; max-width: 46%; height: auto; }
+.skring { fill: rgba(130, 160, 255, .07); stroke: rgba(150, 175, 255, .35); stroke-width: 1.4; }
+.skring2 { fill: none; stroke: rgba(150, 175, 255, .18); stroke-width: 1; }
+.skcross { stroke: rgba(150, 175, 255, .18); stroke-width: 1; }
+.skarc { fill: none; stroke: rgba(150, 175, 255, .3); stroke-width: 1.4; }
+.skhoriz { stroke: rgba(150, 175, 255, .45); stroke-width: 1.6; }
+.sklab { fill: #9aa5d6; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.skarrow { stroke: #ffd98a; stroke-width: 3.4; stroke-linecap: round; }
+.skdot { fill: #ffd98a; }
+.skmid { fill: #9aa5d6; }
+#skarrowg { -webkit-transition: none; transition: none; }
+#skarrowg.skhit .skarrow { stroke: #74e8a6; }
+#skarrowg.skhit .skdot { fill: #74e8a6; }
+.skturn { margin-top: 8px; font-size: 15px; font-weight: 600; color: #9fe8c0; }
+.skturn.hide { display: none; }
+button.skcomp { background: rgba(130, 160, 255, .16); color: #dfe4ff; margin-top: 10px; }
+.skcard .tprow button { background: rgba(130, 160, 255, .16); color: #dfe4ff; }
+.skcard .tprow button.pri { background: #ffd98a; color: #2a1c05; }
+.skpic { margin-top: 10px; min-height: 0; }
+.skpic .pimg { display: block; width: 100%; border-radius: 18px; }
+.skseen { margin-top: 12px; background: rgba(255, 255, 255, .06); border-color: rgba(150, 175, 255, .25); text-align: left; }
+.skseen .chip { background: rgba(130, 160, 255, .2); color: #eef1ff; }
+.skmoonrow { margin: 6px 0 8px; }
+.skmoonemo { font-size: 40px; line-height: 1; width: 52px; text-align: center; }
+.skitem .tpemo2 { font-size: 26px; width: 38px; text-align: center; margin-right: 8px; }
+.skplace { margin-top: 12px; }
+.sknext2 .dnemo { font-size: 18px; line-height: 28px; padding: 0; text-align: center; }

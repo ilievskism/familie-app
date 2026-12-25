@@ -37,6 +37,7 @@
       tpTab: '🏞 Finn på', tpTitle: 'Hva finner vi på i dag?', tpMap: 'Vis det på kartet', tpNext: 'Gi meg et annet', tpCal: 'Sett det i kalenderen', tpMore: 'Flere forslag', tpAll: 'Alt', tpOut: '🌳 Ute', tpIn: '🏛 Inne', tpHome: '🏠 Hjemme', tpOutWhy: 'Været passer til å være ute nå.', tpInWhy: 'Det er vått eller kaldt – dette er innendørs.', tpHomeWhy: 'Dette trenger dere ikke dra noe sted for.', tpNone: 'Fant ingen forslag akkurat nå.', tpNoGeo: 'Uten posisjon viser kartet bare søket, ikke hvor nærmest er. Du kan skru på posisjon for Safari i Innstillinger på enheten.', tpAdded: 'Satt i kalenderen 📅', tpHomeCard: 'Forslag i dag',
       backHome: 'Hjem', shareInv: 'Del invitasjonen', shareHow: 'Åpner delingsmenyen – AirDrop, melding eller e-post.', copyCode: 'Kopier koden', invPerson: 'Inviter', invMsg: 'Bli med i familien vår i Familie Hjem', noShare: 'Denne nettleseren har ikke AirDrop – koden er kopiert i stedet.',
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
+      skTab: '🔭 Himmelen', skTitle: 'Himmelen i kveld', skSub: 'Én ting å se etter før leggetid.', skLook: 'Se mot', skAbove: 'over horisonten', skFists: 'knyttnever på strak arm', skFist: 'knyttneve på strak arm', skBest: 'Høyest kl.', skVis: 'Synlig', skTo: 'til', skUpNow: 'Den står der nå', skDarkAt: 'Mørkt fra kl.', skLight: 'Det blir ikke ordentlig mørkt her i natt – lyse netter.', skLow: 'Den står for lavt i natt. Prøv igjen om noen uker.', skNext: 'Vis meg noe annet', skSeen: 'Vi så den!', skSeenWho: 'Hvem så den?', skStarFor: 'så', skMoon: 'Månen i kveld', skLit: 'opplyst', skWax: 'voksende', skWane: 'minkende', skMoonUp: 'Månen står', skMoonDown: 'Månen er under horisonten nå', skMore: 'Hva mer er oppe i natt', skNothing: 'Ingenting står høyt nok i natt.', skOurs: 'Dette har pappa tatt bilde av selv', skClear: 'Skyfritt – perfekt kveld', skSome: 'Noen skyer – kikk mellom dem', skCloud: 'Overskyet – kanskje ikke i kveld', skWhere: 'Hvor står dere?', skHere: '📍 Her jeg er', skOhrid: '🇲🇰 Hos baba og dedo', skCompass: '🧭 Slå på kompasset', skTurn: 'Snu deg til pila peker rett opp', skFound: 'Du peker rett på den! 🎉', skHomeCard: 'På himmelen i kveld', skNoGeo: 'Uten posisjon regner vi for Oslo. Du kan skru på posisjon for Safari i Innstillinger på enheten.', skN: 'nord', skNE: 'nordøst', skE: 'øst', skSE: 'sørøst', skS: 'sør', skSW: 'sørvest', skW: 'vest', skNW: 'nordvest', skHeight: 'Høyde', skDirW: 'Retning', skRightNow: 'akkurat nå', skComesAt: 'Høyest kl.',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -65,6 +66,7 @@
       tpTab: '🏞 Излез', tpTitle: 'Што да правиме денес?', tpMap: 'Покажи на карта', tpNext: 'Дај ми друго', tpCal: 'Стави во календар', tpMore: 'Повеќе предлози', tpAll: 'Сè', tpOut: '🌳 Надвор', tpIn: '🏛 Внатре', tpHome: '🏠 Дома', tpOutWhy: 'Времето е добро за надвор.', tpInWhy: 'Врне или е студено – ова е внатре.', tpHomeWhy: 'За ова не треба да одите никаде.', tpNone: 'Нема предлози во моментов.', tpNoGeo: 'Без локација картата го покажува само пребарувањето, не што е најблиску. Вклучи локација за Safari во поставките на уредот.', tpAdded: 'Ставено во календарот 📅', tpHomeCard: 'Предлог за денес',
       backHome: 'Дома', shareInv: 'Сподели ја поканата', shareHow: 'Го отвора менито за споделување – AirDrop, порака или е-пошта.', copyCode: 'Копирај го кодот', invPerson: 'Покани', invMsg: 'Придружи се на нашето семејство во Familie Hjem', noShare: 'Овој прелистувач нема AirDrop – кодот е копиран наместо тоа.',
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
+      skTab: '🔭 Небото', skTitle: 'Небото вечерва', skSub: 'Една работа да ја побарате пред спиење.', skLook: 'Гледај кон', skAbove: 'над хоризонтот', skFists: 'тупаници со испружена рака', skFist: 'тупаница со испружена рака', skBest: 'Највисоко во', skVis: 'Се гледа', skTo: 'до', skUpNow: 'Таму е сега', skDarkAt: 'Темно од', skLight: 'Вечерва не се стемнува вистински – светли ноќи.', skLow: 'Вечерва е прениско. Пробајте за неколку недели.', skNext: 'Покажи ми нешто друго', skSeen: 'Ја видовме!', skSeenWho: 'Кој ја виде?', skStarFor: 'виде', skMoon: 'Месечината вечерва', skLit: 'осветлена', skWax: 'расте', skWane: 'опаѓа', skMoonUp: 'Месечината е на', skMoonDown: 'Месечината е под хоризонтот сега', skMore: 'Што друго е горе ноќва', skNothing: 'Ништо не е доволно високо ноќва.', skOurs: 'Ова тато го фотографирал сам', skClear: 'Без облаци – совршена вечер', skSome: 'Малку облаци – гледајте меѓу нив', skCloud: 'Облачно – можеби не вечерва', skWhere: 'Каде сте?', skHere: '📍 Тука каде сум', skOhrid: '🇲🇰 Кај баба и дедо', skCompass: '🧭 Вклучи компас', skTurn: 'Сврти се додека стрелката не покаже горе', skFound: 'Покажуваш право кон неа! 🎉', skHomeCard: 'На небото вечерва', skNoGeo: 'Без локација сметаме за Скопје. Вклучи локација за Safari во поставките на уредот.', skN: 'север', skNE: 'североисток', skE: 'исток', skSE: 'југоисток', skS: 'југ', skSW: 'југозапад', skW: 'запад', skNW: 'северозапад', skHeight: 'Висина', skDirW: 'Насока', skRightNow: 'токму сега', skComesAt: 'Највисоко во',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -93,6 +95,7 @@
       tpTab: '🏞 Things to do', tpTitle: 'What shall we do today?', tpMap: 'Show it on the map', tpNext: 'Give me another', tpCal: 'Put it in the calendar', tpMore: 'More ideas', tpAll: 'All', tpOut: '🌳 Outdoors', tpIn: '🏛 Indoors', tpHome: '🏠 At home', tpOutWhy: 'The weather suits being outside right now.', tpInWhy: 'It is wet or cold – this one is indoors.', tpHomeWhy: 'You do not have to go anywhere for this one.', tpNone: 'No ideas right now.', tpNoGeo: 'Without your position the map only shows the search, not what is nearest. You can allow location for Safari in the device settings.', tpAdded: 'Added to the calendar 📅', tpHomeCard: 'Idea for today',
       backHome: 'Home', shareInv: 'Share the invitation', shareHow: 'Opens the share menu – AirDrop, message or e-mail.', copyCode: 'Copy the code', invPerson: 'Invite', invMsg: 'Join our family in Familie Hjem', noShare: 'This browser has no AirDrop – the code was copied instead.',
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
+      skTab: '🔭 The sky', skTitle: 'The sky tonight', skSub: 'One thing to look for before bedtime.', skLook: 'Look towards', skAbove: 'above the horizon', skFists: 'fists at arm\u2019s length', skFist: 'fist at arm\u2019s length', skBest: 'Highest at', skVis: 'Visible', skTo: 'to', skUpNow: 'It is up there right now', skDarkAt: 'Dark from', skLight: 'It does not get properly dark here tonight – light nights.', skLow: 'It sits too low tonight. Try again in a few weeks.', skNext: 'Show me something else', skSeen: 'We saw it!', skSeenWho: 'Who saw it?', skStarFor: 'saw', skMoon: 'The Moon tonight', skLit: 'lit', skWax: 'waxing', skWane: 'waning', skMoonUp: 'The Moon is', skMoonDown: 'The Moon is below the horizon right now', skMore: 'What else is up tonight', skNothing: 'Nothing is high enough tonight.', skOurs: 'Dad has photographed this one himself', skClear: 'Clear skies – a perfect evening', skSome: 'Some clouds – peek between them', skCloud: 'Overcast – maybe not tonight', skWhere: 'Where are you?', skHere: '📍 Where I am', skOhrid: '🇲🇰 At baba and dedo\u2019s', skCompass: '🧭 Turn on the compass', skTurn: 'Turn until the arrow points straight up', skFound: 'You are pointing right at it! 🎉', skHomeCard: 'In the sky tonight', skNoGeo: 'Without your position we use Oslo. You can allow location for Safari in the device settings.', skN: 'north', skNE: 'north-east', skE: 'east', skSE: 'south-east', skS: 'south', skSW: 'south-west', skW: 'west', skNW: 'north-west', skHeight: 'Height', skDirW: 'Direction', skRightNow: 'right now', skComesAt: 'Highest at',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -120,7 +123,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -321,7 +324,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -331,6 +334,7 @@
     if (S.tab === 'lists' && S.listTab === 'dinner') dnAfter();
     if (S.tab === 'lists' && S.listTab === 'chall') chAfter();
     if (S.tab === 'lists' && S.listTab === 'tips') tipGeo();
+    if (S.tab === 'lists' && S.listTab === 'sky') skyAfter();
     if (S.tab === 'home') loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
@@ -485,10 +489,14 @@
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
     var tx = tipToday();
+    var sx = skyHome();
+    if (sx && !skyPrime()) evHtml = sx + evHtml;
     if (tx) evHtml = '<button class="next tpnext" data-act="gotips"><span class="av s nx dnemo">' + esc(tx[0]) + '</span><span><b>' + esc(tipTxt(tx)) + '</b> ' + esc(t('tpHomeCard')) + '</span></button>' + evHtml;
     var ct = chTask(), cn = chCount(), cp = chPeople().length;
     evHtml = '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
       esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>' + evHtml;
+    // Når det snart er mørkt, er himmelen det mest aktuelle kortet – da går det først
+    if (sx && skyPrime()) evHtml = sx + evHtml;
     if (dm) evHtml = '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' + evHtml;
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
     if (wide) {
@@ -752,7 +760,7 @@
   function backBar() { return '<button class="backhome" data-act="gohome">\u2039 ' + esc(t('backHome')) + '</button>'; }
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="tips" class="' + (L === 'tips' ? 'on' : '') + '">' + esc(t('tpTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="tips" class="' + (L === 'tips' ? 'on' : '') + '">' + esc(t('tpTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="sky" class="' + (L === 'sky' ? 'on' : '') + '">' + esc(t('skTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -1269,6 +1277,291 @@
     return out;
   }
 
+  // ---------- Himmelen i kveld: én ting å se etter før leggetid
+  // Regnestykkene ligger i web/sky.js. Her velger vi hva som er verdt å se på,
+  // og viser retning og høyde så barna finner det selv.
+  var SKY_SPOT = { ohrid: { lat: 41.1172, lon: 20.8016 }, oslo: { lat: 59.91, lon: 10.75 } };
+  // Faste objekter: rektascensjon og deklinasjon (J2000), i grader.
+  var SKYOBJ = [
+    { id: 'venus', e: '✨', n: { no: 'Venus', mk: 'Венера', en: 'Venus' },
+      f: { no: 'Aftenstjerna er ingen stjerne, men en planet pakket inn i skyer. Den er så lys at den kan kaste skygge.', mk: 'Вечерницата не е ѕвезда туку планета завиткана во облаци. Толку светла е што фрла сенка.', en: 'The evening star is no star at all, but a planet wrapped in clouds. It is bright enough to cast a shadow.' } },
+    { id: 'jupiter', e: '🪐', n: { no: 'Jupiter', mk: 'Јупитер', en: 'Jupiter' },
+      f: { no: 'Størst av alle planetene. Har dere en kikkert, ser dere fire små måner på rad – de samme Galileo så i 1610.', mk: 'Најголемата планета. Со двоглед се гледаат четири мали месечини во ред – истите што ги видел Галилео во 1610.', en: 'The biggest planet of all. With binoculars you can see four little moons in a row – the same ones Galileo saw in 1610.' } },
+    { id: 'saturn', e: '💫', n: { no: 'Saturn', mk: 'Сатурн', en: 'Saturn' },
+      f: { no: 'Ringene er is og stein, og de er bare noen titalls meter tykke – tynnere enn et ark i forhold til hvor brede de er.', mk: 'Прстените се мраз и камен, дебели само десетина метри – потенки од лист хартија во однос на ширината.', en: 'The rings are ice and rock, only tens of metres thick – thinner than a sheet of paper for how wide they are.' } },
+    { id: 'mars', e: '🔴', n: { no: 'Mars', mk: 'Марс', en: 'Mars' },
+      f: { no: 'Den røde planeten er rød fordi sanden der er rusten. Støvstormer kan dekke hele kloden i ukevis.', mk: 'Црвената планета е црвена затоа што песокта таму е зарѓана. Прашни бури можат да ја покријат цела со недели.', en: 'The red planet is red because the sand there is rusty. Dust storms can cover the whole globe for weeks.' } },
+    { id: 'mercury', e: '☄️', n: { no: 'Merkur', mk: 'Меркур', en: 'Mercury' },
+      f: { no: 'Nærmest sola og raskest av alle. Et år der varer bare 88 dager, så dere ser den bare i korte perioder.', mk: 'Најблиску до сонцето и најбрза од сите. Годината таму трае само 88 дена, затоа ретко се гледа.', en: 'Closest to the Sun and the fastest of them all. A year there lasts just 88 days, so it only shows up briefly.' } },
+    { id: { ra: 10.685, dec: 41.269 }, e: '🌌', photo: 'andromeda', n: { no: 'Andromedagalaksen', mk: 'Галаксијата Андромеда', en: 'The Andromeda Galaxy' },
+      f: { no: 'Nabogalaksen vår, med tusen milliarder soler. Lyset dere ser dro hjemmefra for 2,5 millioner år siden – det er det fjerneste øyet klarer alene.', mk: 'Нашата соседна галаксија, со илјада милијарди сонца. Светлината што ја гледате тргнала пред 2,5 милиони години.', en: 'Our neighbour galaxy, with a thousand billion suns. The light you see left home 2.5 million years ago – the furthest the naked eye can reach.' } },
+    { id: { ra: 83.822, dec: -5.391 }, e: '🔭', n: { no: 'Orionstjernetåken', mk: 'Маглината во Орион', en: 'The Orion Nebula' },
+      f: { no: 'En fødestue for stjerner, midt i sverdet til Orion. Akkurat nå lages det nye soler der inne.', mk: 'Породилиште за ѕвезди, во мечот на Орион. Токму сега таму се создаваат нови сонца.', en: 'A nursery for stars, in the middle of Orion\u2019s sword. New suns are being made in there right now.' } },
+    { id: { ra: 56.75, dec: 24.117 }, e: '🌠', n: { no: 'Sjustjerna', mk: 'Влашките (Плејади)', en: 'The Pleiades' },
+      f: { no: 'Sju søstre tett i tett. Klarer dere å telle seks med øyet, har dere gode øyne – i kikkert blir det hundrevis.', mk: 'Седум сестри една до друга. Ако изброите шест со око, имате добри очи – со двоглед се стотици.', en: 'Seven sisters huddled together. If you can count six with the naked eye you have good eyes – binoculars show hundreds.' } },
+    { id: { ra: 314.75, dec: 44.367 }, e: '🗺️', photo: 'nordamerika', n: { no: 'Nord-Amerika-tåken', mk: 'Маглината Северна Америка', en: 'The North America Nebula' },
+      f: { no: 'En glødende gassky i Svanen, formet akkurat som kartet over Amerika. Øyet ser den ikke – kameraet gjør det.', mk: 'Светлечки облак гас во Лебед, обликуван како картата на Америка. Окото не ја гледа – камерата да.', en: 'A glowing cloud of gas in Cygnus, shaped just like the map of America. The eye cannot see it – a camera can.' } },
+    { id: { ra: 37.955, dec: 89.264 }, e: '🧭', n: { no: 'Polarstjerna', mk: 'Северница', en: 'The North Star' },
+      f: { no: 'Den står nesten helt stille mens resten av himmelen snurrer rundt den. Finner dere den, vet dere hvor nord er.', mk: 'Стои речиси неподвижно додека целото небо се врти околу неа. Ако ја најдете, го знаете северот.', en: 'It stands almost still while the rest of the sky spins around it. Find it and you know where north is.' } },
+    { id: { ra: 200.981, dec: 54.925 }, e: '🥄', n: { no: 'Karlsvogna', mk: 'Голема Мечка', en: 'The Big Dipper' },
+      f: { no: 'Sju stjerner som en kjele med skaft. De to fremste peker rett på Polarstjerna hvis dere følger linja fem ganger videre.', mk: 'Седум ѕвезди како тенџере со рачка. Предните две покажуваат право кон Северница.', en: 'Seven stars like a pan with a handle. The two front ones point straight at the North Star if you follow the line five times on.' } },
+    { id: { ra: 10.127, dec: 56.537 }, e: '✴️', n: { no: 'Cassiopeia', mk: 'Касиопеја', en: 'Cassiopeia' },
+      f: { no: 'Fem stjerner som en stor W. Den ligger rett overfor Karlsvogna, på andre siden av Polarstjerna.', mk: 'Пет ѕвезди како големо W. Лежи спроти Голема Мечка, од другата страна на Северница.', en: 'Five stars shaped like a big W. It sits opposite the Big Dipper, on the other side of the North Star.' } },
+    { id: { ra: 101.287, dec: -16.716 }, e: '💎', n: { no: 'Sirius', mk: 'Сириус', en: 'Sirius' },
+      f: { no: 'Den sterkeste stjerna på hele himmelen. Står den lavt, blinker den i rødt, grønt og blått – det er lufta som splitter lyset.', mk: 'Најсилната ѕвезда на целото небо. Кога е ниско, трепка црвено, зелено и сино – воздухот ја дели светлината.', en: 'The brightest star in the whole sky. Low down it flashes red, green and blue – that is the air splitting the light.' } },
+    { id: { ra: 279.235, dec: 38.784 }, e: '🔷', n: { no: 'Vega', mk: 'Вега', en: 'Vega' },
+      f: { no: 'En av de tre i Sommertrekanten. Den snurrer så fort rundt seg selv at den er klemt flat i endene.', mk: 'Една од трите во Летниот триаголник. Се врти толку брзо околу себе што е спљосната.', en: 'One of the three in the Summer Triangle. It spins so fast that it is squashed flat at the ends.' } },
+    { id: { ra: 213.915, dec: 19.182 }, e: '🟠', n: { no: 'Arktur', mk: 'Арктур', en: 'Arcturus' },
+      f: { no: 'Stor, oransje og rolig. Følg buen i skaftet på Karlsvogna videre, så treffer dere den.', mk: 'Голема, портокалова и мирна. Следете ја кривата на рачката од Голема Мечка и ќе ја погодите.', en: 'Big, orange and calm. Follow the curve of the Big Dipper\u2019s handle onwards and you land on it.' } },
+    { id: { ra: 79.172, dec: 45.998 }, e: '🟡', n: { no: 'Kapella', mk: 'Капела', en: 'Capella' },
+      f: { no: 'Ser ut som én stjerne, men er egentlig fire som danser rundt hverandre. Den står høyt hele vinteren.', mk: 'Изгледа како една ѕвезда, а всушност се четири што танцуваат една околу друга. Високо е цела зима.', en: 'Looks like one star but is really four dancing around each other. It rides high all winter.' } }
+  ];
+  function skyName(o) { return o.n[S.lang] || o.n.no; }
+  function skyFact(o) { return o.f[S.lang] || o.f.no; }
+  function skyGeo() {
+    if (S.skyPlace === 'ohrid') return { lat: SKY_SPOT.ohrid.lat, lon: SKY_SPOT.ohrid.lon, far: true };
+    if (S.geo) return { lat: S.geo.lat, lon: S.geo.lon, far: false };
+    return { lat: SKY_SPOT.oslo.lat, lon: SKY_SPOT.oslo.lon, far: false, guess: true };
+  }
+  function skyDirName(az) {
+    var K = ['skN', 'skNE', 'skE', 'skSE', 'skS', 'skSW', 'skW', 'skNW'];
+    return t(K[Math.round(norm360(az) / 45) % 8]);
+  }
+  function norm360(d) { d = d % 360; return d < 0 ? d + 360 : d; }
+  // Barnemål: en knyttneve på strak arm dekker omtrent ti grader av himmelen
+  function skyFists(alt) {
+    var n = Math.round(alt / 10);
+    if (n < 1) n = 1;
+    return n + ' ' + (n === 1 ? t('skFist') : t('skFists'));
+  }
+  function skyClock(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  // Skydekke time for time fra Open-Meteo (CC BY 4.0) – samme kilde som været på Hjem
+  var SKYWX = { at: 0, key: '', times: null, cloud: null };
+  function loadSkyWx() {
+    var g = skyGeo(), key = g.lat + ',' + g.lon;
+    if (SKYWX.key === key && Date.now() - SKYWX.at < 30 * 60000) return;
+    SKYWX.key = key; SKYWX.at = Date.now();
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.lat + '&longitude=' + g.lon + '&hourly=cloud_cover&forecast_days=2&timeformat=unixtime&timezone=UTC')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.hourly || !d.hourly.time) throw new Error('wx');
+        SKYWX.times = d.hourly.time; SKYWX.cloud = d.hourly.cloud_cover;
+        if (S.tab === 'lists' && S.listTab === 'sky') render();
+      })
+      .catch(function () { SKYWX.at = 0; });
+  }
+  function skyCloudAt(date) {
+    if (!SKYWX.times || !SKYWX.cloud) return null;
+    var want = Math.round(date.getTime() / 1000), i, bestI = -1, bestD = 1e12, dd;
+    for (i = 0; i < SKYWX.times.length; i++) {
+      dd = Math.abs(SKYWX.times[i] - want);
+      if (dd < bestD) { bestD = dd; bestI = i; }
+    }
+    if (bestI < 0 || bestD > 5400) return null;
+    var c = SKYWX.cloud[bestI];
+    return c == null ? null : c;
+  }
+  function skyCloudTxt(c) { return c == null ? '' : c < 30 ? '☀️ ' + t('skClear') : c < 70 ? '⛅ ' + t('skSome') : '☁️ ' + t('skCloud'); }
+
+  // Ett gjennomløp av natta: høyde og retning for alt i katalogen, hvert 20. minutt
+  function skyScan() {
+    var g = skyGeo(), now = new Date();
+    var key = g.lat + ',' + g.lon + ',' + Math.floor(now.getTime() / 600000);
+    if (S.skyC && S.skyC.key === key) return S.skyC;
+    var dk = SKY.darkness(g.lat, g.lon, now);
+    var res = { key: key, dark: dk, list: [], geo: g };
+    var st = [], i, j, t0, r, cur, n, step = 20 * 60000;
+    for (j = 0; j < SKYOBJ.length; j++) st.push({ o: SKYOBJ[j], top: null, from: null, to: null });
+    if (dk) {
+      n = Math.round((dk.end.getTime() - dk.start.getTime()) / step);
+      for (i = 0; i <= n; i++) {
+        t0 = new Date(dk.start.getTime() + i * step);
+        for (j = 0; j < SKYOBJ.length; j++) {
+          r = SKY.look(SKYOBJ[j].id, g.lat, g.lon, t0);
+          cur = st[j];
+          if (!cur.top || r.alt > cur.top.alt) cur.top = { alt: r.alt, az: r.az, at: t0 };
+          if (r.alt >= 15) { if (!cur.from) cur.from = t0; cur.to = t0; }
+        }
+      }
+    }
+    res.list = st; S.skyC = res; return res;
+  }
+  // Kveldens mål: noe som står høyt nok, og et nytt hvert døgn
+  function skyPick() {
+    var sc = skyScan(), ok = [], i;
+    for (i = 0; i < sc.list.length; i++) if (sc.list[i].from && sc.list[i].top.alt >= 20) ok.push(sc.list[i]);
+    if (!ok.length) {
+      var top = null;
+      for (i = 0; i < sc.list.length; i++) if (sc.list[i].top && (!top || sc.list[i].top.alt > top.top.alt)) top = sc.list[i];
+      return top;
+    }
+    return ok[(chDayNum() + (S.skySkip || 0)) % ok.length];
+  }
+  function skyNowFor(o) {
+    var g = skyGeo();
+    return SKY.look(o.id, g.lat, g.lon, new Date());
+  }
+  function skyMoonTxt() {
+    var ph = SKY.moonPhase(new Date()), pct = Math.round(ph.lit * 100);
+    var E = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
+    var emo = E[Math.round(ph.age * 8) % 8];
+    return { emo: emo, pct: pct, waxing: ph.waxing };
+  }
+
+  // Kompassrosa og høydemåleren. Tegnet som SVG så den er skarp på alle skjermer.
+  function skyRose(az, alt) {
+    var a = norm360(az), x = 70 + 46 * Math.sin(a * Math.PI / 180), y = 70 - 46 * Math.cos(a * Math.PI / 180);
+    var labels = [['N', 70, 17], ['\u00D8', 125, 75], ['S', 70, 130], ['V', 15, 75]];
+    if (S.lang === 'en') { labels[1][0] = 'E'; labels[3][0] = 'W'; }
+    if (S.lang === 'mk') { labels[0][0] = '\u0421'; labels[1][0] = '\u0418'; labels[2][0] = '\u0408'; labels[3][0] = '\u0417'; }
+    var out = '<svg class="skrose" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">' +
+      '<circle cx="70" cy="70" r="58" class="skring"></circle><circle cx="70" cy="70" r="38" class="skring2"></circle>' +
+      '<line x1="70" y1="12" x2="70" y2="128" class="skcross"></line><line x1="12" y1="70" x2="128" y2="70" class="skcross"></line>';
+    for (var i = 0; i < labels.length; i++) out += '<text x="' + labels[i][1] + '" y="' + labels[i][2] + '" class="sklab">' + labels[i][0] + '</text>';
+    out += '<g id="skarrowg"><line x1="70" y1="70" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="skarrow"></line>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" class="skdot"></circle></g>' +
+      '<circle cx="70" cy="70" r="4" class="skmid"></circle></svg>';
+    return out;
+  }
+  function skyAltMeter(alt) {
+    var a = alt < 0 ? 0 : alt > 90 ? 90 : alt;
+    var x = 16 + 104 * Math.cos(a * Math.PI / 180), y = 118 - 104 * Math.sin(a * Math.PI / 180);
+    return '<svg class="skalt" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">' +
+      '<path d="M16 118 A104 104 0 0 1 120 14" class="skarc"></path>' +
+      '<line x1="16" y1="118" x2="128" y2="118" class="skhoriz"></line>' +
+      '<line x1="16" y1="118" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="skarrow"></line>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" class="skdot"></circle>' +
+      '<text x="74" y="134" class="sklab">' + Math.round(alt) + '\u00B0</text></svg>';
+  }
+
+  function skyView() {
+    var out = backBar(), sc = skyScan(), g = sc.geo, pick = skyPick();
+    var places = [['here', 'skHere'], ['ohrid', 'skOhrid']];
+    var head = '<div class="card skplace"><span class="mute">' + esc(t('skWhere')) + '</span><div class="wrapflex">' +
+      places.map(function (p) { return '<button class="chip ' + ((S.skyPlace === 'ohrid' ? 'ohrid' : 'here') === p[0] ? 'on' : '') + '" data-act="skplace" data-p="' + p[0] + '">' + esc(t(p[1])) + '</button>'; }).join('') + '</div>' +
+      (g.guess ? '<div class="mute skmini">' + esc(t('skNoGeo')) + '</div>' : '') + '</div>';
+    if (!sc.dark) return out + '<div class="card skcard"><span class="mute">' + esc(t('skTitle')) + '</span><div class="skemo">\u2600\uFE0F</div><b>' + esc(t('skLight')) + '</b></div>' + head;
+
+    var now = new Date(), dark = now >= sc.dark.start && now <= sc.dark.end;
+    var nw = pick ? skyNowFor(pick.o) : null;
+    var showAz = nw && nw.alt > 2 ? nw.az : pick.top.az;
+    var showAlt = nw && nw.alt > 2 ? nw.alt : pick.top.alt;
+    var cloud = skyCloudTxt(skyCloudAt(pick.top.at));
+    var mo = skyMoonTxt();
+
+    out += '<div class="card skcard">' +
+      '<span class="mute">' + esc(t('skTitle')) + (cloud ? ' \u00B7 ' + esc(cloud) : '') + '</span>' +
+      '<div class="skemo">' + esc(pick.o.e) + '</div>' +
+      '<b class="skname">' + esc(skyName(pick.o)) + '</b>';
+    if (pick.from) {
+      out += '<div class="skwhere">' + esc(t('skLook')) + ' <b>' + esc(skyDirName(showAz)) + '</b>, ' +
+        '<b>' + Math.round(showAlt) + '\u00B0</b> ' + esc(t('skAbove')) + ' \u2013 ' + esc(skyFists(showAlt)) + '</div>' +
+        '<div class="skdials">' + skyRose(showAz, showAlt) + skyAltMeter(showAlt) + '</div>' +
+        '<div class="mute skwhen">' + (nw && nw.alt >= 15 && dark ? esc(t('skUpNow')) + ' \u00B7 ' : '') +
+        esc(t('skVis')) + ' ' + esc(skyClock(pick.from)) + '\u2013' + esc(skyClock(pick.to)) +
+        ' \u00B7 ' + esc(t('skBest')) + ' ' + esc(skyClock(pick.top.at)) + '</div>' +
+        (dark ? '' : '<div class="mute skwhen">' + esc(t('skDarkAt')) + ' ' + esc(skyClock(sc.dark.start)) + '</div>') +
+        '<div id="skturn" class="skturn hide"></div>' +
+        (S.skyCompass ? '' : '<button class="big skcomp" data-act="skcompass">' + esc(t('skCompass')) + '</button>');
+    } else {
+      out += '<div class="skwhere">' + esc(t('skLow')) + '</div>';
+    }
+    out += '<p class="skfact">' + esc(skyFact(pick.o)) + '</p>';
+    if (pick.o.photo) out += '<div class="mute skmini">\uD83D\uDCF7 ' + esc(t('skOurs')) + '</div>' +
+      '<div class="pic skpic" data-act="sky" data-f="' + esc(pick.o.photo) + '"><img class="pimg" alt="' + esc(skyName(pick.o)) + '" src="foto/' + esc(pick.o.photo) + '.jpg"></div>';
+    out += '<div class="row tprow"><button class="grow" data-act="sknext">\uD83D\uDD04 ' + esc(t('skNext')) + '</button>' +
+      '<button class="grow pri" data-act="skseen" style="margin-left:8px">\u2728 ' + esc(t('skSeen')) + '</button></div>';
+    if (S.skySeen) {
+      out += '<div class="card skseen"><span class="mute">' + esc(t('skSeenWho')) + '</span><div class="wrapflex">' +
+        kids().map(function (k) { return '<button class="chip" data-act="skstar" data-id="' + k.id + '">' + esc(k.avatar + ' ' + k.name) + '</button>'; }).join('') +
+        (kids().length ? '' : '<span class="mute">' + esc(t('noKids')) + '</span>') + '</div></div>';
+    }
+    out += '</div>';
+
+    out += '<div class="card skmoon"><span class="mute">' + esc(t('skMoon')) + '</span><div class="row skmoonrow">' +
+      '<div class="skmoonemo">' + mo.emo + '</div><div class="grow"><b>' + mo.pct + '% ' + esc(t('skLit')) + '</b>' +
+      '<div class="mute">' + esc(mo.waxing ? t('skWax') : t('skWane')) + '</div></div></div>';
+    var mn = skyNowFor({ id: 'moon' });
+    out += '<div class="mute">' + (mn.alt > 0 ? esc(t('skMoonUp')) + ' ' + Math.round(mn.alt) + '\u00B0 ' + esc(t('skAbove')) + ' ' + esc(t('skLook')).toLowerCase() + ' ' + esc(skyDirName(mn.az)) : esc(t('skMoonDown'))) + '</div></div>';
+
+    var rows = [], i, nw2;
+    for (i = 0; i < sc.list.length; i++) {
+      if (sc.list[i] === pick || !sc.list[i].from) continue;
+      nw2 = SKY.look(sc.list[i].o.id, g.lat, g.lon, now);
+      // Står den oppe nå, er det retningen nå som teller – ellers når den er høyest
+      sc.list[i].now = dark && nw2.alt >= 10 ? nw2 : null;
+      rows.push(sc.list[i]);
+    }
+    rows.sort(function (a, b) { return (b.now ? b.now.alt + 1000 : b.top.alt) - (a.now ? a.now.alt + 1000 : a.top.alt); });
+    out += '<div class="card"><h2>' + esc(t('skMore')) + '</h2>';
+    if (!rows.length) out += '<div class="mute">' + esc(t('skNothing')) + '</div>';
+    out += rows.map(function (r) {
+      var line = r.now
+        ? esc(skyDirName(r.now.az)) + ' \u00B7 ' + Math.round(r.now.alt) + '\u00B0 \u00B7 ' + esc(t('skRightNow'))
+        : esc(t('skComesAt')) + ' ' + esc(skyClock(r.top.at)) + ' \u00B7 ' + esc(skyDirName(r.top.az)) + ' ' + Math.round(r.top.alt) + '\u00B0';
+      return '<div class="item row skitem"><span class="tpemo2">' + esc(r.o.e) + '</span><div class="grow"><b>' + esc(skyName(r.o)) + '</b>' +
+        '<div class="mute">' + line + '</div></div></div>';
+    }).join('') + '</div>';
+    return out + head;
+  }
+
+  // Er det mørkt nå, eller blir det mørkt i løpet av to timer?
+  function skyPrime() {
+    var sc = skyScan();
+    if (!sc.dark) return false;
+    var now = Date.now();
+    return now >= sc.dark.start.getTime() - 2 * 3600000 && now <= sc.dark.end.getTime();
+  }
+
+  // Lite kort på Hjem: hva er verdt å se etter i kveld
+  function skyHome() {
+    var sc = skyScan();
+    if (!sc.dark) return '';
+    var p = skyPick();
+    if (!p || !p.from) return '';
+    return '<button class="next sknext2" data-act="gosky"><span class="av s nx dnemo">' + esc(p.o.e) + '</span><span><b>' +
+      esc(skyName(p.o)) + '</b> ' + esc(t('skHomeCard')) + ' \u00B7 ' + esc(skyDirName(p.top.az)) + ' ' + Math.round(p.top.alt) + '\u00B0</span></button>';
+  }
+
+  // Kompasset: pila snurrer når du snur deg, og lyser grønt når du peker rett på objektet.
+  var skyHead = { on: false, az: 0 };
+  function skyOrient(ev) {
+    var h = null;
+    if (ev.webkitCompassHeading != null) h = ev.webkitCompassHeading;
+    else if (ev.absolute && ev.alpha != null) h = 360 - ev.alpha;
+    if (h == null) return;
+    skyHead.on = true;
+    var gEl = document.getElementById('skarrowg'), tEl = document.getElementById('skturn');
+    if (!gEl) return;
+    var diff = norm360(skyHead.az - h);
+    gEl.setAttribute('transform', 'rotate(' + (-h).toFixed(1) + ' 70 70)');
+    var hit = diff < 12 || diff > 348;
+    gEl.setAttribute('class', hit ? 'skhit' : '');
+    if (tEl) { tEl.className = 'skturn'; tEl.innerHTML = hit ? t('skFound') : t('skTurn'); }
+  }
+  function skyAfter() {
+    loadSkyWx(); tipGeo();
+    var p = skyPick();
+    if (p) skyHead.az = norm360(p.top.az);
+    var nw = p ? skyNowFor(p.o) : null;
+    if (nw && nw.alt > 2) skyHead.az = norm360(nw.az);
+    if (S.skyCompass && !skyAfter.bound) {
+      skyAfter.bound = true;
+      window.addEventListener('deviceorientation', skyOrient, false);
+    }
+  }
+  function skyStart() {
+    var DO = window.DeviceOrientationEvent;
+    if (DO && typeof DO.requestPermission === 'function') {
+      DO.requestPermission().then(function (r) {
+        if (r === 'granted') { S.skyCompass = true; render(); } else toast(t('err'));
+      }).catch(function () { toast(t('err')); });
+      return;
+    }
+    S.skyCompass = true; render();
+  }
+
   // ---------- Kalender
   function calendar() {
     var today = ymd(new Date());
@@ -1436,6 +1729,20 @@
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'gosky') { S.tab = 'lists'; S.listTab = 'sky'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'sknext') { S.skySkip = (S.skySkip || 0) + 1; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
+    if (a === 'skplace') { S.skyPlace = el.getAttribute('data-p'); S.skyC = null; S.skySkip = 0; ls('skyPlace', S.skyPlace); loadSkyWx(); render(); window.scrollTo(0, 0); return; }
+    if (a === 'skcompass') { skyStart(); return; }
+    if (a === 'skseen') { var sp0 = skyPick(); burst('\u2728', 10, sp0 ? skyName(sp0.o) : ''); if (kids().length) { S.skySeen = true; render(); } return; }
+    if (a === 'skstar') {
+      var sp1 = skyPick(), nm1 = sp1 ? skyName(sp1.o) : '';
+      S.skySeen = false;
+      run(insert('star_log', { family_id: S.family.id, kid_id: id, delta: 1, reason: '\uD83D\uDD2D ' + nm1, by_id: S.me.id }).then(function (r) {
+        if (r) S.log.unshift(r);
+        burst('\u2B50', 8, t('good') + ' +1 \u2B50'); render(); return refreshNow();
+      }));
+      return;
+    }
     if (a === 'gotips') { S.tab = 'lists'; S.listTab = 'tips'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'tpnext') { S.tipSkip = (S.tipSkip || 0) + 1; render(); window.scrollTo(0, 0); return; }
     if (a === 'tpfilter') { S.tipFilter = el.getAttribute('data-f'); S.tipSkip = 0; render(); return; }
