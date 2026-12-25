@@ -13,6 +13,7 @@ import { useFamily } from '../../lib/family';
 import { OBJECTS, best, darkness, look, moonPhase, objectFact, objectName } from '../../lib/sky';
 import { C, s } from '../../lib/theme';
 import { Card, Chip, Empty } from '../../components/ui';
+import { Photo, skyKey } from '../../components/Photo';
 
 const OHRID = { lat: 41.1172, lon: 20.8016 };
 const OSLO = { lat: 59.91, lon: 10.75 };
@@ -122,7 +123,7 @@ function Twinkle({ emoji }) {
   return <Animated.Text style={[styles.emoji, { opacity: v.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }), transform: [{ scale }] }]}>{emoji}</Animated.Text>;
 }
 
-function Tonight({ t, lang, kids, giveStar }) {
+function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
   const [place, setPlace] = useState('here');
   const [geo, setGeo] = useState(null);
   const [denied, setDenied] = useState(false);
@@ -225,6 +226,9 @@ function Tonight({ t, lang, kids, giveStar }) {
   }
   if (!pick || !pick.top) return <Empty emoji="🔭" text={t('sky.nothing')} />;
 
+  // Har familien tatt bilde av dette selv, vinner deres eget over det som følger med appen
+  const own = (ownPhotos || []).find((p) => p.sky_object === skyKey(pick.o)) || null;
+
   const mp = moonPhase(now);
   const moonEmoji = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'][Math.round(mp.age * 8) % 8];
   const moonNow = look('moon', spot.lat, spot.lon, now);
@@ -263,7 +267,12 @@ function Tonight({ t, lang, kids, giveStar }) {
           </>
         ) : <Text style={styles.where}>{t('sky.low')}</Text>}
         <Text style={styles.fact}>{objectFact(pick.o, lang)}</Text>
-        {pick.o.photo && PHOTOS[pick.o.photo] ? (
+        {own ? (
+          <>
+            <Text style={[styles.heroMute, { marginTop: 10 }]}>{'\uD83D\uDCF7 ' + t('al.ours')}</Text>
+            <Photo path={own.image_path} style={styles.photo} />
+          </>
+        ) : pick.o.photo && PHOTOS[pick.o.photo] ? (
           <>
             <Text style={[styles.heroMute, { marginTop: 10 }]}>{t('sky.ours')}</Text>
             <Image source={PHOTOS[pick.o.photo]} style={styles.photo} resizeMode="cover" accessibilityLabel={objectName(pick.o, lang)} />
@@ -322,7 +331,7 @@ function Tonight({ t, lang, kids, giveStar }) {
 }
 
 export default function Sky() {
-  const { family, t, lang, members, act } = useFamily();
+  const { family, t, lang, members, act, album_photos: ownPhotos } = useFamily();
   const focused = useIsFocused();
   const kids = members.filter((m) => m.role === 'kid');
   return (
@@ -333,7 +342,7 @@ export default function Sky() {
         </Pressable>
         <Text style={[s.h1, { marginBottom: 14 }]}>{t('sky.tab')}</Text>
         {focused && family
-          ? <Tonight key={family.id} t={t} lang={lang} kids={kids} giveStar={act.giveStar} />
+          ? <Tonight key={family.id} t={t} lang={lang} kids={kids} giveStar={act.giveStar} ownPhotos={ownPhotos} />
           : <ActivityIndicator color={C.pri} />}
       </ScrollView>
     </SafeAreaView>

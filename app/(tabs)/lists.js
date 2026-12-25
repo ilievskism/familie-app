@@ -28,6 +28,7 @@ export default function Lists() {
         <View style={[s.row, { flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 }]}>
           <Text style={s.h1}>{t('tab.lists')}</Text>
           <View style={s.row}>
+            <Btn small title={t('al.tab')} color={NIGHT ? '#f3c08a' : '#7a4a1e'} style={{ marginRight: 8 }} onPress={() => router.navigate('/album')} />
             <Btn small title={t('sky.tab')} color={NIGHT ? '#9ab6ff' : '#1f2a52'} style={{ marginRight: 8 }} onPress={() => router.navigate('/sky')} />
             <Btn small title={t('sleep.sleepRep')} color={NIGHT ? '#bcb3ff' : '#39345f'} onPress={() => router.navigate('/sleep')} />
           </View>

@@ -106,3 +106,52 @@ test('Alle tekstn\u00f8kler finnes p\u00e5 norsk, makedonsk og engelsk', () => {
     assert.deepEqual(mangler, [], lang + ' mangler: ' + mangler.join(', '));
   }
 });
+
+test('Himmelbilder f\u00e5r samme n\u00f8kkel i appen og p\u00e5 iPaden', async () => {
+  // Et bilde knyttet til Andromeda p\u00e5 iPaden m\u00e5 finnes igjen i iPhone-appen.
+  // Begge regner ut n\u00f8kkelen selv, s\u00e5 de m\u00e5 gi n\u00f8yaktig samme streng.
+  const web = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
+  const linje = web.match(/function skyKey\(o\) \{[^\n]*\}/);
+  assert.ok(linje, 'fant ikke skyKey i web/app.js');
+  // eslint-disable-next-line no-new-func
+  const webKey = new Function(linje[0] + '; return skyKey;')();
+
+  const komp = readFileSync(new URL('../components/Photo.js', import.meta.url), 'utf8');
+  const appLinje = komp.match(/export function skyKey\(o\) \{[\s\S]*?\n\}/);
+  assert.ok(appLinje, 'fant ikke skyKey i components/Photo.js');
+  // eslint-disable-next-line no-new-func
+  const appKey = new Function(appLinje[0].replace('export ', '') + '; return skyKey;')();
+
+  const sett = new Set();
+  for (const o of APP.OBJECTS) {
+    const a = webKey(o);
+    const b = appKey(o);
+    assert.equal(a, b, 'ulik n\u00f8kkel for ' + o.n.no);
+    assert.ok(a && a.length <= 40, 'n\u00f8kkelen m\u00e5 passe i kolonnen: ' + a);
+    assert.ok(!sett.has(a), 'to objekter deler n\u00f8kkel: ' + a);
+    sett.add(a);
+  }
+  assert.equal(sett.size, 16);
+});
+
+test('Album-tekstene finnes p\u00e5 alle tre spr\u00e5k, begge steder', () => {
+  const appSrc = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
+  const appBlokk = appSrc.match(/^const D = \{[\s\S]*?\n\};/m);
+  // eslint-disable-next-line no-new-func
+  const appD = new Function('return ' + appBlokk[0].replace(/^const D = /, '').replace(/;$/, ''))();
+  const alKeys = Object.keys(appD.no).filter((k) => k.startsWith('al.'));
+  assert.ok(alKeys.length >= 15, 'for f\u00e5 album-n\u00f8kler i appen');
+  for (const lang of ['mk', 'en']) {
+    for (const k of alKeys) assert.ok(appD[lang][k], lang + ' mangler ' + k);
+  }
+
+  const webSrc = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
+  const webBlokk = webSrc.match(/ {2}var D = \{[\s\S]*?\n {2}\};/);
+  // eslint-disable-next-line no-new-func
+  const webD = new Function('return ' + webBlokk[0].replace(/^ {2}var D = /, '').replace(/;$/, ''))();
+  const webAl = Object.keys(webD.no).filter((k) => k.startsWith('al') && k[2] === k[2].toUpperCase());
+  assert.ok(webAl.length >= 15, 'for f\u00e5 album-n\u00f8kler i nettversjonen');
+  for (const lang of ['mk', 'en']) {
+    for (const k of webAl) assert.ok(webD[lang][k], 'nettversjonen: ' + lang + ' mangler ' + k);
+  }
+});

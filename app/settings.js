@@ -10,6 +10,7 @@ import { LANGS } from '../lib/i18n';
 import { pushAllowed } from '../lib/push';
 import { AVATARS, C, s, NIGHT } from '../lib/theme';
 import { Avatar, Btn, Card, Chip } from '../components/ui';
+import * as ImagePicker from 'expo-image-picker';
 
 const ROLES = ['adult', 'kid', 'grand', 'home'];
 
@@ -19,6 +20,16 @@ export default function Settings() {
   const [famName, setFamName] = useState(family.name);
   const [push, setPush] = useState(null);
   useEffect(() => { pushAllowed().then(setPush); }, []);
+
+  // Profilbilde skal være hovedveien – emoji er reserven for den som ikke har lagt inn bilde
+  const pickFace = async (m) => {
+    const r = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images, allowsEditing: true, aspect: [1, 1], quality: 0.8,
+    });
+    if (r.canceled || !r.assets || !r.assets[0]) return;
+    await act.setMemberPhoto(m.id, r.assets[0].uri);
+    setEdit((cur) => (cur && cur.id === m.id ? { ...cur, photo: 'venter' } : cur));
+  };
 
   const save = async () => {
     if (!edit.name.trim()) return;
@@ -102,7 +113,16 @@ export default function Settings() {
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.35)', justifyContent: 'flex-end' }}>
           {edit && (
             <ScrollView style={{ maxHeight: '88%' }} contentContainerStyle={[s.card, { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, marginBottom: 0, padding: 22 }]} keyboardShouldPersistTaps="handled">
-              <Text style={s.h2}>{edit.avatar} {edit.name || '…'}</Text>
+              <View style={[s.row, { marginBottom: 12 }]}>
+                <Avatar m={edit} size={64} />
+                <View style={{ flex: 1, marginLeft: 14 }}>
+                  <Text style={s.h2}>{edit.name || '…'}</Text>
+                  {edit.id ? (
+                    <Btn small primary={!edit.photo} title={t(edit.photo ? 'al.changeFace' : 'al.addFace')} onPress={() => pickFace(edit)} />
+                  ) : null}
+                </View>
+              </View>
+              {edit.id && !edit.photo ? <Text style={[s.mute, { marginBottom: 10 }]}>{t('al.faceTip')}</Text> : null}
               <Text style={s.mute}>{t('set.name')}</Text>
               <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginBottom: 10 }]} value={edit.name} onChangeText={(v) => setEdit({ ...edit, name: v })} />
               <Text style={s.mute}>{t('set.avatar')}</Text>
