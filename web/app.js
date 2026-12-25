@@ -38,6 +38,7 @@
       backHome: 'Hjem', shareInv: 'Del invitasjonen', shareHow: 'Åpner delingsmenyen – AirDrop, melding eller e-post.', copyCode: 'Kopier koden', invPerson: 'Inviter', invMsg: 'Bli med i familien vår i Familie Hjem', noShare: 'Denne nettleseren har ikke AirDrop – koden er kopiert i stedet.',
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       skTab: '🔭 Himmelen', skTitle: 'Himmelen i kveld', skSub: 'Én ting å se etter før leggetid.', skLook: 'Se mot', skAbove: 'over horisonten', skFists: 'knyttnever på strak arm', skFist: 'knyttneve på strak arm', skBest: 'Høyest kl.', skVis: 'Synlig', skTo: 'til', skUpNow: 'Den står der nå', skDarkAt: 'Mørkt fra kl.', skLight: 'Det blir ikke ordentlig mørkt her i natt – lyse netter.', skLow: 'Den står for lavt i natt. Prøv igjen om noen uker.', skNext: 'Vis meg noe annet', skSeen: 'Vi så den!', skSeenWho: 'Hvem så den?', skStarFor: 'så', skMoon: 'Månen i kveld', skLit: 'opplyst', skWax: 'voksende', skWane: 'minkende', skMoonUp: 'Månen står', skMoonDown: 'Månen er under horisonten nå', skMore: 'Hva mer er oppe i natt', skNothing: 'Ingenting står høyt nok i natt.', skOurs: 'Dette har pappa tatt bilde av selv', skClear: 'Skyfritt – perfekt kveld', skSome: 'Noen skyer – kikk mellom dem', skCloud: 'Overskyet – kanskje ikke i kveld', skWhere: 'Hvor står dere?', skHere: '📍 Her jeg er', skOhrid: '🇲🇰 Hos baba og dedo', skCompass: '🧭 Slå på kompasset', skTurn: 'Snu deg til pila peker rett opp', skFound: 'Du peker rett på den! 🎉', skHomeCard: 'På himmelen i kveld', skNoGeo: 'Uten posisjon regner vi for Oslo. Du kan skru på posisjon for Safari i Innstillinger på enheten.', skN: 'nord', skNE: 'nordøst', skE: 'øst', skSE: 'sørøst', skS: 'sør', skSW: 'sørvest', skW: 'vest', skNW: 'nordvest', skHeight: 'Høyde', skDirW: 'Retning', skRightNow: 'akkurat nå', skComesAt: 'Høyest kl.',
+      alTab: '📸 Album', alTitle: 'Album', alSub: 'Familiens egne bilder. Alle i familien ser dem, ingen andre.', alNew: 'Navn på nytt album …', alNoneT: 'Lag det første albumet', alNoneS: 'Ferieturen, teleskopet, bursdagen – samle bildene ett sted, så ser baba og dedo dem med en gang.', alPics: 'bilder', alPic1: 'bilde', alAdd: '📷 Legg til bilder', alAdded: 'Lagt i albumet', alUploading: 'Laster opp …', alEmptyT: 'Tomt album', alEmptyS: 'Trykk «Legg til bilder». Du kan velge flere på én gang.', alDelAlbum: 'Slett albumet', alDelPic: 'Slett bildet', alDelQ: 'Slette albumet og alle bildene i det?', alSky: 'Er dette et bilde av noe på himmelen?', alNoSky: 'Nei', alSkySet: 'Satt – vises i Himmelen ⭐', alOurs: 'Familiens eget bilde', alHomeCard: 'i albumet', alAddFace: 'Legg til bilde av deg', alFaceWho: 'Hvem er dette?', alFaceTip: 'Bytt emoji med et ekte bilde – da kjenner barna igjen hverandre på skjermen.',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -67,6 +68,7 @@
       backHome: 'Дома', shareInv: 'Сподели ја поканата', shareHow: 'Го отвора менито за споделување – AirDrop, порака или е-пошта.', copyCode: 'Копирај го кодот', invPerson: 'Покани', invMsg: 'Придружи се на нашето семејство во Familie Hjem', noShare: 'Овој прелистувач нема AirDrop – кодот е копиран наместо тоа.',
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       skTab: '🔭 Небото', skTitle: 'Небото вечерва', skSub: 'Една работа да ја побарате пред спиење.', skLook: 'Гледај кон', skAbove: 'над хоризонтот', skFists: 'тупаници со испружена рака', skFist: 'тупаница со испружена рака', skBest: 'Највисоко во', skVis: 'Се гледа', skTo: 'до', skUpNow: 'Таму е сега', skDarkAt: 'Темно од', skLight: 'Вечерва не се стемнува вистински – светли ноќи.', skLow: 'Вечерва е прениско. Пробајте за неколку недели.', skNext: 'Покажи ми нешто друго', skSeen: 'Ја видовме!', skSeenWho: 'Кој ја виде?', skStarFor: 'виде', skMoon: 'Месечината вечерва', skLit: 'осветлена', skWax: 'расте', skWane: 'опаѓа', skMoonUp: 'Месечината е на', skMoonDown: 'Месечината е под хоризонтот сега', skMore: 'Што друго е горе ноќва', skNothing: 'Ништо не е доволно високо ноќва.', skOurs: 'Ова тато го фотографирал сам', skClear: 'Без облаци – совршена вечер', skSome: 'Малку облаци – гледајте меѓу нив', skCloud: 'Облачно – можеби не вечерва', skWhere: 'Каде сте?', skHere: '📍 Тука каде сум', skOhrid: '🇲🇰 Кај баба и дедо', skCompass: '🧭 Вклучи компас', skTurn: 'Сврти се додека стрелката не покаже горе', skFound: 'Покажуваш право кон неа! 🎉', skHomeCard: 'На небото вечерва', skNoGeo: 'Без локација сметаме за Скопје. Вклучи локација за Safari во поставките на уредот.', skN: 'север', skNE: 'североисток', skE: 'исток', skSE: 'југоисток', skS: 'југ', skSW: 'југозапад', skW: 'запад', skNW: 'северозапад', skHeight: 'Висина', skDirW: 'Насока', skRightNow: 'токму сега', skComesAt: 'Највисоко во',
+      alTab: '📸 Албуми', alTitle: 'Албуми', alSub: 'Сопствени слики на семејството. Ги гледаат само вашите.', alNew: 'Име на нов албум …', alNoneT: 'Направете го првиот албум', alNoneS: 'Летувањето, телескопот, роденденот – соберете ги сликите на едно место.', alPics: 'слики', alPic1: 'слика', alAdd: '📷 Додај слики', alAdded: 'Додадено во албумот', alUploading: 'Се качува …', alEmptyT: 'Празен албум', alEmptyS: 'Притисни „Додај слики“. Можеш да избереш повеќе одеднаш.', alDelAlbum: 'Избриши го албумот', alDelPic: 'Избриши ја сликата', alDelQ: 'Да се избрише албумот и сите слики во него?', alSky: 'Дали ова е слика од небото?', alNoSky: 'Не', alSkySet: 'Поставено – се гледа во Небото ⭐', alOurs: 'Сопствена слика на семејството', alHomeCard: 'во албумот', alAddFace: 'Додај своја слика', alFaceWho: 'Кој е ова?', alFaceTip: 'Замени го емоџито со вистинска слика – децата се препознаваат полесно.',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -96,6 +98,7 @@
       backHome: 'Home', shareInv: 'Share the invitation', shareHow: 'Opens the share menu – AirDrop, message or e-mail.', copyCode: 'Copy the code', invPerson: 'Invite', invMsg: 'Join our family in Familie Hjem', noShare: 'This browser has no AirDrop – the code was copied instead.',
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       skTab: '🔭 The sky', skTitle: 'The sky tonight', skSub: 'One thing to look for before bedtime.', skLook: 'Look towards', skAbove: 'above the horizon', skFists: 'fists at arm\u2019s length', skFist: 'fist at arm\u2019s length', skBest: 'Highest at', skVis: 'Visible', skTo: 'to', skUpNow: 'It is up there right now', skDarkAt: 'Dark from', skLight: 'It does not get properly dark here tonight – light nights.', skLow: 'It sits too low tonight. Try again in a few weeks.', skNext: 'Show me something else', skSeen: 'We saw it!', skSeenWho: 'Who saw it?', skStarFor: 'saw', skMoon: 'The Moon tonight', skLit: 'lit', skWax: 'waxing', skWane: 'waning', skMoonUp: 'The Moon is', skMoonDown: 'The Moon is below the horizon right now', skMore: 'What else is up tonight', skNothing: 'Nothing is high enough tonight.', skOurs: 'Dad has photographed this one himself', skClear: 'Clear skies – a perfect evening', skSome: 'Some clouds – peek between them', skCloud: 'Overcast – maybe not tonight', skWhere: 'Where are you?', skHere: '📍 Where I am', skOhrid: '🇲🇰 At baba and dedo\u2019s', skCompass: '🧭 Turn on the compass', skTurn: 'Turn until the arrow points straight up', skFound: 'You are pointing right at it! 🎉', skHomeCard: 'In the sky tonight', skNoGeo: 'Without your position we use Oslo. You can allow location for Safari in the device settings.', skN: 'north', skNE: 'north-east', skE: 'east', skSE: 'south-east', skS: 'south', skSW: 'south-west', skW: 'west', skNW: 'north-west', skHeight: 'Height', skDirW: 'Direction', skRightNow: 'right now', skComesAt: 'Highest at',
+      alTab: '📸 Albums', alTitle: 'Albums', alSub: 'Your family’s own photos. Everyone in the family sees them, nobody else.', alNew: 'Name of new album …', alNoneT: 'Make the first album', alNoneS: 'The holiday, the telescope, the birthday – gather the photos in one place so baba and dedo see them right away.', alPics: 'photos', alPic1: 'photo', alAdd: '📷 Add photos', alAdded: 'Added to the album', alUploading: 'Uploading …', alEmptyT: 'Empty album', alEmptyS: 'Tap “Add photos”. You can pick several at once.', alDelAlbum: 'Delete album', alDelPic: 'Delete photo', alDelQ: 'Delete the album and every photo in it?', alSky: 'Is this a photo of something in the sky?', alNoSky: 'No', alSkySet: 'Set – it will show up in The sky ⭐', alOurs: 'Our own photo', alHomeCard: 'in the album', alAddFace: 'Add a photo of you', alFaceWho: 'Who is this?', alFaceTip: 'Swap the emoji for a real photo – then the children recognise each other on screen.',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -123,7 +126,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -229,11 +232,14 @@
       rest('dinners', 'family_id=eq.' + fid + '&select=*&order=created_at').catch(function () { return null; }),
       rest('dinner_spins', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
       rest('challenges', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
-      rest('challenge_shots', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*&order=created_at').catch(function () { return null; })
+      rest('challenge_shots', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*&order=created_at').catch(function () { return null; }),
+      rest('albums', 'family_id=eq.' + fid + '&select=*&order=created_at.desc').catch(function () { return null; }),
+      rest('album_photos', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
       S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
       if (r[13]) S.chall = r[13][0] || null; if (r[14]) S.shots = r[14];
+      if (r[15]) S.albums = r[15]; if (r[16] && !S.albumBusy) S.albumPics = r[16];
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -324,7 +330,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -415,7 +421,10 @@
   var MARK = '<svg class="planetmark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><g transform="rotate(-18 24 24)"><path d="M3 24 A21 6.5 0 0 1 45 24" style="stroke:var(--gold)" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="12" style="fill:var(--acc)"/><path d="M3 24 A21 6.5 0 0 0 45 24" style="stroke:var(--gold)" stroke-width="2.6" stroke-linecap="round"/></g></svg>';
   function face(m) {
     var n = unseen(m);
-    return '<button class="face' + (n ? ' new' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + '</span><span class="fname">' + esc(m.name) + '</span></button>';
+    // Mangler personen bilde, ligger det et lite kamera i hjørnet som åpner bildevelgeren
+    var add = !m.photo && (m.id === S.me.id || isAdult())
+      ? '<label class="addface" title="' + esc(t('alAddFace')) + '">' + ICON.photo + '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' : '';
+    return '<div class="facewrap"><button class="face' + (n ? ' new' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + '</span><span class="fname">' + esc(m.name) + '</span></button>' + add + '</div>';
   }
   function likesFor(id) { return (S.likes || []).filter(function (l) { return l.message_id === id; }); }
   function likeRow(id) {
@@ -760,7 +769,7 @@
   function backBar() { return '<button class="backhome" data-act="gohome">\u2039 ' + esc(t('backHome')) + '</button>'; }
   function listSeg() {
     var L = S.tab === 'stars' ? '' : S.listTab;
-    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="tips" class="' + (L === 'tips' ? 'on' : '') + '">' + esc(t('tpTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="sky" class="' + (L === 'sky' ? 'on' : '') + '">' + esc(t('skTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
+    return backBar() + '<div class="seg"><button data-act="listtab" data-l="shop" class="' + (L === 'shop' ? 'on' : '') + '">' + esc(t('shop')) + '</button><button data-act="listtab" data-l="todo" class="' + (L === 'todo' ? 'on' : '') + '">' + esc(t('todo')) + '</button><button data-act="listtab" data-l="tv" class="' + (L === 'tv' ? 'on' : '') + '">' + esc(t('tvTab')) + '</button><button data-act="listtab" data-l="dinner" class="' + (L === 'dinner' ? 'on' : '') + '">' + esc(t('dnTab')) + '</button><button data-act="listtab" data-l="tips" class="' + (L === 'tips' ? 'on' : '') + '">' + esc(t('tpTab')) + '</button><button data-act="listtab" data-l="chall" class="' + (L === 'chall' ? 'on' : '') + '">' + esc(t('chTab')) + '</button><button data-act="listtab" data-l="sky" class="' + (L === 'sky' ? 'on' : '') + '">' + esc(t('skTab')) + '</button><button data-act="listtab" data-l="album" class="' + (L === 'album' ? 'on' : '') + '">' + esc(t('alTab')) + '</button><button data-act="listtab" data-l="lamp" class="' + (L === 'lamp' ? 'on' : '') + '">' + esc(t('lampTab')) + '</button><button data-act="listtab" data-l="cal" class="' + (L === 'cal' ? 'on' : '') + '">' + esc(t('cal')) + '</button><button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div>';
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -1277,6 +1286,105 @@
     return out;
   }
 
+  // ---------- Album: familiens egne bilder, samlet og delt med alle i familien
+  // Bildene ligger i den private lagringsbøtta «chat» under <family_id>/, som alle
+  // andre bilder. Et bilde kan knyttes til noe på himmelen, og da bruker
+  // «Himmelen i kveld» familiens eget bilde i stedet for det som følger med appen.
+  var ALBUM_EMO = ['📸', '🔭', '🏖', '🎂', '🎄', '⚽️', '🐶', '🏔', '🌊', '🎨', '🚗', '👶'];
+  function albumById(id) { var r = null; (S.albums || []).forEach(function (a) { if (a.id === id) r = a; }); return r; }
+  function albumPhotos(id) { return (S.albumPics || []).filter(function (p) { return p.album_id === id; }); }
+  function albumCount(id) { return albumPhotos(id).length; }
+  function albumCover(a) {
+    if (a.cover_path) return a.cover_path;
+    var L = albumPhotos(a.id);
+    return L.length ? L[0].image_path : null;
+  }
+  // Har familien tatt bilde av dette himmelobjektet selv?
+  function skyOwnPhoto(key) {
+    var r = null;
+    (S.albumPics || []).forEach(function (p) { if (!r && p.sky_object && p.sky_object === key) r = p; });
+    return r;
+  }
+  function albumUpload(albumId, files, sky) {
+    if (!files || !files.length) return Promise.resolve();
+    var list = [], i;
+    for (i = 0; i < files.length && i < 20; i++) list.push(files[i]);
+    S.albumBusy = (S.albumBusy || 0) + list.length;
+    render();
+    var done = 0;
+    function one(f) {
+      var path = S.family.id + '/al-' + albumId.slice(0, 8) + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
+      return shrink(f, 1600).then(function (blob) {
+        return api('POST', '/storage/v1/object/chat/' + path, blob, { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' });
+      }).then(function () {
+        return insert('album_photos', {
+          family_id: S.family.id, album_id: albumId, image_path: path,
+          sky_object: sky || null, created_by: S.me.id
+        });
+      }).then(function (row) {
+        done++; S.albumBusy--;
+        if (row) (S.albumPics = S.albumPics || []).push(row);
+        render();
+      }, function (e) { S.albumBusy--; render(); throw e; });
+    }
+    // Ett om gangen, så den gamle iPaden ikke går tom for minne
+    var chain = Promise.resolve();
+    list.forEach(function (f) { chain = chain.then(function () { return one(f); }); });
+    return chain.then(function () { burst('📸', 6 + done, t('alAdded')); return refreshNow(); });
+  }
+  function albumList() {
+    var out = backBar();
+    var L = (S.albums || []).slice();
+    out += '<div class="card alhead"><h2>' + esc(t('alTitle')) + '</h2><div class="mute">' + esc(t('alSub')) + '</div></div>';
+    out += '<form class="card" id="addalbum"><div class="row"><input class="grow" id="altxt" maxlength="60" placeholder="' + esc(t('alNew')) + '" autocomplete="off"><button class="pri" type="submit">+</button></div>' +
+      '<div class="wrapflex alemo">' + ALBUM_EMO.map(function (e, i) {
+        return '<button type="button" class="chip ' + ((S.alEmo || 0) === i ? 'on' : '') + '" data-act="alemo" data-i="' + i + '">' + e + '</button>';
+      }).join('') + '</div></form>';
+    if (!L.length) return out + '<div class="card"><div class="first"><h2>' + esc(t('alNoneT')) + '</h2><p>' + esc(t('alNoneS')) + '</p></div></div>';
+    out += '<div class="algrid">' + L.map(function (a) {
+      var c = albumCover(a), n = albumCount(a.id);
+      return '<button class="alcard" data-act="alopen" data-id="' + a.id + '">' +
+        '<span class="alcover">' + (c ? pimg(c, 'alimg') : '<span class="alemo2">' + esc(a.emoji) + '</span>') + '</span>' +
+        '<b>' + esc(a.title) + '</b><span class="mute">' + esc(a.emoji) + ' ' + n + ' ' + esc(n === 1 ? t('alPic1') : t('alPics')) + '</span></button>';
+    }).join('') + '</div>';
+    return out;
+  }
+  function albumView(id) {
+    var a = albumById(id);
+    if (!a) { S.album = null; return albumList(); }
+    var P = albumPhotos(id).slice().sort(function (x, y) { return x.created_at < y.created_at ? 1 : -1; });
+    var out = '<button class="backhome" data-act="alback">\u2039 ' + esc(t('alTitle')) + '</button>';
+    out += '<div class="card alhead"><h2>' + esc(a.emoji + ' ' + a.title) + '</h2>' +
+      '<div class="mute">' + P.length + ' ' + esc(P.length === 1 ? t('alPic1') : t('alPics')) + '</div>' +
+      '<label class="cta alcta">' + esc(t('alAdd')) + '<input type="file" accept="image/*" multiple class="hide albumpic" data-id="' + id + '"></label>' +
+      (isAdult() ? '<button class="ghost aldel" data-act="aldelalbum" data-id="' + id + '">' + esc(t('alDelAlbum')) + '</button>' : '') + '</div>';
+    if (S.albumBusy) out += '<div class="card mute">' + esc(t('alUploading')) + ' (' + S.albumBusy + ')</div>';
+    if (!P.length) return out + '<div class="card"><div class="first"><h2>' + esc(t('alEmptyT')) + '</h2><p>' + esc(t('alEmptyS')) + '</p></div></div>';
+    out += '<div class="pgrid">' + P.map(function (p) {
+      return '<button class="pcell" data-act="alpic" data-id="' + p.id + '">' + pimg(p.image_path, 'alimg') +
+        (p.sky_object ? '<span class="pstar">\u2b50</span>' : '') + '</button>';
+    }).join('') + '</div>';
+    return out;
+  }
+  function albumPicById(id) { var r = null; (S.albumPics || []).forEach(function (p) { if (p.id === id) r = p; }); return r; }
+  // Bildet i stor visning, med mulighet for å knytte det til noe på himmelen
+  function albumSheet(id) {
+    var p = albumPicById(id);
+    if (!p) return;
+    var opts = SKYOBJ.map(function (o, i) {
+      var key = skyKey(o);
+      return '<button class="chip ' + (p.sky_object === key ? 'on' : '') + '" data-act="alsky" data-id="' + p.id + '" data-k="' + esc(key) + '">' + esc(o.e + ' ' + skyName(o)) + '</button>';
+    }).join('');
+    sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">\u2715</button>' +
+      pimg(p.image_path, 'full') +
+      '<div class="alsheet"><div class="mute">' + esc(t('alSky')) + '</div><div class="wrapflex alskyrow">' +
+      '<button class="chip ' + (p.sky_object ? '' : 'on') + '" data-act="alsky" data-id="' + p.id + '" data-k="">' + esc(t('alNoSky')) + '</button>' + opts + '</div>' +
+      '<button class="ghost aldel" data-act="aldelpic" data-id="' + p.id + '">' + esc(t('alDelPic')) + '</button></div>', 'light');
+    loadImages();
+  }
+  // Nøkkelen et himmelobjekt lagres under: planetnavn, eller koordinatene for faste objekter
+  function skyKey(o) { return typeof o.id === 'string' ? o.id : 'rd' + Math.round(o.id.ra * 100) + '_' + Math.round(o.id.dec * 100); }
+
   // ---------- Himmelen i kveld: én ting å se etter før leggetid
   // Regnestykkene ligger i web/sky.js. Her velger vi hva som er verdt å se på,
   // og viser retning og høyde så barna finner det selv.
@@ -1468,7 +1576,11 @@
       out += '<div class="skwhere">' + esc(t('skLow')) + '</div>';
     }
     out += '<p class="skfact">' + esc(skyFact(pick.o)) + '</p>';
-    if (pick.o.photo) out += '<div class="mute skmini">\uD83D\uDCF7 ' + esc(t('skOurs')) + '</div>' +
+    // Har familien tatt bilde av dette selv, vinner deres eget over det som følger med appen
+    var own = skyOwnPhoto(skyKey(pick.o));
+    if (own) out += '<div class="mute skmini">\uD83D\uDCF7 ' + esc(t('alOurs')) + '</div>' +
+      '<div class="pic skpic" data-act="alpic" data-id="' + own.id + '">' + pimg(own.image_path, 'pimg') + '</div>';
+    else if (pick.o.photo) out += '<div class="mute skmini">\uD83D\uDCF7 ' + esc(t('skOurs')) + '</div>' +
       '<div class="pic skpic" data-act="sky" data-f="' + esc(pick.o.photo) + '"><img class="pimg" alt="' + esc(skyName(pick.o)) + '" src="foto/' + esc(pick.o.photo) + '.jpg"></div>';
     out += '<div class="row tprow"><button class="grow" data-act="sknext">\uD83D\uDD04 ' + esc(t('skNext')) + '</button>' +
       '<button class="grow pri" data-act="skseen" style="margin-left:8px">\u2728 ' + esc(t('skSeen')) + '</button></div>';
@@ -1618,7 +1730,12 @@
     out += '<button class="big ghost" data-act="leave">' + esc(t('leave')) + '</button>';
     return out;
   }
-  function facePick(m) { return m.id ? '<label class="facepick">' + esc(t('facePic')) + '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' : ''; }
+  function facePick(m) {
+    if (!m.id) return '';
+    return '<label class="facepick' + (m.photo ? '' : ' want') + '">' + esc(m.photo ? t('facePic') : t('alAddFace')) +
+      '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' +
+      (m.photo ? '' : '<div class="mute facetip">' + esc(t('alFaceTip')) + '</div>');
+  }
   function memberForm(m) {
     m = m || { name: '', role: 'kid', avatar: '👧', facetime: '', color: COLORS[S.members.length % COLORS.length] };
     return '<form id="mform" data-id="' + (m.id || '') + '" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">' +
@@ -1729,6 +1846,32 @@
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'goalbum') { S.tab = 'lists'; S.listTab = 'album'; S.album = null; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'alopen') { S.album = id; render(); window.scrollTo(0, 0); return; }
+    if (a === 'alback') { S.album = null; render(); window.scrollTo(0, 0); return; }
+    if (a === 'alemo') { S.alEmo = +el.getAttribute('data-i'); render(); return; }
+    if (a === 'alpic') { albumSheet(id); return; }
+    if (a === 'alsky') {
+      var k0 = el.getAttribute('data-k') || null;
+      (S.albumPics || []).forEach(function (x) { if (x.id === id) x.sky_object = k0; });
+      S.skyC = null; closeSheet();
+      run(patch('album_photos', 'id=eq.' + id, { sky_object: k0 }).then(function () { toast(k0 ? t('alSkySet') : '\u2713'); return refreshNow(); }));
+      return;
+    }
+    if (a === 'aldelpic') {
+      S.albumPics = (S.albumPics || []).filter(function (x) { return x.id !== id; });
+      S.skyC = null; closeSheet(); render();
+      run(remove('album_photos', 'id=eq.' + id));
+      return;
+    }
+    if (a === 'aldelalbum') {
+      if (albumCount(id) && !confirm(t('alDelQ'))) return;
+      S.albums = (S.albums || []).filter(function (x) { return x.id !== id; });
+      S.albumPics = (S.albumPics || []).filter(function (x) { return x.album_id !== id; });
+      S.album = null; render();
+      run(remove('albums', 'id=eq.' + id).then(refreshNow));
+      return;
+    }
     if (a === 'gosky') { S.tab = 'lists'; S.listTab = 'sky'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'sknext') { S.skySkip = (S.skySkip || 0) + 1; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
     if (a === 'skplace') { S.skyPlace = el.getAttribute('data-p'); S.skyC = null; S.skySkip = 0; ls('skyPlace', S.skyPlace); loadSkyWx(); render(); window.scrollTo(0, 0); return; }
@@ -1843,11 +1986,24 @@
     document.body.removeChild(ta);
   }
 
+  function albumCreate(title) {
+    return insert('albums', { family_id: S.family.id, title: title.slice(0, 60), emoji: ALBUM_EMO[S.alEmo || 0], created_by: S.me.id })
+      .then(function (row) { if (row) { (S.albums = S.albums || []).unshift(row); S.album = row.id; } burst(ALBUM_EMO[S.alEmo || 0], 6); render(); });
+  }
+
   document.addEventListener('submit', function (ev) {
     var f = ev.target; ev.preventDefault();
     if (f.id === 'quick') {
       var qt = $('qtxt').value.trim(); if (!qt) { $('qtxt').focus(); return; }
       $('qtxt').value = ''; $('qtxt').blur(); run(sendMessage('text', qt.slice(0, 1000)).then(function () { lastHome = ''; render(); }));
+      return;
+    }
+    if (ev.target.id === 'addalbum') {
+      ev.preventDefault();
+      var at0 = $('altxt').value.replace(/^\s+|\s+$/g, '');
+      if (!at0) return;
+      $('altxt').value = '';
+      run(albumCreate(at0));
       return;
     }
     if (f.id === 'createf') {
@@ -1914,7 +2070,16 @@
   document.addEventListener('change', function (ev) {
     if (ev.target.id === 'qwho') { S.speaker = ev.target.value; ls('speaker', S.speaker); ev.target.blur(); return; }
     if (ev.target.id === 'pic' && ev.target.files && ev.target.files[0]) { run(sendPhoto(ev.target.files[0])); ev.target.value = ''; return; }
-    var c = ' ' + ev.target.className + ' ', fl = ev.target.files && ev.target.files[0]; if (!fl) return;
+    var c0 = ' ' + ev.target.className + ' ';
+    if (c0.indexOf(' albumpic ') >= 0) {
+      // Filene må kopieres ut først: lista er levende, og tømmes når feltet nullstilles
+      var fs0 = ev.target.files, aid = ev.target.getAttribute('data-id'), pick0 = [], i0;
+      for (i0 = 0; fs0 && i0 < fs0.length; i0++) pick0.push(fs0[i0]);
+      ev.target.value = '';
+      if (pick0.length) run(albumUpload(aid, pick0, null));
+      return;
+    }
+    var c = c0, fl = ev.target.files && ev.target.files[0]; if (!fl) return;
     if (c.indexOf(' chpicin ') >= 0) { chCompose(fl); ev.target.value = ''; return; }
     if (c.indexOf(' postpic ') >= 0) composePost(fl);
     if (c.indexOf(' facepic ') >= 0) run(setFace(fl, ev.target.getAttribute('data-id')));
