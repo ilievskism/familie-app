@@ -42,3 +42,14 @@ test('Klipp uten logg får ingen oppdiktet driftstid', () => {
   assert.equal(r.start, null);
   assert.equal(r.end, null);
 });
+
+test('Sommertid: natta bytter fortsatt kl. 12 lokal tid', () => {
+  // 29.3.2026 kl. 02→03 i Norge. 25.10.2026 kl. 03→02.
+  const vår = new Date(2026, 2, 29, 2, 30);
+  const høst = new Date(2026, 9, 25, 2, 30);
+  assert.equal(new Date(nightStart(vår)).getDate(), 28);
+  assert.equal(new Date(nightStart(vår)).getHours(), 12);
+  assert.equal(new Date(nightStart(høst)).getDate(), 24);
+  const middag = new Date(2026, 2, 29, 12, 0);
+  assert.equal(nightStart(middag), +middag);
+});
