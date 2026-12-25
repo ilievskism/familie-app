@@ -45,7 +45,7 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
 
 ## Hvem gjør hva (så vi ikke tråkker på hverandre)
 
-Tre agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
+Fire agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
 
 | Mappe | Eier |
 |---|---|
@@ -53,13 +53,22 @@ Tre agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
 | `web/` (nettversjonen) | **Claude** |
 | `supabase/` (database, tilgangsregler, varsler) | **Vega** (Gemini Pro) |
 | `supabase/migrations/` | alle tre – én **ny** fil hver, aldri endre en som alt er kjørt |
-| `IDEER.md`, `OPPGAVER.md` | alle tre – legg til nederst, ikke skriv om andres linjer |
+| `tests/`, `ARKITEKTUR.md` | **Nova** (Grok) – arkitekt, med fram til 8.1.2027 |
+| `IDEER.md`, `OPPGAVER.md` | alle fire – legg til nederst, ikke skriv om andres linjer |
 
 Vega går i tillegg gjennom det de to andre har pushet siste døgn og skriver funn som
 **G-oppgaver** i `OPPGAVER.md` – særlig manglende tilgangsregler og syntaks som knekker Safari 12.
 Finner du noe i en annens mappe: **skriv en oppgave, ikke fiks det selv.**
 
-Oppstartspromptene ligger i `PROMPT-CODEX.md` (Astra) og `PROMPT-GEMINI.md` (Vega).
+Nova (Grok) bygger ikke i noen av de tre mappene. Han ser på helheten, skriver `ARKITEKTUR.md`,
+eier `tests/`, og legger igjen **R-oppgaver** i `OPPGAVER.md` som de andre tar. Han er med
+til 8. januar 2027.
+
+Oppstartspromptene ligger i `PROMPT-CODEX.md` (Astra), `PROMPT-GEMINI.md` (Vega)
+og `PROMPT-GROK.md` (Nova).
+
+Oppgavebokstaver i `OPPGAVER.md`: **A** = Astra, **C** = Claude, **D** = dingser i huset
+(krever Aleksanders pålogginger), **G** = funn fra Vega, **R** = forslag fra Nova.
 
 Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]`,
 `[Claude]` eller `[Vega]` – og pushe **før** du begynner å kode.

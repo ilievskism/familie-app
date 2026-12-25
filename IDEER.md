@@ -242,3 +242,20 @@ Dette er forslag. Bibliotekene er ikke lagt til i appen. Alle skjermene skal vir
     allerede – dette er å koble dem sammen rundt én ting.
   - *Magien:* iPaden som går i stjernemodus av seg selv når teleskopet startes.
   - *Vanskelighet:* middels (ny tabell `scope_session`, gjenbruker `lamp`-modusen `stars` og `reactions`).
+
+### 25.12.2026 – fire ønsker fra Aleksander
+
+Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
+
+1. **«Appen må være bedre på alle måter. Litt mer kompakt, men fortsatt bra.»**
+   Mindre luft, mer på én skjerm – uten at det blir kaldt. Se R2.
+2. **«Emojier vil jeg skal være bilder av vedkommende.»**
+   Profilbilde skal være hovedveien, ikke noe som ligger gjemt under ⚙︎. Emoji blir reserve
+   for den som ikke har lagt inn bilde ennå. Feltet `members.photo` og opplastingen finnes alt.
+3. **«Inviterer til appen må være lett. Så folk kan få både app og medlem.»**
+   Én lenke → de får appen *og* blir riktig person i familien. Se R3 for hva Apple tillater.
+4. **«Mine bilder og astro greier kan være en del av appen, men jeg vil at andre familier også
+   kan legge inn album og kunne dele alt mulig av bilder eller sånt.»**
+   Album som alle familier kan lage, ikke bare hardkodede filer i `web/foto/` og `assets/sky/`.
+   Aleksanders DWARF-bilder blir da *hans families album*, og Himmelen henter derfra når familien
+   har et eget bilde av kveldens objekt. Claude bygger dette nå.

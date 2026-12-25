@@ -108,3 +108,40 @@ Se «Dingser i huset» i `IDEER.md` for hva de skal gjøre.
       Kort: ny tabell `place_cache` (family_id, lat, lon, places jsonb, updated_at, RLS på `my_family_ids()`),
       liten Overpass-spørring med en liste av speil som prøves i rekkefølge, resultatet caches i en uke,
       og dagens kartsøk beholdes som fallback når Overpass svarer 504 – noe de gjør ofte.
+
+## Oppgaver til Nova (Grok) – arkitekt, med til 8.1.2027
+
+Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `components/` eller
+`supabase/` – han tegner opp, og de andre bygger. Les også «Fire ønsker fra Aleksander
+25.12.2026» nederst i `IDEER.md`, som er det han faktisk har bedt om.
+
+- [ ] **R1. Kartlegg hele appen i `ARKITEKTUR.md`.** Fila finnes ikke. Lag den.
+      Hver skjerm: finnes den i appen, i nettversjonen, eller begge? Hvilke tabeller bruker den?
+      Hvor er det samme funksjon bygget to ganger med ulik oppførsel? Hvor er oppførselen ulik
+      mellom iPad og iPhone uten at det er meningen? Dette er grunnlaget for alt det andre, og
+      ingen har oversikten i dag.
+
+- [ ] **R2. Tegn opp «mer kompakt» – konkret, skjerm for skjerm.** Aleksander 25.12: appen skal
+      være *«litt mer kompakt, men fortsatt bra»*. Hjem-skjermen er høy: stor hilsen, stor
+      skriveboks, ansiktsrad, så kortene, så strømmen. Gå gjennom hver skjerm og skriv ned hva
+      som skal bort, hva som skal slås sammen, og hva som må bli værende for at det fortsatt skal
+      føles varmt og ikke som et regneark. Tall, ikke adjektiv: hvor mange piksler høy er Hjem i
+      dag, hvor høy bør den være, hva må vekk for å komme dit.
+      Del det i R-oppgaver per skjerm, merket `[Claude]` for `web/` og `[Astra]` for appen.
+      **Ikke rør selve kodene** – Claude bygger om på Hjem i disse dager (album og profilbilder),
+      så ta utgangspunkt i det som ligger på `main` når du leser.
+
+- [ ] **R3. Invitasjon som faktisk er lett – finn ut hva som er mulig.** Aleksander vil at én
+      lenke både skal gi folk appen og gjøre dem til riktig familiemedlem.
+      Dette er funnet så langt: appen er ikke i App Store, bare i TestFlight, og testgruppa
+      «Team (Expo)» er **intern** – Apple svarer `409 Public link cannot be enabled for internal
+      group`. En offentlig lenke krever en **ekstern** gruppe, og første bygg der må gjennom
+      Apples beta-vurdering (≈ et døgn).
+      Tegn opp hele flyten, med den begrensningen: hva møter en som får lenken på iPhone,
+      på Android, på en gammel iPad, og på PC? Hvor blir invitasjonskoden av mens de installerer?
+      Hva skjer hvis de trykker lenken før appen er godkjent? Konkluder med én anbefalt vei
+      og R-oppgaver for den.
+
+- [ ] **R4. Det du mener bør kastes.** Fire agenter har bygget én funksjon om dagen i en uke.
+      Noe av det er sikkert ikke verdt å holde i live. Si hvilke, og hvorfor – érlig.
+      Dette er den eneste oppgaven der du ikke trenger å være diplomatisk.
