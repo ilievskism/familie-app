@@ -1,0 +1,102 @@
+# Fyller ut det Apple krever før eksterne testere, og sender nyeste bygg til beta-vurdering.
+# Uten dette virker ikke den offentlige TestFlight-lenken for folk utenfor Apple-teamet.
+name: TestFlight beta-vurdering
+on:
+  workflow_dispatch:
+    inputs:
+      telefon:
+        description: 'Telefonnummer Apple kan ringe (f.eks. +47 12345678)'
+        required: true
+      send:
+        description: 'Send til Apple nå? (av = bare fyll ut og vis hva som mangler)'
+        type: boolean
+        default: false
+jobs:
+  vurdering:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fyll ut og send
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          APP: '6850091728'
+          TLF: ${{ inputs.telefon }}
+          SEND: ${{ inputs.send }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+900))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          export TOKEN="$h.$p.$sig"
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          API='https://api.appstoreconnect.apple.com/v1/'
+          H={'Authorization':'Bearer '+os.environ['TOKEN'],'Content-Type':'application/json'}
+          APP=os.environ['APP']
+          def call(m,path,body=None):
+              d=json.dumps(body).encode() if body is not None else None
+              r=urllib.request.Request(API+path,data=d,headers=H,method=m)
+              try:
+                  with urllib.request.urlopen(r) as x:
+                      raw=x.read(); return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  return {'FEIL':e.code,'detalj':json.loads(e.read() or b'{}')}
+
+          # 1. Kontaktinfo til Apple
+          body={'data':{'type':'betaAppReviewDetails','id':APP,'attributes':{
+              'contactFirstName':'Aleksander','contactLastName':'Ilievski',
+              'contactPhone':os.environ['TLF'],'contactEmail':'aleksander.ilievski@gmail.com',
+              'demoAccountRequired':False,
+              'notes':('Familieapp for en familie. Ingen palogging med e-post eller passord: '
+                       'enheten logger inn anonymt og blir med i en familie via en invitasjonskode. '
+                       'For a teste: apne appen, velg "Jeg har en invitasjonskode" og skriv inn koden '
+                       'som folger med i meldingen til testeren. Da ser du hjem, chat, lister, '
+                       'kalender, stjerner, album og "Himmelen i kveld". '
+                       'Kamera og kart er valgfrie og krever at du gir tilgang.')}}}
+          r=call('PATCH','betaAppReviewDetails/'+APP,body)
+          print('KONTAKT', 'ok' if 'FEIL' not in r else json.dumps(r,ensure_ascii=False)[:500])
+
+          # 2. Hva testerne skal prove (beskrivelse pa engelsk)
+          loc=call('GET','apps/%s/betaAppLocalizations'%APP).get('data',[])
+          attrs={'description':('Family app for one family. Home screen, chat, shopping and to-do lists, '
+                                'calendar, stars for the children, photo albums, and a "sky tonight" screen '
+                                'that shows what to look for before bedtime. Devices sign in anonymously '
+                                'and join a family with an invite code.'),
+                 'feedbackEmail':'aleksander.ilievski@gmail.com'}
+          en=next((x for x in loc if x['attributes'].get('locale','').startswith('en')),None)
+          if en:
+              r=call('PATCH','betaAppLocalizations/'+en['id'],{'data':{'type':'betaAppLocalizations','id':en['id'],'attributes':attrs}})
+          else:
+              a=dict(attrs); a['locale']='en-US'
+              r=call('POST','betaAppLocalizations',{'data':{'type':'betaAppLocalizations','attributes':a,
+                     'relationships':{'app':{'data':{'type':'apps','id':APP}}}}})
+          print('BESKRIVELSE', 'ok' if 'FEIL' not in r else json.dumps(r,ensure_ascii=False)[:500])
+
+          # 3. Nyeste bygg
+          b=call('GET','builds?filter[app]=%s&limit=1&sort=-uploadedDate'%APP).get('data',[])
+          if not b: print('INGEN_BYGG'); raise SystemExit(1)
+          bid,bv=b[0]['id'],b[0]['attributes'].get('version')
+          print('BYGG',bv,bid)
+
+          if os.environ['SEND']!='true':
+              print('IKKE_SENDT (skru pa "send" for a sende til Apple)')
+              raise SystemExit(0)
+
+          r=call('POST','betaAppReviewSubmissions',{'data':{'type':'betaAppReviewSubmissions',
+                 'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
+          if 'FEIL' in r:
+              print('SENDING_FEILET', r['FEIL'], json.dumps(r['detalj'],ensure_ascii=False)[:700])
+              raise SystemExit(1)
+          print('SENDT', json.dumps(r.get('data',{}).get('attributes',{}),ensure_ascii=False))
+          PY
