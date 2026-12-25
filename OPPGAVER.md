@@ -68,7 +68,8 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       peker mens man snur seg, haptikk når man treffer objektet, og `expo-location` for posisjon.
       «Vi så den!» skriver +1 stjerne til `star_log` med `reason` = 🔭 + objektnavn, akkurat som i nettversjonen.
       Stedsvelgeren har to valg: der man er, og hos baba og dedo i Ohrid (41.1172, 20.8016).
-      Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+      Inngang: knapp i `app/(tabs)/lists.js` som de andre. [Claude]
+      (Aleksander ba 25.12 om at Claude tar denne selv, i stedet for å vente på Astra.)
 
 ## Klare til å tas – nettversjonen (Claude)
 
