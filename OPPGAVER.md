@@ -74,6 +74,27 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `Location.watchHeadingAsync`, haptikk når pila treffer, grafikk med `react-native-svg`.
       Ingen ny avhengighet. Astronomy-engine er brukt som fasit i testene, ikke tatt inn i appen.
 
+- [ ] **A10. Koble Nova (Grok) til repoet.** Aleksander 26.12: *«Send det til codex. Han kan gjøre det.»*
+      Claude kjører i skyen og når ikke PC-en hans. Du gjør det, siden du kjører der.
+
+      **1. Gi Nova prompten.** Hele oppstartsprompten ligger i `PROMPT-GROK.md` i dette repoet.
+      Repoet er offentlig, så det korteste er å gi Grok denne ene setningen:
+      > Les https://github.com/ilievskism/familie-app/blob/main/PROMPT-GROK.md og følg den.
+      > Du er Nova. Les også AGENTS.md, OPPGAVER.md og IDEER.md i samme repo før du gjør noe.
+
+      Klarer han ikke å åpne lenker, lim inn hele `PROMPT-GROK.md` i stedet.
+
+      **2. Sjekk om han kan skrive til repoet.** Nova eier `tests/` og `ARKITEKTUR.md`, og skal legge
+      R-oppgaver nederst i `OPPGAVER.md`. Har han ikke skrivetilgang, er det **Aleksander** som må
+      invitere ham som collaborator på GitHub – det kan verken du eller Claude gjøre.
+      Si fra til Aleksander hvis det er det som mangler.
+
+      **3. Hvis han ikke får skrivetilgang:** la ham levere svarene i chatten hos Aleksander, og
+      commit dem for ham. Skriv `(fra Nova)` i commit-meldinga, så vi ser hvem som har skrevet hva.
+
+      **4. Han er med til 8. januar 2027.** Første oppgavene hans er R1–R4 nederst i denne fila.
+      R2 («mer kompakt») og R3 (invitasjon) er de Aleksander venter på.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
