@@ -214,3 +214,10 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [x] C0: kameratestrigge med falsk Phoenix-kanal og to Chromium-faner.
 - [x] A5, A6 og A8 forblir parkert (WebView). D1–D3 venter på Aleksanders pålogginger.
 - [ ] Speil `web/` til `ilievskism/hjemmemonitor-` under `familie/` etter merge.
+
+## 26.12.2026 – samtale og monitor etter ekte iPad-test
+
+- [x] Svart remote-video: ICE-kø, Safari 12-strømmer, STUN/TURN, status først når bildet er tilkoblet.
+- [x] Fullskjerm theater for Ring familien og Kamera/Monitor, med kontroller over bunnmenyen.
+- [x] StatusBar følger dag/natt og mørk video. TestFlight-kort i innstillinger + `invite-beta.yml`.
+- [ ] Speil den nye `web/` til iPadene etter merge.

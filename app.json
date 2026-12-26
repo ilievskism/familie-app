@@ -17,7 +17,8 @@
         "NSPhotoLibraryUsageDescription": "Du kan velge bilder å sende i familiechatten.",
         "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "Posisjonen din vises på familiekartet, bare for familien din.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Velg «Alltid» så ser familien hvor du er også når appen er lukket. Bare familien din ser posisjonen, og du kan slå det av når som helst i appen."
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Velg «Alltid» så ser familien hvor du er også når appen er lukket. Bare familien din ser posisjonen, og du kan slå det av når som helst i appen.",
+        "UIViewControllerBasedStatusBarAppearance": true
       }
     },
     "android": {

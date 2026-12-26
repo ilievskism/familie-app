@@ -44,3 +44,43 @@ button.hang, .hang { background: #E11D48; color: #fff; }
 .secpanel { border: 1px solid var(--line); }
 .secpanel li { margin: 0 0 8px 18px; }
 @media (max-width: 420px) { .missionbar b { font-size: 11px; } .focustask { font-size: 22px; } }
+
+/* Fullskjerm theater: samtale og babymonitor. Safari 12: top/left/right/bottom, ikke inset. */
+html.theater, html.theater body { background: #070B14; overflow: hidden; }
+html.theater .tabs, html.theater .bar, html.theater .lampfloat { display: none; }
+html.theater .wrap, .theaterwrap { max-width: none; padding: 0; margin: 0; }
+.theaterbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 900; background: #070B14; overflow: hidden; }
+.theaterbox video.theater, .theaterbox .remotev.theater { position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 0; background: #070B14; -o-object-fit: cover; object-fit: cover; }
+.thehud { position: absolute; top: 10px; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 3; }
+.theback { background: rgba(7,11,20,.55); color: #fff; border-radius: 16px; padding: 8px 12px; font-weight: 700; }
+.thepill { display: inline-block; margin: 8px 0 0 0; background: rgba(7,11,20,.62); color: #F4F7FF; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; }
+.thepill.dim { opacity: .85; font-weight: 600; }
+.thelvl { display: inline-block; margin-left: 8px; height: 14px; }
+.thelvl i { display: inline-block; width: 4px; height: 8px; margin-right: 2px; background: #4ADE80; border-radius: 2px; }
+.thelvlbar { height: 8px; width: 120px; margin-top: 8px; background: rgba(255,255,255,.16); border-radius: 8px; overflow: hidden; }
+.thelvlbar i { display: block; height: 8px; background: #4ADE80; }
+.selfv.pip, .theaterbox .selfv { position: absolute; right: 12px; bottom: 108px; width: 92px; height: 124px; border-radius: 16px; border: 2px solid rgba(255,255,255,.35); background: #131A2B; z-index: 4; -o-object-fit: cover; object-fit: cover; }
+.thebar { position: absolute; left: 10px; right: 10px; bottom: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5; background: rgba(10,14,24,.78); border: 1px solid rgba(255,255,255,.12); border-radius: 28px; padding: 8px 8px; text-align: center; }
+.theico { display: inline-block; width: 62px; min-height: 52px; margin: 0 2px; padding: 4px 0; background: rgba(255,255,255,.08); color: #F4F7FF; vertical-align: middle; border-radius: 18px; }
+.theico b { display: block; font-size: 20px; font-weight: 400; line-height: 24px; }
+.theico span { display: block; font-size: 10px; opacity: .9; line-height: 14px; }
+.theico.on { color: #F5C56B; }
+.thehang { display: inline-block; min-width: 92px; min-height: 52px; margin: 0 4px; background: #E11D48; color: #fff; border-radius: 26px; font-weight: 800; vertical-align: middle; }
+.calltap { position: absolute; left: 50%; top: 46%; margin-left: -130px; width: 260px; z-index: 6; background: #4F46E5; color: #fff; font-weight: 800; min-height: 52px; border-radius: 18px; }
+.callfail { position: absolute; left: 16px; right: 16px; top: 28%; z-index: 6; background: rgba(7,11,20,.82); color: #fff; border-radius: 18px; padding: 16px; text-align: center; }
+.callfail.hide, .calltap.hide, .hide { display: none !important; }
+.waitbox { color: #F4F7FF; text-align: center; padding-top: 22%; }
+.theaterreacts { position: absolute; left: 10px; right: 10px; bottom: 86px; z-index: 4; text-align: center; }
+.theaterreacts button { margin: 0 3px; background: rgba(7,11,20,.45); }
+.theaterbox .parentbox { bottom: 108px; }
+@media (max-height: 768px) {
+  .selfv.pip, .theaterbox .selfv { width: 76px; height: 102px; bottom: 96px; }
+  .theico { width: 54px; }
+}
+@media (max-width: 420px) {
+  .thebar { padding: 10px 8px 12px; }
+  .theico { width: 58px; margin: 0 2px 6px; }
+  .thehang { display: block; width: 86%; margin: 4px auto 0; }
+  .selfv.pip, .theaterbox .selfv { bottom: 148px; }
+  .theaterreacts { bottom: 148px; }
+}

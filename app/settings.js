@@ -11,6 +11,7 @@ import { pushAllowed } from '../lib/push';
 import { AVATARS, C, s, NIGHT } from '../lib/theme';
 import { Avatar, Btn, Card, Chip } from '../components/ui';
 import * as ImagePicker from 'expo-image-picker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const ROLES = ['adult', 'kid', 'grand', 'home'];
 
@@ -19,7 +20,9 @@ export default function Settings() {
   const [edit, setEdit] = useState(null);
   const [famName, setFamName] = useState(family.name);
   const [push, setPush] = useState(null);
+  const [tfLink, setTfLink] = useState('');
   useEffect(() => { pushAllowed().then(setPush); }, []);
+  useEffect(() => { AsyncStorage.getItem('tfLink').then((v) => { if (v) setTfLink(v); }).catch(() => {}); }, []);
 
   // Profilbilde skal være hovedveien – emoji er reserven for den som ikke har lagt inn bilde
   const pickFace = async (m) => {
@@ -45,6 +48,14 @@ export default function Settings() {
     { text: t('set.delete'), style: 'destructive', onPress: () => act.deleteMe() },
   ]);
   const share = () => Share.share({ message: t('home.inviteTxt') + '\n\n' + t('set.code') + ': ' + family.invite_code + '\n' + WEB_URL + '?kode=' + family.invite_code });
+  const saveTf = () => AsyncStorage.setItem('tfLink', tfLink.trim()).catch(() => {});
+  const sendBeta = async () => {
+    const link = tfLink.trim();
+    if (!link) { Alert.alert(t('set.tfNeed')); return; }
+    await saveTf();
+    const message = t('set.tfMsg') + '\n\n' + t('set.code') + ': ' + family.invite_code + '\n' + link;
+    try { await Share.share({ message }); } catch (e) { Alert.alert(t('err.generic')); }
+  };
 
   return (
     <SafeAreaView style={s.screen}>
@@ -101,6 +112,17 @@ export default function Settings() {
             </View>
           )}
         </Card>
+
+        {isAdult && (
+          <Card title={'🚀 ' + t('set.tfTitle')}>
+            <Text style={s.mute}>{t('set.tfHint')}</Text>
+            <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { marginTop: 10, marginBottom: 10 }]}
+              value={tfLink} onChangeText={setTfLink} onEndEditing={saveTf} autoCapitalize="none" autoCorrect={false}
+              placeholder="https://testflight.apple.com/join/…" />
+            <Btn small title={t('set.tfSave')} onPress={saveTf} />
+            <View style={{ marginTop: 8 }}><Btn primary title={t('set.tfSend')} onPress={sendBeta} /></View>
+          </Card>
+        )}
 
         <Card title={'💌 ' + t('set.code')}>
           <View style={{ alignItems: 'center', marginVertical: 8 }}>
