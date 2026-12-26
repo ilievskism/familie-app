@@ -963,10 +963,10 @@
     ]).then(function (r) {
       SLP.log = r[0] || []; SLP.all = r[1] || []; SLP.logAts = r[2] || []; SLP.at = Date.now(); SLP.err = '';
       SLP.clips = SLP.all.filter(function (c) { var at = new Date(c.at); return at >= from && at < to; });
-      if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); }
+      if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); var ab = $('alertlist'); if (ab) ab.innerHTML = alertsHtml(); }
     }).catch(function () {
       SLP.err = t('sleepErr'); SLP.log = []; SLP.all = []; SLP.clips = []; SLP.logAts = [];
-      if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); }
+      if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); var ab = $('alertlist'); if (ab) ab.innerHTML = alertsHtml(); }
     });
   }
   // Hvilke netter finnes i arkivet? Også stille netter med kurve, uten klipp.
@@ -1098,6 +1098,7 @@
   }
   function hhmm(iso) { var d = new Date(iso); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function alertsHtml() {
+    if (window.F_TIMELINE && window.F_TIMELINE.render) return window.F_TIMELINE.render(VW.alerts, SLP.all, SLP.log, { lang: S.lang });
     if (!VW.alerts.length) return '<div class="mute">' + esc(t('noAlerts')) + '</div>';
     return VW.alerts.map(function (a) { return '<div class="ev row"><span class="av s" style="background:#f3e7da">' + (a.kind === 'motion' ? '🐾' : a.kind === 'bark' ? '🐶' : a.kind === 'cry' ? '🌙' : '🔔') + '</span><div class="grow"><b>' + esc(t('a_' + a.kind)) + '</b><div class="mute">' + esc(a.label || '') + ' · ' + hhmm(a.created_at) + '</div></div></div>'; }).join('');
   }
@@ -1524,13 +1525,14 @@
         } else theaterOn(false);
       }
       if (tab === 'cam') darkRearm();
-      else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
+      else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); if (window.F_TIMELINE && window.F_TIMELINE.stopAudio) window.F_TIMELINE.stopAudio(); }
       camWatch(tab === 'cam' && !ST.active && !VW.target);
       if (tab === 'cam' && VW.view === 'map') bindShout();   // camView() tegner kartet selv, foer drawStations()
       if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
-    click: function (a, el, id) {
+    click: function (a, el, id, ev) {
+      if (window.F_TIMELINE && window.F_TIMELINE.click && window.F_TIMELINE.click(a, el, id, ev) === true) return true;
       if (a === 'camname') { ST.name = el.getAttribute('data-n'); F.render(); return true; }
       if (a === 'cammode') { ST.mode = el.getAttribute('data-m'); F.render(); return true; }
       if (a === 'camsens') { ST.sens = el.getAttribute('data-s'); F.render(); return true; }
