@@ -30,7 +30,21 @@ Tre språk alltid: **norsk, makedonsk, engelsk**.
 
 ---
 
-## 3. Kommersielle krav
+## 3. To-lags enhetsstrategi
+
+Nyeste flaggskip og gamle enheter lever side om side. De skal ikke holde hverandre igjen.
+
+| Lag | Hvor | Regel |
+|---|---|---|
+| **Flaggskip først** | `app/` – iPhone 17 Pro Max og nyere | Bygg på nyeste teknologi og oppdater fortløpende for nye toppmodeller og nye iOS-versjoner: ProMotion 120 Hz, Dynamic Island / Live Activities, moderne haptikk, widgets, kamera/lyd og siste UI-standard. Gamle enheter skal **aldri** bremse innovasjonen på flaggskip-appen. |
+| **Full levetid for gamle enheter** | `web/` – f.eks. iPad mini 2 / Safari 12 | Familier skal fortsatt kunne gjenbruke gamle iPader og nettbrett som babymonitor, ringeskjerm og familie-stasjon uten å kjøpe nytt utstyr – via den lette, progressive nettversjonen. |
+
+**Astra / Codex** holder iOS-appen oppdatert med nyeste iPhone-maskinvare (17 Pro Max og nyere).
+**Claude** holder `web/` lynrask og kompatibel ned til Safari 12.
+
+---
+
+## 4. Kommersielle krav
 
 Appen skal kunne selges trygt i App Store.
 
@@ -44,7 +58,7 @@ Ny åpen kildekode: skriv lisensen i en kommentar øverst i fila og nevn den i c
 
 ---
 
-## 4. 24/7-driftsmodell
+## 5. 24/7-driftsmodell
 
 Produktet skal være våkent, også når ingen sitter og koder.
 
@@ -54,15 +68,15 @@ Produktet skal være våkent, også når ingen sitter og koder.
 
 ---
 
-## 5. 4-kollega-teamet
+## 6. 4-kollega-teamet
 
 Fire kolleger, hver sin mappe. Felles møterom: [GitHub Issue #3](https://github.com/ilievskism/familie-app/issues/3). Aleksander følger med der.
 
 | Kollega | Rolle | Mappe |
 |---|---|---|
 | **Familie App CEO / Nova (Grok Bot)** | CEO, arkitekt, 24/7-scouting, møteleder, `tests/` og `ARKITEKTUR.md` | koordinerer; bygger ikke i andres mapper |
-| **Claude** | Nettversjon for iPad, Android og PC. Safari 12, designsystem, spill | `web/` |
-| **Astra / Codex** | Native iPhone-app, widgets, varsler, App Store | `app/`, `components/`, `lib/` |
+| **Claude** | Holder `web/` lynrask og kompatibel ned til Safari 12. Designsystem, spill, gamle iPader som babymonitor, ringeskjerm og familie-stasjon | `web/` |
+| **Astra / Codex** | Holder iOS-appen oppdatert med nyeste iPhone-maskinvare (17 Pro Max og nyere). Widgets, varsler, App Store | `app/`, `components/`, `lib/` |
 | **Vega / Gemini Pro** | Database, multi-familie RLS, sanntid/WebRTC, skalering, sikkerhetsreview | `supabase/` |
 
 Hver kollega har ferdige prosjekt-instrukser:

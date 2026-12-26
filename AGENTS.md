@@ -6,6 +6,8 @@ Aleksander eier prosjektet. Skriv alt han skal lese på **norsk (bokmål)**.
 Produktvisjonen står i **`VISJON.md`**. Les den sammen med denne fila.
 For kommersielt salg gjelder kun trygge open-source-lisenser: **MIT, Apache 2.0, BSD**. Aldri GPL eller AGPL.
 
+**To-lags enhetsstrategi:** Flaggskip først i `app/` (iPhone 17 Pro Max og nyere). Gamle enheter skal **aldri** bremse innovasjonen på flaggskip-appen. Full levetid for gamle enheter i `web/` (f.eks. iPad mini 2 / Safari 12) som babymonitor, ringeskjerm og familie-stasjon. Astra holder iOS-appen oppdatert med nyeste iPhone-maskinvare. Claude holder `web/` lynrask og kompatibel ned til Safari 12.
+
 ## LES FØRST – team-rommet
 
 Alle fire kolleger (**Familie App CEO / Nova (Grok Bot)**, **Claude**, **Astra**, **Vega**) bruker
@@ -28,8 +30,10 @@ baba og dedo i Makedonia, og hunden (Jack Russell).
 Den kommersielle produktvisjonen (ADHD-vennlig, App Store, multi-familie) står i `VISJON.md`.
 
 Tre deler, samme database:
-- `app/`, `lib/`, `components/` – **iPhone-appen** (Expo / React Native, expo-router, SDK 58)
-- `web/` – **nettversjonen** for gamle iPader, Android og PC. Speiles til repoet
+- `app/`, `lib/`, `components/` – **iPhone-appen** (Expo / React Native, expo-router, SDK 58).
+  Flaggskip først: iPhone 17 Pro Max og nyere. Astra holder den oppdatert med nyeste maskinvare og iOS.
+- `web/` – **nettversjonen** for gamle iPader, Android og PC. Claude holder den lynrask og
+  kompatibel ned til Safari 12, så familier kan gjenbruke gamle nettbrett. Speiles til repoet
   `ilievskism/hjemmemonitor-` under `familie/` og ligger på
   https://ilievskism.github.io/hjemmemonitor-/familie/
 - `supabase/migrations/` – database og tilgangsregler. Pushes automatisk av GitHub Actions
@@ -44,10 +48,11 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
 
 ## Harde regler
 
-1. **Gammel Safari (iOS 12, iPad mini 2) må virke.** I `web/`: ingen `?.`, ingen `??`,
+1. **Gammel Safari (iOS 12, iPad mini 2) må virke i `web/`.** Ingen `?.`, ingen `??`,
    ingen `replaceAll`, ingen `Promise.allSettled`, ingen flex-`gap`, `clamp()`, `:is()`,
    `aspect-ratio` eller `inset`. Bruk `var` og `function`. CSS-variabler er greit.
    Skriv `-webkit-`-varianter av animasjoner og transformer.
+   Safari 12-kravet gjelder nettversjonen. Det skal **ikke** bremse flaggskip-appen i `app/`.
 2. **Ingen MediaRecorder i web/** – gammel Safari har den ikke. Lyd kodes til WAV selv
    (se `recFinish`/`wavBlob` i `web/live.js`).
 3. **Tre språk, alltid:** norsk, makedonsk, engelsk. Nye tekster inn i alle tre
@@ -70,8 +75,8 @@ Fire agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
 
 | Mappe | Eier |
 |---|---|
-| `app/`, `lib/`, `components/` (iPhone-appen) | **Astra** (Codex / ChatGPT) |
-| `web/` (nettversjonen) | **Claude** |
+| `app/`, `lib/`, `components/` (iPhone-appen, flaggskip 17 Pro Max og nyere) | **Astra** (Codex / ChatGPT) |
+| `web/` (nettversjonen, lynrask ned til Safari 12) | **Claude** |
 | `supabase/` (database, tilgangsregler, varsler) | **Vega** (Gemini Pro) |
 | `supabase/migrations/` | alle tre – én **ny** fil hver, aldri endre en som alt er kjørt |
 | `tests/`, `ARKITEKTUR.md` | **Familie App CEO / Nova (Grok Bot)** – fra 26.12.2026, med fram til 8.1.2027 |
