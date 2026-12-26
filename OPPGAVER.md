@@ -195,4 +195,4 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [x] Hjem-kort på iPhone åpner ekte skjermer, ikke en fane inne i Hjem.
 - [x] Lister er en oversikt med levende kort. Middag, utfordring og finn på vises som WebView.
 - [x] Safari 12-skanner, dato/natt-tester, «i morgen» tåler sommertid, utfordringsbilde kan byttes.
-- [ ] Speil `web/` til `ilievskism/hjemmemonitor-` under `familie/` når den som har tilgang tar det.
+- [x] Speilet `web/` til `ilievskism/hjemmemonitor-` under `familie/` (commit `46c4fb2`).
