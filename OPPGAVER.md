@@ -202,4 +202,4 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [x] Visuell polish: kort, nattstemning, feiring når noe krysses av, tom-tilstander.
 - [x] Invitasjon med `som=` – lenken kan gjøre mottakeren til riktig person.
 - [x] C5, C6, C7 og C8. Lister på iPad i to rader.
-- [ ] Speil runde 2 av `web/` til `hjemmemonitor-`.
+- [x] Speilet runde 2 av `web/` til `hjemmemonitor-` (commit `8e511b3`).
