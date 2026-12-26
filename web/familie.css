@@ -418,3 +418,47 @@ button.aldel, .aldel { display: block; width: 100%; margin-top: 10px; background
 .facepick.want { display: block; padding: 11px 14px; border-radius: 14px; background: var(--acc); color: var(--onacc); text-align: center; margin-bottom: 6px; }
 .facetip { margin-bottom: 14px; font-size: 13px; }
 @media (min-width: 700px) { .alcard { width: 33.33%; } .pcell { width: 25%; padding-top: 25%; } }
+
+/* Stjernejakten: samlingen av alt familien har funnet pa himmelen.
+   Kort med ryggen opp til noen finner objektet - da vendes kortet og far stjerneglans. */
+.hucard { background: #0d1020; border-color: #1d2340; color: #eef1ff; }
+.hucard h2 { color: #fff; margin-bottom: 2px; }
+.hucard .mute { color: #a7b0d8; }
+.hujar { background: rgba(130, 160, 255, .16); }
+.hujar i { background: #ffd98a; }
+.humini { font-size: 13px; margin-bottom: 8px; }
+.hufirst { margin: 6px 0 10px; }
+.hufirst b { display: block; color: #fff; font-size: 17px; margin-bottom: 3px; }
+.hugrid { margin: 0 -4px; font-size: 0; }
+.hutile { display: inline-block; vertical-align: top; width: 25%; -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 4px; background: none; border: 0; min-height: 0; }
+.hutile .huemo { display: block; height: 58px; line-height: 58px; text-align: center; font-size: 27px; border-radius: 14px; background: rgba(130, 160, 255, .12); border: 1px solid rgba(150, 175, 255, .22); color: #5c6796; }
+.hutile .hun { display: block; margin-top: 4px; font-size: 11px; line-height: 1.2; height: 27px; overflow: hidden; word-wrap: break-word; text-align: center; color: #7680ad; }
+.hutile.on .huemo { background: -webkit-linear-gradient(top, #262e52, #151a33); background: linear-gradient(to bottom, #262e52, #151a33); border-color: rgba(255, 217, 138, .55); box-shadow: 0 0 12px rgba(255, 217, 138, .35); color: #fff; }
+.hutile.on .hun { color: #dfe4ff; }
+.hutile:active .huemo { -webkit-transform: scale(.94); transform: scale(.94); }
+.hutile.hunew .huemo { -webkit-animation: huflip .95s ease-out; animation: huflip .95s ease-out; }
+.hutile.hunew .hun { -webkit-animation: hufade .95s ease-out; animation: hufade .95s ease-out; }
+@-webkit-keyframes huflip { 0% { -webkit-transform: rotateY(180deg) scale(.8); box-shadow: 0 0 0 rgba(255, 217, 138, 0); } 55% { -webkit-transform: rotateY(0deg) scale(1.16); box-shadow: 0 0 26px rgba(255, 217, 138, .95); } 100% { -webkit-transform: none; } }
+@keyframes huflip { 0% { transform: rotateY(180deg) scale(.8); box-shadow: 0 0 0 rgba(255, 217, 138, 0); } 55% { transform: rotateY(0deg) scale(1.16); box-shadow: 0 0 26px rgba(255, 217, 138, .95); } 100% { transform: none; } }
+@-webkit-keyframes hufade { 0%, 40% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes hufade { 0%, 40% { opacity: 0; } 100% { opacity: 1; } }
+.hubadges { margin-top: 12px; }
+.hubadge { display: inline-block; margin: 0 6px 6px 0; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(130, 160, 255, .12); border: 1px solid rgba(150, 175, 255, .22); color: #7680ad; }
+.hubadge.on { background: rgba(255, 217, 138, .16); border-color: rgba(255, 217, 138, .7); color: #ffd98a; }
+.hudone { margin-top: 8px; font-size: 16px; font-weight: 700; color: #9fe8c0; }
+.huwant { margin: 2px 4px 10px; font-size: 14px; color: #c3cbf0; }
+.huwant b { color: #ffd98a; }
+.hulink { display: inline; width: auto; min-height: 0; margin: 0; padding: 0; background: none; border: 0; font-size: 14px; font-weight: 600; color: #9fe8c0; text-decoration: underline; }
+
+/* Kortet i stor visning */
+.sheet.husky { background: #0b0e1c; overflow: auto; }
+.sheet.husky .x { color: #a7b0d8; }
+.husheet { text-align: center; color: #eef1ff; padding: 0 4px 18px; }
+.husheet .mute { color: #a7b0d8; font-size: 14px; }
+.husheet .skname { color: #fff; }
+.huemo2 { font-size: 72px; line-height: 1.1; color: #3b4573; }
+.husheet.on .huemo2 { color: #fff; text-shadow: 0 0 26px rgba(255, 217, 138, .7); -webkit-animation: sktwinkle 3.4s ease-in-out infinite; animation: sktwinkle 3.4s ease-in-out infinite; }
+.huwhere { margin: 10px 4px 0; font-size: 17px; line-height: 1.45; color: #ffd98a; }
+button.hubtn { margin-top: 14px; background: #ffd98a; border-color: #ffd98a; color: #2a1c05; }
+@media (min-width: 700px) { .hutile { width: 16.66%; } }
+@media (prefers-reduced-motion: reduce) { .hutile.hunew .huemo, .hutile.hunew .hun, .husheet.on .huemo2 { -webkit-animation: none; animation: none; } }

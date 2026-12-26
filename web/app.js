@@ -39,6 +39,7 @@
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       skTab: '🔭 Himmelen', skTitle: 'Himmelen i kveld', skSub: 'Én ting å se etter før leggetid.', skLook: 'Se mot', skAbove: 'over horisonten', skFists: 'knyttnever på strak arm', skFist: 'knyttneve på strak arm', skBest: 'Høyest kl.', skVis: 'Synlig', skTo: 'til', skUpNow: 'Den står der nå', skDarkAt: 'Mørkt fra kl.', skLight: 'Det blir ikke ordentlig mørkt her i natt – lyse netter.', skLow: 'Den står for lavt i natt. Prøv igjen om noen uker.', skNext: 'Vis meg noe annet', skSeen: 'Vi så den!', skSeenWho: 'Hvem så den?', skStarFor: 'så', skMoon: 'Månen i kveld', skLit: 'opplyst', skWax: 'voksende', skWane: 'minkende', skMoonUp: 'Månen står', skMoonDown: 'Månen er under horisonten nå', skMore: 'Hva mer er oppe i natt', skNothing: 'Ingenting står høyt nok i natt.', skOurs: 'Dette har pappa tatt bilde av selv', skClear: 'Skyfritt – perfekt kveld', skSome: 'Noen skyer – kikk mellom dem', skCloud: 'Overskyet – kanskje ikke i kveld', skWhere: 'Hvor står dere?', skHere: '📍 Her jeg er', skOhrid: '🇲🇰 Hos baba og dedo', skCompass: '🧭 Slå på kompasset', skTurn: 'Snu deg til pila peker rett opp', skFound: 'Du peker rett på den! 🎉', skHomeCard: 'På himmelen i kveld', skNoGeo: 'Uten posisjon regner vi for Oslo. Du kan skru på posisjon for Safari i Innstillinger på enheten.', skN: 'nord', skNE: 'nordøst', skE: 'øst', skSE: 'sørøst', skS: 'sør', skSW: 'sørvest', skW: 'vest', skNW: 'nordvest', skHeight: 'Høyde', skDirW: 'Retning', skRightNow: 'akkurat nå', skComesAt: 'Høyest kl.',
       alTab: '📸 Album', alTitle: 'Album', alSub: 'Familiens egne bilder. Alle i familien ser dem, ingen andre.', alNew: 'Navn på nytt album …', alNoneT: 'Lag det første albumet', alNoneS: 'Ferieturen, teleskopet, bursdagen – samle bildene ett sted, så ser baba og dedo dem med en gang.', alPics: 'bilder', alPic1: 'bilde', alAdd: '📷 Legg til bilder', alAdded: 'Lagt i albumet', alUploading: 'Laster opp …', alEmptyT: 'Tomt album', alEmptyS: 'Trykk «Legg til bilder». Du kan velge flere på én gang.', alDelAlbum: 'Slett albumet', alDelPic: 'Slett bildet', alDelQ: 'Slette albumet og alle bildene i det?', alSky: 'Er dette et bilde av noe på himmelen?', alNoSky: 'Nei', alSkySet: 'Satt – vises i Himmelen ⭐', alOurs: 'Familiens eget bilde', alHomeCard: 'i albumet', alAddFace: 'Legg til bilde av deg', alFaceWho: 'Hvem er dette?', alFaceTip: 'Bytt emoji med et ekte bilde – da kjenner barna igjen hverandre på skjermen.',
+      huTitle: 'Stjernejakten', huSub: 'Hvert himmelobjekt dere huker av blir et kort i samlingen.', huOf: 'av', huFound: 'funnet', huHint: 'Trykk på et kort – da ser dere hvor det står i kveld.', huNew: 'Nytt kort i samlingen!', huLocked: 'Ikke funnet ennå', huHunt: '🎯 Jakt på denne i kveld', huTonight: 'I kveld står den', huLow: 'Den står ikke høyt nok i natt – prøv igjen om noen uker.', huBy: 'Funnet av', huSomeone: 'familien', huWant: 'Dere leter etter', huWantOff: 'Tilbake til kveldens forslag', huPlanets: 'Alle planetene', huAllSky: 'Hele himmelen', huBadge: 'Nytt merke!', huDone: 'Dere har funnet alt på himmelen! 🎉', huFirstT: 'Tomt samlealbum ennå', huFirstS: 'Gå ut i kveld, finn kveldens objekt og trykk «Vi så den!» – da får dere det første kortet.',
       badCode: 'Fant ingen familie med den koden', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -69,6 +70,7 @@
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       skTab: '🔭 Небото', skTitle: 'Небото вечерва', skSub: 'Една работа да ја побарате пред спиење.', skLook: 'Гледај кон', skAbove: 'над хоризонтот', skFists: 'тупаници со испружена рака', skFist: 'тупаница со испружена рака', skBest: 'Највисоко во', skVis: 'Се гледа', skTo: 'до', skUpNow: 'Таму е сега', skDarkAt: 'Темно од', skLight: 'Вечерва не се стемнува вистински – светли ноќи.', skLow: 'Вечерва е прениско. Пробајте за неколку недели.', skNext: 'Покажи ми нешто друго', skSeen: 'Ја видовме!', skSeenWho: 'Кој ја виде?', skStarFor: 'виде', skMoon: 'Месечината вечерва', skLit: 'осветлена', skWax: 'расте', skWane: 'опаѓа', skMoonUp: 'Месечината е на', skMoonDown: 'Месечината е под хоризонтот сега', skMore: 'Што друго е горе ноќва', skNothing: 'Ништо не е доволно високо ноќва.', skOurs: 'Ова тато го фотографирал сам', skClear: 'Без облаци – совршена вечер', skSome: 'Малку облаци – гледајте меѓу нив', skCloud: 'Облачно – можеби не вечерва', skWhere: 'Каде сте?', skHere: '📍 Тука каде сум', skOhrid: '🇲🇰 Кај баба и дедо', skCompass: '🧭 Вклучи компас', skTurn: 'Сврти се додека стрелката не покаже горе', skFound: 'Покажуваш право кон неа! 🎉', skHomeCard: 'На небото вечерва', skNoGeo: 'Без локација сметаме за Скопје. Вклучи локација за Safari во поставките на уредот.', skN: 'север', skNE: 'североисток', skE: 'исток', skSE: 'југоисток', skS: 'југ', skSW: 'југозапад', skW: 'запад', skNW: 'северозапад', skHeight: 'Висина', skDirW: 'Насока', skRightNow: 'токму сега', skComesAt: 'Највисоко во',
       alTab: '📸 Албуми', alTitle: 'Албуми', alSub: 'Сопствени слики на семејството. Ги гледаат само вашите.', alNew: 'Име на нов албум …', alNoneT: 'Направете го првиот албум', alNoneS: 'Летувањето, телескопот, роденденот – соберете ги сликите на едно место.', alPics: 'слики', alPic1: 'слика', alAdd: '📷 Додај слики', alAdded: 'Додадено во албумот', alUploading: 'Се качува …', alEmptyT: 'Празен албум', alEmptyS: 'Притисни „Додај слики“. Можеш да избереш повеќе одеднаш.', alDelAlbum: 'Избриши го албумот', alDelPic: 'Избриши ја сликата', alDelQ: 'Да се избрише албумот и сите слики во него?', alSky: 'Дали ова е слика од небото?', alNoSky: 'Не', alSkySet: 'Поставено – се гледа во Небото ⭐', alOurs: 'Сопствена слика на семејството', alHomeCard: 'во албумот', alAddFace: 'Додај своја слика', alFaceWho: 'Кој е ова?', alFaceTip: 'Замени го емоџито со вистинска слика – децата се препознаваат полесно.',
+      huTitle: 'Лов на ѕвезди', huSub: 'Секој небесен објект што ќе го обележите станува картичка во збирката.', huOf: 'од', huFound: 'најдени', huHint: 'Допри картичка – ќе видиш каде стои вечерва.', huNew: 'Нова картичка во збирката!', huLocked: 'Сè уште не е најдено', huHunt: '🎯 Барај го ова вечерва', huTonight: 'Вечерва стои', huLow: 'Вечерва е прениско – пробајте за неколку недели.', huBy: 'Најдено од', huSomeone: 'семејството', huWant: 'Го барате', huWantOff: 'Назад на предлогот за вечерва', huPlanets: 'Сите планети', huAllSky: 'Цело небо', huBadge: 'Нова значка!', huDone: 'Го најдовте целото небо! 🎉', huFirstT: 'Збирката е сè уште празна', huFirstS: 'Излезете вечерва, најдете го објектот и допрете „Ја видовме!“ – ќе ја добиете првата картичка.',
       badCode: 'Нема семејство со тој код', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -99,6 +101,7 @@
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       skTab: '🔭 The sky', skTitle: 'The sky tonight', skSub: 'One thing to look for before bedtime.', skLook: 'Look towards', skAbove: 'above the horizon', skFists: 'fists at arm\u2019s length', skFist: 'fist at arm\u2019s length', skBest: 'Highest at', skVis: 'Visible', skTo: 'to', skUpNow: 'It is up there right now', skDarkAt: 'Dark from', skLight: 'It does not get properly dark here tonight – light nights.', skLow: 'It sits too low tonight. Try again in a few weeks.', skNext: 'Show me something else', skSeen: 'We saw it!', skSeenWho: 'Who saw it?', skStarFor: 'saw', skMoon: 'The Moon tonight', skLit: 'lit', skWax: 'waxing', skWane: 'waning', skMoonUp: 'The Moon is', skMoonDown: 'The Moon is below the horizon right now', skMore: 'What else is up tonight', skNothing: 'Nothing is high enough tonight.', skOurs: 'Dad has photographed this one himself', skClear: 'Clear skies – a perfect evening', skSome: 'Some clouds – peek between them', skCloud: 'Overcast – maybe not tonight', skWhere: 'Where are you?', skHere: '📍 Where I am', skOhrid: '🇲🇰 At baba and dedo\u2019s', skCompass: '🧭 Turn on the compass', skTurn: 'Turn until the arrow points straight up', skFound: 'You are pointing right at it! 🎉', skHomeCard: 'In the sky tonight', skNoGeo: 'Without your position we use Oslo. You can allow location for Safari in the device settings.', skN: 'north', skNE: 'north-east', skE: 'east', skSE: 'south-east', skS: 'south', skSW: 'south-west', skW: 'west', skNW: 'north-west', skHeight: 'Height', skDirW: 'Direction', skRightNow: 'right now', skComesAt: 'Highest at',
       alTab: '📸 Albums', alTitle: 'Albums', alSub: 'Your family’s own photos. Everyone in the family sees them, nobody else.', alNew: 'Name of new album …', alNoneT: 'Make the first album', alNoneS: 'The holiday, the telescope, the birthday – gather the photos in one place so baba and dedo see them right away.', alPics: 'photos', alPic1: 'photo', alAdd: '📷 Add photos', alAdded: 'Added to the album', alUploading: 'Uploading …', alEmptyT: 'Empty album', alEmptyS: 'Tap “Add photos”. You can pick several at once.', alDelAlbum: 'Delete album', alDelPic: 'Delete photo', alDelQ: 'Delete the album and every photo in it?', alSky: 'Is this a photo of something in the sky?', alNoSky: 'No', alSkySet: 'Set – it will show up in The sky ⭐', alOurs: 'Our own photo', alHomeCard: 'in the album', alAddFace: 'Add a photo of you', alFaceWho: 'Who is this?', alFaceTip: 'Swap the emoji for a real photo – then the children recognise each other on screen.',
+      huTitle: 'The star hunt', huSub: 'Every object you tick off becomes a card in the collection.', huOf: 'of', huFound: 'found', huHint: 'Tap a card to see where it sits tonight.', huNew: 'A new card in the collection!', huLocked: 'Not found yet', huHunt: '🎯 Hunt for this one tonight', huTonight: 'Tonight it sits', huLow: 'It sits too low tonight – try again in a few weeks.', huBy: 'Found by', huSomeone: 'the family', huWant: 'You are looking for', huWantOff: 'Back to tonight\u2019s pick', huPlanets: 'All the planets', huAllSky: 'The whole sky', huBadge: 'New badge!', huDone: 'You have found the whole sky! 🎉', huFirstT: 'The collection is still empty', huFirstS: 'Head out tonight, find the object and tap \u201cWe saw it!\u201d \u2013 that is your first card.',
       badCode: 'No family found with that code', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -126,7 +129,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0, finds: [], huntNew: '', skyWant: '',
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -234,12 +237,14 @@
       rest('challenges', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
       rest('challenge_shots', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*&order=created_at').catch(function () { return null; }),
       rest('albums', 'family_id=eq.' + fid + '&select=*&order=created_at.desc').catch(function () { return null; }),
-      rest('album_photos', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return null; })
+      rest('album_photos', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return null; }),
+      rest('sky_finds', 'family_id=eq.' + fid + '&select=*&order=found_on.desc').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
       S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
       if (r[13]) S.chall = r[13][0] || null; if (r[14]) S.shots = r[14];
       if (r[15]) S.albums = r[15]; if (r[16] && !S.albumBusy) S.albumPics = r[16];
+      if (r[17]) S.finds = r[17];
       S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
       if (!S.me) { S.family = null; ls('fid', null); }
     });
@@ -1499,6 +1504,11 @@
   function skyPick() {
     var sc = skyScan(), ok = [], i;
     for (i = 0; i < sc.list.length; i++) if (sc.list[i].from && sc.list[i].top.alt >= 20) ok.push(sc.list[i]);
+    // Jakter dere på et bestemt kort fra Stjernejakten, er det det dere får – så lenge det er oppe
+    // i natt, også om det står lavere enn det vi ellers ville foreslått
+    if (S.skyWant) {
+      for (i = 0; i < sc.list.length; i++) if (sc.list[i].from && skyKey(sc.list[i].o) === S.skyWant) return sc.list[i];
+    }
     if (!ok.length) {
       var top = null;
       for (i = 0; i < sc.list.length; i++) if (sc.list[i].top && (!top || sc.list[i].top.alt > top.top.alt)) top = sc.list[i];
@@ -1543,13 +1553,96 @@
       '<text x="74" y="134" class="sklab">' + Math.round(alt) + '\u00B0</text></svg>';
   }
 
+  // ---------- Stjernejakten: samlingen av alt familien har funnet pa himmelen
+  // Ett kort per objekt i SKYOBJ. Kortet ligger med ryggen opp til noen trykker
+  // «Vi sa den!» - da vendes det og far stjerneglans. Radene ligger i «sky_finds».
+  function huntFind(key) { var r = null; (S.finds || []).forEach(function (f) { if (f.sky_key === key) r = f; }); return r; }
+  function huntObj(key) { var r = null, i; for (i = 0; i < SKYOBJ.length; i++) if (skyKey(SKYOBJ[i]) === key) r = SKYOBJ[i]; return r; }
+  function huntCount() { var n = 0; SKYOBJ.forEach(function (o) { if (huntFind(skyKey(o))) n++; }); return n; }
+  function huntPlanets() {
+    var n = 0, tot = 0;
+    SKYOBJ.forEach(function (o) { if (typeof o.id === 'string') { tot++; if (huntFind(skyKey(o))) n++; } });
+    return { n: n, tot: tot };
+  }
+  // Lagrer funnet. Forste funn teller - en rad per familie per objekt (unique i basen).
+  function huntSave(o) {
+    if (!o || !S.family || !S.me) return Promise.resolve(null);
+    var key = skyKey(o);
+    if (huntFind(key)) return Promise.resolve(null);
+    var pl0 = huntPlanets(), all0 = huntCount();
+    var row = { family_id: S.family.id, sky_key: key, sky_name: o.n.no, emoji: o.e, found_by: S.me.id, found_on: ymd(new Date()) };
+    return api('POST', '/rest/v1/sky_finds', row, { Prefer: 'resolution=merge-duplicates,return=representation' })
+      .then(function (r) {
+        if (!huntFind(key)) (S.finds = S.finds || []).unshift((r && r[0]) || row);
+        S.huntNew = key;
+        var pl1 = huntPlanets(), all1 = huntCount();
+        render();
+        setTimeout(function () {
+          if (all1 >= SKYOBJ.length && all0 < SKYOBJ.length) burst('\uD83C\uDF0C', 14, t('huBadge') + ' ' + t('huAllSky'));
+          else if (pl1.n >= pl1.tot && pl0.n < pl0.tot) burst('\uD83E\uDE90', 12, t('huBadge') + ' ' + t('huPlanets'));
+          else toast(t('huNew') + ' ' + o.e + ' ' + skyName(o));
+        }, 500);
+        // Vendingen skal bare skje en gang, ikke hver gang skjermen tegnes pa nytt
+        setTimeout(function () { S.huntNew = ''; }, 1800);
+        return null;
+      }, function () { return null; });
+  }
+  // Samlingen: 16 kort i rutenett, med merke for planetene og for hele himmelen
+  function huntGrid() {
+    var done = huntCount(), tot = SKYOBJ.length, pl = huntPlanets();
+    var pct = Math.max(0, Math.min(100, Math.round(done / tot * 100)));
+    var out = '<div class="card hucard"><h2>\uD83C\uDFC5 ' + esc(t('huTitle')) + '</h2>' +
+      '<div class="mute">' + done + ' ' + esc(t('huOf')) + ' ' + tot + ' ' + esc(t('huFound')) + '</div>' +
+      '<div class="jar hujar"><i style="width:' + pct + '%"></i></div>';
+    out += done
+      ? '<div class="mute humini">' + esc(t('huHint')) + '</div>'
+      : '<div class="hufirst"><b>' + esc(t('huFirstT')) + '</b><div class="mute">' + esc(t('huFirstS')) + '</div></div>';
+    out += '<div class="hugrid">' + SKYOBJ.map(function (o) {
+      var key = skyKey(o), f = huntFind(key);
+      return '<button class="hutile' + (f ? ' on' : '') + (S.huntNew === key ? ' hunew' : '') + '" data-act="hucard" data-k="' + esc(key) + '">' +
+        '<span class="huemo">' + esc(f ? o.e : '?') + '</span>' +
+        '<span class="hun">' + esc(skyName(o)) + '</span></button>';
+    }).join('') + '</div>';
+    out += '<div class="wrapflex hubadges">' +
+      '<span class="hubadge' + (pl.n >= pl.tot ? ' on' : '') + '">\uD83E\uDE90 ' + esc(t('huPlanets')) + ' ' + pl.n + '/' + pl.tot + '</span>' +
+      '<span class="hubadge' + (done >= tot ? ' on' : '') + '">\uD83C\uDF0C ' + esc(t('huAllSky')) + ' ' + done + '/' + tot + '</span></div>';
+    if (done >= tot) out += '<div class="hudone">' + esc(t('huDone')) + '</div>';
+    return out + '</div>';
+  }
+  // Trykk pa et kort: hvor star det i kveld, faktaet, og hvem som fant det
+  function huntSheet(key) {
+    var o = huntObj(key);
+    if (!o) return;
+    var f = huntFind(key), sc = skyScan(), ent = null, i;
+    for (i = 0; i < sc.list.length; i++) if (sc.list[i].o === o) ent = sc.list[i];
+    var up = !!(ent && ent.from && sc.dark);
+    var where = up
+      ? t('huTonight') + ' ' + skyDirName(ent.top.az) + ' \u00B7 ' + Math.round(ent.top.alt) + '\u00B0 ' + t('skAbove') + ' \u00B7 ' + t('skBest') + ' ' + skyClock(ent.top.at)
+      : t('huLow');
+    var own = skyOwnPhoto(key), m = f ? memberById(f.found_by) : null;
+    var pic = own ? '<div class="pic skpic">' + pimg(own.image_path, 'pimg') + '</div>'
+      : (o.photo ? '<div class="pic skpic"><img class="pimg" alt="' + esc(skyName(o)) + '" src="foto/' + esc(o.photo) + '.jpg"></div>' : '');
+    sheet('<button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">\u2715</button>' +
+      '<div class="husheet' + (f ? ' on' : '') + '">' +
+      '<div class="huemo2">' + esc(f ? o.e : '?') + '</div>' +
+      '<b class="skname">' + esc(skyName(o)) + '</b>' +
+      (f ? '<div class="mute">\u2B50 ' + esc(t('huBy')) + ' ' + esc(m ? m.name : t('huSomeone')) + ' \u00B7 ' + esc(f.found_on) + '</div>'
+         : '<div class="mute">' + esc(t('huLocked')) + '</div>') +
+      '<div class="huwhere">' + esc(where) + '</div>' +
+      '<p class="skfact">' + esc(skyFact(o)) + '</p>' + pic +
+      (up ? '<button class="pri big hubtn" data-act="huhunt" data-k="' + esc(key) + '">' + esc(t('huHunt')) + '</button>' : '') +
+      '</div>', 'husky');
+    loadImages();
+  }
+
   function skyView() {
     var out = backBar(), sc = skyScan(), g = sc.geo, pick = skyPick();
     var places = [['here', 'skHere'], ['ohrid', 'skOhrid']];
     var head = '<div class="card skplace"><span class="mute">' + esc(t('skWhere')) + '</span><div class="wrapflex">' +
       places.map(function (p) { return '<button class="chip ' + ((S.skyPlace === 'ohrid' ? 'ohrid' : 'here') === p[0] ? 'on' : '') + '" data-act="skplace" data-p="' + p[0] + '">' + esc(t(p[1])) + '</button>'; }).join('') + '</div>' +
       (g.guess ? '<div class="mute skmini">' + esc(t('skNoGeo')) + '</div>' : '') + '</div>';
-    if (!sc.dark) return out + '<div class="card skcard"><span class="mute">' + esc(t('skTitle')) + '</span><div class="skemo">\u2600\uFE0F</div><b>' + esc(t('skLight')) + '</b></div>' + head;
+    // Lyse netter: ingen kveldsobjekt, men samlingen skal fortsatt vaere her
+    if (!sc.dark) return out + '<div class="card skcard"><span class="mute">' + esc(t('skTitle')) + '</span><div class="skemo">\u2600\uFE0F</div><b>' + esc(t('skLight')) + '</b></div>' + huntGrid() + head;
 
     var now = new Date(), dark = now >= sc.dark.start && now <= sc.dark.end;
     var nw = pick ? skyNowFor(pick.o) : null;
@@ -1582,6 +1675,9 @@
       '<div class="pic skpic" data-act="alpic" data-id="' + own.id + '">' + pimg(own.image_path, 'pimg') + '</div>';
     else if (pick.o.photo) out += '<div class="mute skmini">\uD83D\uDCF7 ' + esc(t('skOurs')) + '</div>' +
       '<div class="pic skpic" data-act="sky" data-f="' + esc(pick.o.photo) + '"><img class="pimg" alt="' + esc(skyName(pick.o)) + '" src="foto/' + esc(pick.o.photo) + '.jpg"></div>';
+    // Jakter dere pa et bestemt kort fra samlingen, star det her - med vei tilbake
+    if (S.skyWant && skyKey(pick.o) === S.skyWant) out += '<div class="huwant">\uD83C\uDFAF ' + esc(t('huWant')) +
+      ' <b>' + esc(skyName(pick.o)) + '</b> \u00B7 <button class="hulink" data-act="huoff">' + esc(t('huWantOff')) + '</button></div>';
     out += '<div class="row tprow"><button class="grow" data-act="sknext">\uD83D\uDD04 ' + esc(t('skNext')) + '</button>' +
       '<button class="grow pri" data-act="skseen" style="margin-left:8px">\u2728 ' + esc(t('skSeen')) + '</button></div>';
     if (S.skySeen) {
@@ -1590,6 +1686,8 @@
         (kids().length ? '' : '<span class="mute">' + esc(t('noKids')) + '</span>') + '</div></div>';
     }
     out += '</div>';
+
+    out += huntGrid();
 
     out += '<div class="card skmoon"><span class="mute">' + esc(t('skMoon')) + '</span><div class="row skmoonrow">' +
       '<div class="skmoonemo">' + mo.emo + '</div><div class="grow"><b>' + mo.pct + '% ' + esc(t('skLit')) + '</b>' +
@@ -1876,7 +1974,13 @@
     if (a === 'sknext') { S.skySkip = (S.skySkip || 0) + 1; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
     if (a === 'skplace') { S.skyPlace = el.getAttribute('data-p'); S.skyC = null; S.skySkip = 0; ls('skyPlace', S.skyPlace); loadSkyWx(); render(); window.scrollTo(0, 0); return; }
     if (a === 'skcompass') { skyStart(); return; }
-    if (a === 'skseen') { var sp0 = skyPick(); burst('\u2728', 10, sp0 ? skyName(sp0.o) : ''); if (kids().length) { S.skySeen = true; render(); } return; }
+    if (a === 'skseen') {
+      var sp0 = skyPick();
+      burst('\u2728', 10, sp0 ? skyName(sp0.o) : '');
+      if (kids().length) { S.skySeen = true; render(); }
+      if (sp0) huntSave(sp0.o);
+      return;
+    }
     if (a === 'skstar') {
       var sp1 = skyPick(), nm1 = sp1 ? skyName(sp1.o) : '';
       S.skySeen = false;
@@ -1886,6 +1990,9 @@
       }));
       return;
     }
+    if (a === 'hucard') { huntSheet(el.getAttribute('data-k')); return; }
+    if (a === 'huhunt') { S.skyWant = el.getAttribute('data-k'); S.skySkip = 0; S.skySeen = false; closeSheet(); render(); window.scrollTo(0, 0); return; }
+    if (a === 'huoff') { S.skyWant = ''; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
     if (a === 'gotips') { S.tab = 'lists'; S.listTab = 'tips'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'tpnext') { S.tipSkip = (S.tipSkip || 0) + 1; render(); window.scrollTo(0, 0); return; }
     if (a === 'tpfilter') { S.tipFilter = el.getAttribute('data-f'); S.tipSkip = 0; render(); return; }
