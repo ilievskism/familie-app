@@ -16,6 +16,10 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       EXPO_ACCESS_TOKEN: ${{ secrets.EXPO_ACCESS_TOKEN }}
+      CLOUDFLARE_TURN_KEY_ID: ${{ secrets.CLOUDFLARE_TURN_KEY_ID }}
+      CLOUDFLARE_TURN_API_TOKEN: ${{ secrets.CLOUDFLARE_TURN_API_TOKEN }}
+      TURN_SHARED_SECRET: ${{ secrets.TURN_SHARED_SECRET }}
+      TURN_URLS: ${{ secrets.TURN_URLS }}
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
@@ -30,6 +34,14 @@ jobs:
         run: supabase functions deploy notify --project-ref "$PROJECT_REF" --yes || supabase functions deploy notify --project-ref "$PROJECT_REF"
       - name: Legg ut morgen- og kveldsvarsel
         run: supabase functions deploy digest --project-ref "$PROJECT_REF" --yes || supabase functions deploy digest --project-ref "$PROJECT_REF"
+      - name: Legg ut TURN-funksjonen (WebRTC)
+        run: supabase functions deploy turn-credentials --project-ref "$PROJECT_REF" --yes || supabase functions deploy turn-credentials --project-ref "$PROJECT_REF"
       - name: Expo-nøkkel til varslene (valgfritt)
         if: ${{ env.EXPO_ACCESS_TOKEN != '' }}
         run: supabase secrets set EXPO_ACCESS_TOKEN="$EXPO_ACCESS_TOKEN" --project-ref "$PROJECT_REF" --yes || supabase secrets set EXPO_ACCESS_TOKEN="$EXPO_ACCESS_TOKEN" --project-ref "$PROJECT_REF"
+      - name: Cloudflare TURN-nøkler (valgfritt)
+        if: ${{ env.CLOUDFLARE_TURN_KEY_ID != '' && env.CLOUDFLARE_TURN_API_TOKEN != '' }}
+        run: supabase secrets set CLOUDFLARE_TURN_KEY_ID="$CLOUDFLARE_TURN_KEY_ID" CLOUDFLARE_TURN_API_TOKEN="$CLOUDFLARE_TURN_API_TOKEN" --project-ref "$PROJECT_REF" --yes || supabase secrets set CLOUDFLARE_TURN_KEY_ID="$CLOUDFLARE_TURN_KEY_ID" CLOUDFLARE_TURN_API_TOKEN="$CLOUDFLARE_TURN_API_TOKEN" --project-ref "$PROJECT_REF"
+      - name: HMAC TURN-nøkler (valgfritt)
+        if: ${{ env.TURN_SHARED_SECRET != '' && env.TURN_URLS != '' }}
+        run: supabase secrets set TURN_SHARED_SECRET="$TURN_SHARED_SECRET" TURN_URLS="$TURN_URLS" --project-ref "$PROJECT_REF" --yes || supabase secrets set TURN_SHARED_SECRET="$TURN_SHARED_SECRET" TURN_URLS="$TURN_URLS" --project-ref "$PROJECT_REF"
