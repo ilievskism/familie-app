@@ -76,23 +76,7 @@
           "enableBackgroundPlayback": false
         }
       ],
-      "expo-asset",
-      [
-        "expo-widgets",
-        {
-          "widgets": [
-            {
-              "name": "LampWidget",
-              "displayName": "Lykta",
-              "description": "Slå Lykta av eller på, og sett nattlys.",
-              "ios": {
-                "supportedFamilies": ["systemSmall", "systemMedium", "accessoryCircular", "accessoryRectangular", "accessoryInline"],
-                "initialLayout": "./widgets/LampWidget.js"
-              }
-            }
-          ]
-        }
-      ]
+      "expo-asset"
     ],
     "extra": {
       "eas": {

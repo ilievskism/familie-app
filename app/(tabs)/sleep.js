@@ -1,12 +1,14 @@
 // expo-audio, expo-asset og expo-haptics (MIT). Ingen opptak eller mikrofontilgang her.
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, AppState, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useIsFocused } from 'expo-router';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
-import { loadSleep, markSleepHeard, sleepClipUrl, useFamily } from '../../lib/family';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { loadSleep, markSleepHeard, saveSleepMeta, sleepClipUrl, useFamily } from '../../lib/family';
 import { approxDb, clockTime, nightList, nightStart, sleepSummary } from '../../lib/sleep';
+import { PLAY_RATES, filterClips, formatSecs, seekRatio, wavPeaks } from '../../lib/archive';
 import { C, s } from '../../lib/theme';
 import { Btn, Card, Chip, Empty } from '../../components/ui';
 
@@ -95,19 +97,31 @@ function NightSky({ log, count, t }) {
 }
 
 // Bare valgt klipp har en spiller. Den frigjøres også når vi forlater rapporten.
-function Playback({ familyId, clip, onDone, onError, onHeard }) {
+function Playback({ familyId, clip, rate, boost, seek, onDone, onError, onHeard, onPeaks }) {
   const player = useAudioPlayer(null, { updateInterval: 200, allowsExternalPlayback: false });
   const status = useAudioPlayerStatus(player);
   const reported = useRef(clip.heard);
   useEffect(() => {
     let active = true;
-    sleepClipUrl(familyId, clip.path).then(url => {
+    sleepClipUrl(familyId, clip.path).then(async (url) => {
       if (!active) return;
       player.replace(url);
+      try { player.playbackRate = rate; } catch (e) {}
+      try { player.volume = boost ? 1 : 0.85; } catch (e) {}
       player.play();
+      try {
+        const buf = await (await fetch(url)).arrayBuffer();
+        if (active && onPeaks) onPeaks(wavPeaks(new Uint8Array(buf), 40));
+      } catch (e) {}
     }).catch(() => { if (active) onError(); });
     return () => { active = false; };
   }, [familyId, clip.path, player, onError]);
+  useEffect(() => { try { player.playbackRate = rate; } catch (e) {} }, [rate, player]);
+  useEffect(() => { try { player.volume = boost ? 1 : 0.85; } catch (e) {} }, [boost, player]);
+  useEffect(() => {
+    if (seek == null || !status.duration) return;
+    try { player.seekTo(seek * status.duration); } catch (e) {}
+  }, [seek]);
 
   useEffect(() => {
     if (status.error) { onError(); return; }
@@ -128,40 +142,91 @@ function Clips({ familyId, clips, t }) {
   const [selected, setSelected] = useState(null);
   const [failed, setFailed] = useState(false);
   const [heard, setHeard] = useState([]);
+  const [tab, setTab] = useState('all');
+  const [q, setQ] = useState('');
+  const [rate, setRate] = useState(1);
+  const [boost, setBoost] = useState(false);
+  const [peaks, setPeaks] = useState({});
+  const [seek, setSeek] = useState(null);
+  const [meta, setMeta] = useState({});
   const stop = React.useCallback(() => setSelected(null), []);
   const fail = React.useCallback(() => { stop(); setFailed(true); }, [stop]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', state => { if (state !== 'active') stop(); });
     return () => sub.remove();
   }, [stop]);
+  useEffect(() => {
+    AsyncStorage.getItem('clipmeta').then((raw) => { try { setMeta(raw ? JSON.parse(raw) : {}); } catch (e) { setMeta({}); } });
+  }, []);
   function mark(id) {
     setHeard(ids => [...ids, id]);
     markSleepHeard(familyId, id).catch(() => setHeard(ids => ids.filter(x => x !== id)));
   }
+  function merged(clip) {
+    const loc = meta[clip.id] || {};
+    return { ...clip, favorite: clip.favorite != null ? clip.favorite : !!loc.favorite, tag: clip.tag || loc.tag || '', note: clip.note || loc.note || '', heard: clip.heard || heard.includes(clip.id) };
+  }
+  function save(clip, patch) {
+    const next = { ...meta, [clip.id]: { ...(meta[clip.id] || {}), ...patch } };
+    setMeta(next);
+    AsyncStorage.setItem('clipmeta', JSON.stringify(next)).catch(() => {});
+    saveSleepMeta(familyId, clip.id, patch).catch(() => {});
+  }
+  const rows = filterClips(clips.map(merged), { tab, q });
   return (
-    <Card title={t('sleep.clips')}>
-      {!clips.length && <Text style={s.mute}>{t('sleep.noClips')}</Text>}
+    <Card title={t('ar.title')}>
+      <Text style={[s.mute, { marginBottom: 8 }]}>{t('ar.sub')}</Text>
+      <View style={[s.row, { flexWrap: 'wrap' }]}>
+        {[['all', 'ar.all'], ['fav', 'ar.fav'], ['talk', 'ar.talk'], ['cough', 'ar.cough'], ['new', 'ar.fresh']].map(([id, key]) => (
+          <Chip key={id} title={t(key)} on={tab === id} onPress={() => setTab(id)} />
+        ))}
+      </View>
+      <TextInput value={q} onChangeText={setQ} placeholder={t('ar.search')} placeholderTextColor={C.mute} style={[s.input, { marginVertical: 8 }]} />
+      <View style={[s.row, { flexWrap: 'wrap' }]}>
+        {PLAY_RATES.map((r) => <Chip key={r} title={r + '×'} on={rate === r} onPress={() => setRate(r)} />)}
+        <Chip title={boost ? t('ar.boostOn') : t('ar.boost')} on={boost} onPress={() => setBoost(!boost)} />
+      </View>
+      {!rows.length && <Text style={s.mute}>{clips.length ? t('ar.empty') : t('sleep.noClips')}</Text>}
       {failed && <Text accessibilityRole="alert" style={{ color: C.bad }}>{t('sleep.clipFail')}</Text>}
-      {clips.map(clip => {
+      {rows.map(clip => {
         const active = selected === clip.id;
-        const isHeard = clip.heard || heard.includes(clip.id);
+        const isHeard = clip.heard;
         const at = clockTime(clip.at);
         const badge = t(isHeard ? 'sleep.heard' : 'sleep.newClip');
+        const wave = peaks[clip.id] || [];
         return (
-          <Pressable key={clip.id} accessibilityRole="button"
-            accessibilityLabel={[t(active ? 'sleep.stop' : 'sleep.play'), at, clip.label, badge].join(' ')}
-            onPress={() => { setFailed(false); setSelected(active ? null : clip.id); }}
-            style={({ pressed }) => [s.row, styles.clip, pressed && { opacity: 0.7 }]}>
-            <View style={[styles.play, active && { backgroundColor: C.pri }]}>
-              <Text style={{ color: active ? C.onPri : C.ink }}>{active ? '■' : '▶'}</Text>
+          <View key={clip.id} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line, paddingVertical: 10 }}>
+            <Pressable accessibilityRole="button"
+              accessibilityLabel={[t(active ? 'sleep.stop' : 'sleep.play'), at, clip.label, badge].join(' ')}
+              onPress={() => { setFailed(false); setSeek(null); setSelected(active ? null : clip.id); }}
+              style={({ pressed }) => [s.row, pressed && { opacity: 0.7 }]}>
+              <View style={[styles.play, active && { backgroundColor: C.pri }]}>
+                <Text style={{ color: active ? C.onPri : C.ink }}>{active ? '■' : '▶'}</Text>
+              </View>
+              <View style={{ flex: 1, marginLeft: 10 }}>
+                <Text style={s.btnTxt}>{at} · {formatSecs(clip.secs)}</Text>
+                <Text style={s.mute}>{[clip.note || clip.label, clip.tag].filter(Boolean).join(' · ')}</Text>
+              </View>
+              <Pressable onPress={() => save(clip, { favorite: !clip.favorite })} hitSlop={8}>
+                <Text style={{ fontSize: 20 }}>{clip.favorite ? '★' : '☆'}</Text>
+              </Pressable>
+              <Text style={[isHeard ? s.mute : styles.fresh, { marginLeft: 8 }]}>{badge}</Text>
+            </Pressable>
+            <Pressable onPress={(e) => { const w = e.nativeEvent.locationX; setSeek(seekRatio(w, 280)); setSelected(clip.id); }}
+              style={{ flexDirection: 'row', alignItems: 'flex-end', height: 36, marginTop: 8 }}>
+              {(wave.length ? wave : Array.from({ length: 32 }, () => 0.2)).map((p, i) => (
+                <View key={i} style={{ flex: 1, marginRight: 1, height: Math.max(4, p * 36), backgroundColor: C.pri, borderRadius: 2, opacity: 0.85 }} />
+              ))}
+            </Pressable>
+            {active && <Playback familyId={familyId} clip={clip} rate={rate} boost={boost} seek={seek} onDone={stop} onError={fail} onHeard={mark} onPeaks={(p) => setPeaks((cur) => ({ ...cur, [clip.id]: p }))} />}
+            <View style={[s.row, { flexWrap: 'wrap', marginTop: 8 }]}>
+              {[['gullkorn', 'ar.gold'], ['sovnsnakk', 'ar.talk'], ['hoste', 'ar.cough']].map(([id, key]) => (
+                <Chip key={id} title={t(key)} on={clip.tag === id} onPress={() => save(clip, { tag: id })} />
+              ))}
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={s.btnTxt}>{at}</Text>
-              <Text style={s.mute}>{[clip.label, clip.secs + ' s'].filter(Boolean).join(' · ')}</Text>
-              {active && <Playback familyId={familyId} clip={clip} onDone={stop} onError={fail} onHeard={mark} />}
-            </View>
-            <Text style={isHeard ? s.mute : styles.fresh}>{badge}</Text>
-          </Pressable>
+            <TextInput defaultValue={clip.note} placeholder={t('ar.note')} placeholderTextColor={C.mute} style={[s.input, { marginTop: 8 }]}
+              onEndEditing={(e) => save(clip, { note: String(e.nativeEvent.text || '').slice(0, 120) })} />
+          </View>
         );
       })}
       <Text style={[s.mute, { marginTop: 12 }]}>{t('sleep.recHint') + ' ' + t('sleep.keptFor')}</Text>
@@ -189,7 +254,7 @@ function Report({ familyId, t }) {
       <Pressable accessibilityRole="button" onPress={() => router.navigate('/lists')} style={styles.back}>
         <Text style={[s.btnTxt, { color: C.pri }]}>‹ {t('tab.lists')}</Text>
       </Pressable>
-      <Text style={[s.h1, { marginBottom: 14 }]}>{t('sleep.sleepRep')}</Text>
+      <Text style={[s.h1, { marginBottom: 14 }]}>{t('ar.title')}</Text>
       {nights.length > 1 && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }}>
         {nights.map(([key, n]) => <Chip key={key} title={nightLabel(key, today, t) + (n ? '  ' + n : '')}
           on={key === start} onPress={() => { if (key !== start) { setFailed(false); setStart(key); } }} />)}

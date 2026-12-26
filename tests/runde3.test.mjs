@@ -40,13 +40,16 @@ test('Nettversjonen viser dB, oppvåkninger og ekte steder', () => {
   }
 });
 
-test('iPhone-appen har Stjernejakten og Lykta-widget', () => {
+test('iPhone-appen har Stjernejakten, og Lykta-widgeten ligger klar uten å knekke CI-signering', () => {
   const sky = readFileSync(new URL('../app/(tabs)/sky.js', import.meta.url), 'utf8');
   const hunt = readFileSync(new URL('../components/Hunt.js', import.meta.url), 'utf8');
   const widget = readFileSync(new URL('../widgets/LampWidget.js', import.meta.url), 'utf8');
   const app = readFileSync(new URL('../app.json', import.meta.url), 'utf8');
+  const bridge = readFileSync(new URL('../lib/lampWidget.js', import.meta.url), 'utf8');
   assert.match(sky, /saveFind/);
   assert.match(hunt, /hu.title/);
   assert.match(widget, /createWidget\('LampWidget'/);
-  assert.match(app, /LampWidget/);
+  assert.equal(/expo-widgets/.test(app), false);
+  assert.equal(/require\(/.test(bridge), false);
+  assert.match(bridge, /export function syncLampWidget/);
 });

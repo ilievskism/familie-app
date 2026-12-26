@@ -66,6 +66,14 @@ export default function Settings() {
           </Card>
         )}
 
+        <Card title={t('set.sec')}>
+          <Text style={s.txt}>{t('set.secRls')}</Text>
+          <Text style={[s.txt, { marginTop: 6 }]}>{t('set.secAnon')}</Text>
+          <Text style={[s.txt, { marginTop: 6 }]}>{t('set.secTrack')}</Text>
+          <Text style={[s.mute, { marginTop: 8 }]}>{t('set.secMem', { n: members.filter((m) => m.user_id).length })}</Text>
+          {isAdult && <View style={{ marginTop: 10 }}><Btn small title={t('set.newCode')} onPress={act.rotateInvite} /></View>}
+        </Card>
+
         <Card title={t('set.push')}>
           <Text style={s.txt}>{push === null ? '…' : push ? t('set.pushOn') : t('set.pushOff')}</Text>
           {push === false && <View style={{ marginTop: 10 }}><Btn small title="⚙︎" onPress={() => Linking.openSettings()} /></View>}

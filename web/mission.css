@@ -1,0 +1,46 @@
+/* Mission Control: fokus, samtale, spill, lydarkiv. Safari 12: ingen gap/clamp/inset. */
+.missionbar { display: -webkit-flex; display: flex; margin: 0 -4px 14px; }
+.missionbar button { -webkit-flex: 1; flex: 1; margin: 0 4px; min-height: 72px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 8px 4px; }
+.missionbar b { display: block; font-size: 12px; margin-top: 4px; }
+.missionbar svg { width: 22px; height: 22px; color: var(--acc); }
+.focuscard { background: -webkit-linear-gradient(160deg, #1b2150, #131A2B); background: linear-gradient(160deg, #1b2150, #131A2B); color: #F4F7FF; }
+html:not(.night) .focuscard { background: -webkit-linear-gradient(160deg, #EEF0FF, #FFFFFF); background: linear-gradient(160deg, #EEF0FF, #FFFFFF); color: var(--ink); }
+.focustask { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin: 10px 0 14px; line-height: 1.2; }
+.mission { margin-top: 16px; }
+.foring { height: 10px; border-radius: 10px; background: rgba(255,255,255,.16); overflow: hidden; }
+html:not(.night) .foring { background: var(--soft); }
+.foring i { display: block; height: 10px; background: #F5C56B; border-radius: 10px; }
+.foclock { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.fomin { margin-bottom: 8px; }
+.stepbtn { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 16px; }
+.stepbtn span { margin-right: 8px; }
+.stepbtn.on { background: var(--acc); color: var(--onacc); }
+.rocket { display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; margin: 12px 0; }
+.rocket i { width: 14px; height: 22px; margin-right: 6px; border-radius: 8px 8px 3px 3px; background: var(--soft); }
+.rocket i.on { background: #F5C56B; box-shadow: 0 0 10px rgba(245,197,107,.6); }
+.rocket b { margin-left: 6px; }
+.launchok { margin-top: 12px; font-weight: 800; color: var(--gold); }
+.gamepick { display: block; width: 100%; text-align: left; margin-bottom: 10px; }
+.gcan { width: 100%; max-width: 420px; height: auto; display: block; margin: 10px auto; border-radius: 18px; background: #070B14; }
+.gscore { text-align: center; font-weight: 800; font-size: 20px; }
+.dpad { text-align: center; margin: 8px 0 12px; }
+.dpad button { width: 56px; height: 44px; margin: 3px; }
+.callban { position: fixed; left: 10px; right: 10px; top: 10px; top: calc(10px + env(safe-area-inset-top)); z-index: 90; background: #1B2150; color: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.28); -webkit-animation: callPulse 1.2s ease-in-out infinite; animation: callPulse 1.2s ease-in-out infinite; }
+.callban button { margin: 8px 6px 0 0; }
+@-webkit-keyframes callPulse { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.015); } }
+@keyframes callPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+.callstage { position: relative; background: #070B14; border-radius: 22px; overflow: hidden; min-height: 280px; }
+.remotev { width: 100%; min-height: 280px; background: #070B14; }
+.selfv { position: absolute; right: 10px; bottom: 10px; width: 92px; height: 124px; border-radius: 14px; background: #131A2B; }
+.callclock { position: absolute; left: 12px; top: 12px; color: #fff; font-weight: 800; }
+.callctrls { display: -webkit-flex; display: flex; margin: 12px -4px; }
+.callctrls button { -webkit-flex: 1; flex: 1; margin: 0 4px; min-height: 48px; }
+button.hang, .hang { background: #E11D48; color: #fff; }
+.callpulse { width: 72px; height: 72px; border-radius: 36px; margin: 10px auto; background: #4F46E5; -webkit-animation: callPulse 1s ease-in-out infinite; animation: callPulse 1s ease-in-out infinite; }
+.audiocall { color: #fff; text-align: center; padding: 80px 12px; font-size: 22px; font-weight: 800; }
+.wave { display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; height: 42px; margin: 8px 0; }
+.wave i { -webkit-flex: 1; flex: 1; margin-right: 1px; background: #818CF8; border-radius: 2px; min-height: 4px; }
+.clipcard { padding: 12px; }
+.secpanel { border: 1px solid var(--line); }
+.secpanel li { margin: 0 0 8px 18px; }
+@media (max-width: 420px) { .missionbar b { font-size: 11px; } .focustask { font-size: 22px; } }

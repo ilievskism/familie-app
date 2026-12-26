@@ -12,6 +12,7 @@ import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registrere
 import { C, s, NIGHT, refreshNight } from '../lib/theme';
 import { Btn } from '../components/ui';
 import Onboarding from '../components/Onboarding';
+import CallBanner from '../components/CallBanner';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -36,6 +37,7 @@ function Gate() {
       if (d.type === 'sleep') router.navigate('/sleep');
       if (d.type === 'challenge') router.navigate('/challenge');
       if (d.type === 'lamp') router.navigate('/lamp');
+      if (d.type === 'call') router.navigate('/call');
     });
     return () => sub.remove();
   }, []);
@@ -55,10 +57,13 @@ function Gate() {
   }
   if (!family) return <Onboarding />;
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
-    </Stack>
+    <View style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+      </Stack>
+      <CallBanner />
+    </View>
   );
 }
 

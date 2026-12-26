@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
-const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb', sky: 'telescope', album: 'images', dinner: 'restaurant', challenge: 'camera', tips: 'leaf' };
+const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb', sky: 'telescope', album: 'images', dinner: 'restaurant', challenge: 'camera', tips: 'leaf', focus: 'rocket', call: 'call', games: 'game-controller', sleep: 'mic' };
 
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
@@ -46,6 +46,9 @@ export default function TabsLayout() {
       <Tabs.Screen name="dinner" options={{ title: t('dn.tab'), href: null }} />
       <Tabs.Screen name="challenge" options={{ title: t('ch.tab'), href: null }} />
       <Tabs.Screen name="tips" options={{ title: t('tp.tab'), href: null }} />
+      <Tabs.Screen name="focus" options={{ title: t('fo.title'), href: null }} />
+      <Tabs.Screen name="call" options={{ title: t('ca.title'), href: null }} />
+      <Tabs.Screen name="games" options={{ title: t('ga.title'), href: null }} />
     </Tabs>
   );
 }
