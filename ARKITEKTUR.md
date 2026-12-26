@@ -30,7 +30,8 @@ Alle enheter logger inn anonymt. Familien bindes med 8-tegns kode (`families.inv
 | Kart | Leaflet | native maps | Appen kan dele posisjon i bakgrunnen. |
 | Lister | `lists()` + segment | hub-kort + handle/gjøremål | iPhone-Lister er oversikt over alle familiefunksjoner. |
 | Kalender / stjerner / i kveld / lykta | under Lister | skjulte faner med tilbake-lenke | Nås fra Lister-kort og Hjem. |
-| Himmelen | `skyView()` | native `sky.js` med ekte kompass | Hjem-kortet åpner native på iPhone. |
+| Himmelen | `skyView()` + Stjernejakten | native `sky.js` + `Hunt.js` | 16 kort, `sky_finds`. Hjem-kortet åpner native på iPhone. |
+| Lykta | `lampView()` | native `lamp.js` + widget | Widget på Hjem-/låseskjerm (iOS 17+). |
 | Middag / utfordring / finn på | ferdige web-skjermer | `dinner.js` / `challenge.js` / `tips.js` som WebView | Ikke skrevet på nytt. |
 | Album | `albumList()` | native `album.js` | |
 | Innstillinger | `settings()` | `app/settings.js` | Profilbilde kan lagres begge steder. |
@@ -74,3 +75,5 @@ Hjem-kortene sorteres etter tid på døgnet: morgen = kalender og utfordring fø
 - `tekster.test.mjs` – tre språk
 - `runde2.test.mjs` – `som=`, hørt-etter-avspilling, trykkbar nattkurve
 - `sky.test.mjs` / `sleep.test.mjs` – himmel og søvnkurve
+- `hunt.test.mjs` / `places.test.mjs` / `runde3.test.mjs` – Stjernejakten, OSM-steder, dB og oppvåkninger
+- `kamera.test.mjs` – WebRTC mellom to faner over falsk Phoenix-kanal

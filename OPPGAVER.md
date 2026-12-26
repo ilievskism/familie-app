@@ -10,11 +10,11 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       iPhone-appen har den ikke. Lag `app/(tabs)/sleep.js` som leser `sleep_log` og
       `sleep_clips` via `lib/family.js`, med samme tall og samme ordlyd på tre språk.
       Lyd spilles med `expo-audio`. Inngang: knapp i `app/(tabs)/lists.js` som de andre. [Astra]
-- [ ] **A2. Varsel når et søvnsnakk-klipp kommer.** `alerts` sender allerede push via
+- [x] **A2. Varsel når et søvnsnakk-klipp kommer.** `alerts` sender allerede push via
       `supabase/functions/notify`. Legg på et stille varsel for nye klipp, slik at det
       står «Ilina sa noe kl. 02:14 – trykk for å høre» på telefonen. Ikke vekk dem om natta:
       samle klipp og send ett varsel om morgenen.
-- [ ] **A3. Lykta som Hjem-skjerm-widget.** Expo SDK 56+ har `expo/widgets` (iOS 17+).
+- [x] **A3. Lykta som Hjem-skjerm-widget.** Expo SDK 56+ har `expo/widgets` (iOS 17+).
       Én knapp på låseskjermen som slår Lykta av/på og setter nattlys.
       Se `lamp`-tabellen og `act.setLamp` i `lib/family.js`.
 - [x] **A4. Rydd opp i fanelinja.** Kalender, Stjerner, I kveld, Lykta og (snart) Søvn
@@ -41,7 +41,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Oppdragslista på tre språk ligger som `CH` i `web/app.js` (24 stk) – kopier den, og `ch*`-nøklene i `D`, til
       `lib/i18n.js`. Dagens oppdrag regnes ut av dato: `Math.round(Date.UTC(år, mnd, dag) / 864e5) % CH.length`,
       med mindre `challenges`-raden har egen `idx` eller `text`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
-- [ ] **A7. Varsel om morgenen: «Dagens utfordring er …».** Ett stille varsel ca. kl. 08 med dagens oppdrag,
+- [x] **A7. Varsel om morgenen: «Dagens utfordring er …».** Ett stille varsel ca. kl. 08 med dagens oppdrag,
       og ett kl. 20 når kollasjen åpner («5 bilder venter på deg»). Bruk `supabase/functions/notify` som alt finnes.
       Ikke send varsel til dem som alt har levert.
 
@@ -95,7 +95,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       **4. Han er med til 8. januar 2027.** Første oppgavene hans er R1–R4 nederst i denne fila.
       R2 («mer kompakt») og R3 (invitasjon) er de Aleksander venter på.
 
-- [ ] **A11. Stjernejakten i iPhone-appen.** Nettversjonen har den fra 26.12.2026 (`huntFind()`, `huntSave()`,
+- [x] **A11. Stjernejakten i iPhone-appen.** Nettversjonen har den fra 26.12.2026 (`huntFind()`, `huntSave()`,
       `huntGrid()`, `huntSheet()` i `web/app.js`, CSS-klassene `.hu*` i `web/familie.css`).
       Tabell: `sky_finds` (family_id, sky_key, sky_name, emoji, found_by, found_on) – **unik på family_id+sky_key**,
       så bruk upsert med `resolution=merge-duplicates`; første funn teller, og raden skrives når noen trykker
@@ -113,14 +113,14 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 
 ## Klare til å tas – nettversjonen (Claude)
 
-- [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
+- [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
       nettlesere, og kamerafeil har kommet igjen og igjen. Lag en testrigg: lokal WebSocket som
       hermer Supabase sin Phoenix-kanal, to Chromium-faner med falske kamera/mikrofoner, og sjekk
       at bildet kommer fram, at «Snakk» og «Vis meg» virker, og at statusteksten stemmer.
 
-- [ ] **C1. dB-tall ved siden av nattkurven.**
-- [ ] **C2. Hostealarm** – kjenner igjen korte, kraftige lyd-støt og teller hoster per natt.
-- [ ] **C3. Oppvåkninger i søvnrapporten** – tell periodene med lyd, ikke bare toppen.
+- [x] **C1. dB-tall ved siden av nattkurven.**
+- [x] **C2. Hostealarm** – kjenner igjen korte, kraftige lyd-støt og teller hoster per natt.
+- [x] **C3. Oppvåkninger i søvnrapporten** – tell periodene med lyd, ikke bare toppen.
 - [x] **C5. Vis «hørt» først når lyden spiller.** I `web/live.js` setter `playClip()` nå
       `sleep_clips.heard` før avspilling er bekreftet. Speil `Playback` i `app/(tabs)/sleep.js`.
       Vent til lyden har kommet i gang, behold «ny» ved feil og la brukeren prøve igjen.
@@ -148,7 +148,7 @@ Se «Dingser i huset» i `IDEER.md` for hva de skal gjøre.
 - [ ] **D2. Smart Life / Tuya-ovner** – trenger utviklerkonto hos Tuya.
 - [ ] **D3. TV** – AirPlay/Chromecast fra kveldens vinnerfilm.
 
-- [ ] **C4. Ekte steder fra OpenStreetMap i «Finn på».** Se beskrivelsen i `IDEER.md` under 24.12.2026.
+- [x] **C4. Ekte steder fra OpenStreetMap i «Finn på».** Se beskrivelsen i `IDEER.md` under 24.12.2026.
       Kort: ny tabell `place_cache` (family_id, lat, lon, places jsonb, updated_at, RLS på `my_family_ids()`),
       liten Overpass-spørring med en liste av speil som prøves i rekkefølge, resultatet caches i en uke,
       og dagens kartsøk beholdes som fallback når Overpass svarer 504 – noe de gjør ofte.
@@ -159,7 +159,7 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 `supabase/` – han tegner opp, og de andre bygger. Les også «Fire ønsker fra Aleksander
 25.12.2026» nederst i `IDEER.md`, som er det han faktisk har bedt om.
 
-- [ ] **R1. Kartlegg hele appen i `ARKITEKTUR.md`.** Fila finnes ikke. Lag den.
+- [x] **R1. Kartlegg hele appen i `ARKITEKTUR.md`.** Fila finnes ikke. Lag den.
       Hver skjerm: finnes den i appen, i nettversjonen, eller begge? Hvilke tabeller bruker den?
       Hvor er det samme funksjon bygget to ganger med ulik oppførsel? Hvor er oppførselen ulik
       mellom iPad og iPhone uten at det er meningen? Dette er grunnlaget for alt det andre, og
@@ -203,3 +203,14 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [x] Invitasjon med `som=` – lenken kan gjøre mottakeren til riktig person.
 - [x] C5, C6, C7 og C8. Lister på iPad i to rader.
 - [x] Speilet runde 2 av `web/` til `hjemmemonitor-` (commit `8e511b3`).
+
+## 26.12.2026 – runde 3 (Nova)
+
+- [x] A11 Stjernejakten på iPhone: 16 kort, vending med haptikk, «Jakt på denne i kveld».
+- [x] A3 Lykta-widget (Hjem-skjerm og låseskjerm) med av/på og nattlys. Krever nytt TestFlight-bygg.
+- [x] A2/A7: stille morgenvarsel om søvnklipp, utfordring kl. 08 og kollasj kl. 20. `notify_log` hindrer dobbeltvarsel.
+- [x] C1–C3: ≈ dB, hostetelling (fantes) og oppvåkninger i søvnrapporten, også på iPhone.
+- [x] C4: OpenStreetMap-steder med `place_cache`, tre Overpass-speil og kartsøk som reserve.
+- [x] C0: kameratestrigge med falsk Phoenix-kanal og to Chromium-faner.
+- [x] A5, A6 og A8 forblir parkert (WebView). D1–D3 venter på Aleksanders pålogginger.
+- [ ] Speil `web/` til `ilievskism/hjemmemonitor-` under `familie/` etter merge.

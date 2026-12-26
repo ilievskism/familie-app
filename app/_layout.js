@@ -8,6 +8,7 @@ import * as Notifications from 'expo-notifications';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, SourceSerif4_500Medium } from '@expo-google-fonts/source-serif-4';
 import { FamilyProvider, useFamily } from '../lib/family';
+import { listenLampWidget, syncLampWidget } from '../lib/lampWidget';
 import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registreres ved oppstart
 import { C, s, NIGHT, refreshNight } from '../lib/theme';
 import { Btn } from '../components/ui';
@@ -16,7 +17,16 @@ import Onboarding from '../components/Onboarding';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Gate() {
-  const { ready, family, error, t, act, configured } = useFamily();
+  const { ready, family, error, t, act, configured, lamp } = useFamily();
+
+  useEffect(() => { if (lamp) syncLampWidget(lamp, t); }, [lamp, t]);
+  useEffect(() => {
+    const sub = listenLampWidget(
+      () => { if (lamp) act.setLamp({ is_on: !lamp.is_on }); },
+      () => act.setLamp({ is_on: true, mode: 'night' }),
+    );
+    return () => { if (sub && sub.remove) sub.remove(); };
+  }, [lamp, act]);
 
   // Trykk på et varsel åpner riktig sted
   useEffect(() => {
@@ -24,6 +34,9 @@ function Gate() {
       const d = r.notification.request.content.data || {};
       if (d.type === 'message') router.navigate('/chat');
       if (d.type === 'alert') router.navigate('/camera');
+      if (d.type === 'sleep') router.navigate('/sleep');
+      if (d.type === 'challenge') router.navigate('/challenge');
+      if (d.type === 'lamp') router.navigate('/lamp');
     });
     return () => sub.remove();
   }, []);

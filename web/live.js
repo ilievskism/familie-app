@@ -16,6 +16,7 @@
       noMedia: 'Fikk ikke tilgang til kamera og mikrofon. Sjekk Innstillinger → Safari → Kamera og Mikrofon.', failed: 'Fikk ikke kontakt med kameraet. Prøv igjen.',
       nights: 'Netter', thisNight: 'I natt', lastNight: 'I går natt', noNights: 'Ingen netter lagret ennå', keptFor: 'Opptak tas vare på i 14 dager.', monOn: '🌙 Søvnmonitor på', monDog: '🐶 Hundevakt på', monCam: '📷 Kamera på', notRunning: 'Ikke startet – trykk for å starte', resume: 'Fortsett som', night: 'I natt', sleepRep: '🌙 Søvnrapport', noNight: 'Ingen søvndata ennå. Start søvnmonitoren på iPaden hjemme, så kommer natta hit i morgen tidlig.',
       calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', coughs: 'hoster', cough1: '1 hoste', ranFrom: 'Monitoren gikk', noCough: 'ingen hosting', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
+      wakes: 'oppvåkninger', wake1: '1 oppvåkning', approxDb: 'dB', coughNow: 'Hoster i natt',
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
       sleepErr: 'Fikk ikke hentet søvnrapporten. Prøv igjen.',
@@ -42,6 +43,7 @@
       noMedia: 'Нема пристап до камера и микрофон.', failed: 'Не може да се поврзе. Пробај пак.',
       nights: 'Ноќи', thisNight: 'Ноќва', lastNight: 'Синоќа', noNights: 'Сè уште нема зачувани ноќи', keptFor: 'Снимките се чуваат 14 дена.', monOn: '🌙 Мониторот работи', monDog: '🐶 Чуварот работи', monCam: '📷 Камерата работи', notRunning: 'Не е вклучено – допри за да почнеш', resume: 'Продолжи како', night: 'Ноќва', sleepRep: '🌙 Извештај за спиење', noNight: 'Сè уште нема податоци. Вклучи го мониторот за спиење на iPad дома.',
       calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', coughs: 'кашлања', cough1: '1 кашлање', ranFrom: 'Мониторот работеше', noCough: 'нема кашлање', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
+      wakes: 'будења', wake1: '1 будење', approxDb: 'dB', coughNow: 'Кашлања ноќва',
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
       sleepErr: 'Извештајот за спиење не се вчита. Пробај пак.',
@@ -64,6 +66,7 @@
       noMedia: 'No access to camera and microphone. Check Settings → Safari → Camera and Microphone.', failed: 'Could not reach the camera. Try again.',
       nights: 'Nights', thisNight: 'Tonight', lastNight: 'Last night', noNights: 'No nights saved yet', keptFor: 'Recordings are kept for 14 days.', monOn: '🌙 Sleep monitor on', monDog: '🐶 Dog watch on', monCam: '📷 Camera on', notRunning: 'Not started – tap to start', resume: 'Continue as', night: 'Last night', sleepRep: '🌙 Sleep report', noNight: 'No sleep data yet. Start the sleep monitor on the iPad at home.',
       calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', coughs: 'coughs', cough1: '1 cough', ranFrom: 'The monitor ran', noCough: 'no coughing', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
+      wakes: 'wake-ups', wake1: '1 wake-up', approxDb: 'dB', coughNow: 'Coughs tonight',
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
       sleepErr: 'Could not load the sleep report. Try again.',
@@ -96,7 +99,7 @@
 
   // ================================================================== Sanntidskanal (Supabase Realtime, Phoenix-protokoll)
   var RT = { ws: null, ref: 0, joined: false, queue: [], handlers: [], hb: null, retry: 0, topic: '' };
-  function rtUrl() { return F.URL0.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(F.KEY) + '&vsn=1.0.0'; }
+  function rtUrl() { return F.RT_URL || (F.URL0.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(F.KEY) + '&vsn=1.0.0'); }
   function rtSend(obj) { if (RT.ws && RT.ws.readyState === 1) RT.ws.send(JSON.stringify(obj)); }
   function rtConnect() {
     if (!S.family || (RT.ws && RT.ws.readyState <= 1)) return;
@@ -302,6 +305,8 @@
     ST.timers.push(setInterval(function () {
       var th = SENS[ST.sens] || SENS.mid;
       var bar = $('lvlbar'); if (bar) bar.style.width = DET.peak + '%';
+      var dbEl = $('lvldb'); if (dbEl) dbEl.innerHTML = '≈ ' + approxDb(DET.peak) + ' ' + t('approxDb');
+      var cgEl = $('coughnow'); if (cgEl) { var nC = (DET.coughs && DET.coughs.length) || 0; cgEl.innerHTML = nC ? (nC + ' ' + t('coughNow')) : ''; }
       DET.peak = Math.max(0, DET.peak - 9);    // la stolpen falle rolig tilbake
       if (ST.mode === 'dog') { var M = mv(); if (M > th.mot) raiseAlert('motion'); }
     }, 400));
@@ -697,6 +702,24 @@
     return out.map(function (k) { return { key: k, n: seen[k] || 0 }; });
   }
   function hm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function approxDb(level) {
+    var n = Math.max(0, Math.min(100, Math.round(level || 0)));
+    return Math.round(28 + n * 0.55);
+  }
+  function wakeCount(L) {
+    if (!L || !L.length) return 0;
+    var wakes = 0, quiet = 0, inNoise = false, i;
+    for (i = 0; i < L.length; i++) {
+      if ((L[i].peak || 0) > 28) {
+        if (!inNoise && quiet >= 8) wakes++;
+        inNoise = true; quiet = 0;
+      } else {
+        quiet++;
+        if (quiet >= 3) inNoise = false;
+      }
+    }
+    return wakes;
+  }
   function sleepInner() {
     var nights = nightList();
     var picker = nights.length > 1 ? '<div class="nights">' + nights.map(function (x) {
@@ -728,11 +751,13 @@
     }
     var coughs = 0;
     L.forEach(function (x) { coughs += (x.coughs || 0); });
+    var wakes = wakeCount(L);
     var parts = [];
     if (coughs) parts.push(coughs === 1 ? t('cough1') : coughs + ' ' + t('coughs'));
     if (SLP.clips.length) parts.push(SLP.clips.length === 1 ? t('sound1') : SLP.clips.length + ' ' + t('sounds'));
+    if (wakes) parts.push(wakes === 1 ? t('wake1') : wakes + ' ' + t('wakes'));
     if (!parts.length) parts.push(t('calmNight'));
-    if (loudest && loudest.peak > 30) parts.push(t('loudestAt') + ' ' + hm(new Date(loudest.at)));
+    if (loudest && loudest.peak > 30) parts.push(t('loudestAt') + ' ' + hm(new Date(loudest.at)) + ' · ≈ ' + approxDb(loudest.peak) + ' ' + t('approxDb'));
     var out = '<div class="slphead"><b>' + esc(parts.join(' · ')) + '</b>' + (calm ? '<span class="mute"> · ' + esc(t('slept') + ' ' + hm(new Date(calm.at))) + '</span>' : '') + '</div>';
     // Si tydelig at monitoren faktisk gikk, så «ingen lyder» ikke forveksles med «var ikke på»
     if (L.length) out += '<div class="mute slpran">' + esc(t('ranFrom') + ' ' + hm(new Date(first)) + '–' + hm(new Date(last)) + (coughs ? '' : ' · ' + t('noCough'))) + '</div>';
@@ -756,7 +781,7 @@
     var b = SLP.bins && SLP.pick != null ? SLP.bins[SLP.pick] : null;
     if (!b) return t('explore');
     if (!b.n) return t('gap');
-    var txt = t('peak') + ' ' + hm(new Date(b.at)) + ' · ' + b.p + '/100';
+    var txt = t('peak') + ' ' + hm(new Date(b.at)) + ' · ' + b.p + '/100 · ≈ ' + approxDb(b.p) + ' ' + t('approxDb');
     if (b.c) txt += ' · ' + (b.c === 1 ? t('cough1') : b.c + ' ' + t('coughs'));
     return txt;
   }
@@ -844,7 +869,8 @@
     return '<div class="station ' + (sleep ? 'sleep' : '') + '"><div class="row top"><h1 class="grow">' + (sleep ? '🌙 ' : ST.mode === 'dog' ? '🐶 ' : '📷 ') + esc(ST.name) + '</h1></div>' +
       '<div class="vidwrap small"><video id="selfv" playsinline autoplay muted></video></div>' +
       '<div class="card" style="margin-top:10px"><b>● ' + esc(t('camOn')) + '</b><div id="viewcount" class="mute">' + esc(t('nobodyW')) + '</div>' +
-      (ST.mode !== 'normal' ? '<div class="jar"><i id="lvlbar" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' : '') +
+      (ST.mode !== 'normal' ? '<div class="jar"><i id="lvlbar" style="width:0%"></i></div><div class="mute" id="lvldb">' + esc(t('level')) + '</div>' : '') +
+      (sleep ? '<div class="mute" id="coughnow"></div>' : '') +
       (REC.on ? '<div class="recnow">' + esc(t('recNow')) + '</div>' : '') + '</div>' +
       (sleep ? '<button class="big" data-act="noise" style="margin-bottom:10px">🌊 ' + esc(t('noise')) + (ST.noise ? ' ✓' : '') + '</button>' : '') +
       '<div class="reacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +

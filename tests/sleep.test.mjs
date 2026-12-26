@@ -24,7 +24,8 @@ test('Kurven husker første topp i bolken, hoster, hull og siste måling', () =>
   assert.equal(r.peakTimes[1], null);
   assert.equal(r.peakTimes[59], Date.parse(rows[3].at));
   assert.equal(r.title, '3 sleep.coughs · sleep.sound1');
-  assert.deepEqual(r.details, ['sleep.loudestAt 23:01']);
+  assert.deepEqual(r.details, ['sleep.loudestAt 23:01 · ≈ 67 dB']);
+  assert.equal(r.wakes, 0);
   assert.equal(r.end, '02:00');
 });
 
