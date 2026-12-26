@@ -1,7 +1,12 @@
 // Familie – sender push-varsler gjennom Expo når noe skjer i familien.
 // Kalles fra appen etter at en melding er sendt: supabase.functions.invoke('notify', { body: { type: 'message', id } })
 // A2/A7: type 'digest' sender ett stille morgenvarsel om søvnklipp, og utfordringsvarsel kl. 08/20.
+// Lisens på avhengighet: @supabase/supabase-js (MIT).
 import { createClient } from 'npm:@supabase/supabase-js@2';
+
+const TZ = 'Europe/Oslo';
+const EXPO_TOKEN_RE = /^Expo(nent)?PushToken\[[^\]]+\]$/;
+const FRESH_MS = 5 * 60 * 1000; // Hindrer replay-spam av gamle meldinger/varsler
 
 const TXT: Record<string, Record<string, string>> = {
   no: { photo: '📷 Bilde', family: 'Familiechat', stars: 'fikk stjerner ⭐', sound: '🔔 Høy lyd', cry: '🌙 Gråt eller høy lyd', motion: '🐾 Bevegelse', bark: '🐶 Bjeffing', cough: '😮‍💨 Hoster mye', home: 'Hjemme',
@@ -44,6 +49,7 @@ const CH = [
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors() });
+  if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
   try {
     const auth = req.headers.get('Authorization') ?? '';
     const url = Deno.env.get('SUPABASE_URL')!;
@@ -52,24 +58,29 @@ Deno.serve(async (req) => {
     if (!u?.user) return json({ error: 'not signed in' }, 401);
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try { body = await req.json(); } catch { return json({ error: 'bad request' }, 400); }
     const type = body?.type;
     if (type === 'alert') {
       if (typeof body.id !== 'string') return json({ error: 'bad request' }, 400);
       return await sendAlert(admin, u.user.id, body.id);
     }
-    if (type === 'digest') return await sendDigest(admin, u.user.id, body.kind);
+    if (type === 'digest') {
+      const requestedFid = typeof body.familyId === 'string' ? body.familyId : null;
+      return await sendDigest(admin, u.user.id, String(body.kind ?? ''), requestedFid);
+    }
     if (type !== 'message' || typeof body.id !== 'string') return json({ error: 'bad request' }, 400);
 
-    const { data: msg } = await admin.from('messages').select('id, family_id, sender_id, kind, body').eq('id', body.id).single();
+    const { data: msg } = await admin.from('messages').select('id, family_id, sender_id, kind, body, created_at').eq('id', body.id).maybeSingle();
     if (!msg) return json({ error: 'not found' }, 404);
     const { data: me } = await admin.from('members').select('id').eq('family_id', msg.family_id).eq('user_id', u.user.id).limit(1);
     if (!me?.length) return json({ error: 'forbidden' }, 403);
+    if (Date.now() - Date.parse(msg.created_at) > FRESH_MS) return json({ sent: 0, skipped: true });
 
-    const { data: fam } = await admin.from('families').select('name').eq('id', msg.family_id).single();
+    const { data: fam } = await admin.from('families').select('name').eq('id', msg.family_id).maybeSingle();
     const { data: members } = await admin.from('members').select('id, name, lang, push_token, user_id').eq('family_id', msg.family_id);
     const sender = members?.find((m) => m.id === msg.sender_id);
-    const targets = (members ?? []).filter((m) => m.push_token && m.user_id && m.user_id !== u.user.id);
+    const targets = (members ?? []).filter((m) => validToken(m.push_token) && m.user_id && m.user_id !== u.user.id);
 
     const messages = targets.map((m) => {
       const t = TXT[m.lang] ?? TXT.no;
@@ -88,54 +99,70 @@ Deno.serve(async (req) => {
     await push(messages);
     return json({ sent: messages.length });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('notify error:', e);
+    return json({ error: 'internal error' }, 500);
   }
 });
 
 async function sendAlert(admin: any, uid: string, id: string) {
-  const { data: a } = await admin.from('alerts').select('id, family_id, kind, label, created_at').eq('id', id).single();
+  const { data: a } = await admin.from('alerts').select('id, family_id, kind, label, created_at').eq('id', id).maybeSingle();
   if (!a) return json({ error: 'not found' }, 404);
   const { data: me } = await admin.from('members').select('id').eq('family_id', a.family_id).eq('user_id', uid).limit(1);
   if (!me?.length) return json({ error: 'forbidden' }, 403);
+  if (Date.now() - Date.parse(a.created_at) > FRESH_MS) return json({ sent: 0, skipped: true });
+
   const { data: members } = await admin.from('members').select('id, lang, role, push_token, user_id').eq('family_id', a.family_id);
   const targets = (members ?? []).filter((m: { push_token: string | null; user_id: string | null; role: string }) =>
-    m.push_token && m.user_id && m.user_id !== uid && (m.role === 'adult' || m.role === 'grand'));
+    validToken(m.push_token) && m.user_id && m.user_id !== uid && (m.role === 'adult' || m.role === 'grand'));
   const messages = targets.map((m: { push_token: string; lang: string }) => {
     const t = TXT[m.lang] ?? TXT.no;
-    return { to: m.push_token, title: t[a.kind] ?? t.sound, body: a.label || t.home, sound: 'default', priority: 'high', channelId: 'alerts',
+    return {
+      to: m.push_token, title: t[a.kind] ?? t.sound, body: a.label || t.home, sound: 'default', priority: 'high', channelId: 'alerts',
       interruptionLevel: 'time-sensitive',
-      data: { type: 'alert', familyId: a.family_id, alertId: a.id } };
+      data: { type: 'alert', familyId: a.family_id, alertId: a.id },
+    };
   });
   if (!messages.length) return json({ sent: 0 });
   await push(messages);
   return json({ sent: messages.length });
 }
 
-async function sendDigest(admin: any, uid: string, kind: string) {
+async function sendDigest(admin: any, uid: string, kind: string, requestedFid: string | null) {
   if (kind !== 'sleep_am' && kind !== 'challenge_am' && kind !== 'challenge_pm') return json({ error: 'bad request' }, 400);
-  const { data: mine } = await admin.from('members').select('id, family_id, role').eq('user_id', uid).limit(1);
+
+  // Stille om natta: tillat bare innenfor riktige tidsvinduer i norsk/makedonsk tid
+  const now = new Date();
+  const h = localHour(now);
+  if ((kind === 'sleep_am' || kind === 'challenge_am') && (h < 7 || h >= 13)) return json({ sent: 0, skipped: true });
+  if (kind === 'challenge_pm' && (h < 19 || h >= 23)) return json({ sent: 0, skipped: true });
+
+  let q = admin.from('members').select('id, family_id, role').eq('user_id', uid).order('created_at', { ascending: true });
+  if (requestedFid) q = q.eq('family_id', requestedFid);
+  const { data: mine } = await q.limit(1);
   if (!mine?.length) return json({ error: 'forbidden' }, 403);
   const familyId = mine[0].family_id;
-  const day = ymd(new Date());
-  const { data: already } = await admin.from('notify_log').select('id').eq('family_id', familyId).eq('kind', kind).eq('day', day).limit(1);
-  if (already?.length) return json({ sent: 0, skipped: true });
+  const day = ymdLocal(now);
+
+  // Atomisk lås i notify_log FØR sending hindrer dobbeltvarsel ved samtidige kall
+  const { error: logErr } = await admin.from('notify_log').insert({ family_id: familyId, kind, day });
+  if (logErr) {
+    if (logErr.code === '23505') return json({ sent: 0, skipped: true });
+    throw logErr;
+  }
 
   const { data: members } = await admin.from('members').select('id, name, lang, role, push_token, user_id').eq('family_id', familyId);
   const adults = (members ?? []).filter((m: { push_token: string | null; user_id: string | null; role: string }) =>
-    m.push_token && m.user_id && (m.role === 'adult' || m.role === 'grand'));
+    validToken(m.push_token) && m.user_id && (m.role === 'adult' || m.role === 'grand'));
 
   let messages: Record<string, unknown>[] = [];
   if (kind === 'sleep_am') {
-    const start = nightStart(new Date());
+    const start = nightStart(now);
     const until = new Date(start.getTime() + 86400000);
     const { data: clips } = await admin.from('sleep_clips').select('id, at, label').eq('family_id', familyId)
       .gte('at', start.toISOString()).lt('at', until.toISOString()).order('at');
-    if (!clips?.length) {
-      await admin.from('notify_log').insert({ family_id: familyId, kind, day });
-      return json({ sent: 0 });
-    }
+    if (!clips?.length) return json({ sent: 0 });
     const first = clips[0];
-    const time = clock(first.at);
+    const time = clockLocal(first.at);
     messages = adults.map((m: { push_token: string; lang: string }) => {
       const t = TXT[m.lang] ?? TXT.no;
       const body = clips.length === 1
@@ -150,15 +177,12 @@ async function sendDigest(admin: any, uid: string, kind: string) {
     if (kind === 'challenge_am') {
       messages = adults.filter((m: { id: string }) => !done.has(m.id)).map((m: { push_token: string; lang: string }) => {
         const t = TXT[m.lang] ?? TXT.no;
-        const task = challengeText(row, m.lang);
+        const task = challengeText(row, m.lang, day);
         return quiet(m.push_token, t.family, t.chAm.replace('{task}', task), { type: 'challenge', familyId });
       });
     } else {
       const n = (shots ?? []).length;
-      if (!n) {
-        await admin.from('notify_log').insert({ family_id: familyId, kind, day });
-        return json({ sent: 0 });
-      }
+      if (!n) return json({ sent: 0 });
       messages = adults.map((m: { push_token: string; lang: string }) => {
         const t = TXT[m.lang] ?? TXT.no;
         return quiet(m.push_token, t.family, t.chPm.replace('{n}', String(n)), { type: 'challenge', familyId });
@@ -166,47 +190,54 @@ async function sendDigest(admin: any, uid: string, kind: string) {
     }
   }
 
-  await admin.from('notify_log').insert({ family_id: familyId, kind, day });
   if (!messages.length) return json({ sent: 0 });
   await push(messages);
   return json({ sent: messages.length });
 }
 
+function validToken(tok: unknown): tok is string {
+  return typeof tok === 'string' && EXPO_TOKEN_RE.test(tok);
+}
 function quiet(to: string, title: string, body: string, data: Record<string, unknown>) {
   return { to, title, body, sound: null, priority: 'default', channelId: 'chat', data };
 }
-
-function challengeText(row: { idx?: number; text?: string } | null, lang: string) {
+function challengeText(row: { idx?: number; text?: string } | null, lang: string, day: string) {
   if (row?.text) return row.text;
-  const i = row?.idx ?? dayNum(new Date());
+  const [y, m, d] = day.split('-').map(Number);
+  const i = row?.idx ?? Math.round(Date.UTC(y, m - 1, d) / 864e5);
   const c = CH[((i % CH.length) + CH.length) % CH.length];
   return (c as Record<string, string>)[lang] || c.no;
 }
-
-function dayNum(d: Date) {
-  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+function localParts(d: Date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '00';
+  return { y: get('year'), m: get('month'), d: get('day'), h: Number(get('hour')) % 24, min: get('minute') };
 }
-function ymd(d: Date) {
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-}
-function clock(iso: string) {
-  const d = new Date(iso);
-  return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-}
+function localHour(d: Date) { return localParts(d).h; }
+function ymdLocal(d: Date) { const p = localParts(d); return `${p.y}-${p.m}-${p.d}`; }
+function clockLocal(iso: string) { const p = localParts(new Date(iso)); return `${String(p.h).padStart(2, '0')}:${p.min}`; }
 function nightStart(d: Date) {
-  const x = new Date(d);
-  if (x.getHours() < 12) x.setDate(x.getDate() - 1);
-  x.setHours(12, 0, 0, 0);
-  return x;
+  const p = localParts(d);
+  const noonUtc = new Date(Date.UTC(Number(p.y), Number(p.m) - 1, Number(p.d), 12, 0, 0));
+  if (p.h < 12) noonUtc.setUTCDate(noonUtc.getUTCDate() - 1);
+  // Korriger for lokal tidssone-forskyvning ved kl. 12 lokal tid
+  const offsetHours = localParts(noonUtc).h - 12;
+  noonUtc.setUTCHours(12 - offsetHours, 0, 0, 0);
+  return noonUtc;
 }
 
 async function push(messages: Record<string, unknown>[]) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
   const token = Deno.env.get('EXPO_ACCESS_TOKEN');
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch('https://exp.host/--/api/v2/push/send', { method: 'POST', headers, body: JSON.stringify(messages) });
-  const out = await res.json();
-  return out;
+  // Expo Push API aksepterer maks 100 meldinger per kall
+  for (let i = 0; i < messages.length; i += 100) {
+    const chunk = messages.slice(i, i + 100);
+    const res = await fetch('https://exp.host/--/api/v2/push/send', { method: 'POST', headers, body: JSON.stringify(chunk) });
+    if (!res.ok) console.error('expo push failed:', res.status);
+  }
 }
 
 function cors() {
