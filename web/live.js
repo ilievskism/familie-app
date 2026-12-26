@@ -1627,6 +1627,10 @@
     // Lykta skal ikke legge seg oppå et kamera som går
     busy: function () { return !!(ST.active || VW.target); },
     after: function (tab) {
+      if (tab !== 'map' && MP.timer) {
+        clearInterval(MP.timer); clearTimeout(MP.resize);
+        MP.timer = null; MP.markers = {}; MP.locs = [];
+      }
       if (S.me && S.me.loc_on && S.me.loc_allowed && !S.embed) geoStart(); else geoStop();
       if (tab === 'home' && !S.embed) {
         if (!lookingSince) lookingSince = Date.now();
@@ -1651,12 +1655,7 @@
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); if (window.F_TIMELINE && window.F_TIMELINE.stopAudio) window.F_TIMELINE.stopAudio(); }
       camWatch(tab === 'cam' && !ST.active && !VW.target);
       if (tab === 'cam' && VW.view === 'map') bindShout();   // camView() tegner kartet selv, foer drawStations()
-      if (tab === 'map') mapAfter();
-      else {
-        clearInterval(MP.timer); clearTimeout(MP.resize);
-        if (MP.map) { MP.map.remove(); MP.map = null; MP.markers = {}; }
-        MP.locs = [];
-      }
+      if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
     click: function (a, el, id, ev) {
