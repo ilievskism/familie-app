@@ -7,7 +7,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#f8f4ec",
+    "backgroundColor": "#F5F7FB",
     "ios": {
       "bundleIdentifier": "com.ilievskism.familie",
       "supportsTablet": true,
@@ -58,7 +58,7 @@
         {
           "image": "./assets/splash.png",
           "imageWidth": 180,
-          "backgroundColor": "#f8f4ec"
+          "backgroundColor": "#F5F7FB"
         }
       ],
       [

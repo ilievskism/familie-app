@@ -6,7 +6,6 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { useFonts, SourceSerif4_500Medium } from '@expo-google-fonts/source-serif-4';
 import { FamilyProvider, useFamily } from '../lib/family';
 import { listenLampWidget, syncLampWidget } from '../lib/lampWidget';
 import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registreres ved oppstart
@@ -64,7 +63,6 @@ function Gate() {
 }
 
 export default function Root() {
-  const [loaded] = useFonts({ SourceSerif4_500Medium });
   const [, setTick] = useState(0);
   useEffect(() => {
     const sync = () => { refreshNight(); setTick((n) => n + 1); };
@@ -72,7 +70,6 @@ export default function Root() {
     const id = setInterval(sync, 60000);
     return () => { sub.remove(); clearInterval(id); };
   }, []);
-  if (!loaded) return null;
   return (
     <SafeAreaProvider>
       <StatusBar style={NIGHT ? 'light' : 'dark'} />
