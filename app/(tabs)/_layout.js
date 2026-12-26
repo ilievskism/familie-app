@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Tabs, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
@@ -10,6 +11,7 @@ const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', m
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
   const path = usePathname();
+  const insets = useSafeAreaInsets();
   const [lastSeen, setLastSeen] = useState('');
   useEffect(() => { AsyncStorage.getItem('lastSeenChat').then((v) => { if (v) setLastSeen(v); }); }, []);
   useEffect(() => {
@@ -23,10 +25,10 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={({ route }) => ({
       headerShown: false,
-      tabBarActiveTintColor: C.ink,
+      tabBarActiveTintColor: C.pri,
       tabBarInactiveTintColor: C.mute,
-      tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-      tabBarStyle: { backgroundColor: C.bg, borderTopColor: C.line, height: 58, paddingTop: 4 },
+      tabBarLabelStyle: { fontSize: 11, fontWeight: '700', letterSpacing: -0.1 },
+      tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line, borderTopWidth: 1, height: 58 + insets.bottom, paddingTop: 6, paddingBottom: Math.max(insets.bottom, 6) },
       tabBarIcon: ({ color, size, focused }) => <Ionicons name={ICON[route.name] + (focused ? '' : '-outline')} size={size + 2} color={color} />,
     })}>
       <Tabs.Screen name="index" options={{ title: t('tab.home') }} />

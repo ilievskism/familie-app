@@ -48,6 +48,15 @@ export function Chip({ title, on, onPress }) {
   );
 }
 
+export function initials(name) {
+  const s = String(name || '').trim();
+  if (!s) return '?';
+  const parts = s.split(/[\s/]+/).filter(Boolean);
+  const a = (parts[0] || '?').charAt(0);
+  const b = parts.length > 1 ? parts[1].charAt(0) : '';
+  return (a + b).toUpperCase();
+}
+
 export function Card({ title, children, style }) {
   return (
     <View style={[s.card, style]}>

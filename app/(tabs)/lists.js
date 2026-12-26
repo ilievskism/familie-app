@@ -1,7 +1,8 @@
-// Lister: handleliste og gjøremål, pluss levende kort til resten av familiefunksjonene
+// Lister: handleliste og gjøremål, pluss et moderne bento-rutenett til resten av familiefunksjonene
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useFamily } from '../../lib/family';
@@ -9,16 +10,16 @@ import { C, s, NIGHT } from '../../lib/theme';
 import { Btn, Card, Chip, Empty, Celebrate } from '../../components/ui';
 
 const HUB = [
-  ['/calendar', '📅', 'tab.cal', '#7a4a1e'],
-  ['/stars', '⭐', 'tab.stars', '#8a6a12'],
-  ['/tonight', '🍿', 'tv.tab', '#6a3a58'],
-  ['/dinner', '🍽️', 'dn.tab', '#8a3d22'],
-  ['/challenge', '📸', 'ch.tab', '#2f5a48'],
-  ['/tips', '🏞', 'tp.tab', '#2a5270'],
-  ['/sky', '🔭', 'sky.tab', '#1f2a52'],
-  ['/album', '📸', 'al.tab', '#7a4a1e'],
-  ['/lamp', '💡', 'lamp.tab', '#6a4a12'],
-  ['/sleep', '🌙', 'sleep.sleepRep', '#39345f'],
+  ['/calendar', 'calendar', 'tab.cal', 'lists.hintCal', '#2563EB', '#E0F0FF'],
+  ['/stars', 'star', 'tab.stars', 'lists.hintStars', '#D97706', '#FFF4D6'],
+  ['/tonight', 'tv', 'tv.tab', 'lists.hintTv', '#7C3AED', '#F0E7FF'],
+  ['/dinner', 'restaurant', 'dn.tab', 'lists.hintDinner', '#FF6B57', '#FFE8E4'],
+  ['/challenge', 'camera', 'ch.tab', 'lists.hintCh', '#EA580C', '#FFEDD5'],
+  ['/tips', 'leaf', 'tp.tab', 'lists.hintTips', '#0F9F8A', '#D9F7F1'],
+  ['/sky', 'telescope', 'sky.tab', 'lists.hintSky', '#4F46E5', '#E8E7FF'],
+  ['/album', 'images', 'al.tab', 'lists.hintAlbum', '#DB2777', '#FCE7F3'],
+  ['/lamp', 'bulb', 'lamp.tab', 'lists.hintLamp', '#CA8A04', '#FEF3C7'],
+  ['/sleep', 'moon', 'sleep.sleepRep', 'lists.hintSleep', '#1D4ED8', '#E0EAFF'],
 ];
 
 export default function Lists() {
@@ -48,24 +49,28 @@ export default function Lists() {
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
         <Text style={[s.h1, { marginBottom: 4 }]}>{t('tab.lists')}</Text>
-        <Text style={[s.mute, { marginBottom: 12 }]}>{t('lists.hub')}</Text>
+        <Text style={[s.mute, { marginBottom: 14 }]}>{t('lists.hub')}</Text>
 
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4, marginBottom: 12 }}>
-          {HUB.map(([href, emo, key, color]) => (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -5, marginBottom: 14 }}>
+          {HUB.map(([href, icon, key, hint, tint, wash]) => (
             <Pressable key={href} onPress={() => go(href)} accessibilityRole="button"
-              style={({ pressed }) => ({ width: '50%', padding: 4, opacity: pressed ? 0.82 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
-              <View style={{ backgroundColor: C.card, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 12, minHeight: 82, borderWidth: 1, borderColor: C.line, borderLeftWidth: 4, borderLeftColor: NIGHT ? C.pri : color }}>
-                <Text style={{ fontSize: 26 }}>{emo}</Text>
-                <Text style={{ marginTop: 4, fontWeight: '700', color: NIGHT ? C.ink : color, fontSize: 15 }}>{t(key)}</Text>
+              style={({ pressed }) => ({ width: '50%', padding: 5, opacity: pressed ? 0.86 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+              <View style={{ backgroundColor: C.card, borderRadius: 22, paddingVertical: 14, paddingHorizontal: 12, minHeight: 108, borderWidth: 1, borderColor: C.line, shadowColor: NIGHT ? '#6B8CFF' : '#121826', shadowOpacity: NIGHT ? 0.16 : 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 3 }}>
+                <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: NIGHT ? C.soft : wash, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ionicons name={icon} size={20} color={tint} />
+                </View>
+                <Text style={{ marginTop: 10, fontWeight: '800', color: C.ink, fontSize: 16, letterSpacing: -0.2 }}>{t(key)}</Text>
+                <Text style={{ marginTop: 2, fontSize: 12, color: C.mute }} numberOfLines={1}>{t(hint)}</Text>
               </View>
             </Pressable>
           ))}
         </View>
 
-        <View style={{ flexDirection: 'row', backgroundColor: C.card, borderRadius: 14, padding: 4, marginBottom: 14 }}>
+        <View style={{ flexDirection: 'row', backgroundColor: C.soft, borderRadius: 22, padding: 4, marginBottom: 14 }}>
           {['shop', 'todo'].map((k) => (
-            <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: list === k ? C.ink : 'transparent' }}>
-              <Text style={{ fontWeight: '700', color: list === k ? C.bg : C.mute }}>{k === 'shop' ? '🛒 ' + t('lists.shop') + (openShop ? ' · ' + openShop : '') : '🧹 ' + t('lists.todo') + (openTodo ? ' · ' + openTodo : '')}</Text>
+            <Pressable key={k} onPress={() => setList(k)} style={{ flex: 1, paddingVertical: 10, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', backgroundColor: list === k ? C.card : 'transparent', shadowColor: '#121826', shadowOpacity: list === k ? 0.06 : 0, shadowRadius: 8, shadowOffset: { width: 0, height: 2 } }}>
+              <Ionicons name={k === 'shop' ? 'cart' : 'checkbox'} size={16} color={list === k ? C.pri : C.mute} style={{ marginRight: 6 }} />
+              <Text style={{ fontWeight: '700', color: list === k ? C.ink : C.mute }}>{k === 'shop' ? t('lists.shop') + (openShop ? ' · ' + openShop : '') : t('lists.todo') + (openTodo ? ' · ' + openTodo : '')}</Text>
             </Pressable>
           ))}
         </View>
@@ -73,7 +78,9 @@ export default function Lists() {
         <Card>
           <View style={s.row}>
             <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={[s.input, { flex: 1, marginRight: 8 }]} value={text} onChangeText={setText} placeholder={t('lists.add')} onSubmitEditing={add} returnKeyType="done" />
-            <Btn primary title="+" onPress={add} />
+            <Pressable onPress={add} accessibilityRole="button" style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: C.pri, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="add" size={26} color={C.onPri} />
+            </Pressable>
           </View>
           {list === 'todo' && kids.length > 0 && (
             <View style={{ marginTop: 10 }}>
@@ -91,17 +98,17 @@ export default function Lists() {
             return (
               <View key={it.id} style={[s.row, { paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }]}>
                 <Pressable onPress={() => { const nextDone = !it.done; act.toggleItem(it); Haptics.notificationAsync(nextDone ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {}); if (nextDone) { setCheer(list === 'shop' ? t('lists.shopDone') : t('lists.todoDone')); setTimeout(() => setCheer(''), 1600); } }} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: it.done }}
-                  style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 3, borderColor: it.done ? C.ok : C.mute, backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                  {it.done ? <Text style={{ color: C.onPri, fontWeight: '900' }}>✓</Text> : null}
+                  style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 2, borderColor: it.done ? C.ok : C.line, backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                  {it.done ? <Ionicons name="checkmark" size={18} color={C.onPri} /> : null}
                 </Pressable>
                 <View style={{ flex: 1 }}>
                   <Text style={[s.txt, it.done && { textDecorationLine: 'line-through', color: C.mute }]}>{it.text}{it.stars ? '  +' + it.stars + ' ⭐' : ''}</Text>
                   {k ? <Text style={s.mute}>{k.avatar} {k.name}</Text> : null}
                 </View>
-                <Pressable onPress={() => act.deleteItem(it.id)} hitSlop={10}><Text style={{ fontSize: 22, color: C.mute }}>×</Text></Pressable>
+                <Pressable onPress={() => act.deleteItem(it.id)} hitSlop={10}><Ionicons name="close" size={20} color={C.mute} /></Pressable>
               </View>
             );
-          }) : <Empty emoji={list === 'shop' ? '🛒' : '🧹'} text={t('lists.empty')} />}
+          }) : <Empty emoji={list === 'shop' ? '🛒' : '✅'} text={t('lists.empty')} />}
           {rows.some((r) => r.done) && <View style={{ marginTop: 10 }}><Btn small title={t('lists.clear')} onPress={() => act.clearDone(list)} /></View>}
         </Card>
       </ScrollView>

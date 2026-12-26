@@ -29,7 +29,7 @@ export default function Stars() {
               <View style={s.row}>
                 <Avatar m={k} size={64} />
                 <View style={{ marginLeft: 12, flex: 1 }}>
-                  <Text style={{ fontFamily: 'SourceSerif4_500Medium', fontSize: 22, color: C.plum }}>{k.name}</Text>
+                  <Text style={{ fontSize: 22, fontWeight: '800', letterSpacing: -0.3, color: C.plum }}>{k.name}</Text>
                   <Text style={{ fontSize: 32, fontWeight: '800', color: C.star }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
                 </View>
               </View>
