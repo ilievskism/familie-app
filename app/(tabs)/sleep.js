@@ -6,7 +6,7 @@ import { router, useIsFocused } from 'expo-router';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import { loadSleep, markSleepHeard, sleepClipUrl, useFamily } from '../../lib/family';
-import { clockTime, nightList, nightStart, sleepSummary } from '../../lib/sleep';
+import { approxDb, clockTime, nightList, nightStart, sleepSummary } from '../../lib/sleep';
 import { C, s } from '../../lib/theme';
 import { Btn, Card, Chip, Empty } from '../../components/ui';
 
@@ -45,7 +45,7 @@ function NightGraph({ bins, peakTimes, start, end, t }) {
   if (index !== null) {
     const { peak, coughs } = bins[index];
     label = peakTimes[index] === null ? t('sleep.gap')
-      : t('sleep.peak', { time: clockTime(peakTimes[index]), level: peak });
+      : t('sleep.peak', { time: clockTime(peakTimes[index]), level: peak }) + ' · ' + t('sleep.db', { n: approxDb(peak) });
     if (coughs) label += ' · ' + (coughs === 1 ? t('sleep.cough1') : coughs + ' ' + t('sleep.coughs'));
   }
   return (

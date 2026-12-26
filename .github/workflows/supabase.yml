@@ -28,6 +28,8 @@ jobs:
         run: supabase config push --project-ref "$PROJECT_REF" --yes || (yes | supabase config push --project-ref "$PROJECT_REF") || echo "::warning::Kunne ikke oppdatere innloggingsinnstillinger automatisk – slå på «Allow anonymous sign-ins» i Supabase-dashbordet."
       - name: Legg ut varselfunksjonen
         run: supabase functions deploy notify --project-ref "$PROJECT_REF" --yes || supabase functions deploy notify --project-ref "$PROJECT_REF"
+      - name: Legg ut morgen- og kveldsvarsel
+        run: supabase functions deploy digest --project-ref "$PROJECT_REF" --yes || supabase functions deploy digest --project-ref "$PROJECT_REF"
       - name: Expo-nøkkel til varslene (valgfritt)
         if: ${{ env.EXPO_ACCESS_TOKEN != '' }}
         run: supabase secrets set EXPO_ACCESS_TOKEN="$EXPO_ACCESS_TOKEN" --project-ref "$PROJECT_REF" --yes || supabase secrets set EXPO_ACCESS_TOKEN="$EXPO_ACCESS_TOKEN" --project-ref "$PROJECT_REF"

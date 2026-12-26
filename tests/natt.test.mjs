@@ -57,5 +57,5 @@ test('Stille natt med kurve, uten klipp, blir med i arkivet', () => {
 test('Høyeste lyd vises bare når toppen er over 30', () => {
   const rad = (peak) => [{ at: new Date(2026, 11, 25, 23, 10).toISOString(), peak, coughs: 0 }];
   assert.deepEqual(sleepSummary(rad(30), 0, t).details, []);
-  assert.deepEqual(sleepSummary(rad(31), 0, t).details, ['sleep.loudestAt 23:10']);
+  assert.deepEqual(sleepSummary(rad(31), 0, t).details, ['sleep.loudestAt 23:10 · ≈ 45 dB']);
 });

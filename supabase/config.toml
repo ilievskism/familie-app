@@ -7,3 +7,6 @@ enable_anonymous_sign_ins = true
 
 [functions.notify]
 verify_jwt = true
+
+[functions.digest]
+verify_jwt = false

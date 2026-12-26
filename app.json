@@ -3,7 +3,7 @@
     "name": "Familie Hjem",
     "slug": "familie-app",
     "scheme": "familie",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -76,7 +76,23 @@
           "enableBackgroundPlayback": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "LampWidget",
+              "displayName": "Lykta",
+              "description": "Slå Lykta av eller på, og sett nattlys.",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "accessoryCircular", "accessoryRectangular", "accessoryInline"],
+                "initialLayout": "./widgets/LampWidget.js"
+              }
+            }
+          ]
+        }
+      ]
     ],
     "extra": {
       "eas": {

@@ -14,6 +14,9 @@ import { OBJECTS, best, darkness, look, moonPhase, objectFact, objectName } from
 import { C, s } from '../../lib/theme';
 import { Card, Chip, Empty } from '../../components/ui';
 import { Photo, skyKey } from '../../components/Photo';
+import Hunt from '../../components/Hunt';
+import { huntCount, huntFind, huntPlanets, huntRow } from '../../lib/hunt';
+import { OBJECTS as SKYOBJ } from '../../lib/sky';
 
 const OHRID = { lat: 41.1172, lon: 20.8016 };
 const OSLO = { lat: 59.91, lon: 10.75 };
@@ -123,7 +126,7 @@ function Twinkle({ emoji }) {
   return <Animated.Text style={[styles.emoji, { opacity: v.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }), transform: [{ scale }] }]}>{emoji}</Animated.Text>;
 }
 
-function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
+function Tonight({ t, lang, kids, giveStar, ownPhotos, finds, members, familyId, memberId, saveFind }) {
   const [place, setPlace] = useState('here');
   const [geo, setGeo] = useState(null);
   const [denied, setDenied] = useState(false);
@@ -132,6 +135,8 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
   const [cloud, setCloud] = useState(null);
   const [heading, setHeading] = useState(null);
   const [tick, setTick] = useState(0);
+  const [want, setWant] = useState('');
+  const [huntNew, setHuntNew] = useState('');
   const wasHit = useRef(false);
 
   // Posisjon: bare til å regne ut hvor ting står, og hente skydekket der dere er
@@ -172,10 +177,30 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
   }, [spot.lat, spot.lon]);
 
   const pick = useMemo(() => {
+    if (want) {
+      const hit = scan.list.find((r) => r.from && skyKey(r.o) === want);
+      if (hit) return hit;
+    }
     const ok = scan.list.filter((r) => r.from && r.top.alt >= 20);
     if (ok.length) return ok[(dayNum() + skip) % ok.length];
     return scan.list.reduce((a, b) => (a && a.top && a.top.alt >= (b.top ? b.top.alt : -99) ? a : b), null);
-  }, [scan, skip]);
+  }, [scan, skip, want]);
+
+  const rememberFind = (o) => {
+    if (!o || !familyId || !memberId) return;
+    const key = skyKey(o);
+    if (huntFind(finds, key)) return;
+    const beforeP = huntPlanets(finds);
+    const beforeN = huntCount(finds);
+    saveFind(huntRow(familyId, memberId, o, lang)).then(() => {
+      setHuntNew(key);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      setTimeout(() => setHuntNew(''), 1800);
+      const next = (finds || []).concat([{ sky_key: key }]);
+      if (huntCount(next) >= SKYOBJ.length && beforeN < SKYOBJ.length) return;
+      if (huntPlanets(next).n >= beforeP.tot && beforeP.n < beforeP.tot) return;
+    }).catch(() => {});
+  };
 
   const nowAt = pick ? look(pick.o.id, spot.lat, spot.lon, now) : null;
   const showAz = nowAt && nowAt.alt > 2 ? nowAt.az : pick && pick.top ? pick.top.az : 0;
@@ -217,14 +242,20 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
     </Card>
   );
 
+  const hunt = (
+    <Hunt t={t} lang={lang} finds={finds} members={members} scan={scan} huntNew={huntNew}
+      onHunt={(key) => { setWant(key); setSkip(0); setAsking(false); }} />
+  );
+
   if (!scan.dark) {
     return <>
       <View style={styles.hero}><Text style={styles.heroMute}>{t('sky.title')}</Text><Text style={styles.emoji}>☀️</Text>
         <Text style={styles.heroName}>{t('sky.light')}</Text></View>
+      {hunt}
       {places}
     </>;
   }
-  if (!pick || !pick.top) return <Empty emoji="🔭" text={t('sky.nothing')} />;
+  if (!pick || !pick.top) return <><Empty emoji="🔭" text={t('sky.nothing')} />{hunt}</>;
 
   // Har familien tatt bilde av dette selv, vinner deres eget over det som følger med appen
   const own = (ownPhotos || []).find((p) => p.sky_object === skyKey(pick.o)) || null;
@@ -278,11 +309,14 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
             <Image source={PHOTOS[pick.o.photo]} style={styles.photo} resizeMode="cover" accessibilityLabel={objectName(pick.o, lang)} />
           </>
         ) : null}
+        {want && skyKey(pick.o) === want ? (
+          <Text style={styles.heroMute}>🎯 {t('hu.want')} {objectName(pick.o, lang)} · <Text onPress={() => setWant('')} style={{ color: '#9fe8c0', fontWeight: '700' }}>{t('hu.wantOff')}</Text></Text>
+        ) : null}
         <View style={[s.row, { marginTop: 12 }]}>
           <SkyBtn title={'🔄 ' + t('sky.next')} bg="rgba(130,160,255,0.16)" fg="#dfe4ff" style={{ flex: 1, marginRight: 8 }}
-            onPress={() => { setSkip((n) => n + 1); setAsking(false); }} />
+            onPress={() => { setSkip((n) => n + 1); setAsking(false); setWant(''); }} />
           <SkyBtn title={'✨ ' + t('sky.seen')} bg={GOLD} fg="#2a1c05" style={{ flex: 1 }}
-            onPress={() => { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); if (kids.length) setAsking(true); }} />
+            onPress={() => { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); rememberFind(pick.o); if (kids.length) setAsking(true); }} />
         </View>
         {asking && kids.length ? (
           <View style={styles.askBox}>
@@ -296,6 +330,8 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
           </View>
         ) : null}
       </View>
+
+      {hunt}
 
       <Card title={t('sky.moon')}>
         <View style={s.row}>
@@ -331,7 +367,7 @@ function Tonight({ t, lang, kids, giveStar, ownPhotos }) {
 }
 
 export default function Sky() {
-  const { family, t, lang, members, act, album_photos: ownPhotos } = useFamily();
+  const { family, t, lang, members, me, act, album_photos: ownPhotos, sky_finds: finds } = useFamily();
   const focused = useIsFocused();
   const kids = members.filter((m) => m.role === 'kid');
   return (
@@ -342,7 +378,8 @@ export default function Sky() {
         </Pressable>
         <Text style={[s.h1, { marginBottom: 14 }]}>{t('sky.tab')}</Text>
         {focused && family
-          ? <Tonight key={family.id} t={t} lang={lang} kids={kids} giveStar={act.giveStar} ownPhotos={ownPhotos} />
+          ? <Tonight key={family.id} t={t} lang={lang} kids={kids} giveStar={act.giveStar} ownPhotos={ownPhotos}
+              finds={finds} members={members} familyId={family.id} memberId={me && me.id} saveFind={act.saveFind} />
           : <ActivityIndicator color={C.pri} />}
       </ScrollView>
     </SafeAreaView>

@@ -34,7 +34,7 @@
       lampTapOff: 'Trykk for å slå av',
       tvTitle: 'Hva ser vi i kveld?', tvTab: '🍿 I kveld', tvAdd: 'Foreslå en film eller serie', tvWhere: 'Hvor? NRK, Netflix, kino …', tvSave: 'Foreslå', tvEmpty: 'Ingen forslag ennå. Hva har du lyst til å se?', tvVote: 'Stem', tvVoted: 'Din stemme', tvVotes: 'stemmer', tvVote1: '1 stemme', tvNoVotes: 'Ingen stemmer ennå', tvBy: 'fra', tvWinner: 'Vi ser:', tvTie: 'Det står likt! Stem igjen, eller la en voksen bestemme.', tvWaiting: 'Mangler stemme fra', tvAllVoted: 'Alle har stemt 🎉', tvTonight: 'I kveld', tvTomorrow: 'I morgen', tvClear: 'Start en ny avstemning', tvWhoVotes: 'Hvem stemmer?',
       dnTab: '🍽️ Middag', dnTitle: 'Middagshjulet', dnSpin: 'Snurr!', dnSpinning: 'Snurrer …', dnResult: 'I kveld blir det', dnBy: 'snurret av', dnAgain: 'Snurr igjen', dnToShop: 'Legg ingrediensene i handlelista', dnOnList: 'Alt står på handlelista ✅', dnAdded: 'Lagt i handlelista 🛒', dnAdd: 'Ny middag, f.eks. Taco', dnIngr: 'Ingredienser, skill med komma', dnSave: 'Legg på hjulet', dnEmpty: 'Hjulet er tomt. Legg inn middagene dere liker – eller start med forslagene.', dnStarter: 'Start med 8 forslag', dnMeals: 'På hjulet', dnNeedTwo: 'Legg inn minst to middager for å snurre.', dnHome: 'til middag i kveld', dnWho: 'Hvem snurrer?', dnNews: 'Hjulet har bestemt:', dnFull: 'Hjulet er fullt (16). Fjern en for å legge til ny.',
-      tpTab: '🏞 Finn på', tpTitle: 'Hva finner vi på i dag?', tpMap: 'Vis det på kartet', tpNext: 'Gi meg et annet', tpCal: 'Sett det i kalenderen', tpMore: 'Flere forslag', tpAll: 'Alt', tpOut: '🌳 Ute', tpIn: '🏛 Inne', tpHome: '🏠 Hjemme', tpOutWhy: 'Været passer til å være ute nå.', tpInWhy: 'Det er vått eller kaldt – dette er innendørs.', tpHomeWhy: 'Dette trenger dere ikke dra noe sted for.', tpNone: 'Fant ingen forslag akkurat nå.', tpNoGeo: 'Uten posisjon viser kartet bare søket, ikke hvor nærmest er. Du kan skru på posisjon for Safari i Innstillinger på enheten.', tpAdded: 'Satt i kalenderen 📅', tpHomeCard: 'Forslag i dag',
+      tpTab: '🏞 Finn på', tpTitle: 'Hva finner vi på i dag?', tpMap: 'Vis det på kartet', tpNext: 'Gi meg et annet', tpCal: 'Sett det i kalenderen', tpMore: 'Flere forslag', tpAll: 'Alt', tpOut: '🌳 Ute', tpIn: '🏛 Inne', tpHome: '🏠 Hjemme', tpOutWhy: 'Været passer til å være ute nå.', tpInWhy: 'Det er vått eller kaldt – dette er innendørs.', tpHomeWhy: 'Dette trenger dere ikke dra noe sted for.', tpNone: 'Fant ingen forslag akkurat nå.', tpNoGeo: 'Uten posisjon viser kartet bare søket, ikke hvor nærmest er. Du kan skru på posisjon for Safari i Innstillinger på enheten.', tpAdded: 'Satt i kalenderen 📅', tpHomeCard: 'Forslag i dag', tpNear: 'Nærmeste steder', tpAway: 'unna', tpFallback: 'Kartet viser søket, fordi stedslista ikke svarte nå.',
       backHome: 'Hjem', shareInv: 'Del invitasjonen', shareHow: 'Åpner delingsmenyen – AirDrop, melding eller e-post.', copyCode: 'Kopier koden', invPerson: 'Inviter', invMsg: 'Bli med i familien vår i Familie Hjem', noShare: 'Denne nettleseren har ikke AirDrop – koden er kopiert i stedet.',
       chTab: '📸 Utfordring', chTitle: 'Dagens utfordring', chSub: 'Samme lille oppdrag til alle. Send ett bilde i løpet av dagen – om kvelden avsløres alle bildene samtidig.', chSend: 'Send bildet ditt', chChange: 'Bytt bilde', chMine: 'Ditt bilde', chCap: 'Skriv noe om bildet (valgfritt)', chSent: 'Levert! 📸', chDone: 'har levert', chOfW: 'av', chWaiting: 'Mangler bilde fra', chAll: 'Alle har levert 🎉', chLocked: 'Bildene er skjult til kl. 20', chHidden: 'Skjult til kl. 20', chReveal: 'Avslør kollasjen nå', chCollage: 'Kveldens kollasj', chNone: 'Ingen har sendt bilde ennå. Vær den første!', chNew: 'Bytt oppdrag', chOwn: 'Skriv deres eget oppdrag', chOwnPh: 'F.eks. «Finn noe gult»', chOwnSave: 'Bruk dette oppdraget', chWho: 'Hvem leverer?', chSoon: 'Kollasjen åpner kl. 20',
       skTab: '🔭 Himmelen', skTitle: 'Himmelen i kveld', skSub: 'Én ting å se etter før leggetid.', skLook: 'Se mot', skAbove: 'over horisonten', skFists: 'knyttnever på strak arm', skFist: 'knyttneve på strak arm', skBest: 'Høyest kl.', skVis: 'Synlig', skTo: 'til', skUpNow: 'Den står der nå', skDarkAt: 'Mørkt fra kl.', skLight: 'Det blir ikke ordentlig mørkt her i natt – lyse netter.', skLow: 'Den står for lavt i natt. Prøv igjen om noen uker.', skNext: 'Vis meg noe annet', skSeen: 'Vi så den!', skSeenWho: 'Hvem så den?', skStarFor: 'så', skMoon: 'Månen i kveld', skLit: 'opplyst', skWax: 'voksende', skWane: 'minkende', skMoonUp: 'Månen står', skMoonDown: 'Månen er under horisonten nå', skMore: 'Hva mer er oppe i natt', skNothing: 'Ingenting står høyt nok i natt.', skOurs: 'Dette har pappa tatt bilde av selv', skClear: 'Skyfritt – perfekt kveld', skSome: 'Noen skyer – kikk mellom dem', skCloud: 'Overskyet – kanskje ikke i kveld', skWhere: 'Hvor står dere?', skHere: '📍 Her jeg er', skOhrid: '🇲🇰 Hos baba og dedo', skCompass: '🧭 Slå på kompasset', skTurn: 'Snu deg til pila peker rett opp', skFound: 'Du peker rett på den! 🎉', skHomeCard: 'På himmelen i kveld', skNoGeo: 'Uten posisjon regner vi for Oslo. Du kan skru på posisjon for Safari i Innstillinger på enheten.', skN: 'nord', skNE: 'nordøst', skE: 'øst', skSE: 'sørøst', skS: 'sør', skSW: 'sørvest', skW: 'vest', skNW: 'nordvest', skHeight: 'Høyde', skDirW: 'Retning', skRightNow: 'akkurat nå', skComesAt: 'Høyest kl.',
@@ -65,7 +65,7 @@
       lampTapOff: 'Допри за да исклучиш',
       tvTitle: 'Што гледаме вечер?', tvTab: '🍿 Вечер', tvAdd: 'Предложи филм или серија', tvWhere: 'Каде? NRK, Netflix, кино …', tvSave: 'Предложи', tvEmpty: 'Сè уште нема предлози. Што сакаш да гледаш?', tvVote: 'Гласај', tvVoted: 'Твојот глас', tvVotes: 'гласа', tvVote1: '1 глас', tvNoVotes: 'Сè уште нема гласови', tvBy: 'од', tvWinner: 'Гледаме:', tvTie: 'Нерешено! Гласајте пак или нека одлучи возрасен.', tvWaiting: 'Недостига глас од', tvAllVoted: 'Сите гласаа 🎉', tvTonight: 'Вечер', tvTomorrow: 'Утре', tvClear: 'Почни ново гласање', tvWhoVotes: 'Кој гласа?',
       dnTab: '🍽️ Вечера', dnTitle: 'Тркалото за вечера', dnSpin: 'Заврти!', dnSpinning: 'Се врти …', dnResult: 'Вечерва јадеме', dnBy: 'заврте', dnAgain: 'Заврти пак', dnToShop: 'Додај ги состојките во листата за купување', dnOnList: 'Сè е на листата ✅', dnAdded: 'Додадено во листата 🛒', dnAdd: 'Нов оброк, на пр. Тавче гравче', dnIngr: 'Состојки, одделени со запирка', dnSave: 'Стави на тркалото', dnEmpty: 'Тркалото е празно. Додајте ги оброците што ги сакате – или почнете со предлозите.', dnStarter: 'Почни со 8 предлози', dnMeals: 'На тркалото', dnNeedTwo: 'Додај барем два оброка за да вртиш.', dnHome: 'за вечера вечерва', dnWho: 'Кој врти?', dnNews: 'Тркалото одлучи:', dnFull: 'Тркалото е полно (16). Избриши еден за да додадеш нов.',
-      tpTab: '🏞 Излез', tpTitle: 'Што да правиме денес?', tpMap: 'Покажи на карта', tpNext: 'Дај ми друго', tpCal: 'Стави во календар', tpMore: 'Повеќе предлози', tpAll: 'Сè', tpOut: '🌳 Надвор', tpIn: '🏛 Внатре', tpHome: '🏠 Дома', tpOutWhy: 'Времето е добро за надвор.', tpInWhy: 'Врне или е студено – ова е внатре.', tpHomeWhy: 'За ова не треба да одите никаде.', tpNone: 'Нема предлози во моментов.', tpNoGeo: 'Без локација картата го покажува само пребарувањето, не што е најблиску. Вклучи локација за Safari во поставките на уредот.', tpAdded: 'Ставено во календарот 📅', tpHomeCard: 'Предлог за денес',
+      tpTab: '🏞 Излез', tpTitle: 'Што да правиме денес?', tpMap: 'Покажи на карта', tpNext: 'Дај ми друго', tpCal: 'Стави во календар', tpMore: 'Повеќе предлози', tpAll: 'Сè', tpOut: '🌳 Надвор', tpIn: '🏛 Внатре', tpHome: '🏠 Дома', tpOutWhy: 'Времето е добро за надвор.', tpInWhy: 'Врне или е студено – ова е внатре.', tpHomeWhy: 'За ова не треба да одите никаде.', tpNone: 'Нема предлози во моментов.', tpNoGeo: 'Без локација картата го покажува само пребарувањето, не што е најблиску. Вклучи локација за Safari во поставките на уредот.', tpAdded: 'Ставено во календарот 📅', tpHomeCard: 'Предлог за денес', tpNear: 'Најблиски места', tpAway: 'далеку', tpFallback: 'Картата го покажува пребарувањето, бидејќи листата со места не одговори сега.',
       backHome: 'Дома', shareInv: 'Сподели ја поканата', shareHow: 'Го отвора менито за споделување – AirDrop, порака или е-пошта.', copyCode: 'Копирај го кодот', invPerson: 'Покани', invMsg: 'Придружи се на нашето семејство во Familie Hjem', noShare: 'Овој прелистувач нема AirDrop – кодот е копиран наместо тоа.',
       chTab: '📸 Предизвик', chTitle: 'Денешен предизвик', chSub: 'Иста мала задача за сите. Прати една слика во текот на денот – навечер сите слики се откриваат одеднаш.', chSend: 'Прати ја својата слика', chChange: 'Смени слика', chMine: 'Твојата слика', chCap: 'Напиши нешто за сликата (по избор)', chSent: 'Испратено! 📸', chDone: 'испратија', chOfW: 'од', chWaiting: 'Недостига слика од', chAll: 'Сите испратија 🎉', chLocked: 'Сликите се скриени до 20 часот', chHidden: 'Скриено до 20 часот', chReveal: 'Откриј го колажот сега', chCollage: 'Вечерниот колаж', chNone: 'Сè уште нема слики. Биди прв/а!', chNew: 'Смени ја задачата', chOwn: 'Напишете своја задача', chOwnPh: 'На пр. „Најди нешто жолто“', chOwnSave: 'Користи ја оваа задача', chWho: 'Кој праќа?', chSoon: 'Колажот се отвора во 20 часот',
       skTab: '🔭 Небото', skTitle: 'Небото вечерва', skSub: 'Една работа да ја побарате пред спиење.', skLook: 'Гледај кон', skAbove: 'над хоризонтот', skFists: 'тупаници со испружена рака', skFist: 'тупаница со испружена рака', skBest: 'Највисоко во', skVis: 'Се гледа', skTo: 'до', skUpNow: 'Таму е сега', skDarkAt: 'Темно од', skLight: 'Вечерва не се стемнува вистински – светли ноќи.', skLow: 'Вечерва е прениско. Пробајте за неколку недели.', skNext: 'Покажи ми нешто друго', skSeen: 'Ја видовме!', skSeenWho: 'Кој ја виде?', skStarFor: 'виде', skMoon: 'Месечината вечерва', skLit: 'осветлена', skWax: 'расте', skWane: 'опаѓа', skMoonUp: 'Месечината е на', skMoonDown: 'Месечината е под хоризонтот сега', skMore: 'Што друго е горе ноќва', skNothing: 'Ништо не е доволно високо ноќва.', skOurs: 'Ова тато го фотографирал сам', skClear: 'Без облаци – совршена вечер', skSome: 'Малку облаци – гледајте меѓу нив', skCloud: 'Облачно – можеби не вечерва', skWhere: 'Каде сте?', skHere: '📍 Тука каде сум', skOhrid: '🇲🇰 Кај баба и дедо', skCompass: '🧭 Вклучи компас', skTurn: 'Сврти се додека стрелката не покаже горе', skFound: 'Покажуваш право кон неа! 🎉', skHomeCard: 'На небото вечерва', skNoGeo: 'Без локација сметаме за Скопје. Вклучи локација за Safari во поставките на уредот.', skN: 'север', skNE: 'североисток', skE: 'исток', skSE: 'југоисток', skS: 'југ', skSW: 'југозапад', skW: 'запад', skNW: 'северозапад', skHeight: 'Висина', skDirW: 'Насока', skRightNow: 'токму сега', skComesAt: 'Највисоко во',
@@ -96,7 +96,7 @@
       lampTapOff: 'Tap to turn off',
       tvTitle: 'What are we watching tonight?', tvTab: '🍿 Tonight', tvAdd: 'Suggest a film or series', tvWhere: 'Where? Netflix, cinema …', tvSave: 'Suggest', tvEmpty: 'No suggestions yet. What would you like to watch?', tvVote: 'Vote', tvVoted: 'Your vote', tvVotes: 'votes', tvVote1: '1 vote', tvNoVotes: 'No votes yet', tvBy: 'from', tvWinner: 'We are watching:', tvTie: "It's a tie! Vote again, or let an adult decide.", tvWaiting: 'Still waiting for', tvAllVoted: 'Everyone voted 🎉', tvTonight: 'Tonight', tvTomorrow: 'Tomorrow', tvClear: 'Start a new vote', tvWhoVotes: 'Who is voting?',
       dnTab: '🍽️ Dinner', dnTitle: 'The dinner wheel', dnSpin: 'Spin!', dnSpinning: 'Spinning …', dnResult: "Tonight we're having", dnBy: 'spun by', dnAgain: 'Spin again', dnToShop: 'Add the ingredients to the shopping list', dnOnList: 'Everything is on the list ✅', dnAdded: 'Added to the shopping list 🛒', dnAdd: 'New dinner, e.g. Tacos', dnIngr: 'Ingredients, separated by commas', dnSave: 'Put it on the wheel', dnEmpty: 'The wheel is empty. Add the dinners you like – or start with the suggestions.', dnStarter: 'Start with 8 suggestions', dnMeals: 'On the wheel', dnNeedTwo: 'Add at least two dinners to spin.', dnHome: 'for dinner tonight', dnWho: 'Who is spinning?', dnNews: 'The wheel has decided:', dnFull: 'The wheel is full (16). Remove one to add a new one.',
-      tpTab: '🏞 Things to do', tpTitle: 'What shall we do today?', tpMap: 'Show it on the map', tpNext: 'Give me another', tpCal: 'Put it in the calendar', tpMore: 'More ideas', tpAll: 'All', tpOut: '🌳 Outdoors', tpIn: '🏛 Indoors', tpHome: '🏠 At home', tpOutWhy: 'The weather suits being outside right now.', tpInWhy: 'It is wet or cold – this one is indoors.', tpHomeWhy: 'You do not have to go anywhere for this one.', tpNone: 'No ideas right now.', tpNoGeo: 'Without your position the map only shows the search, not what is nearest. You can allow location for Safari in the device settings.', tpAdded: 'Added to the calendar 📅', tpHomeCard: 'Idea for today',
+      tpTab: '🏞 Things to do', tpTitle: 'What shall we do today?', tpMap: 'Show it on the map', tpNext: 'Give me another', tpCal: 'Put it in the calendar', tpMore: 'More ideas', tpAll: 'All', tpOut: '🌳 Outdoors', tpIn: '🏛 Indoors', tpHome: '🏠 At home', tpOutWhy: 'The weather suits being outside right now.', tpInWhy: 'It is wet or cold – this one is indoors.', tpHomeWhy: 'You do not have to go anywhere for this one.', tpNone: 'No ideas right now.', tpNoGeo: 'Without your position the map only shows the search, not what is nearest. You can allow location for Safari in the device settings.', tpAdded: 'Added to the calendar 📅', tpHomeCard: 'Idea for today', tpNear: 'Nearest places', tpAway: 'away', tpFallback: 'The map shows the search, because the place list did not answer just now.',
       backHome: 'Home', shareInv: 'Share the invitation', shareHow: 'Opens the share menu – AirDrop, message or e-mail.', copyCode: 'Copy the code', invPerson: 'Invite', invMsg: 'Join our family in Familie Hjem', noShare: 'This browser has no AirDrop – the code was copied instead.',
       chTab: '📸 Challenge', chTitle: "Today's challenge", chSub: 'The same little mission for everyone. Send one photo during the day – in the evening they are all revealed at once.', chSend: 'Send your photo', chChange: 'Change photo', chMine: 'Your photo', chCap: 'Say something about it (optional)', chSent: 'Sent! 📸', chDone: 'have sent a photo', chOfW: 'of', chWaiting: 'Still waiting for', chAll: 'Everyone has sent one 🎉', chLocked: 'The photos stay hidden until 8 pm', chHidden: 'Hidden until 8 pm', chReveal: 'Reveal the collage now', chCollage: "Tonight's collage", chNone: 'No photos yet. Be the first!', chNew: 'Change the mission', chOwn: 'Write your own mission', chOwnPh: 'E.g. “Find something yellow”', chOwnSave: 'Use this mission', chWho: 'Who is sending?', chSoon: 'The collage opens at 8 pm',
       skTab: '🔭 The sky', skTitle: 'The sky tonight', skSub: 'One thing to look for before bedtime.', skLook: 'Look towards', skAbove: 'above the horizon', skFists: 'fists at arm\u2019s length', skFist: 'fist at arm\u2019s length', skBest: 'Highest at', skVis: 'Visible', skTo: 'to', skUpNow: 'It is up there right now', skDarkAt: 'Dark from', skLight: 'It does not get properly dark here tonight – light nights.', skLow: 'It sits too low tonight. Try again in a few weeks.', skNext: 'Show me something else', skSeen: 'We saw it!', skSeenWho: 'Who saw it?', skStarFor: 'saw', skMoon: 'The Moon tonight', skLit: 'lit', skWax: 'waxing', skWane: 'waning', skMoonUp: 'The Moon is', skMoonDown: 'The Moon is below the horizon right now', skMore: 'What else is up tonight', skNothing: 'Nothing is high enough tonight.', skOurs: 'Dad has photographed this one himself', skClear: 'Clear skies – a perfect evening', skSome: 'Some clouds – peek between them', skCloud: 'Overcast – maybe not tonight', skWhere: 'Where are you?', skHere: '📍 Where I am', skOhrid: '🇲🇰 At baba and dedo\u2019s', skCompass: '🧭 Turn on the compass', skTurn: 'Turn until the arrow points straight up', skFound: 'You are pointing right at it! 🎉', skHomeCard: 'In the sky tonight', skNoGeo: 'Without your position we use Oslo. You can allow location for Safari in the device settings.', skN: 'north', skNE: 'north-east', skE: 'east', skSE: 'south-east', skS: 'south', skSW: 'south-west', skW: 'west', skNW: 'north-west', skHeight: 'Height', skDirW: 'Direction', skRightNow: 'right now', skComesAt: 'Highest at',
@@ -129,7 +129,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0, finds: [], huntNew: '', skyWant: '',
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0, finds: [], huntNew: '', skyWant: '', places: null, placeFor: '', placeBusy: false, placeErr: false,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -1272,8 +1272,92 @@
   function tipMap(x) {
     var q = encodeURIComponent(findTerm(x[4] || '')), g = S.geo;
     if (!x[4]) return '';
+    if (S.places && S.places[0] && S.placeFor === (x[4] || '')) {
+      q = encodeURIComponent(S.places[0].name);
+    }
     if (IOS) return 'https://maps.apple.com/?q=' + q + (g ? '&sll=' + g.lat + ',' + g.lon + '&z=13' : '');
     return 'https://www.google.com/maps/search/' + q + (g ? '/@' + g.lat + ',' + g.lon + ',13z' : '');
+  }
+  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter'];
+  var OSM_TAG = {
+    playground: 'leisure=playground', park: 'leisure=park', 'ice rink': 'leisure=ice_rink', 'nature reserve': 'leisure=nature_reserve',
+    'bbq picnic site': 'tourism=picnic_site', viewpoint: 'tourism=viewpoint', beach: 'natural=beach', pitch: 'leisure=pitch',
+    library: 'amenity=library', museum: 'tourism=museum', 'swimming pool': 'leisure=swimming_pool', 'climbing gym': 'sport=climbing',
+    bowling: 'leisure=bowling_alley', cinema: 'amenity=cinema', cafe: 'amenity=cafe'
+  };
+  function placeKey(kind) {
+    var g = S.geo; if (!g) return '';
+    return g.lat.toFixed(2) + ',' + g.lon.toFixed(2) + ':' + (kind || '');
+  }
+  function distM(aLat, aLon, bLat, bLon) {
+    var R = 6371000, dLat = (bLat - aLat) * Math.PI / 180, dLon = (bLon - aLon) * Math.PI / 180;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(s))));
+  }
+  function fmtDist(m) { return m < 1000 ? m + ' m' : (Math.round(m / 100) / 10) + ' km'; }
+  function parsePlaces(json, lat, lon) {
+    var els = (json && json.elements) || [], out = [], i, e, name;
+    for (i = 0; i < els.length; i++) {
+      e = els[i];
+      if (e.lat == null || e.lon == null) continue;
+      name = (e.tags && (e.tags.name || e.tags['name:no'] || e.tags['name:en'])) || '';
+      if (!name) continue;
+      out.push({ name: String(name).slice(0, 80), lat: e.lat, lon: e.lon, m: distM(lat, lon, e.lat, e.lon) });
+    }
+    out.sort(function (a, b) { return a.m - b.m; });
+    return out.slice(0, 5);
+  }
+  function xhrPost(url, body, ok, fail) {
+    var x = new XMLHttpRequest();
+    x.open('POST', url, true);
+    x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      if (x.status >= 200 && x.status < 300) ok(x.responseText);
+      else fail();
+    };
+    x.onerror = fail;
+    x.send('data=' + encodeURIComponent(body));
+  }
+  function overpassTry(kind, i, done) {
+    var g = S.geo, tag = OSM_TAG[kind] || 'leisure=playground', parts = tag.split('=');
+    if (!g || i >= OVERPASS.length) { done(null); return; }
+    var q = '[out:json][timeout:8];node["' + parts[0] + '"="' + parts[1] + '"](around:2500,' + g.lat + ',' + g.lon + ');out 8;';
+    xhrPost(OVERPASS[i], q, function (txt) {
+      var json = null;
+      try { json = JSON.parse(txt); } catch (e) { json = null; }
+      var places = parsePlaces(json, g.lat, g.lon);
+      if (places.length) done(places);
+      else overpassTry(kind, i + 1, done);
+    }, function () { overpassTry(kind, i + 1, done); });
+  }
+  function loadPlaces(kind) {
+    if (!kind || !S.geo || !S.family) return;
+    if (S.placeBusy || (S.placeFor === kind && S.places)) return;
+    S.placeBusy = true; S.placeFor = kind; S.placeErr = false;
+    var key = placeKey(kind);
+    rest('place_cache', 'family_id=eq.' + S.family.id + '&cache_key=eq.' + encodeURIComponent(key) + '&select=*').then(function (rows) {
+      var row = rows && rows[0];
+      if (row && row.updated_at && (Date.now() - new Date(row.updated_at).getTime()) < 7 * 86400000 && row.places && row.places.length) {
+        S.places = row.places; S.placeBusy = false; render(); return;
+      }
+      overpassTry(kind, 0, function (places) {
+        S.placeBusy = false;
+        if (places && places.length) {
+          S.places = places; S.placeErr = false;
+          api('POST', '/rest/v1/place_cache?on_conflict=family_id,cache_key', {
+            family_id: S.family.id, cache_key: key, lat: S.geo.lat, lon: S.geo.lon, places: places, updated_at: new Date().toISOString()
+          }, { Prefer: 'resolution=merge-duplicates,return=minimal' }).catch(function () {});
+        } else { S.places = []; S.placeErr = true; }
+        render();
+      });
+    }).catch(function () {
+      overpassTry(kind, 0, function (places) {
+        S.placeBusy = false;
+        S.places = places || []; S.placeErr = !(places && places.length);
+        render();
+      });
+    });
   }
   // Posisjonen brukes bare til å sentrere kartet og hente været der dere faktisk er
   function tipGeo() {
@@ -1291,10 +1375,17 @@
   function tips() {
     var x = tipToday(), out = backBar();
     if (!x) return out + '<div class="card mute">' + esc(t('tpNone')) + '</div>';
+    if (x[4]) loadPlaces(x[4]);
     var map = tipMap(x), kinds = [['', 'tpAll'], ['u', 'tpOut'], ['i', 'tpIn'], ['h', 'tpHome']];
+    var near = '';
+    if (S.places && S.places.length && S.placeFor === (x[4] || '')) {
+      near = '<div class="mute tpwhy"><b>' + esc(t('tpNear')) + '</b></div>' + S.places.map(function (p) {
+        return '<div class="mute">' + esc(p.name) + ' · ' + esc(fmtDist(p.m)) + ' ' + esc(t('tpAway')) + '</div>';
+      }).join('');
+    } else if (S.placeErr && x[4]) near = '<div class="mute tpwhy">' + esc(t('tpFallback')) + '</div>';
     out += '<div class="card tpcard"><span class="mute">' + esc(t('tpTitle')) + (tipWx() ? ' · ' + esc(tipWx()) : '') + '</span>' +
       '<div class="tpemo">' + esc(x[0]) + '</div><b>' + esc(tipTxt(x)) + '</b>' +
-      '<div class="mute tpwhy">' + esc(t(x[1] === 'u' ? 'tpOutWhy' : x[1] === 'i' ? 'tpInWhy' : 'tpHomeWhy')) + '</div>' +
+      '<div class="mute tpwhy">' + esc(t(x[1] === 'u' ? 'tpOutWhy' : x[1] === 'i' ? 'tpInWhy' : 'tpHomeWhy')) + '</div>' + near +
       (map ? '<a class="pri big tpmap" href="' + esc(map) + '" target="_blank" rel="noopener">🗺 ' + esc(t('tpMap')) + '</a>' : '') +
       '<div class="row tprow"><button class="grow" data-act="tpnext">🔄 ' + esc(t('tpNext')) + '</button>' +
       '<button class="grow" data-act="tpcal" style="margin-left:8px">📅 ' + esc(t('tpCal')) + '</button></div></div>';

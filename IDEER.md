@@ -68,8 +68,8 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 Mål: smarte ting for foreldre som IKKE vil bruke iPaden som barnevakt – trygghet, nærhet og læring, ikke mer skjermtid.
 
 ### Søvn og trygghet (kamera-iPaden)
-- 💡 **dB-måler** – vis nivået i omtrentlige desibel i tillegg til kurven som nå finnes. *Lett.*
-- 💡 **Hostealarm** – kjenner igjen hoste (korte, kraftige lyd-støt) og teller hoster per natt; varsel ved mye hosting. Enkel versjon med lydmønster nå, KI-versjon (lydklassifisering) på nyere enheter. *Middels/stor.*
+- ✅ **dB-måler** – søvnrapporten viser omtrentlige desibel ved siden av 0–100-tallet. *26.12.2026*
+- ✅ **Hostealarm** – korte, kraftige støt telles per natt; varsel når det hostes mye. *22.12 / vist tydeligere 26.12.2026*
 - 💡 **«Maaammaaa!»/«Pappaaa!»-alarm** – reagerer når barnet roper mamma eller pappa, og varsler riktig forelder. Krever talegjenkjenning: gjøres på telefonen/serveren fra korte opptak (gammel iPad kan ikke selv). *Stor.*
 - 💡 **Søvnrapport: utvid** – tell oppvåkninger og hoster i rapporten som allerede finnes. *Middels.*
 - ✅ Nattsyn · ✅ Hvit/brun støy · ✅ Gråtvarsel · ✅ «Rop på dem» (blink + pip)
@@ -181,7 +181,8 @@ Aleksander har allerede smarte ovner i Smart Life-appen og lyspærer i Xiaomi-ap
 Aleksander ba om daglige anbefalinger til ting man kan gjøre med familie og barn i omegn. Det er bygget i dag
 («Hva finner vi på i dag?»), men to deler står igjen:
 
-- 💡 **Ekte steder i nærheten, hentet fra kartet** – I dag åpner forslaget et kartsøk («bålplass nær deg»).
+- ✅ **Ekte steder i nærheten, hentet fra kartet** – «Finn på» viser navngitte steder fra OpenStreetMap, cachet i `place_cache`. Kartsøket er reserven. *26.12.2026*
+- 💡 **Ekte steder i nærheten, hentet fra kartet** (historikk) – I dag åpner forslaget et kartsøk («bålplass nær deg»).
   Neste steg er å hente de faktiske stedene fra OpenStreetMap (ODbL-lisens) via Overpass, så kortet kan si
   «Bjørnsletta lekeplass, 800 m unna» i stedet for bare «finn en lekeplass».
   - *Hvorfor:* Da slipper man å lete i kartet, og barna ser navnet på stedet de skal til.
