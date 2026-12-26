@@ -1,0 +1,42 @@
+# WebRTC M159 (BSD), Starscream 4.0.8 (Apache-2.0)
+name: FamilieIPad
+options:
+  deploymentTarget:
+    iOS: "12.0"
+  developmentLanguage: nb
+  createIntermediateGroups: true
+packages:
+  Starscream:
+    url: https://github.com/daltoniam/Starscream.git
+    exactVersion: 4.0.8
+targets:
+  FamilieIPad:
+    type: application
+    platform: iOS
+    deploymentTarget: "12.0"
+    sources:
+      - Sources
+      - Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ilievskism.familie.ipad
+        INFOPLIST_FILE: Info.plist
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        TARGETED_DEVICE_FAMILY: "2"
+        ARCHS: arm64
+        SUPPORTS_MACCATALYST: NO
+        SWIFT_VERSION: "5.0"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    dependencies:
+      - package: Starscream
+      - framework: Frameworks/WebRTC.xcframework
+        embed: true
+        link: true
+        codeSign: true
+schemes:
+  FamilieIPad:
+    build:
+      targets:
+        FamilieIPad: all
+    archive:
+      config: Release
