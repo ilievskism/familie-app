@@ -8,6 +8,7 @@ import * as Haptics from 'expo-haptics';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Btn, Card, Chip, Empty, Celebrate } from '../../components/ui';
+import MissionBar from '../../components/MissionBar';
 
 const HUB = [
   ['/calendar', 'calendar', 'tab.cal', 'lists.hintCal', '#2563EB', '#E0F0FF'],
@@ -50,6 +51,7 @@ export default function Lists() {
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
         <Text style={[s.h1, { marginBottom: 4 }]}>{t('tab.lists')}</Text>
         <Text style={[s.mute, { marginBottom: 14 }]}>{t('lists.hub')}</Text>
+        <MissionBar t={t} />
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -5, marginBottom: 14 }}>
           {HUB.map(([href, icon, key, hint, tint, wash]) => (

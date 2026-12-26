@@ -3,6 +3,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useFamily } from '../../lib/family';
 import { C, STICKERS, s, NIGHT } from '../../lib/theme';
 import { Avatar, Empty } from '../../components/ui';
@@ -61,7 +63,12 @@ export default function Chat() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 50 : 0}>
-        <Text style={[s.h1, { paddingHorizontal: 16, paddingTop: 6 }]}>{t('tab.chat')}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 6 }}>
+          <Text style={[s.h1, { flex: 1 }]}>{t('tab.chat')}</Text>
+          <Pressable onPress={() => router.navigate('/call')} accessibilityRole="button" style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="call" size={20} color={C.pri} />
+          </Pressable>
+        </View>
         {list.length ? (
           <FlatList data={list} inverted keyExtractor={(m) => m.id} renderItem={render} contentContainerStyle={{ padding: 12 }} />
         ) : <View style={{ flex: 1, justifyContent: 'center' }}><Empty emoji="💬" text={t('chat.empty')} /></View>}

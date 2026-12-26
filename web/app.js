@@ -40,7 +40,7 @@
       skTab: 'Himmelen', skTitle: 'Himmelen i kveld', skSub: 'Én ting å se etter før leggetid.', skLook: 'Se mot', skAbove: 'over horisonten', skFists: 'knyttnever på strak arm', skFist: 'knyttneve på strak arm', skBest: 'Høyest kl.', skVis: 'Synlig', skTo: 'til', skUpNow: 'Den står der nå', skDarkAt: 'Mørkt fra kl.', skLight: 'Det blir ikke ordentlig mørkt her i natt – lyse netter.', skLow: 'Den står for lavt i natt. Prøv igjen om noen uker.', skNext: 'Vis meg noe annet', skSeen: 'Vi så den!', skSeenWho: 'Hvem så den?', skStarFor: 'så', skMoon: 'Månen i kveld', skLit: 'opplyst', skWax: 'voksende', skWane: 'minkende', skMoonUp: 'Månen står', skMoonDown: 'Månen er under horisonten nå', skMore: 'Hva mer er oppe i natt', skNothing: 'Ingenting står høyt nok i natt.', skOurs: 'Dette har pappa tatt bilde av selv', skClear: 'Skyfritt – perfekt kveld', skSome: 'Noen skyer – kikk mellom dem', skCloud: 'Overskyet – kanskje ikke i kveld', skWhere: 'Hvor står dere?', skHere: '📍 Her jeg er', skOhrid: '🇲🇰 Hos baba og dedo', skCompass: '🧭 Slå på kompasset', skTurn: 'Snu deg til pila peker rett opp', skFound: 'Du peker rett på den! 🎉', skHomeCard: 'På himmelen i kveld', skNoGeo: 'Uten posisjon regner vi for Oslo. Du kan skru på posisjon for Safari i Innstillinger på enheten.', skN: 'nord', skNE: 'nordøst', skE: 'øst', skSE: 'sørøst', skS: 'sør', skSW: 'sørvest', skW: 'vest', skNW: 'nordvest', skHeight: 'Høyde', skDirW: 'Retning', skRightNow: 'akkurat nå', skComesAt: 'Høyest kl.',
       alTab: 'Album', alTitle: 'Album', alSub: 'Familiens egne bilder. Alle i familien ser dem, ingen andre.', alNew: 'Navn på nytt album …', alNoneT: 'Lag det første albumet', alNoneS: 'Ferieturen, teleskopet, bursdagen – samle bildene ett sted, så ser baba og dedo dem med en gang.', alPics: 'bilder', alPic1: 'bilde', alAdd: '📷 Legg til bilder', alAdded: 'Lagt i albumet', alUploading: 'Laster opp …', alEmptyT: 'Tomt album', alEmptyS: 'Trykk «Legg til bilder». Du kan velge flere på én gang.', alDelAlbum: 'Slett albumet', alDelPic: 'Slett bildet', alDelQ: 'Slette albumet og alle bildene i det?', alSky: 'Er dette et bilde av noe på himmelen?', alNoSky: 'Nei', alSkySet: 'Satt – vises i Himmelen ⭐', alOurs: 'Familiens eget bilde', alHomeCard: 'i albumet', alAddFace: 'Legg til bilde av deg', alFaceWho: 'Hvem er dette?', alFaceTip: 'Bytt emoji med et ekte bilde – da kjenner barna igjen hverandre på skjermen.',
       huTitle: 'Stjernejakten', huSub: 'Hvert himmelobjekt dere huker av blir et kort i samlingen.', huOf: 'av', huFound: 'funnet', huHint: 'Trykk på et kort – da ser dere hvor det står i kveld.', huNew: 'Nytt kort i samlingen!', huLocked: 'Ikke funnet ennå', huHunt: '🎯 Jakt på denne i kveld', huTonight: 'I kveld står den', huLow: 'Den står ikke høyt nok i natt – prøv igjen om noen uker.', huBy: 'Funnet av', huSomeone: 'familien', huWant: 'Dere leter etter', huWantOff: 'Tilbake til kveldens forslag', huPlanets: 'Alle planetene', huAllSky: 'Hele himmelen', huBadge: 'Nytt merke!', huDone: 'Dere har funnet alt på himmelen! 🎉', huFirstT: 'Tomt samlealbum ennå', huFirstS: 'Gå ut i kveld, finn kveldens objekt og trykk «Vi så den!» – da får dere det første kortet.',
-      badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
+      badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
@@ -71,7 +71,7 @@
       skTab: 'Небото', skTitle: 'Небото вечерва', skSub: 'Една работа да ја побарате пред спиење.', skLook: 'Гледај кон', skAbove: 'над хоризонтот', skFists: 'тупаници со испружена рака', skFist: 'тупаница со испружена рака', skBest: 'Највисоко во', skVis: 'Се гледа', skTo: 'до', skUpNow: 'Таму е сега', skDarkAt: 'Темно од', skLight: 'Вечерва не се стемнува вистински – светли ноќи.', skLow: 'Вечерва е прениско. Пробајте за неколку недели.', skNext: 'Покажи ми нешто друго', skSeen: 'Ја видовме!', skSeenWho: 'Кој ја виде?', skStarFor: 'виде', skMoon: 'Месечината вечерва', skLit: 'осветлена', skWax: 'расте', skWane: 'опаѓа', skMoonUp: 'Месечината е на', skMoonDown: 'Месечината е под хоризонтот сега', skMore: 'Што друго е горе ноќва', skNothing: 'Ништо не е доволно високо ноќва.', skOurs: 'Ова тато го фотографирал сам', skClear: 'Без облаци – совршена вечер', skSome: 'Малку облаци – гледајте меѓу нив', skCloud: 'Облачно – можеби не вечерва', skWhere: 'Каде сте?', skHere: '📍 Тука каде сум', skOhrid: '🇲🇰 Кај баба и дедо', skCompass: '🧭 Вклучи компас', skTurn: 'Сврти се додека стрелката не покаже горе', skFound: 'Покажуваш право кон неа! 🎉', skHomeCard: 'На небото вечерва', skNoGeo: 'Без локација сметаме за Скопје. Вклучи локација за Safari во поставките на уредот.', skN: 'север', skNE: 'североисток', skE: 'исток', skSE: 'југоисток', skS: 'југ', skSW: 'југозапад', skW: 'запад', skNW: 'северозапад', skHeight: 'Висина', skDirW: 'Насока', skRightNow: 'токму сега', skComesAt: 'Највисоко во',
       alTab: 'Албуми', alTitle: 'Албуми', alSub: 'Сопствени слики на семејството. Ги гледаат само вашите.', alNew: 'Име на нов албум …', alNoneT: 'Направете го првиот албум', alNoneS: 'Летувањето, телескопот, роденденот – соберете ги сликите на едно место.', alPics: 'слики', alPic1: 'слика', alAdd: '📷 Додај слики', alAdded: 'Додадено во албумот', alUploading: 'Се качува …', alEmptyT: 'Празен албум', alEmptyS: 'Притисни „Додај слики“. Можеш да избереш повеќе одеднаш.', alDelAlbum: 'Избриши го албумот', alDelPic: 'Избриши ја сликата', alDelQ: 'Да се избрише албумот и сите слики во него?', alSky: 'Дали ова е слика од небото?', alNoSky: 'Не', alSkySet: 'Поставено – се гледа во Небото ⭐', alOurs: 'Сопствена слика на семејството', alHomeCard: 'во албумот', alAddFace: 'Додај своја слика', alFaceWho: 'Кој е ова?', alFaceTip: 'Замени го емоџито со вистинска слика – децата се препознаваат полесно.',
       huTitle: 'Лов на ѕвезди', huSub: 'Секој небесен објект што ќе го обележите станува картичка во збирката.', huOf: 'од', huFound: 'најдени', huHint: 'Допри картичка – ќе видиш каде стои вечерва.', huNew: 'Нова картичка во збирката!', huLocked: 'Сè уште не е најдено', huHunt: '🎯 Барај го ова вечерва', huTonight: 'Вечерва стои', huLow: 'Вечерва е прениско – пробајте за неколку недели.', huBy: 'Најдено од', huSomeone: 'семејството', huWant: 'Го барате', huWantOff: 'Назад на предлогот за вечерва', huPlanets: 'Сите планети', huAllSky: 'Цело небо', huBadge: 'Нова значка!', huDone: 'Го најдовте целото небо! 🎉', huFirstT: 'Збирката е сè уште празна', huFirstS: 'Излезете вечерва, најдете го објектот и допрете „Ја видовме!“ – ќе ја добиете првата картичка.',
-      badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
+      badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
@@ -102,7 +102,7 @@
       skTab: 'The sky', skTitle: 'The sky tonight', skSub: 'One thing to look for before bedtime.', skLook: 'Look towards', skAbove: 'above the horizon', skFists: 'fists at arm\u2019s length', skFist: 'fist at arm\u2019s length', skBest: 'Highest at', skVis: 'Visible', skTo: 'to', skUpNow: 'It is up there right now', skDarkAt: 'Dark from', skLight: 'It does not get properly dark here tonight – light nights.', skLow: 'It sits too low tonight. Try again in a few weeks.', skNext: 'Show me something else', skSeen: 'We saw it!', skSeenWho: 'Who saw it?', skStarFor: 'saw', skMoon: 'The Moon tonight', skLit: 'lit', skWax: 'waxing', skWane: 'waning', skMoonUp: 'The Moon is', skMoonDown: 'The Moon is below the horizon right now', skMore: 'What else is up tonight', skNothing: 'Nothing is high enough tonight.', skOurs: 'Dad has photographed this one himself', skClear: 'Clear skies – a perfect evening', skSome: 'Some clouds – peek between them', skCloud: 'Overcast – maybe not tonight', skWhere: 'Where are you?', skHere: '📍 Where I am', skOhrid: '🇲🇰 At baba and dedo\u2019s', skCompass: '🧭 Turn on the compass', skTurn: 'Turn until the arrow points straight up', skFound: 'You are pointing right at it! 🎉', skHomeCard: 'In the sky tonight', skNoGeo: 'Without your position we use Oslo. You can allow location for Safari in the device settings.', skN: 'north', skNE: 'north-east', skE: 'east', skSE: 'south-east', skS: 'south', skSW: 'south-west', skW: 'west', skNW: 'north-west', skHeight: 'Height', skDirW: 'Direction', skRightNow: 'right now', skComesAt: 'Highest at',
       alTab: 'Albums', alTitle: 'Albums', alSub: 'Your family’s own photos. Everyone in the family sees them, nobody else.', alNew: 'Name of new album …', alNoneT: 'Make the first album', alNoneS: 'The holiday, the telescope, the birthday – gather the photos in one place so baba and dedo see them right away.', alPics: 'photos', alPic1: 'photo', alAdd: '📷 Add photos', alAdded: 'Added to the album', alUploading: 'Uploading …', alEmptyT: 'Empty album', alEmptyS: 'Tap “Add photos”. You can pick several at once.', alDelAlbum: 'Delete album', alDelPic: 'Delete photo', alDelQ: 'Delete the album and every photo in it?', alSky: 'Is this a photo of something in the sky?', alNoSky: 'No', alSkySet: 'Set – it will show up in The sky ⭐', alOurs: 'Our own photo', alHomeCard: 'in the album', alAddFace: 'Add a photo of you', alFaceWho: 'Who is this?', alFaceTip: 'Swap the emoji for a real photo – then the children recognise each other on screen.',
       huTitle: 'The star hunt', huSub: 'Every object you tick off becomes a card in the collection.', huOf: 'of', huFound: 'found', huHint: 'Tap a card to see where it sits tonight.', huNew: 'A new card in the collection!', huLocked: 'Not found yet', huHunt: '🎯 Hunt for this one tonight', huTonight: 'Tonight it sits', huLow: 'It sits too low tonight – try again in a few weeks.', huBy: 'Found by', huSomeone: 'the family', huWant: 'You are looking for', huWantOff: 'Back to tonight\u2019s pick', huPlanets: 'All the planets', huAllSky: 'The whole sky', huBadge: 'New badge!', huDone: 'You have found the whole sky! 🎉', huFirstT: 'The collection is still empty', huFirstS: 'Head out tonight, find the object and tap \u201cWe saw it!\u201d \u2013 that is your first card.',
-      badCode: 'No family found with that code', joinAs: 'Join as {name}', shopDone: 'Checked off 🛒', todoDone: 'Well done! ✅', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
+      badCode: 'No family found with that code', joinAs: 'Join as {name}', shopDone: 'Checked off 🛒', todoDone: 'Well done! ✅', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', mcCall: 'Call', mcFocus: 'Focus', mcGames: 'Games', mcArchive: 'Sounds', secTitle: 'Security', secRls: 'Only your family can see the data. The database is locked with Row-Level Security.', secAnon: 'No email or password is stored. Each device signs in anonymously.', secTrack: 'No tracking and no ads.', secMem: 'connected family members', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
   var LANGS = [['no', 'Norsk'], ['mk', 'Македонски'], ['en', 'English']];
@@ -303,14 +303,14 @@
     if (window.FHX && FHX.onToken) FHX.onToken(at);
   };
   function boot() {
-    var em = /#embed=(cam|map|home|dinner|chall|tips|sky|album|cal|tv|lamp|stars)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?(?:&tema=(day|night))?/.exec(location.hash);
+    var em = /#embed=(cam|map|home|dinner|chall|tips|sky|album|cal|tv|lamp|stars|focus|call|games|sleep)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?(?:&tema=(day|night))?/.exec(location.hash);
     if (em) {
       S.embed = em[1]; window.__setToken(decodeURIComponent(em[2]));
       if (em[4]) S.lang = em[4];
       S.theme = em[5] || null; setTheme();
       document.documentElement.className += ' embed';
       if (em[1] === 'stars') S.tab = 'stars';
-      else if (em[1] === 'home' || em[1] === 'cam' || em[1] === 'map') S.tab = em[1];
+      else if (em[1] === 'home' || em[1] === 'cam' || em[1] === 'map' || em[1] === 'focus' || em[1] === 'call' || em[1] === 'games' || em[1] === 'sleep') S.tab = em[1];
       else { S.tab = 'lists'; S.listTab = em[1]; }
       openFamily(em[3]).catch(function (e) { $('app').innerHTML = '<div class="wrap"><div class="card">' + esc(t('err')) + ' ' + esc(e.message) + '</div></div>'; });
       return;
@@ -348,7 +348,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
     $('app').innerHTML = '<div class="wrap" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
@@ -518,6 +518,7 @@
     // Skriveboksen: det du skriver her, kommer opp hos alle
     var qwho = isHome ? '<label class="qwho"><select id="qwho" aria-label="' + esc(t('whoWrites')) + '">' + kids().concat([S.me]).map(function (m) { return '<option value="' + m.id + '"' + (speaker().id === m.id ? ' selected' : '') + '>' + esc(m.avatar + ' ' + m.name) + '</option>'; }).join('') + '</select></label>' : '';
     out += '<form class="quick" id="quick"><textarea id="qtxt" rows="1" maxlength="1000" placeholder="' + esc(t('quickPh')) + '"></textarea><div class="qrow"><label class="qpic">' + ICON.photo + esc(t('pic')) + '<input type="file" accept="image/*" class="hide postpic"></label>' + qwho + '<button class="qsend" type="submit" aria-label="' + esc(t('post')) + '">' + ICON.up + '</button></div></form>';
+    out += missionBar();
     out += '<div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div>';
     var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
@@ -565,7 +566,8 @@
     if (it) { var sb = ls('seenBy') || {}; if (!(sb[id] > it.created_at)) sb[id] = it.created_at; ls('seenBy', sb); }
     var ft = m.facetime ? String(m.facetime).replace(/[\s()\-]/g, '') : '';
     var href = ft ? (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) ? 'facetime://' + ft : 'tel:' + ft) : '#';
-    var call = m.id === S.me.id || (m.role === 'kid' && !ft) ? '' : '<a class="ringbtn' + (ft ? '' : ' off') + '" href="' + esc(href) + '"' + (ft ? '' : ' data-noft="1"') + '>' + ICON.phone + '<span>' + esc(t('ring')) + ' ' + esc(m.name) + '</span></a>';
+    var call = m.id === S.me.id ? '' : '<button class="ringbtn" data-act="gocall" data-id="' + m.id + '">' + ICON.phone + '<span>' + esc(t('ring')) + ' ' + esc(m.name) + '</span></button>' +
+      (ft ? '<a class="ringbtn" href="' + esc(href) + '">' + ICON.phone + '<span>FaceTime</span></a>' : '');
     sheet('<div class="sbars">' + L.map(function (x, n) { return '<i class="' + (n < i ? 'done' : n === i ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
       '<div class="shead">' + av(m, 'm') + '<div class="grow"><b>' + esc(m.name) + '</b><span>' + (it ? esc(ago(it.created_at)) : '') + '</span></div><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div>' +
       '<div class="smid"' + (it && it.kind !== 'image' ? ' style="background:' + esc(m.color) + '"' : '') + '>' + mid + (it ? '<button class="sprev" data-act="snav" data-id="' + id + '" data-i="' + (i - 1) + '" aria-label="‹"></button><button class="snext" data-act="snav" data-id="' + id + '" data-i="' + (i + 1) + '" aria-label="›"></button>' : '') + '</div>' +
@@ -631,8 +633,18 @@
     phone: ic('<path d="M5 4 H9 L11 9 L8.5 10.8 A12 12 0 0 0 13.2 15.5 L15 13 L20 15 V19 A1.5 1.5 0 0 1 18.4 20.5 A15.5 15.5 0 0 1 3.5 5.6 A1.5 1.5 0 0 1 5 4 Z"/>'),
     plus: ic('<path d="M12 5 V19 M5 12 H19"/>'),
     bell: ic('<path d="M4 6 H20 V20 H4 Z M4 10 H20 M8 3.5 V7 M16 3.5 V7"/>'),
-    set: ic('<path d="M4 7 H13 M19 7 H20 M4 17 H5 M11 17 H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>')
+    set: ic('<path d="M4 7 H13 M19 7 H20 M4 17 H5 M11 17 H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'),
+    rocket: ic('<path d="M12 3 C14 7 15 11 15 14 L9 14 C9 11 10 7 12 3 Z"/><path d="M9 14 L7 19 L12 16 L17 19 L15 14"/><circle cx="12" cy="10" r="1.4"/>'),
+    game: ic('<rect x="3" y="8" width="18" height="10" rx="3"/><path d="M8 13 H12 M10 11 V15"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="14.5" r="1"/>'),
+    mic: ic('<rect x="9" y="4" width="6" height="10" rx="3"/><path d="M6 12 A6 6 0 0 0 18 12 M12 18 V21"/>')
   };
+  function missionBar() {
+    return '<div class="missionbar">' +
+      '<button data-act="gocall">' + ICON.phone + '<b>' + esc(t('mcCall')) + '</b></button>' +
+      '<button data-act="gofocus">' + ICON.rocket + '<b>' + esc(t('mcFocus')) + '</b></button>' +
+      '<button data-act="gogames">' + ICON.game + '<b>' + esc(t('mcGames')) + '</b></button>' +
+      '<button data-act="gosleep">' + ICON.mic + '<b>' + esc(t('mcArchive')) + '</b></button></div>';
+  }
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
   var WX = { t: null, code: null, wind: null, at: 0 };
@@ -683,7 +695,8 @@
     return s || S.me;
   }
   function chat() {
-    var out = '<div class="msgs" id="msgs">' + msgList() + '</div>';
+    var out = '<div class="row" style="margin-bottom:8px"><button class="pri" data-act="gocall">' + ICON.phone + ' ' + esc(t('mcCall')) + '</button></div>';
+    out += '<div class="msgs" id="msgs">' + msgList() + '</div>';
     var who = '';
     if (S.me.role === 'home') {
       var opts = [S.me].concat(kids());
@@ -776,6 +789,7 @@
     var rows = S.items.filter(function (i) { return i.list === L; });
     rows.sort(function (a, b) { return (a.done - b.done) || (a.created_at < b.created_at ? 1 : -1); });
     var out = listSeg();
+    out += missionBar();
     out += '<form class="card" id="additem"><div class="row"><input class="grow" id="itemtxt" placeholder="' + esc(t('add')) + '" autocomplete="off"><button class="pri" type="submit">+</button></div>';
     if (L === 'todo' && kids().length) {
       out += '<div style="margin-top:10px"><span class="mute">' + esc(t('forKid')) + '</span><div class="wrapflex" style="margin-top:6px"><button type="button" class="chip on" data-act="pickkid" data-id="">' + esc(t('nobody')) + '</button>' +
@@ -1932,6 +1946,9 @@
   function settings() {
     var out = '<div class="row top"><h1 class="grow">' + esc(t('set')) + '</h1><button class="ghost" data-tab="home">✕</button></div>';
     out += '<div class="card"><h2>' + esc(t('lang')) + '</h2><div class="wrapflex">' + LANGS.map(function (l) { return '<button class="chip ' + (S.lang === l[0] ? 'on' : '') + '" data-act="lang" data-l="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div></div>';
+    var nMem = S.members.filter(function (m) { return m.user_id; }).length;
+    out += '<div class="card secpanel"><h2>' + esc(t('secTitle')) + '</h2><ul><li>' + esc(t('secRls')) + '</li><li>' + esc(t('secAnon')) + '</li><li>' + esc(t('secTrack')) + '</li></ul><p class="mute">' + nMem + ' ' + esc(t('secMem')) + '</p>' +
+      (isAdult() ? '<button class="big" data-act="newcode">🔄 ' + esc(t('newCode')) + '</button>' : '') + '</div>';
     out += '<form class="card" id="meform"><h2>' + esc(t('me')) + '</h2><div class="row" style="margin-bottom:10px"><button type="button" class="ghost" data-act="cycleav" style="padding:0">' + av(S.me, 'l') + '</button><input class="grow" id="myname" value="' + esc(S.me.name) + '"></div>' + facePick(S.me) +
       (S.me.role !== 'home' ? '<div class="mute">' + esc(t('ftLabel')) + '</div><input id="myft" value="' + esc(S.me.facetime || '') + '" style="margin-bottom:10px" inputmode="tel">' : '') +
       '<button class="pri big" type="submit">' + esc(t('save')) + '</button></form>';
@@ -2144,6 +2161,14 @@
     }
     if (a === 'godinner' && goNative('dinner')) return;
     if (a === 'godinner') { S.tab = 'lists'; S.listTab = 'dinner'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'gofocus' && goNative('focus')) return;
+    if (a === 'gofocus') { S.tab = 'focus'; ls('tab', 'focus'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'gocall' && goNative('call')) return;
+    if (a === 'gocall') { S.tab = 'call'; ls('tab', 'call'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'gogames' && goNative('games')) return;
+    if (a === 'gogames') { S.tab = 'games'; ls('tab', 'games'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'gosleep' && goNative('sleep')) return;
+    if (a === 'gosleep') { S.tab = 'sleep'; ls('tab', 'sleep'); render(); window.scrollTo(0, 0); return; }
     if (a === 'dnemo') { dnEmoPick = (dnEmoPick + 1) % DN_EMO.length; el.innerHTML = DN_EMO[dnEmoPick]; return; }
     if (a === 'dndel') { S.meals = S.meals.filter(function (x) { return x.id !== id; }); if (S.spin && S.spin.dinner_id === id) S.spin = null; render(); run(remove('dinners', 'id=eq.' + id).then(refreshNow)); return; }
     if (a === 'dnstart') {

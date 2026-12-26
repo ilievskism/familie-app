@@ -835,7 +835,7 @@
     }
     out += '<div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
-    out += '<div class="card"><h2>' + esc(t('sleepRep')) + '</h2><div id="sleepbox">' + sleepInner() + '</div></div>';
+    out += '<div class="card"><h2>' + esc(t('sleepRep')) + '</h2><div id="sleepbox">' + sleepInner() + '</div><button class="big" data-act="gosleep" style="margin-top:10px">' + esc(t('sleepRep')) + ' →</button></div>';
     if (!S.embed) {
       out += '<div class="card"><h2>' + esc(t('beCam')) + '</h2><div class="mute">' + esc(t('camName')) + '</div><div class="wrapflex" style="margin:6px 0 10px">' +
         t('camNames').split(',').map(function (n) { return '<button class="chip ' + (ST.name === n ? 'on' : '') + '" data-act="camname" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
@@ -984,6 +984,7 @@
       if (a === 'camstart') { stationStart(); return true; }
       if (a === 'camresume') { var sv = F.ls('station') || {}; if (sv.mode) { ST.mode = sv.mode; ST.name = sv.name || ST.name; ST.sens = sv.sens || ST.sens; } stationStart(); return true; }
       if (a === 'playclip') { playClip(id, el.getAttribute('data-p')); return true; }
+      if (a === 'gosleep') { if (S.embed && window.ReactNativeWebView) { window.ReactNativeWebView.postMessage('go:sleep'); return true; } S.tab = 'sleep'; F.render(); return true; }
       if (a === 'night') { loadSleep(el.getAttribute('data-k')); return true; }
       if (a === 'sleepretry') { loadSleep(SLP.night); return true; }
       if (a === 'slpbin') { SLP.pick = +el.getAttribute('data-i'); var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); return true; }

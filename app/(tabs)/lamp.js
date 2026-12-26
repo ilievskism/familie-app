@@ -1,5 +1,5 @@
 // Lykta: hjemme-iPaden blir en lampe. Herfra styrer du den fra telefonen.
-// Widgeten (expo-widgets, MIT) speiler av/på og nattlys på låseskjermen.
+// Låseskjerm-widgeten er parkert til App Group er satt opp i Apple Developer Portal.
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

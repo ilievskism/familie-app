@@ -34,7 +34,11 @@ Alle enheter logger inn anonymt. Familien bindes med 8-tegns kode (`families.inv
 | Lykta | `lampView()` | native `lamp.js` + widget | Widget på Hjem-/låseskjerm (iOS 17+). |
 | Middag / utfordring / finn på | ferdige web-skjermer | `dinner.js` / `challenge.js` / `tips.js` som WebView | Ikke skrevet på nytt. |
 | Album | `albumList()` | native `album.js` | |
-| Innstillinger | `settings()` | `app/settings.js` | Profilbilde kan lagres begge steder. |
+| Innstillinger | `settings()` | `app/settings.js` | Profilbilde kan lagres begge steder. Sikkerhetspanel og ny invitasjonskode. |
+| Fokus | `web/focus.js` | `app/(tabs)/focus.js` | Én ting nå, hjernedump, barnerutiner. |
+| Ring familien | `web/call.js` | `app/(tabs)/call.js` (WebView) | Video og lyd over `call:<familie-id>`. FaceTime er reserve. |
+| Spill | `web/games.js` | `app/(tabs)/games.js` | Snake og ping pong. Rekorder i `game_scores`. |
+| Lydarkiv | `web/archive.js` | `app/(tabs)/sleep.js` | Bølgeform, hastighet, boost, tagger. |
 
 Faner nederst: **Hjem · Chat · Kamera · Kart · Lister**.
 
@@ -46,7 +50,7 @@ Faner nederst: **Hjem · Chat · Kamera · Kart · Lister**.
 
 Hjem-kortene kaller `goNative` først. På iPad (ingen WebView-bro) faller de tilbake til vanlig fane-bytte i nettversjonen.
 
-Nettversjonen godtar `#embed=dinner|chall|tips|sky|album|cal|tv|lamp|stars` i tillegg til `home|cam|map`.
+Nettversjonen godtar `#embed=dinner|chall|tips|sky|album|cal|tv|lamp|stars|focus|call|games|sleep` i tillegg til `home|cam|map`.
 
 ---
 
@@ -77,3 +81,4 @@ Hjem-kortene sorteres etter tid på døgnet: morgen = kalender og utfordring fø
 - `sky.test.mjs` / `sleep.test.mjs` – himmel og søvnkurve
 - `hunt.test.mjs` / `places.test.mjs` / `runde3.test.mjs` – Stjernejakten, OSM-steder, dB og oppvåkninger
 - `kamera.test.mjs` – WebRTC mellom to faner over falsk Phoenix-kanal
+- `focus.test.mjs` / `games.test.mjs` / `archive.test.mjs` / `mission.test.mjs` – Fokus, arkade, lydarkiv, samtale og Safari 12

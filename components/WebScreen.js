@@ -15,6 +15,7 @@ const GO = {
   set: '/settings', chat: '/chat', cal: '/calendar', stars: '/stars', lists: '/lists',
   map: '/map', cam: '/camera', home: '/', sky: '/sky', tips: '/tips', chall: '/challenge',
   dinner: '/dinner', album: '/album', lamp: '/lamp', tv: '/tonight', tonight: '/tonight', sleep: '/sleep',
+  focus: '/focus', call: '/call', games: '/games',
 };
 
 function Pulse({ style, children }) {
