@@ -26,7 +26,7 @@ export default function TabsLayout() {
       tabBarActiveTintColor: C.ink,
       tabBarInactiveTintColor: C.mute,
       tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-      tabBarStyle: { backgroundColor: C.bg, borderTopColor: C.line },
+      tabBarStyle: { backgroundColor: C.bg, borderTopColor: C.line, height: 58, paddingTop: 4 },
       tabBarIcon: ({ color, size, focused }) => <Ionicons name={ICON[route.name] + (focused ? '' : '-outline')} size={size + 2} color={color} />,
     })}>
       <Tabs.Screen name="index" options={{ title: t('tab.home') }} />

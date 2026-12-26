@@ -30,14 +30,14 @@ export default function Stars() {
                 <Avatar m={k} size={64} />
                 <View style={{ marginLeft: 12, flex: 1 }}>
                   <Text style={{ fontFamily: 'SourceSerif4_500Medium', fontSize: 22, color: C.plum }}>{k.name}</Text>
-                  <Text style={{ fontSize: 40, fontWeight: '800', color: C.star }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
+                  <Text style={{ fontSize: 32, fontWeight: '800', color: C.star }}>{n} <Text style={[s.mute, { fontSize: 16 }]}>⭐ {t('stars.of')} {g.goal}</Text></Text>
                 </View>
               </View>
               <View style={{ marginVertical: 10 }}><Jar n={n} goal={g.goal} height={24} /></View>
               <Text style={s.txt}>{g.prize ? '🎁 ' + g.prize + ' – ' : ''}{left ? t('stars.left') + ' ' + left + ' ⭐' : t('stars.done')}</Text>
               {isAdult && (
                 <View style={[s.row, { marginTop: 12 }]}>
-                  <Btn color={C.ok} title="+1 ⭐" style={{ flex: 1 }} onPress={() => act.giveStar(k.id, 1, t('stars.good'))} />
+                  <Btn color={C.ok} title="+1 ⭐" style={{ flex: 1 }} onPress={() => { act.giveStar(k.id, 1, t('stars.good')); }} />
                   <View style={{ width: 8 }} />
                   <Btn title="−1" style={{ flex: 1 }} onPress={() => act.giveStar(k.id, -1, '')} />
                   <View style={{ width: 8 }} />

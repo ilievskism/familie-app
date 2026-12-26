@@ -13,7 +13,7 @@ test('iPhone-tekstene har samme nøkler på alle tre språk', () => {
   const src = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
   const D = lastD(src, /^const D = \{[\s\S]*?\n\};/m);
   const base = Object.keys(D.no);
-  for (const k of ['lists.hub', 'dn.tab', 'ch.tab', 'tp.tab', 'chat.sendFail', 'ob.joinedOther']) {
+  for (const k of ['lists.hub', 'dn.tab', 'ch.tab', 'tp.tab', 'chat.sendFail', 'ob.joinedOther', 'ob.joinAs', 'lists.shopDone', 'lists.todoDone']) {
     assert.ok(D.no[k], 'mangler ' + k);
   }
   for (const lang of ['mk', 'en']) {

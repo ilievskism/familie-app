@@ -467,3 +467,26 @@ button.aldel, .aldel { display: block; width: 100%; margin-top: 10px; background
 button.hubtn { margin-top: 14px; background: #ffd98a; border-color: #ffd98a; color: #2a1c05; }
 @media (min-width: 700px) { .hutile { width: 16.66%; } }
 @media (prefers-reduced-motion: reduce) { .hutile.hunew .huemo, .hutile.hunew .hun, .husheet.on .huemo2 { -webkit-animation: none; animation: none; } }
+
+/* Runde 2: tydeligere kort, nattstemning, feiring og to rader i Lister */
+html.night, html.night body { background: #171410; }
+html.part-evening .hello h1, html.part-night .hello h1 { letter-spacing: -.3px; }
+html.part-night .quick, html.part-night .card { box-shadow: 0 0 0 1px rgba(232, 176, 75, .08); }
+.card { border-radius: 20px; }
+button { -webkit-transition: -webkit-transform .12s ease, opacity .12s ease; transition: transform .12s ease, opacity .12s ease; }
+button:active { -webkit-transform: scale(.97); transform: scale(.97); }
+.tick.on { box-shadow: 0 0 0 4px rgba(184, 88, 56, .16); }
+.toast { top: auto; bottom: 78px; }
+.boot { -webkit-animation: bootPulse 1.4s ease-in-out infinite; animation: bootPulse 1.4s ease-in-out infinite; }
+@-webkit-keyframes bootPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bootPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.seg2 { overflow: visible; }
+.segrow { white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 6px; }
+.segrow button { margin: 0 6px 0 0; }
+.emptybox { text-align: center; padding: 18px 8px 8px; }
+.emptyemo { font-size: 40px; line-height: 1.1; margin-bottom: 6px; }
+.joinas { margin: 12px 0 4px; }
+.slpgraph i { cursor: pointer; }
+.slpgraph i.on { opacity: 1; background: var(--ink); }
+.slpread { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); min-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .boot, button { -webkit-animation: none; animation: none; -webkit-transition: none; transition: none; } }

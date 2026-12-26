@@ -22,11 +22,11 @@ Alle enheter logger inn anonymt. Familien bindes med 8-tegns kode (`families.inv
 
 | Skjerm | Nett (`web/`) | iPhone (`app/`) | Merknad |
 |---|---|---|---|
-| Oppstart / bli med | `onboarding()` | `components/Onboarding.js` | Nettlenke `?kode=` virker overalt. QR i appen peker på samme nettlenke. |
+| Oppstart / bli med | `onboarding()` | `components/Onboarding.js` | Nettlenke `?kode=` og `som=` virker overalt. QR i appen peker på samme nettlenke. |
 | Hjem | `home()` | `WebScreen mode="home"` | Samme skjerm. Kortene kaller `goNative`. |
 | Chat | `chat()` | `app/(tabs)/chat.js` | Native chat. Ulest-prikk på fanen. |
 | Kamera / søvnmonitor | `live.js` | `WebScreen mode="cam"` | Samme skjerm. Søvnfeil vises, ikke som «rolig natt». |
-| Søvnrapport | `sleepInner()` | `app/(tabs)/sleep.js` | Stille netter med kurve vises i arkivet. |
+| Søvnrapport | `sleepInner()` | `app/(tabs)/sleep.js` | Stille netter med kurve vises i arkivet. iPad-kurven kan trykkes. «Hørt» settes først når lyden spiller. |
 | Kart | Leaflet | native maps | Appen kan dele posisjon i bakgrunnen. |
 | Lister | `lists()` + segment | hub-kort + handle/gjøremål | iPhone-Lister er oversikt over alle familiefunksjoner. |
 | Kalender / stjerner / i kveld / lykta | under Lister | skjulte faner med tilbake-lenke | Nås fra Lister-kort og Hjem. |
@@ -72,4 +72,5 @@ Hjem-kortene sorteres etter tid på døgnet: morgen = kalender og utfordring fø
 - `natt.test.mjs` – søvn-natt og stille netter i arkivet
 - `nav.test.mjs` – Hjem-kort og WebScreen-snarveier
 - `tekster.test.mjs` – tre språk
+- `runde2.test.mjs` – `som=`, hørt-etter-avspilling, trykkbar nattkurve
 - `sky.test.mjs` / `sleep.test.mjs` – himmel og søvnkurve

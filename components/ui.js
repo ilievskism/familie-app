@@ -59,9 +59,20 @@ export function Card({ title, children, style }) {
 
 export function Empty({ emoji, text }) {
   return (
-    <View style={{ alignItems: 'center', paddingVertical: 26 }}>
-      <Text style={{ fontSize: 44 }}>{emoji}</Text>
-      <Text style={[s.mute, { marginTop: 6, textAlign: 'center' }]}>{text}</Text>
+    <View style={{ alignItems: 'center', paddingVertical: 22 }}>
+      <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 36 }}>{emoji}</Text>
+      </View>
+      <Text style={[s.mute, { marginTop: 10, textAlign: 'center', paddingHorizontal: 12 }]}>{text}</Text>
+    </View>
+  );
+}
+
+export function Celebrate({ show, text }) {
+  if (!show) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 16, right: 16, bottom: 18, backgroundColor: C.ink, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' }}>
+      <Text style={{ color: C.bg, fontWeight: '700', fontSize: 16 }}>{text}</Text>
     </View>
   );
 }

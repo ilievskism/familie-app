@@ -46,7 +46,7 @@ export default function Chat() {
         {m.kind === 'sticker' ? (
           <Text style={{ fontSize: 60, marginHorizontal: 8 }}>{m.body}</Text>
         ) : (
-          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10,
+          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10, borderWidth: 1, borderColor: C.line,
             borderBottomLeftRadius: mine ? 18 : 6, borderBottomRightRadius: mine ? 6 : 18 }}>
             {!mine && <Text style={{ fontWeight: '700', fontSize: 13, marginBottom: 2, color: C.mute }}>{from ? from.name : '?'}</Text>}
             {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={[s.txt, mine && { color: C.ink }]}>{m.body}</Text>}

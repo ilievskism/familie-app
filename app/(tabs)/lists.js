@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
-import { Btn, Card, Chip, Empty } from '../../components/ui';
+import { Btn, Card, Chip, Empty, Celebrate } from '../../components/ui';
 
 const HUB = [
   ['/calendar', '📅', 'tab.cal', '#7a4a1e'],
@@ -27,6 +27,7 @@ export default function Lists() {
   const [text, setText] = useState('');
   const [kid, setKid] = useState(null);
   const [stars, setStars] = useState(0);
+  const [cheer, setCheer] = useState('');
   const kids = members.filter((m) => m.role === 'kid');
   const rows = items.filter((i) => i.list === list).sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
   const openShop = items.filter((i) => i.list === 'shop' && !i.done).length;
@@ -53,7 +54,7 @@ export default function Lists() {
           {HUB.map(([href, emo, key, color]) => (
             <Pressable key={href} onPress={() => go(href)} accessibilityRole="button"
               style={({ pressed }) => ({ width: '50%', padding: 4, opacity: pressed ? 0.82 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
-              <View style={{ backgroundColor: C.card, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 12, minHeight: 78, borderWidth: 1, borderColor: C.line }}>
+              <View style={{ backgroundColor: C.card, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 12, minHeight: 82, borderWidth: 1, borderColor: C.line, borderLeftWidth: 4, borderLeftColor: NIGHT ? C.pri : color }}>
                 <Text style={{ fontSize: 26 }}>{emo}</Text>
                 <Text style={{ marginTop: 4, fontWeight: '700', color: NIGHT ? C.ink : color, fontSize: 15 }}>{t(key)}</Text>
               </View>
@@ -89,7 +90,7 @@ export default function Lists() {
             const k = memberById(it.kid_id);
             return (
               <View key={it.id} style={[s.row, { paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }]}>
-                <Pressable onPress={() => { act.toggleItem(it); Haptics.notificationAsync(it.done ? Haptics.NotificationFeedbackType.Warning : Haptics.NotificationFeedbackType.Success).catch(() => {}); }} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: it.done }}
+                <Pressable onPress={() => { const nextDone = !it.done; act.toggleItem(it); Haptics.notificationAsync(nextDone ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {}); if (nextDone) { setCheer(list === 'shop' ? t('lists.shopDone') : t('lists.todoDone')); setTimeout(() => setCheer(''), 1600); } }} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: it.done }}
                   style={{ width: 32, height: 32, borderRadius: 10, borderWidth: 3, borderColor: it.done ? C.ok : C.mute, backgroundColor: it.done ? C.ok : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
                   {it.done ? <Text style={{ color: C.onPri, fontWeight: '900' }}>✓</Text> : null}
                 </Pressable>
@@ -104,6 +105,7 @@ export default function Lists() {
           {rows.some((r) => r.done) && <View style={{ marginTop: 10 }}><Btn small title={t('lists.clear')} onPress={() => act.clearDone(list)} /></View>}
         </Card>
       </ScrollView>
+      <Celebrate show={!!cheer} text={cheer} />
     </SafeAreaView>
   );
 }

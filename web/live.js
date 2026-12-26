@@ -19,6 +19,7 @@
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
       sleepErr: 'Fikk ikke hentet søvnrapporten. Prøv igjen.',
+      explore: 'Trykk på kurven for å se lydtoppene', peak: 'Lydtopp kl.', gap: 'Ingen måling her',
       errHead: 'Kameraet kunne ikke starte',
       errStandalone: 'Denne iPaden kjører Familie fra hjem-skjerm-ikonet, og eldre iPader får ikke lov til å bruke kameraet derfra. Åpne Familie i Safari i stedet, så virker kameraet.',
       errDenied: 'iPaden sa nei til kamera og mikrofon. Slå det på: Innstillinger → Safari → Kamera og Mikrofon (på nyere iPader: Innstillinger for nettsteder → Kamera → Tillat). Last så siden på nytt.',
@@ -44,6 +45,7 @@
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
       sleepErr: 'Извештајот за спиење не се вчита. Пробај пак.',
+      explore: 'Допри ја кривата за да ги видиш врвовите', peak: 'Врв во', gap: 'Нема мерење тука',
       errHead: 'Камерата не може да се вклучи',
       errStandalone: 'Овој iPad ја отвора Familie од иконата на почетниот екран, а постарите iPad-уреди не смеат да ја користат камерата оттаму. Отвори ја Familie во Safari.',
       errDenied: 'iPad-от не дозволува камера и микрофон. Вклучи во Поставки → Safari → Камера и микрофон, па освежи ја страницата.',
@@ -65,6 +67,7 @@
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
       sleepErr: 'Could not load the sleep report. Try again.',
+      explore: 'Tap the chart to see sound peaks', peak: 'Peak at', gap: 'No reading here',
       errHead: 'The camera could not start',
       errStandalone: 'This iPad runs Familie from the Home Screen icon, and older iPads are not allowed to use the camera there. Open Familie in Safari instead.',
       errDenied: 'The iPad said no to camera and microphone. Turn it on: Settings → Safari → Camera and Microphone, then reload the page.',
@@ -645,7 +648,7 @@
     }).catch(function () { VW.show = false; vbtn('vshow', false); F.toast(t('noMedia')); });
   }
   // ---------------------------------------------------------------- Søvnrapport
-  var SLP = { log: [], clips: [], all: [], logAts: [], night: null, at: 0, urls: {}, err: '' };
+  var SLP = { log: [], clips: [], all: [], logAts: [], bins: [], pick: null, night: null, at: 0, urls: {}, err: '' };
   var SHORTDAY = { no: ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'], mk: ['нед', 'пон', 'вто', 'сре', 'чет', 'пет', 'саб'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
   // En natt regnes fra kl. 12 til kl. 12 neste dag, så klokka 02 hører til kvelden før
   function nightKey(d) { var x = new Date(d.getTime()); if (x.getHours() < 12) x.setDate(x.getDate() - 1); return F.ymd(x); }
@@ -661,7 +664,7 @@
   function loadSleep(key) {
     if (!S.family) return;
     SLP.night = key || SLP.night || nightKey(new Date());
-    SLP.err = '';
+    SLP.err = ''; SLP.pick = null;
     var from = nightFrom(SLP.night), to = new Date(from.getTime() + 86400000);
     var since = new Date(Date.now() - 14 * 86400000).toISOString();
     Promise.all([
@@ -707,12 +710,13 @@
     // Ett stolpediagram over natta: samler minuttene i 60 like bolker
     var L = SLP.log, first = L.length ? new Date(L[0].at).getTime() : Date.now(), last = L.length ? new Date(L[L.length - 1].at).getTime() : Date.now();
     var span = Math.max(60000, last - first), N = 60, bins = [];
-    for (var i = 0; i < N; i++) bins.push({ p: 0, n: 0, c: 0 });
+    for (var i = 0; i < N; i++) bins.push({ p: 0, n: 0, c: 0, at: null });
     L.forEach(function (x) {
       var k = Math.min(N - 1, Math.floor((new Date(x.at).getTime() - first) / span * N));
-      if (x.peak > bins[k].p) bins[k].p = x.peak;
+      if (x.peak > bins[k].p) { bins[k].p = x.peak; bins[k].at = x.at; }
       bins[k].n++; bins[k].c += (x.coughs || 0);
     });
+    SLP.bins = bins;
     var loudest = null;
     L.forEach(function (x) { if (!loudest || x.peak > loudest.peak) loudest = x; });
     // Roet seg: første minutt der det er stille de neste 20 minuttene
@@ -733,9 +737,10 @@
     // Si tydelig at monitoren faktisk gikk, så «ingen lyder» ikke forveksles med «var ikke på»
     if (L.length) out += '<div class="mute slpran">' + esc(t('ranFrom') + ' ' + hm(new Date(first)) + '–' + hm(new Date(last)) + (coughs ? '' : ' · ' + t('noCough'))) + '</div>';
     if (L.length) {
-      out += '<div class="slpgraph">' + bins.map(function (b) {
-        return '<i style="height:' + Math.max(3, b.p) + '%"' + (b.c ? ' class="cgh"' : b.p > 45 ? ' class="hi"' : '') + '></i>';
+      out += '<div class="slpgraph" data-act="slpgraph">' + bins.map(function (b, i) {
+        return '<i data-act="slpbin" data-i="' + i + '" style="height:' + Math.max(3, b.p) + '%"' + (b.c ? ' class="cgh' + (SLP.pick === i ? ' on' : '') + '"' : b.p > 45 ? ' class="hi' + (SLP.pick === i ? ' on' : '') + '"' : (SLP.pick === i ? ' class="on"' : '')) + '></i>';
       }).join('') + '</div><div class="slpax"><span>' + esc(hm(new Date(first))) + '</span><span>' + esc(hm(new Date(last))) + '</span></div>';
+      out += '<div class="slpread">' + esc(slpRead()) + '</div>';
     }
     out += '<div class="mute slpclips">' + esc(t('clips')) + '</div>';
     if (!SLP.clips.length) out += '<div class="mute">' + esc(t('noClips')) + '</div>';
@@ -747,14 +752,31 @@
     out += '<div class="mute slphint">' + esc(t('recHint')) + ' ' + esc(t('keptFor')) + '</div>';
     return out;
   }
+  function slpRead() {
+    var b = SLP.bins && SLP.pick != null ? SLP.bins[SLP.pick] : null;
+    if (!b) return t('explore');
+    if (!b.n) return t('gap');
+    var txt = t('peak') + ' ' + hm(new Date(b.at)) + ' · ' + b.p + '/100';
+    if (b.c) txt += ' · ' + (b.c === 1 ? t('cough1') : b.c + ' ' + t('coughs'));
+    return txt;
+  }
   function playClip(id, path) {
     var go = SLP.urls[path] ? Promise.resolve(SLP.urls[path]) : F.api('POST', '/storage/v1/object/sign/chat/' + path.split('/').map(encodeURIComponent).join('/'), { expiresIn: 3600 })
       .then(function (r) { var u = r && (r.signedURL || r.signedUrl); if (!u) throw new Error('nope'); SLP.urls[path] = F.URL0 + '/storage/v1' + (u.charAt(0) === '/' ? '' : '/') + u; return SLP.urls[path]; });
     go.then(function (u) {
-      var a = new Audio(u); var pr = a.play(); if (pr && pr.catch) pr.catch(function () { F.toast(t('clipFail')); });
-      SLP.clips.forEach(function (c) { if (c.id === id) c.heard = true; });
-      var box = $('sleepbox'); if (box) box.innerHTML = sleepInner();
-      F.patch('sleep_clips', 'id=eq.' + id, { heard: true }).catch(function () {});
+      var a = new Audio(u), marked = false;
+      function heard() {
+        if (marked) return; marked = true;
+        SLP.clips.forEach(function (c) { if (c.id === id) c.heard = true; });
+        var box = $('sleepbox'); if (box) box.innerHTML = sleepInner();
+        F.patch('sleep_clips', 'id=eq.' + id, { heard: true }).catch(function () {});
+      }
+      function fail() { F.toast(t('clipFail')); }
+      if (a.addEventListener) a.addEventListener('playing', heard);
+      else a.onplaying = heard;
+      var pr = a.play();
+      if (pr && pr.then) pr.then(function () { if (!a.paused) heard(); }).catch(fail);
+      else setTimeout(function () { if (!a.paused && a.currentTime > 0) heard(); else if (a.error) fail(); }, 500);
     }).catch(function () { F.toast(t('clipFail')); });
   }
 
@@ -938,6 +960,7 @@
       if (a === 'playclip') { playClip(id, el.getAttribute('data-p')); return true; }
       if (a === 'night') { loadSleep(el.getAttribute('data-k')); return true; }
       if (a === 'sleepretry') { loadSleep(SLP.night); return true; }
+      if (a === 'slpbin') { SLP.pick = +el.getAttribute('data-i'); var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); return true; }
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
