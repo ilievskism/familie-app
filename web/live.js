@@ -10,6 +10,7 @@
 
   var TX = {
     no: {
+      camIdle: 'Ingen aktive kameraer', camSearch: 'Ser etter kameraer …', camUnavailable: 'Ingen kontakt', mapControls: 'Posisjonsdeling',
       watch: 'Se hjemme', cams: 'Kameraer hjemme', noCams: 'Ingen kameraer er på akkurat nå. Start kameraet på iPaden hjemme: 📷 Kamera → «Gjør denne til kamera».',
       beCam: 'Gjør denne til kamera', camName: 'Navn på kameraet', camNames: 'Stua,Barnerommet,Gangen,Kjøkkenet', mode: 'Hva skal kameraet gjøre?',
       mNormal: '🏠 Vanlig kamera', mSleep: '🌙 Søvnmonitor', mDog: '🐶 Hundevakt', start: 'Start kamera', stop: 'Stopp kamera', holdStop: 'Hold inne i 2 sek for å stoppe',
@@ -46,6 +47,7 @@
       shoutSent: 'Ropte i', shoutTap: 'Trykk for å lukke'
     },
     mk: {
+      camIdle: 'Нема активни камери', camSearch: 'Барам камери …', camUnavailable: 'Нема врска', mapControls: 'Споделување локација',
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
       mode: 'Што ќе прави камерата?', mNormal: '🏠 Обична камера', mSleep: '🌙 Монитор за спиење', mDog: '🐶 Чувар за кучето', start: 'Вклучи', stop: 'Исклучи', holdStop: 'Држи 2 сек за да исклучиш',
       camOn: 'Камерата е вклучена', watching: 'гледа', nobodyW: 'Никој не гледа', talk: 'Зборувај', showMe: 'Покажи ме', night: 'Ноќен режим', close: 'Затвори', connecting: 'Се поврзува …',
@@ -77,6 +79,7 @@
       shoutSent: 'Извикавте во', shoutTap: 'Допри за да затвориш'
     },
     en: {
+      camIdle: 'No active cameras', camSearch: 'Looking for cameras …', camUnavailable: 'Disconnected', mapControls: 'Location sharing',
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
       mode: 'What should the camera do?', mNormal: '🏠 Normal camera', mSleep: '🌙 Sleep monitor', mDog: '🐶 Dog watch', start: 'Start camera', stop: 'Stop camera', holdStop: 'Hold for 2 seconds to stop',
       camOn: 'Camera is on', watching: 'watching', nobodyW: 'Nobody is watching', talk: 'Talk', showMe: 'Show me', night: 'Night vision', close: 'Close', connecting: 'Connecting …',
@@ -186,10 +189,22 @@
   var RT = { ws: null, ref: 0, joined: false, queue: [], handlers: [], hb: null, retry: 0, topic: '' };
   function rtUrl() { return F.RT_URL || (F.URL0.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(F.KEY) + '&vsn=1.0.0'); }
   function rtSend(obj) { if (RT.ws && RT.ws.readyState === 1) RT.ws.send(JSON.stringify(obj)); }
+  function leaveCameraChannel() {
+    clearInterval(RT.hb); clearTimeout(RT.reconnect);
+    if (RT.ws) {
+      RT.ws.onopen = RT.ws.onclose = RT.ws.onmessage = null;
+      RT.ws.close(); RT.ws = null;
+    }
+    RT.joined = false; RT.topic = ''; RT.queue = []; VW.stations = {}; VW.snaps = {}; VW.beats = {}; lookingSince = 0;
+  }
   function rtConnect() {
-    if (!S.family || (RT.ws && RT.ws.readyState <= 1)) return;
-    RT.topic = 'realtime:cam:' + S.family.id;
+    if (!S.family) return;
+    var topic = 'realtime:cam:' + S.family.id;
+    if (RT.topic && RT.topic !== topic) leaveCameraChannel();
+    if (RT.ws && RT.ws.readyState <= 1) return;
+    RT.topic = topic;
     F.ensureSession().then(function () {
+      if (RT.topic !== topic || !S.family || (RT.ws && RT.ws.readyState <= 1)) return;
       var ws = new WebSocket(rtUrl()); RT.ws = ws; RT.joined = false;
       ws.onopen = function () {
         RT.retry = 0;
@@ -211,9 +226,10 @@
         }
       };
       ws.onclose = function () {
-        RT.joined = false; clearInterval(RT.hb);
+        if (RT.ws !== ws) return;
+        RT.joined = false; clearInterval(RT.hb); updateTile();
         if (!wantRT()) return;
-        setTimeout(rtConnect, Math.min(15000, 1000 * Math.pow(2, RT.retry++)));
+        RT.reconnect = setTimeout(rtConnect, Math.min(15000, 1000 * Math.pow(2, RT.retry++)));
       };
       ws.onerror = function () { try { ws.close(); } catch (x) {} };
     });
@@ -223,7 +239,7 @@
     if (!RT.joined) { RT.queue.push(p); rtConnect(); return; }
     rtSend({ topic: RT.topic, event: 'broadcast', ref: String(++RT.ref), payload: { type: 'broadcast', event: 'sig', payload: p } });
   }
-  function wantRT() { return !!(ST.active || S.tab === 'cam'); }
+  function wantRT() { return !!(ST.active || S.tab === 'cam' || (S.tab === 'home' && !S.embed && S.me)); }
   function rtOn(h) { RT.handlers.push(h); }
 
   // ================================================================== Felles: lydnivå og bevegelse
@@ -235,12 +251,14 @@
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
     var src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
     var buf = new Uint8Array(an.fftSize);
-    return function () {
+    function read() {
       an.getByteTimeDomainData(buf); var sum = 0;
       for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
       var rms = Math.sqrt(sum / buf.length);
       return Math.max(0, Math.min(100, Math.round((20 * Math.log(rms + 1e-6) / Math.LN10 + 60) * 1.8)));
-    };
+    }
+    read.stop = function () { src.disconnect(); an.disconnect(); };
+    return read;
   }
   function motionMeter(getVideo) {
     var c = document.createElement('canvas'); c.width = 48; c.height = 36; var g = c.getContext('2d'); var prev = null;
@@ -291,7 +309,6 @@
     ov.onclick = function () { ov.className = 'attn hide'; var pv = $('parentv'); if (pv) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function () {}); } };
     clearTimeout(attention.h); attention.h = setTimeout(function () { ov.className = 'attn hide'; }, 15000);
   }
-
   // ============================================================ Rop i rommet (C14)
   // Huskartet vet hvilken iPad som staar i hvilket rom, og Lykta vet hvordan man faar en iPad til aa lyse.
   // Dette er knappen mellom dem: hold inne et rom, og iPaden der borte lyser opp, viser ropet og klinger.
@@ -318,6 +335,18 @@
     ov.onclick = function () { ov.className = 'shoutov hide'; };
     clearTimeout(shout.h); shout.h = setTimeout(function () { ov.className = 'shoutov hide'; }, 20000);
   }
+  // Bare et tall følger de eksisterende livstegnene på familiens private kanal.
+  function stationMeter() {
+    if (ST.meter && ST.meter.stop) ST.meter.stop();
+    ST.meter = null;
+    if (ST.active && ST.mode === 'normal' && AC && ST.stream.getAudioTracks().length) {
+      try { ST.meter = levelMeter(ST.stream); } catch (e) {}
+    }
+  }
+  function announceStation(to) {
+    var level = ST.meter ? ST.meter() : ST.mode !== 'normal' && REC.tap ? Math.round(DET.peak) : null;
+    rtBroadcast({ t: 'here', to: to, member: S.me.id, name: ST.name, mode: ST.mode, level: level });
+  }
   function stationStart() {
     audioCtx();
     log('start ' + ST.mode + ' | ' + navigator.userAgent + ' | addTrack=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTrack) + ' transceiver=' + !!(window.RTCPeerConnection && RTCPeerConnection.prototype.addTransceiver));
@@ -335,7 +364,8 @@
       ST.stream = stream; ST.active = true;
       F.ls('station', { mode: ST.mode, name: ST.name, sens: ST.sens });
       rtConnect(); keepAwake(true);
-      var tick = function () { rtBroadcast({ t: 'here', to: '*', member: S.me.id, name: ST.name, mode: ST.mode }); };
+      stationMeter();
+      var tick = function () { announceStation('*'); };
       tick(); ST.timers.push(setInterval(tick, 4000));
       F.render();
       setTimeout(startDetectors, 800); dark(false);
@@ -399,7 +429,7 @@
   // I fullskjerm lukker et sveip ned fullskjermen på iPad: ikke la kameraskjermen kunne dras
   document.addEventListener('touchmove', function (ev) { if (ST.active && S.tab === 'cam' && F.fsOn()) ev.preventDefault(); }, { passive: false });
   function stationStop() {
-    ST.active = false; dark(false);
+    ST.active = false; stationMeter(); dark(false);
     wallStop();
     beatStop();
     recStop();
@@ -417,6 +447,7 @@
     if (ev.type !== 'swap' || !ST.active || !ST.stream || !ev.track) return;
     ST.stream.getTracks().forEach(function (tr) { if (tr.kind === ev.kind && tr !== ev.track) ST.stream.removeTrack(tr); });
     if (ST.stream.getTracks().indexOf(ev.track) < 0) ST.stream.addTrack(ev.track);
+    if (ev.kind === 'audio') stationMeter();
     Object.keys(ST.peers).forEach(function (k) {
       var pc = ST.peers[k]; if (!pc.getSenders) return;
       pc.getSenders().forEach(function (snd) { if (snd.track && snd.track.kind === ev.kind && snd.replaceTrack) snd.replaceTrack(ev.track); });
@@ -687,9 +718,9 @@
 
   // Kamera-iPaden svarer seere som vil koble til
   rtOn(function (p) {
-    if (p.t === '_joined' && ST.active) rtBroadcast({ t: 'here', to: '*', member: S.me.id, name: ST.name, mode: ST.mode });
+    if (p.t === '_joined' && ST.active) announceStation('*');
     if (!ST.active) return;
-    if (p.t === 'who') rtBroadcast({ t: 'here', to: p.from, member: S.me.id, name: ST.name, mode: ST.mode });
+    if (p.t === 'who') announceStation(p.from);
     else if (p.t === 'wall' && p.on) wallAsk();
     else if (p.t === 'puls' && p.on) pulsAsk();
     else if (p.t === 'offer') stationAnswer(p);
@@ -795,7 +826,7 @@
   rtOn(function (p) {
     if (p.t === 'here') {
       var ny = !VW.stations[p.from];
-      VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() };
+      VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, level: p.level, seen: Date.now() };
       // Et kamera som nettopp kom paa: be om bilde med det samme i stedet for aa vente paa neste runde
       if (ny && VW.wallTimer && !ST.active) rtBroadcast({ t: 'wall', to: p.from, on: true });
       if (S.tab === 'cam' && !ST.active) drawStations();
@@ -825,6 +856,7 @@
     else if (p.t === 'react' && !ST.active) { F.burst(p.e, 12, (p.name || '') + ' ' + p.e); }
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
+    if (p.t === 'here' || p.t === 'gone') updateTile();
   });
   function viewerOpen(key) {
     camWatch(false);
@@ -1133,6 +1165,26 @@
     }
     return out;
   }
+  function stationKeys() {
+    var now = Date.now();
+    return Object.keys(VW.stations).filter(function (k) { return now - VW.stations[k].seen < 12000; });
+  }
+  var lookingSince = 0;
+  function cameraTile() {
+    return '<button class="glass camtile" data-tab="cam"><span class="tilehead">' + esc(t0('cam')) + '<span aria-hidden="true">›</span></span>' +
+      '<span class="lens" aria-hidden="true"><i></i></span><span id="camreading"></span></button>';
+  }
+  function updateTile() {
+    var el = $('camreading'); if (!el) return;
+    var keys = stationKeys(), cam = RT.joined && VW.stations[keys[0]];
+    var level = cam && typeof cam.level === 'number' ? Math.round(Math.max(0, Math.min(100, cam.level))) : null;
+    var status = cam ? cam.name + (keys.length > 1 ? ' +' + (keys.length - 1) : '') :
+      t(Date.now() - lookingSince < 5000 ? 'camSearch' : RT.joined ? 'camIdle' : 'camUnavailable');
+    el.parentNode.className = 'glass camtile' + (cam ? ' streaming' : '');
+    el.innerHTML = '<strong>' + esc(status) + '</strong>' + (cam ? '<em>' + esc(t('liveOn')) + '</em>' : '') +
+      '<span class="meterlabel">' + esc(t('level')) + ' · ' + (level == null ? '—' : level + '%') +
+      '</span><span class="soundtrack"><i style="width:' + (level || 0) + '%"></i></span>';
+  }
   // ---------------------------------------------------------------- Oversiktsveggen, seersiden
   function wallKeys() {
     var now = Date.now();
@@ -1431,12 +1483,18 @@
   var MP = { map: null, markers: {}, locs: [], watch: null, timer: null, lastSent: 0, fitted: false };
   function ago(iso) {
     var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (m >= 1440) return new Date(iso).toLocaleDateString(S.lang === 'no' ? 'nb-NO' : S.lang);
     if (m < 2) return t('now');
     var s = m < 60 ? m + ' ' + t('min') : Math.round(m / 60) + ' ' + t('h');
     return (t('lastSeen') ? t('lastSeen') + ' ' : '') + s + (t('ago') ? ' ' + t('ago') : '');
   }
   function mapView() {
-    var me = S.me, out = '<h1 class="top">' + esc(t('map')) + '</h1><div id="map" class="mapbox"></div><div class="card" id="loclist">' + locListHtml() + '</div>';
+    if (MP.family !== S.family.id) { MP.family = S.family.id; MP.locs = []; }
+    MP.selected = null;
+    var me = S.me, out = '<div id="map" class="mapbox"></div><aside class="mapinfo" id="mapinfo">' +
+      '<div class="row"><h1 class="grow">' + esc(t('map')) + '</h1><button class="chip" data-act="allloc">' + esc(t('whereAll')) + '</button></div>' +
+      '<div class="card" id="loclist">' + locListHtml() + '</div>';
+    if (me.role !== 'home') out += '<details class="mapcontrols"><summary>' + esc(t('mapControls')) + '</summary>';
     if (me.role !== 'home') {
       out += '<div class="card"><h2>' + esc(t('share')) + '</h2>';
       if (!me.loc_allowed) out += '<div class="mute">' + esc(t('needApproval')) + '</div>';
@@ -1448,13 +1506,13 @@
         return '<label class="item row">' + F.av(k, 's') + '<span class="grow">' + esc(k.name) + '<div class="mute">' + esc(k.loc_allowed ? t('approved') : t('notApproved')) + '</div></span><input type="checkbox" data-kidloc="' + k.id + '" style="width:28px;height:28px"' + (k.loc_allowed ? ' checked' : '') + '></label>';
       }).join('') + '</div>';
     }
-    return out;
+    return out + (me.role !== 'home' ? '</details>' : '') + '</aside>';
   }
   function locListHtml() {
     if (!MP.locs.length) return '<div class="mute">' + esc(t('noLoc')) + '</div>';
     return MP.locs.map(function (l) {
       var m = F.memberById(l.member_id) || {};
-      return '<button class="item row ghost" style="width:100%;text-align:left;color:inherit" data-act="focusloc" data-id="' + l.member_id + '">' + F.av(m, 's') + '<span class="grow"><b>' + esc(m.name || '?') + '</b><div class="mute">' + esc(ago(l.updated_at)) + (l.battery != null ? ' · 🔋 ' + Math.round(l.battery * 100) + '%' : '') + '</div></span></button>';
+      return '<button class="item row ghost" aria-pressed="' + (MP.selected === l.member_id) + '" style="width:100%;text-align:left;color:inherit" data-act="focusloc" data-id="' + l.member_id + '">' + F.av(m, 's') + '<span class="grow"><b>' + esc(m.name || '?') + '</b><div class="mute">' + esc(ago(l.updated_at)) + (l.battery != null ? ' · 🔋 ' + Math.round(l.battery * 100) + '%' : '') + '</div></span></button>';
     }).join('');
   }
   function loadLeaflet(cb) {
@@ -1463,18 +1521,23 @@
     var js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; js.onload = cb; document.head.appendChild(js);
   }
   function mapAfter() {
+    var el = $('map');
+    if (MP.map) { MP.map.remove(); MP.map = null; }
     loadLeaflet(function () {
-      var el = $('map'); if (!el || !window.L) return;
+      if (!el || el !== $('map') || !window.L) return;
       MP.map = L.map(el, { zoomControl: true, attributionControl: true }).setView([59.91, 10.75], 11);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(MP.map);
-      MP.markers = {}; MP.fitted = false; drawMarkers();
+      MP.markers = {}; MP.fitted = false;
+      MP.map.on('zoomend', groupPins); drawMarkers();
     });
     loadLocs();
     clearInterval(MP.timer); MP.timer = setInterval(function () { if (S.tab === 'map') loadLocs(); else clearInterval(MP.timer); }, 10000);
   }
   function loadLocs() {
     if (!S.family) return;
-    F.rest('locations', 'family_id=eq.' + S.family.id + '&select=*&order=updated_at.desc').then(function (r) {
+    var family = S.family.id;
+    F.rest('locations', 'family_id=eq.' + family + '&select=*&order=updated_at.desc').then(function (r) {
+      if (!S.family || family !== S.family.id || S.tab !== 'map') return;
       MP.locs = r || []; var b = $('loclist'); if (b) b.innerHTML = locListHtml(); drawMarkers();
     }).catch(function () {});
   }
@@ -1485,11 +1548,65 @@
       var m = F.memberById(l.member_id) || {}; seen[l.member_id] = 1; pts.push([l.lat, l.lng]);
       var html = '<div class="pin" style="background:' + esc(m.color || '#fff') + '">' + esc(m.avatar || '🙂') + '</div><div class="pinname">' + esc(m.name || '') + '</div>';
       if (MP.markers[l.member_id]) MP.markers[l.member_id].setLatLng([l.lat, l.lng]);
-      else MP.markers[l.member_id] = L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pinwrap', html: html, iconSize: [60, 66], iconAnchor: [30, 50] }) }).addTo(MP.map);
+      else MP.markers[l.member_id] = L.marker([l.lat, l.lng], {
+        title: m.name || '', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'pinwrap', html: html + '<span class="pincount"></span>', iconSize: [60, 66], iconAnchor: [30, 50] })
+      }).addTo(MP.map);
     });
     Object.keys(MP.markers).forEach(function (k) { if (!seen[k]) { MP.map.removeLayer(MP.markers[k]); delete MP.markers[k]; } });
-    if (pts.length && !MP.fitted) { MP.fitted = true; if (pts.length === 1) MP.map.setView(pts[0], 14); else MP.map.fitBounds(pts, { padding: [40, 40] }); }
+    if (MP.selected && !seen[MP.selected]) { MP.selected = null; MP.fitted = false; }
+    if (pts.length && !MP.fitted) {
+      MP.fitted = true;
+      if (MP.selected) frameLocations([MP.markers[MP.selected].getLatLng()], 16);
+      else frameLocations(pts, 14);
+    }
+    groupPins();
   }
+  // Behold de faktiske koordinatene. Ved overlapp vises den valgte personen først.
+  function groupPins() {
+    if (!MP.map) return;
+    var groups = [], keys = Object.keys(MP.markers);
+    if (MP.selected && MP.markers[MP.selected]) {
+      keys.splice(keys.indexOf(MP.selected), 1); keys.unshift(MP.selected);
+    }
+    keys.forEach(function (key) {
+      var marker = MP.markers[key], el = marker.getElement();
+      if (!el) return;
+      var p = MP.map.latLngToLayerPoint(marker.getLatLng()), group = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (Math.abs(groups[i].p.x - p.x) < 68 && Math.abs(groups[i].p.y - p.y) < 70) { group = groups[i]; break; }
+      }
+      el.style.visibility = group ? 'hidden' : '';
+      if (group) group.count++;
+      else groups.push({ p: p, el: el, count: 1 });
+    });
+    groups.forEach(function (g) {
+      g.el.querySelector('.pincount').textContent = g.count > 1 ? '+' + (g.count - 1) : '';
+    });
+  }
+  function selectLocation(id) {
+    MP.selected = id;
+    var list = $('loclist');
+    if (list) Array.prototype.forEach.call(list.querySelectorAll('[data-id]'), function (el) {
+      el.setAttribute('aria-pressed', el.getAttribute('data-id') === id ? 'true' : 'false');
+    });
+    MP.fitted = false; drawMarkers();
+  }
+  function frameLocations(pts, zoom) {
+    if (!MP.map || !pts.length) return;
+    var panel = $('mapinfo'), right = 0;
+    if (panel && window.getComputedStyle(panel).position === 'absolute') right = panel.offsetWidth + 24;
+    MP.map.fitBounds(pts, { paddingTopLeft: [56, 72], paddingBottomRight: [right + 56, 56], maxZoom: zoom, animate: false });
+  }
+  // Ved rotasjon kan sidepanelet skifte plass og dekke den valgte markøren.
+  window.addEventListener('resize', function () {
+    if (!MP.map) return;
+    clearTimeout(MP.resize);
+    MP.resize = setTimeout(function () {
+      if (!MP.map) return;
+      MP.map.invalidateSize(); MP.fitted = false; drawMarkers();
+    }, 140);
+  });
   // Deling av egen posisjon fra nettleseren (mens siden er åpen)
   function geoStart() {
     if (MP.watch !== null || !navigator.geolocation || !S.me || !S.me.loc_on || !S.me.loc_allowed) return;
@@ -1504,11 +1621,17 @@
   // ================================================================== Kobling til app.js
   window.FHX = {
     cam: camView,
+    cameraTile: cameraTile,
+    leaveCameraChannel: leaveCameraChannel,
     map: mapView,
     // Lykta skal ikke legge seg oppå et kamera som går
     busy: function () { return !!(ST.active || VW.target); },
     after: function (tab) {
       if (S.me && S.me.loc_on && S.me.loc_allowed && !S.embed) geoStart(); else geoStop();
+      if (tab === 'home' && !S.embed) {
+        if (!lookingSince) lookingSince = Date.now();
+        rtConnect(); updateTile();
+      } else lookingSince = 0;
       if (tab === 'cam') {
         rtConnect(); if (RT.joined) rtBroadcast({ t: 'who', to: '*' });
         loadAlerts();
@@ -1528,7 +1651,12 @@
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); if (window.F_TIMELINE && window.F_TIMELINE.stopAudio) window.F_TIMELINE.stopAudio(); }
       camWatch(tab === 'cam' && !ST.active && !VW.target);
       if (tab === 'cam' && VW.view === 'map') bindShout();   // camView() tegner kartet selv, foer drawStations()
-      if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
+      if (tab === 'map') mapAfter();
+      else {
+        clearInterval(MP.timer); clearTimeout(MP.resize);
+        if (MP.map) { MP.map.remove(); MP.map = null; MP.markers = {}; }
+        MP.locs = [];
+      }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
     click: function (a, el, id, ev) {
@@ -1578,7 +1706,7 @@
       if (a === 'vshow') { toggleShow(); return true; }
       if (a === 'vnight') { VW.night = !VW.night; var v = $('remotev'); if (v) v.className = 'theater remotev' + (VW.night ? ' night' : ''); el.className = 'theico' + (VW.night ? ' on' : ''); return true; }
       if (a === 'vtap') { VW.needTap = false; var tv = $('remotev'); if (tv) { tv.muted = false; playVid(tv); } var tb = $('vtap'); if (tb) tb.className = 'calltap hide'; return true; }
-      if (a === 'focusloc') { MP.locs.forEach(function (l) { if (l.member_id === id && MP.map) MP.map.setView([l.lat, l.lng], 15); }); return true; }
+      if (a === 'allloc' || a === 'focusloc') { selectLocation(a === 'allloc' ? null : id); return true; }
       return false;
     },
     onToken: function (at) { if (RT.ws && RT.ws.readyState === 1 && RT.joined) rtSend({ topic: RT.topic, event: 'access_token', payload: { access_token: at }, ref: String(++RT.ref) }); }
@@ -1603,6 +1731,6 @@
     }
   });
   // Skjermen til kamera-iPaden: hold oversikten over aktive kameraer frisk
-  setInterval(function () { if (S.tab === 'cam' && !ST.active && !VW.target) { drawStations(); if (RT.joined) rtBroadcast({ t: 'who', to: '*' }); } }, 6000);
+  setInterval(function () { if (S.tab === 'home') updateTile(); if (S.tab === 'cam' && !ST.active && !VW.target) { drawStations(); if (RT.joined) rtBroadcast({ t: 'who', to: '*' }); } }, 6000);
   window.addEventListener('pagehide', function () { if (ST.active) rtBroadcast({ t: 'gone', to: '*' }); if (VW.target) rtBroadcast({ t: 'bye', to: VW.target }); });
 })();

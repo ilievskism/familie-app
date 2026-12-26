@@ -1,0 +1,235 @@
+/* Familie Hjem · nettstasjon. Egne stiler, ingen eksterne avhengigheter. */
+html.night:not(.embed) {
+  --bg: #070914; --card: #151a30; --soft: #242a46; --line: rgba(199,209,255,.15);
+  --ink: #fafaff; --mute: #b0b9d5; --acc: #aba4ff; --onacc: #14112e;
+  --shadow: 0 12px 36px rgba(0,0,12,.24);
+  --rail: 192px; --space: 16px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  background: var(--bg);
+}
+html.night:not(.embed) body {
+  min-height: 100vh; background: transparent;
+  font-family: var(--sans);
+}
+html.night:not(.embed) body:before {
+  content: ""; position: fixed; top: 0; bottom: 0; left: 0; right: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at 29% 0%, rgba(98,72,201,.27), transparent 50%),
+    radial-gradient(ellipse at 93% 38%, rgba(28,126,157,.14), transparent 46%),
+    radial-gradient(ellipse at 55% 102%, rgba(138,51,131,.12), transparent 46%);
+}
+.withnav .card, .tabs, .glass, .dashboard .quick, .dashboard .post, .dashboard .first, .atlas .mapinfo {
+  border: 1px solid var(--line); border-top-color: rgba(218,227,255,.26);
+  border-radius: 24px; background-color: rgba(21,26,48,.96);
+  background-image: linear-gradient(135deg,rgba(214,209,255,.055),rgba(155,177,255,.01) 60%);
+  box-shadow: var(--shadow);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass, .dashboard .quick, .tabs, .atlas .mapinfo {
+    background-color: rgba(23,28,51,.77);
+    -webkit-backdrop-filter: blur(22px) saturate(135%); backdrop-filter: blur(22px) saturate(135%);
+  }
+}
+.withnav button:focus, .tabs button:focus, .withnav summary:focus { outline: 2px solid #a6dfff; outline-offset: -3px; }
+.tabs { border-radius: 0; border-width: 1px 0 0; background-color: rgba(12,15,32,.95); }
+.tabs button.on { color: #c4beff; }
+.tabs .railonly, .tabs .brand { display: none; }
+.tabs button svg { width: 24px; height: 24px; }
+.dashboard .bar { margin: 0 0 14px; }
+.dashboard .bar h1 { font-size: 22px; letter-spacing: -.6px; white-space: normal; overflow-wrap: break-word; font-weight: 700; }
+.dashboard .gear { flex: none; }
+.dashboard strong, .dashboard b { font-weight: 650; }
+.dashboard .gear { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 50%; margin-left: 6px; color: var(--ink); }
+.dashboard .gear svg { width: 20px; }
+.bento { display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: "family" "camera" "agenda" "actions" "ideas" "feed"; grid-row-gap: 12px; }
+.bento > * { min-width: 0; }
+.bento .famrow { grid-area: family; width: 100%; max-width: none; margin: 0; padding: 0 0 12px; background-color: #141831; }
+.skyline {
+  position: relative; padding: 20px; height: 134px;
+  background: linear-gradient(90deg,#171e48,rgba(23,30,72,.76) 28%,transparent 63%),
+    url(bento-sky.svg?v=1) right center / auto 100% no-repeat, #171e48;
+}
+.skyline:before {
+  content: ""; position: absolute; top: 14%; right: 13%; width: 4px; height: 4px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 9px 2px #ffe9c8; -webkit-animation: glint 5s ease-in-out infinite; animation: glint 5s ease-in-out infinite;
+}
+@-webkit-keyframes glint { 0%,100% { opacity: .12; } 50% { opacity: 1; } }
+@keyframes glint { 0%,100% { opacity: .12; } 50% { opacity: 1; } }
+.part-morning .skyline:after, .part-day .skyline:after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(125deg,rgba(50,177,239,.16),rgba(249,166,103,.11)); pointer-events: none; }
+.skyline .clock { font-size: 46px; font-weight: 550; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+.skyline .sdate { margin-top: 8px; font-size: 14px; color: #e7e8ff; }
+.skyline .wxt, .skyline .wxi { color: #fff; font-size: 17px; }
+.household { margin: 5px 16px 0; }
+.household strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.household button { background: transparent; font-size: 13px; padding: 0; min-height: 40px; color: #c7cfff; max-width: 65%; }
+.household svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+.bento .faces { text-align: left; padding: 5px 8px; }
+.bento .face .av { box-shadow: 0 0 0 2px #25294a, 0 0 0 3px #8076c9, 0 0 17px rgba(135,118,255,.34); }
+.bento .athome .av { box-shadow: 0 0 0 2px #142238, 0 0 0 4px #68edc1, 0 0 18px rgba(63,236,191,.48); }
+.bento .athome .fname { color: #87f6d3; }
+.bento .homedot { display: none; }
+.srhome { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.bento .fname { margin-top: 4px; }
+.bento .addface { z-index: 4; background: #30375a; color: #fff; box-shadow: 0 0 0 2px #171b32; }
+.camtile {
+  grid-area: camera; position: relative; display: block; width: 100%; text-align: left;
+  background-image: radial-gradient(ellipse at 80% 12%, rgba(40,169,186,.23),transparent 74%);
+  padding: 15px 18px; overflow: hidden;
+}
+.tilehead, .plan h2, .calendarpeek > span, .ideas h2 { display: flex; align-items: center; font-size: 19px; font-weight: 700; letter-spacing: -.3px; margin: 0; }
+.tilehead span { margin-left: auto; font-size: 25px; font-weight: 400; line-height: 1; color: var(--mute); }
+.lens { display: none; }
+#camreading { display: block; margin-top: 6px; }
+#camreading strong { font-size: 15px; overflow-wrap: break-word; }
+#camreading em { display: inline-block; color: #7de9cb; font: 600 12px var(--sans); margin-left: 8px; }
+#camreading em:before { content: ""; display: inline-block; background: currentColor; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.meterlabel { display: block; font-weight: 500; font-size: 13px; color: var(--mute); margin-top: 6px; }
+.soundtrack, .stepsbar { display: block; height: 6px; border-radius: 6px; overflow: hidden; margin-top: 9px; background: rgba(192,211,255,.16); }
+.soundtrack i, .stepsbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#8476f7,#d9b1ff); }
+.soundtrack i { background: linear-gradient(90deg,#54dfd3,#b8f8a6); -webkit-transition: width .4s; transition: width .4s; }
+.agenda { grid-area: agenda; }
+.plan, .ideas { padding: 18px; }
+.plan { background-image: radial-gradient(ellipse at 0 0,rgba(149,105,255,.2),transparent 79%); }
+.plan svg, .ideas h2 svg { width: 24px; height: 24px; color: #b9a3ff; margin-right: 9px; }
+.plan button, .calendarpeek { display: block; text-align: left; width: 100%; }
+.plan button { padding: 12px 0 0; background: transparent; border-radius: 8px; }
+.plan button + button { border-top: 1px solid var(--line); margin-top: 13px; }
+.plan small { display: block; font-weight: 500; font-size: 14px; color: var(--mute); }
+.plan b { display: block; line-height: 1.3; margin-top: 3px; overflow-wrap: break-word; }
+.calendarpeek { margin-top: var(--space); background-image: radial-gradient(ellipse at 0 0,rgba(251,135,130,.13),transparent 80%); }
+.calendarpeek small { margin-top: 13px; }
+.calendarpeek svg { color: #ffa598; }
+.bento .missionbar { grid-area: actions; margin-bottom: 0; }
+.bento .feed { grid-area: feed; max-width: none; }
+.dashboard .quick { margin: 0 0 var(--space); max-width: none; padding: 14px 16px 10px; }
+.dashboard .post { padding: 16px; margin: 0 0 var(--space); overflow: hidden; }
+.dashboard .say { padding: 24px 20px; }
+.dashboard .say p { overflow-wrap: break-word; }
+.dashboard .ideas { grid-area: ideas; align-self: start; }
+.ideas h2 svg { color: #ffcd7a; }
+.ideas .next { text-align: left; display: flex; align-items: center; white-space: normal; width: 100%; margin: 12px 0 0; padding: 12px; border-radius: 16px; color: var(--mute); font-size: 14px; background: rgba(181,184,255,.07); }
+.ideas .next b { display: block; font-size: 16px; line-height: 1.3; margin-bottom: 3px; }
+.ideas .next .dnemo { line-height: 34px; font-size: 22px; background: transparent; }
+.pincount:not(:empty) { position: absolute; right: -2px; top: -6px; border-radius: 16px; padding: 3px 6px; background: #5144a6; border: 2px solid white; color: white; font-size: 12px; font-weight: 700; }
+.mapinfo h1 { font-size: 23px; }
+.mapinfo #loclist { margin-top: 12px; }
+.mapcontrols summary { padding: 12px 4px; cursor: pointer; font-weight: 600; }
+.atlas .mapinfo { padding: 16px; }
+.atlas .mapinfo .card { margin-bottom: 0; border: none; padding: 10px 0; background: transparent; box-shadow: none; }
+.atlas .mapinfo .item { padding: 10px 6px; }
+.atlas .mapinfo [aria-pressed="true"] { background: rgba(171,164,255,.22); }
+.atlas .mapinfo [aria-pressed="true"] .av { box-shadow: 0 0 0 2px var(--acc); }
+.mapinfo .grow { overflow-wrap: break-word; }
+.atlas .mapcontrols { border-top: 1px solid var(--line); }
+.atlas .offline { position: relative; z-index: 4; }
+@media (min-width: 700px) {
+  .wrap.atlas { position: fixed; top: 0; left: 0; right: 0; bottom: 68px; bottom: calc(68px + env(safe-area-inset-bottom)); padding: 0; margin: 0; max-width: none; }
+  .atlas .mapbox { position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 0; margin: 0; border-radius: 0; }
+  .atlas .mapinfo { position: absolute; top: 20px; right: 20px; width: 288px; z-index: 2; max-height: calc(100% - 60px); overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: rgba(15,19,40,.91); }
+  .atlas .mapinfo .chip { background: #373862; color: #efedff; }
+  .atlas .pinname { background: #141a31; border-radius: 12px; color: #fff; text-shadow: none; padding: 3px 6px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 900px) {
+  .withnav.wrap { max-width: 1180px; padding: 26px 28px 40px calc(var(--rail) + 28px); }
+  .withnav.dashboard { max-width: 1920px; }
+  .withnav.atlas { left: var(--rail); bottom: 0; padding: 0; max-width: none; }
+  .withnav .composer { left: var(--rail); bottom: 0; }
+  .tabs {
+    top: 0; bottom: 0; right: auto; width: var(--rail); padding: 24px 12px;
+    flex-direction: column; border-width: 0 1px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background-color: rgba(12,15,32,.87);
+  }
+  .tabs .brand { display: flex; align-items: center; padding: 6px 0 26px; font-size: 17px; font-weight: 750; letter-spacing: -.5px; flex: none; }
+  .brand .planetmark { width: 36px; height: 36px; margin-right: 6px; }
+  .tabs button, .tabs .railonly {
+    display: flex; flex: none; align-items: center; text-align: left; width: 100%; padding: 10px 14px;
+    min-height: 47px; margin-bottom: 4px; border-radius: 14px; font-size: 16px; font-weight: 550;
+  }
+  .tabs button b { height: 24px; margin-right: 12px; }
+  .tabs button.on { background: linear-gradient(115deg,#5444b8,#392f80); box-shadow: 0 7px 18px rgba(42,27,120,.3); color: white; }
+  .tabs button[data-tab="call"] { margin-top: 24px; position: relative; }
+  .tabs button[data-tab="call"]:before { content: ""; position: absolute; top: -15px; left: 10px; right: 10px; height: 1px; background: var(--line); }
+  .tabs button[data-tab="set"] { margin-top: auto; }
+  .dashboard .bar { margin-bottom: 20px; }
+  .dashboard .bar h1 { font-size: 33px; }
+  .dashboard .settingslink, .bento .missionbar { display: none; }
+  .bento { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); grid-template-areas: "family family" "agenda camera" "feed ideas"; grid-column-gap: var(--space); grid-row-gap: var(--space); }
+  .skyline { height: 168px; padding: 28px; }
+  .skyline .clock { font-size: 66px; letter-spacing: -3px; }
+  .skyline .sdate { font-size: 17px; }
+  .skyline .wx { margin-left: 16px; }
+  .skyline .wxi, .skyline .wxt { font-size: 22px; }
+  .household { margin: 6px 24px 0; font-size: 19px; }
+  .bento .faces { padding: 6px 14px; }
+  .bento .facewrap { margin-right: 5px; }
+  .camtile { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
+  .tilehead, #camreading { width: 100%; }
+  .lens {
+    display: block; position: relative; width: 94px; height: 94px; border-radius: 50%; margin: 22px auto;
+    background: radial-gradient(circle at 40% 27%,#e8f4ff,#909eca 57%,#535989 76%);
+    box-shadow: 0 9px 18px rgba(2,4,17,.35),0 0 0 12px rgba(127,190,255,.07),0 0 0 26px rgba(127,190,255,.04);
+  }
+  .lens:before { content: ""; position: absolute; top: 9px; left: 10px; width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(150deg,#424963,#04081c 65%); }
+  .lens i { position: absolute; top: 23px; left: 24px; width: 46px; height: 46px; background: radial-gradient(circle at 35% 28%,#d4f1ff 3%,#6259ac 9%,#131435 27%,#070b22 51%,#3f4777 73%); border: 2px solid #555d8a; border-radius: 50%; }
+  .lens:after { content: ""; position: absolute; bottom: 15px; left: 44px; background: #8b96ae; border-radius: 50%; width: 6px; height: 6px; }
+  .streaming .lens:after { background: #77ffd6; box-shadow: 0 0 9px #60ffc5; }
+  #camreading strong { font-size: 18px; }
+  .meterlabel { margin-top: 12px; }
+}
+@media (min-width: 1200px) {
+  .bento { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr); grid-template-areas: "family family camera" "feed agenda ideas"; }
+  .plan, .ideas { padding: 22px; }
+}
+@media (min-width: 1450px) {
+  html.night:not(.embed) { --rail: 220px; --space: 22px; }
+  .withnav.dashboard { padding: 32px 40px 40px calc(var(--rail) + 40px); }
+  .skyline { height: 204px; padding: 36px; }
+  .skyline .clock { font-size: 78px; }
+  .tabs { padding: 30px 18px; }
+  .tabs button, .tabs .railonly { min-height: 52px; }
+  .tabs .brand { font-size: 20px; }
+}
+@media (max-width: 899px) {
+  .camtile { padding: 12px 16px; }
+  .bento .agenda { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-column-gap: 12px; }
+  .bento .calendarpeek { margin: 0; }
+  .bento .agenda > button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+  .bento .plan b { font-size: 15px; }
+  .bento .plan h2, .bento .calendarpeek > span { font-size: 16px; }
+  .tilehead { float: left; margin-right: 10px; font-size: 16px; }
+  .tilehead span { display: none; }
+  #camreading { margin-top: 0; }
+  .meterlabel { clear: both; }
+  .bento .plan, .ideas { padding: 14px; }
+  .dashboard .bar { margin-bottom: 8px; }
+  .dashboard .bar .gear { width: 40px; min-height: 40px; }
+  .dashboard .bar h1 { font-size: 21px; }
+}
+@media (max-width: 359px) {
+  .bento .agenda { display: block; }
+  .bento .calendarpeek { margin-top: 12px; }
+  .skyline { padding: 14px; }
+  .skyline .clock { font-size: 38px; }
+  .bento .qwho { max-width: 100px; }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  .withnav.dashboard { padding-top: 14px; }
+  .dashboard .bar { margin-bottom: 12px; }
+  .skyline { height: 140px; padding: 18px 24px; }
+  .skyline .clock { font-size: 56px; }
+  .bento .famrow { padding-bottom: 6px; }
+  .bento .household { margin-top: 0; }
+  .camtile { padding: 18px; }
+  .lens { margin: 12px auto; }
+  .tabs { padding-top: 12px; padding-bottom: 12px; }
+  .tabs .brand { padding-bottom: 14px; }
+  .tabs button, .tabs .railonly { margin-bottom: 1px; min-height: 44px; }
+}
+@media (hover: hover) {
+  .tabs button:not(.on):hover, .ideas .next:hover, .mapinfo .item:hover { background-color: rgba(171,168,255,.14); }
+  .camtile:hover, .plan:hover, .dashboard .quick:focus-within { border-color: rgba(185,186,255,.6); }
+  .plan button:hover b, .household button:hover { color: #d4cfff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skyline:before, .bento .face .av { -webkit-animation: none; animation: none; }
+  .soundtrack i { -webkit-transition: none; transition: none; }
+}
