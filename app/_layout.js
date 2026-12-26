@@ -1,6 +1,6 @@
 // Rot: laster skrift, kobler til familien, og viser enten oppstart (lag/bli med) eller appen
-import React, { useEffect } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, AppState, Text, View } from 'react-native';
 import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -9,7 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, SourceSerif4_500Medium } from '@expo-google-fonts/source-serif-4';
 import { FamilyProvider, useFamily } from '../lib/family';
 import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registreres ved oppstart
-import { C, s, NIGHT } from '../lib/theme';
+import { C, s, NIGHT, refreshNight } from '../lib/theme';
 import { Btn } from '../components/ui';
 import Onboarding from '../components/Onboarding';
 
@@ -52,6 +52,13 @@ function Gate() {
 
 export default function Root() {
   const [loaded] = useFonts({ SourceSerif4_500Medium });
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const sync = () => { refreshNight(); setTick((n) => n + 1); };
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') sync(); });
+    const id = setInterval(sync, 60000);
+    return () => { sub.remove(); clearInterval(id); };
+  }, []);
   if (!loaded) return null;
   return (
     <SafeAreaProvider>

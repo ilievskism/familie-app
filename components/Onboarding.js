@@ -28,7 +28,7 @@ export default function Onboarding() {
   // Åpnet fra en invitasjonslenke (familie://join/KODE): fyll inn koden og finn familien
   useEffect(() => {
     const handle = (url) => {
-      const m = /join\/([A-Za-z0-9]{6,12})/.exec(url || '');
+      const m = /join\/([A-Za-z0-9]{6,12})/.exec(url || '') || /[?&#](?:kode|code|join)=([A-Za-z0-9]{6,12})/.exec(url || '');
       if (m) { const c = m[1].toUpperCase(); setCode(c); setMode('join'); act.peekInvite(c).then((r) => { if (r) { setPeek(r); setMode('pick'); } }).catch(() => {}); }
     };
     Linking.getInitialURL().then(handle);

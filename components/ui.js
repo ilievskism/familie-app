@@ -1,6 +1,7 @@
 // Små felles byggeklosser for skjermene
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { C, s } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 
@@ -31,7 +32,7 @@ export function Avatar({ m, size = 44, dot }) {
 
 export function Btn({ title, onPress, primary, color, style, disabled, small }) {
   return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button"
+    <Pressable onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); if (onPress) onPress(); }} disabled={disabled} accessibilityRole="button"
       style={({ pressed }) => [s.btn, primary && s.btnPri, color && { backgroundColor: color, borderColor: color }, small && { minHeight: 38, paddingVertical: 7, paddingHorizontal: 12 },
         { opacity: disabled ? 0.5 : pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] }, style]}>
       <Text style={[s.btnTxt, (primary || color) && s.btnTxtPri, small && { fontSize: 15 }]}>{title}</Text>

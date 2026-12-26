@@ -18,6 +18,7 @@
       calmNight: 'Rolig natt', sounds: 'lyder', sound1: '1 lyd', coughs: 'hoster', cough1: '1 hoste', ranFrom: 'Monitoren gikk', noCough: 'ingen hosting', clipFail: 'Fikk ikke spilt av klippet. Prøv igjen.', loudestAt: 'høyest kl.', slept: 'Roet seg ca.', stillUp: 'Fortsatt lyder nå',
       clips: 'Søvnsnakk', noClips: 'Ingen opptak i natt', recNow: '🔴 Tar opp …', newClip: 'ny', heard: 'hørt',
       recHint: 'Søvnmonitoren tar opp 12 sekunder når det blir lyd, så du kan høre hva det var om morgenen.',
+      sleepErr: 'Fikk ikke hentet søvnrapporten. Prøv igjen.',
       errHead: 'Kameraet kunne ikke starte',
       errStandalone: 'Denne iPaden kjører Familie fra hjem-skjerm-ikonet, og eldre iPader får ikke lov til å bruke kameraet derfra. Åpne Familie i Safari i stedet, så virker kameraet.',
       errDenied: 'iPaden sa nei til kamera og mikrofon. Slå det på: Innstillinger → Safari → Kamera og Mikrofon (på nyere iPader: Innstillinger for nettsteder → Kamera → Tillat). Last så siden på nytt.',
@@ -42,6 +43,7 @@
       calmNight: 'Мирна ноќ', sounds: 'звуци', sound1: '1 звук', coughs: 'кашлања', cough1: '1 кашлање', ranFrom: 'Мониторот работеше', noCough: 'нема кашлање', clipFail: 'Снимката не може да се пушти.', loudestAt: 'најгласно во', slept: 'Се смири околу', stillUp: 'Сè уште има звуци',
       clips: 'Ноќни снимки', noClips: 'Нема снимки', recNow: '🔴 Снима …', newClip: 'ново', heard: 'слушнато',
       recHint: 'Мониторот снима 12 секунди кога ќе има звук, за да чуеш наутро што било.',
+      sleepErr: 'Извештајот за спиење не се вчита. Пробај пак.',
       errHead: 'Камерата не може да се вклучи',
       errStandalone: 'Овој iPad ја отвора Familie од иконата на почетниот екран, а постарите iPad-уреди не смеат да ја користат камерата оттаму. Отвори ја Familie во Safari.',
       errDenied: 'iPad-от не дозволува камера и микрофон. Вклучи во Поставки → Safari → Камера и микрофон, па освежи ја страницата.',
@@ -62,6 +64,7 @@
       calmNight: 'Calm night', sounds: 'sounds', sound1: '1 sound', coughs: 'coughs', cough1: '1 cough', ranFrom: 'The monitor ran', noCough: 'no coughing', clipFail: 'Could not play the clip. Try again.', loudestAt: 'loudest at', slept: 'Settled around', stillUp: 'Still noisy now',
       clips: 'Sleep talk', noClips: 'No recordings', recNow: '🔴 Recording …', newClip: 'new', heard: 'heard',
       recHint: 'The monitor records 12 seconds when there is a sound, so you can hear what it was in the morning.',
+      sleepErr: 'Could not load the sleep report. Try again.',
       errHead: 'The camera could not start',
       errStandalone: 'This iPad runs Familie from the Home Screen icon, and older iPads are not allowed to use the camera there. Open Familie in Safari instead.',
       errDenied: 'The iPad said no to camera and microphone. Turn it on: Settings → Safari → Camera and Microphone, then reload the page.',
@@ -642,7 +645,7 @@
     }).catch(function () { VW.show = false; vbtn('vshow', false); F.toast(t('noMedia')); });
   }
   // ---------------------------------------------------------------- Søvnrapport
-  var SLP = { log: [], clips: [], all: [], night: null, at: 0, urls: {} };
+  var SLP = { log: [], clips: [], all: [], logAts: [], night: null, at: 0, urls: {}, err: '' };
   var SHORTDAY = { no: ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'], mk: ['нед', 'пон', 'вто', 'сре', 'чет', 'пет', 'саб'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
   // En natt regnes fra kl. 12 til kl. 12 neste dag, så klokka 02 hører til kvelden før
   function nightKey(d) { var x = new Date(d.getTime()); if (x.getHours() < 12) x.setDate(x.getDate() - 1); return F.ymd(x); }
@@ -658,18 +661,23 @@
   function loadSleep(key) {
     if (!S.family) return;
     SLP.night = key || SLP.night || nightKey(new Date());
+    SLP.err = '';
     var from = nightFrom(SLP.night), to = new Date(from.getTime() + 86400000);
     var since = new Date(Date.now() - 14 * 86400000).toISOString();
     Promise.all([
-      F.rest('sleep_log', 'family_id=eq.' + S.family.id + '&at=gte.' + encodeURIComponent(from.toISOString()) + '&at=lt.' + encodeURIComponent(to.toISOString()) + '&select=*&order=at&limit=1500').catch(function () { return []; }),
-      F.rest('sleep_clips', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=*&order=at.desc&limit=400').catch(function () { return []; })
+      F.rest('sleep_log', 'family_id=eq.' + S.family.id + '&at=gte.' + encodeURIComponent(from.toISOString()) + '&at=lt.' + encodeURIComponent(to.toISOString()) + '&select=*&order=at&limit=1500'),
+      F.rest('sleep_clips', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=*&order=at.desc&limit=400'),
+      F.rest('sleep_log', 'family_id=eq.' + S.family.id + '&at=gt.' + encodeURIComponent(since) + '&select=at&order=at.desc&limit=8000')
     ]).then(function (r) {
-      SLP.log = r[0] || []; SLP.all = r[1] || []; SLP.at = Date.now();
+      SLP.log = r[0] || []; SLP.all = r[1] || []; SLP.logAts = r[2] || []; SLP.at = Date.now(); SLP.err = '';
       SLP.clips = SLP.all.filter(function (c) { var at = new Date(c.at); return at >= from && at < to; });
+      if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); }
+    }).catch(function () {
+      SLP.err = t('sleepErr'); SLP.log = []; SLP.all = []; SLP.clips = []; SLP.logAts = [];
       if (S.tab === 'cam') { var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); }
     });
   }
-  // Hvilke netter finnes i arkivet?
+  // Hvilke netter finnes i arkivet? Også stille netter med kurve, uten klipp.
   function nightList() {
     var seen = {}, out = [], cur = nightKey(new Date());
     seen[cur] = 0; out.push(cur);
@@ -677,6 +685,10 @@
       var k = nightKey(new Date(c.at));
       if (!(k in seen)) { seen[k] = 0; out.push(k); }
       seen[k]++;
+    });
+    (SLP.logAts || []).forEach(function (row) {
+      var k = nightKey(new Date(row.at));
+      if (!(k in seen)) { seen[k] = 0; out.push(k); }
     });
     out.sort(function (a, b) { return a < b ? 1 : -1; });
     return out.map(function (k) { return { key: k, n: seen[k] || 0 }; });
@@ -687,6 +699,7 @@
     var picker = nights.length > 1 ? '<div class="nights">' + nights.map(function (x) {
       return '<button class="chip ' + (x.key === SLP.night ? 'on' : '') + '" data-act="night" data-k="' + x.key + '">' + esc(nightLabel(x.key)) + (x.n ? ' <b>' + x.n + '</b>' : '') + '</button>';
     }).join('') + '</div>' : '';
+    if (SLP.err) return picker + '<div class="card"><p class="mute">' + esc(SLP.err) + '</p><button class="pri big" data-act="sleepretry">' + esc(t('retry')) + '</button></div>';
     if (!SLP.log.length && !SLP.clips.length) return picker + '<div class="mute">' + esc(t('noNight')) + '</div>';
     return picker + sleepBody();
   }
@@ -924,6 +937,7 @@
       if (a === 'camresume') { var sv = F.ls('station') || {}; if (sv.mode) { ST.mode = sv.mode; ST.name = sv.name || ST.name; ST.sens = sv.sens || ST.sens; } stationStart(); return true; }
       if (a === 'playclip') { playClip(id, el.getAttribute('data-p')); return true; }
       if (a === 'night') { loadSleep(el.getAttribute('data-k')); return true; }
+      if (a === 'sleepretry') { loadSleep(SLP.night); return true; }
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }

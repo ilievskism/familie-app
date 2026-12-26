@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Avatar, Btn, Card, Empty, Jar } from '../../components/ui';
+import BackLink from '../../components/BackLink';
 
 export default function Stars() {
   const { t, members, star_goals, star_log, starsFor, memberById, isAdult, act } = useFamily();
@@ -18,6 +19,7 @@ export default function Stars() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 1000, width: '100%', alignSelf: 'center' }]}>
+        <BackLink />
         <Text style={[s.h1, { marginBottom: 12 }]}>⭐ {t('tab.stars')}</Text>
         {kids.length ? kids.map((k) => {
           const g = star_goals.find((x) => x.kid_id === k.id) || { goal: 20, prize: '' };

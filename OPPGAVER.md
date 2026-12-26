@@ -189,3 +189,10 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [ ] **R4. Det du mener bør kastes.** Fire agenter har bygget én funksjon om dagen i en uke.
       Noe av det er sikkert ikke verdt å holde i live. Si hvilke, og hvorfor – érlig.
       Dette er den eneste oppgaven der du ikke trenger å være diplomatisk.
+
+## 26.12.2026 – løft mot topp-10 (denne økta)
+
+- [x] Hjem-kort på iPhone åpner ekte skjermer, ikke en fane inne i Hjem.
+- [x] Lister er en oversikt med levende kort. Middag, utfordring og finn på vises som WebView.
+- [x] Safari 12-skanner, dato/natt-tester, «i morgen» tåler sommertid, utfordringsbilde kan byttes.
+- [ ] Speil `web/` til `ilievskism/hjemmemonitor-` under `familie/` når den som har tilgang tar det.

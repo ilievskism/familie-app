@@ -96,7 +96,7 @@ export default function Settings() {
 
         <Card title={'💌 ' + t('set.code')}>
           <View style={{ alignItems: 'center', marginVertical: 8 }}>
-            <View style={{ backgroundColor: '#fff', padding: 12, borderRadius: 16 }}><QRCode value={'familie://join/' + family.invite_code} size={170} /></View>
+            <View style={{ backgroundColor: '#fff', padding: 12, borderRadius: 16 }}><QRCode value={WEB_URL + '?kode=' + family.invite_code} size={170} /></View>
             <Text style={{ fontSize: 30, letterSpacing: 5, fontWeight: '800', color: C.plum, marginTop: 10 }}>{family.invite_code}</Text>
           </View>
           <Btn primary title={t('set.share')} onPress={share} />

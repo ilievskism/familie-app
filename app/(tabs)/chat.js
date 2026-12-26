@@ -1,6 +1,6 @@
 // Familiechat: tekst, klistremerker og bilder, med push-varsel til de andre
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { useFamily } from '../../lib/family';
@@ -24,7 +24,7 @@ export default function Chat() {
 
   const send = async (kind, body, path) => {
     setSending(true);
-    try { await act.sendMessage(kind, body, path); } catch (e) {}
+    try { await act.sendMessage(kind, body, path); } catch (e) { Alert.alert(t('chat.sendFail')); }
     setSending(false);
   };
   const sendText = () => { const v = text.trim(); if (!v) return; setText(''); send('text', v); };

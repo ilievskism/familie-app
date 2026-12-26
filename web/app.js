@@ -13,7 +13,7 @@
   var D = {
     no: {
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
-      full: 'Fullskjerm', fullT: 'Fullskjerm uten adresselinje', full1: 'Trykk på Del-knappen i Safari: firkanten med pil opp, øverst til høyre.', full2: 'Velg «Legg til på Hjem-skjerm», og trykk «Legg til».', full3: 'Åpne Familie fra det nye ikonet. iPaden logger seg inn selv.', fullCam: 'Er dette en kamera-iPad? Da trenger du ikke gjøre dette. Kameraet går i fullskjerm når du trykker på skjermen.', quickPh: 'Hva skjer hos deg?', pic: 'Bilde', now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', morning: 'God morgen', day: 'Hei', evening: 'God kveld', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
+      full: 'Fullskjerm', fullT: 'Fullskjerm uten adresselinje', full1: 'Trykk på Del-knappen i Safari: firkanten med pil opp, øverst til høyre.', full2: 'Velg «Legg til på Hjem-skjerm», og trykk «Legg til».', full3: 'Åpne Familie fra det nye ikonet. iPaden logger seg inn selv.', fullCam: 'Er dette en kamera-iPad? Da trenger du ikke gjøre dette. Kameraet går i fullskjerm når du trykker på skjermen.', quickPh: 'Hva skjer hos deg?', pic: 'Bilde', now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', morning: 'God morgen', day: 'Hei', evening: 'God kveld', night: 'God natt', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
       noFt: 'Mangler FaceTime', ft: 'FaceTime', invite: 'Inviter familien', inviteTxt: 'Del koden eller lenken. iPhone: last ned appen. Alle andre: åpne lenken.',
       write: 'Skriv en melding', empty: 'Ingen meldinger ennå. Si hei! 👋', photo: '📷 Bilde', sending: 'Sender …', whoWrites: 'Hvem skriver?',
       shop: 'Handleliste', todo: 'Gjøremål', add: 'Legg til …', emptyList: 'Tom liste', clear: 'Fjern ferdige', forKid: 'For hvem?', nobody: 'Ingen',
@@ -44,7 +44,7 @@
     },
     mk: {
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
-      full: 'Цел екран', fullT: 'Цел екран без лента за адреса', full1: 'Допри го копчето Сподели во Safari: квадрат со стрелка нагоре.', full2: 'Избери „Add to Home Screen“ и потврди.', full3: 'Отвори Familie од новата икона.', fullCam: 'Ако овој iPad е камера, ова не е потребно. Камерата оди на цел екран кога ќе го допреш екранот.', quickPh: 'Што има кај тебе?', pic: 'Слика', now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
+      full: 'Цел екран', fullT: 'Цел екран без лента за адреса', full1: 'Допри го копчето Сподели во Safari: квадрат со стрелка нагоре.', full2: 'Избери „Add to Home Screen“ и потврди.', full3: 'Отвори Familie од новата икона.', fullCam: 'Ако овој iPad е камера, ова не е потребно. Камерата оди на цел екран кога ќе го допреш екранот.', quickPh: 'Што има кај тебе?', pic: 'Слика', now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', night: 'Добра ноќ', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
       noFt: 'Нема FaceTime', ft: 'FaceTime', invite: 'Покани го семејството', inviteTxt: 'Сподели го кодот или линкот.',
       write: 'Напиши порака', empty: 'Сè уште нема пораки. Кажи здраво! 👋', photo: '📷 Слика', sending: 'Се праќа …', whoWrites: 'Кој пишува?',
       shop: 'За купување', todo: 'Задачи', add: 'Додај …', emptyList: 'Празна листа', clear: 'Избриши завршени', forKid: 'За кого?', nobody: 'Никој',
@@ -75,7 +75,7 @@
     },
     en: {
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
-      full: 'Full screen', fullT: 'Full screen without the address bar', full1: 'Tap the Share button in Safari: the square with an arrow.', full2: 'Choose “Add to Home Screen”, then “Add”.', full3: 'Open Familie from the new icon. The iPad signs in by itself.', fullCam: 'Is this a camera iPad? Then you can skip this. The camera goes full screen when you tap it.', quickPh: 'What is going on?', pic: 'Photo', now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', morning: 'Good morning', day: 'Hi', evening: 'Good evening', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
+      full: 'Full screen', fullT: 'Full screen without the address bar', full1: 'Tap the Share button in Safari: the square with an arrow.', full2: 'Choose “Add to Home Screen”, then “Add”.', full3: 'Open Familie from the new icon. The iPad signs in by itself.', fullCam: 'Is this a camera iPad? Then you can skip this. The camera goes full screen when you tap it.', quickPh: 'What is going on?', pic: 'Photo', now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', morning: 'Good morning', day: 'Hi', evening: 'Good evening', night: 'Good night', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
       noFt: 'No FaceTime yet', ft: 'FaceTime', invite: 'Invite your family', inviteTxt: 'Share the code or the link. iPhone: get the app. Everyone else: open the link.',
       write: 'Write a message', empty: 'No messages yet. Say hi! 👋', photo: '📷 Photo', sending: 'Sending …', whoWrites: 'Who is writing?',
       shop: 'Shopping', todo: 'Chores', add: 'Add …', emptyList: 'Empty list', clear: 'Remove done', forKid: 'For whom?', nobody: 'Nobody',
@@ -294,12 +294,15 @@
     if (window.FHX && FHX.onToken) FHX.onToken(at);
   };
   function boot() {
-    var em = /#embed=(cam|map|home)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?(?:&tema=(day|night))?/.exec(location.hash);
+    var em = /#embed=(cam|map|home|dinner|chall|tips|sky|album|cal|tv|lamp|stars)&at=([^&]+)&fid=([0-9a-f-]+)(?:&lang=(\w+))?(?:&tema=(day|night))?/.exec(location.hash);
     if (em) {
-      S.embed = em[1]; S.tab = em[1]; window.__setToken(decodeURIComponent(em[2]));
+      S.embed = em[1]; window.__setToken(decodeURIComponent(em[2]));
       if (em[4]) S.lang = em[4];
       S.theme = em[5] || null; setTheme();
       document.documentElement.className += ' embed';
+      if (em[1] === 'stars') S.tab = 'stars';
+      else if (em[1] === 'home' || em[1] === 'cam' || em[1] === 'map') S.tab = em[1];
+      else { S.tab = 'lists'; S.listTab = em[1]; }
       openFamily(em[3]).catch(function (e) { $('app').innerHTML = '<div class="wrap"><div class="card">' + esc(t('err')) + ' ' + esc(e.message) + '</div></div>'; });
       return;
     }
@@ -371,8 +374,14 @@
     render();
   }
   function isNight() { var h = new Date().getHours(); return h >= 19 || h < 7; }
+  function dayPart() { var h = new Date().getHours(); if (h < 5 || h >= 22) return 'night'; if (h < 10) return 'morning'; if (h < 18) return 'day'; return 'evening'; }
   // Lyst om dagen, varmt mørkt om kvelden (iPhone-appen bestemmer selv)
-  function setTheme() { var n = S.theme ? S.theme === 'night' : isNight(); var c = document.documentElement.className.replace(/ ?\bnight\b/g, ''); document.documentElement.className = n ? c + ' night' : c; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = n ? '#211d1a' : '#f8f4ec'; }
+  function setTheme() {
+    var n = S.theme ? S.theme === 'night' : isNight();
+    var c = document.documentElement.className.replace(/ ?\bnight\b/g, '').replace(/ ?\bpart-\w+\b/g, '');
+    document.documentElement.className = (n ? c + ' night' : c) + ' part-' + dayPart();
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = n ? '#211d1a' : '#f8f4ec';
+  }
   function tabs() {
     var unread = S.tab !== 'chat' && S.messages.length && S.messages[S.messages.length - 1].created_at > S.lastSeen && S.messages[S.messages.length - 1].sender_id !== S.me.id;
     var T = [['home'], ['chat'], ['cam'], ['map'], ['lists']];
@@ -382,7 +391,7 @@
   }
 
   // I iPhone-appen: resten av skjermene er appens egne
-  function goNative(to) { if (S.embed !== 'home' || !window.ReactNativeWebView) return false; window.ReactNativeWebView.postMessage('go:' + to); return true; }
+  function goNative(to) { if (!S.embed || !window.ReactNativeWebView) return false; window.ReactNativeWebView.postMessage('go:' + to); return true; }
   // ---------- Fullskjerm
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && 'ontouchend' in document);
   var APPMODE = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
@@ -492,10 +501,10 @@
     var people = S.members.filter(function (m) { return m.role !== 'home'; }).map(function (m, i) { return { m: m, r: (unseen(m) ? 0 : m.id === S.me.id ? 200 : 100) + i }; });
     people.sort(function (a, b) { return a.r - b.r; });
     var now = '<div class="now"><span class="clock" id="clock">' + clockTxt() + '</span><span class="wx" id="wx">' + wxHtml() + '</span></div>';
-    var h = new Date().getHours(), hi = h < 5 || h >= 18 ? t('evening') : h < 10 ? t('morning') : t('day');
+    var part = dayPart(), hi = t(part);
     var isHome = S.me.role === 'home';
     var out = '<header class="bar"><div class="grow fam">' + (isHome ? '' : esc(S.family.name || '')) + '</div>' + fullBtn() + '<button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
-    out += '<div class="hello">' + MARK + '<h1>' + esc(hi) + ', ' + esc(isHome ? (S.family.name || '') : S.me.name) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div>';
+    out += '<div class="hello part-' + part + '">' + MARK + '<h1>' + esc(hi) + ', ' + esc(isHome ? (S.family.name || '') : S.me.name) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div>';
     // Skriveboksen: det du skriver her, kommer opp hos alle
     var qwho = isHome ? '<label class="qwho"><select id="qwho" aria-label="' + esc(t('whoWrites')) + '">' + kids().concat([S.me]).map(function (m) { return '<option value="' + m.id + '"' + (speaker().id === m.id ? ' selected' : '') + '>' + esc(m.avatar + ' ' + m.name) + '</option>'; }).join('') + '</select></label>' : '';
     out += '<form class="quick" id="quick"><textarea id="qtxt" rows="1" maxlength="1000" placeholder="' + esc(t('quickPh')) + '"></textarea><div class="qrow"><label class="qpic">' + ICON.photo + esc(t('pic')) + '<input type="file" accept="image/*" class="hide postpic"></label>' + qwho + '<button class="qsend" type="submit" aria-label="' + esc(t('post')) + '">' + ICON.up + '</button></div></form>';
@@ -504,14 +513,18 @@
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
     var tx = tipToday();
     var sx = skyHome();
-    if (sx && !skyPrime()) evHtml = sx + evHtml;
-    if (tx) evHtml = '<button class="next tpnext" data-act="gotips"><span class="av s nx dnemo">' + esc(tx[0]) + '</span><span><b>' + esc(tipTxt(tx)) + '</b> ' + esc(t('tpHomeCard')) + '</span></button>' + evHtml;
     var ct = chTask(), cn = chCount(), cp = chPeople().length;
-    evHtml = '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
-      esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>' + evHtml;
-    // Når det snart er mørkt, er himmelen det mest aktuelle kortet – da går det først
-    if (sx && skyPrime()) evHtml = sx + evHtml;
-    if (dm) evHtml = '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' + evHtml;
+    var cards = {
+      cal: evHtml,
+      sky: sx || '',
+      tips: tx ? '<button class="next tpnext" data-act="gotips"><span class="av s nx dnemo">' + esc(tx[0]) + '</span><span><b>' + esc(tipTxt(tx)) + '</b> ' + esc(t('tpHomeCard')) + '</span></button>' : '',
+      chall: '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
+        esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>',
+      dinner: dm ? '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' : ''
+    };
+    var order = part === 'morning' ? ['cal', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tips', 'chall', 'cal', 'dinner', 'sky'] : part === 'evening' ? ['dinner', 'sky', 'chall', 'tips', 'cal'] : ['sky', 'dinner', 'chall', 'cal', 'tips'];
+    if (sx && skyPrime() && part !== 'night' && part !== 'evening') order = ['sky'].concat(order.filter(function (k) { return k !== 'sky'; }));
+    evHtml = order.map(function (k) { return cards[k]; }).join('');
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
     if (wide) {
       out += '<div class="cols"><main class="feed">' + feed() + '</main><aside class="side">' + now + '<div class="sdate">' + esc(dateLong(new Date())) + '</div>' + (evHtml ? '<h2>' + esc(t('upNext')) + '</h2>' + evHtml : '') + alone + '</aside></div>';
@@ -846,7 +859,7 @@
   // ---------- Hva ser vi i kveld?
   var tvDay = null;
   function tvToday() { return ymd(new Date()); }
-  function tvTomorrow() { return ymd(new Date(Date.now() + 864e5)); }
+  function tvTomorrow() { var d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); }
   function tvPicks() { var d = tvDay || tvToday(); return S.picks.filter(function (p) { return p.day === d; }); }
   function tvVotes() { var d = tvDay || tvToday(); return S.votes.filter(function (v) { return v.day === d; }); }
   function tvCount(id) { var n = 0; tvVotes().forEach(function (v) { if (v.pick_id === id) n++; }); return n; }
@@ -1029,7 +1042,7 @@
     var day = ymd(new Date()), row = { family_id: S.family.id, day: day, dinner_id: L[idx].id, spun_by: speaker().id, spun_at: new Date().toISOString() };
     S.spin = row; S.spinKey = row.spun_at + row.dinner_id;
     dnAnimate(idx);
-    api('POST', '/rest/v1/dinner_spins', row, { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (r) {
+    api('POST', '/rest/v1/dinner_spins?on_conflict=family_id,day', row, { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (r) {
       if (r && r[0]) { S.spinKey = r[0].spun_at + r[0].dinner_id; if (!S.spinning) S.spin = r[0]; }
     }).catch(function () { toast(t('err')); });
   }
@@ -1080,7 +1093,7 @@
   function chSaveTask(row) {
     S.chall = { family_id: S.family.id, day: ymd(new Date()), idx: row.idx === undefined ? (S.chall ? S.chall.idx : chDayNum()) : row.idx, text: row.text === undefined ? null : row.text };
     render();
-    return api('POST', '/rest/v1/challenges', { family_id: S.family.id, day: ymd(new Date()), idx: S.chall.idx, text: S.chall.text, created_by: S.me.id },
+    return api('POST', '/rest/v1/challenges?on_conflict=family_id,day', { family_id: S.family.id, day: ymd(new Date()), idx: S.chall.idx, text: S.chall.text, created_by: S.me.id },
       { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (r) { if (r && r[0]) S.chall = r[0]; return refreshNow(); });
   }
   function chSlot(m, i) {
@@ -1140,7 +1153,7 @@
     return shrink(file).then(function (blob) {
       return api('POST', '/storage/v1/object/chat/' + path, blob, { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' });
     }).then(function () {
-      return api('POST', '/rest/v1/challenge_shots', { family_id: S.family.id, day: day, member_id: who.id, image_path: path, caption: cap || null },
+      return api('POST', '/rest/v1/challenge_shots?on_conflict=family_id,day,member_id', { family_id: S.family.id, day: day, member_id: who.id, image_path: path, caption: cap || null },
         { Prefer: 'resolution=merge-duplicates,return=representation' });
     }).then(function () { burst('📸', 8, t('chSent')); return refreshNow(); });
   }
@@ -1911,7 +1924,8 @@
     if (a === 'joinhome') { run(rpc('join_family', { p_code: S.onb.code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } }).then(joined)); return; }
 
     if (a === 'gohome') {
-      if (S.embed) { S.tab = S.embed; S.listTab = 'shop'; } else { S.tab = 'home'; ls('tab', 'home'); }
+      if (S.embed && goNative('home')) return;
+      if (S.embed) { S.tab = 'home'; S.listTab = 'shop'; } else { S.tab = 'home'; ls('tab', 'home'); }
       render(); window.scrollTo(0, 0); return;
     }
     if (a === 'share' || a === 'invitem') {
@@ -1946,6 +1960,7 @@
     if (a === 'lampmode') { lampSave({ mode: el.getAttribute('data-m'), is_on: true }); return; }
     if (a === 'lampcolor') { lampSave({ color: el.getAttribute('data-c'), is_on: true }); return; }
     if (a === 'dnspin') { dnSpin(); return; }
+    if (a === 'goalbum' && goNative('album')) return;
     if (a === 'goalbum') { S.tab = 'lists'; S.listTab = 'album'; S.album = null; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'alopen') { S.album = id; render(); window.scrollTo(0, 0); return; }
     if (a === 'alback') { S.album = null; render(); window.scrollTo(0, 0); return; }
@@ -1972,6 +1987,7 @@
       run(remove('albums', 'id=eq.' + id).then(refreshNow));
       return;
     }
+    if (a === 'gosky' && goNative('sky')) return;
     if (a === 'gosky') { S.tab = 'lists'; S.listTab = 'sky'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'sknext') { S.skySkip = (S.skySkip || 0) + 1; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
     if (a === 'skplace') { S.skyPlace = el.getAttribute('data-p'); S.skyC = null; S.skySkip = 0; ls('skyPlace', S.skyPlace); loadSkyWx(); render(); window.scrollTo(0, 0); return; }
@@ -1995,6 +2011,7 @@
     if (a === 'hucard') { huntSheet(el.getAttribute('data-k')); return; }
     if (a === 'huhunt') { S.skyWant = el.getAttribute('data-k'); S.skySkip = 0; S.skySeen = false; closeSheet(); render(); window.scrollTo(0, 0); return; }
     if (a === 'huoff') { S.skyWant = ''; S.skySeen = false; render(); window.scrollTo(0, 0); return; }
+    if (a === 'gotips' && goNative('tips')) return;
     if (a === 'gotips') { S.tab = 'lists'; S.listTab = 'tips'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'tpnext') { S.tipSkip = (S.tipSkip || 0) + 1; render(); window.scrollTo(0, 0); return; }
     if (a === 'tpfilter') { S.tipFilter = el.getAttribute('data-f'); S.tipSkip = 0; render(); return; }
@@ -2004,6 +2021,7 @@
       run(insert('events', { family_id: S.family.id, title: (tt[0] + ' ' + tipTxt(tt)).slice(0, 120), day: ymd(new Date()), at_time: null, who_id: null, created_by: S.me.id }).then(refreshNow));
       return;
     }
+    if (a === 'gochall' && goNative('chall')) return;
     if (a === 'gochall') { S.tab = 'lists'; S.listTab = 'chall'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'chreveal') { S.chShow = true; render(); window.scrollTo(0, 0); return; }
     if (a === 'chnew') { run(chSaveTask({ idx: (S.chall ? S.chall.idx : chDayNum()) + 1, text: null })); return; }
@@ -2013,6 +2031,7 @@
         '<p class="scap"><b>' + esc(cm.name) + '</b>' + (cs.caption ? ' ' + esc(cs.caption) : '') + '</p>', 'light');
       return;
     }
+    if (a === 'godinner' && goNative('dinner')) return;
     if (a === 'godinner') { S.tab = 'lists'; S.listTab = 'dinner'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'dnemo') { dnEmoPick = (dnEmoPick + 1) % DN_EMO.length; el.innerHTML = DN_EMO[dnEmoPick]; return; }
     if (a === 'dndel') { S.meals = S.meals.filter(function (x) { return x.id !== id; }); if (S.spin && S.spin.dinner_id === id) S.spin = null; render(); run(remove('dinners', 'id=eq.' + id).then(refreshNow)); return; }
@@ -2039,7 +2058,7 @@
       render();
       var q = 'family_id=eq.' + S.family.id + '&member_id=eq.' + voter + '&day=eq.' + day0;
       var job = off ? remove('tv_votes', q)
-        : api('POST', '/rest/v1/tv_votes', { family_id: S.family.id, member_id: voter, day: day0, pick_id: id }, { Prefer: 'resolution=merge-duplicates,return=minimal' });
+        : api('POST', '/rest/v1/tv_votes?on_conflict=family_id,member_id,day', { family_id: S.family.id, member_id: voter, day: day0, pick_id: id }, { Prefer: 'resolution=merge-duplicates,return=minimal' });
       run(job.then(function () { S.voting = false; return refreshNow(); }, function (e) { S.voting = false; throw e; }));
       return;
     }
