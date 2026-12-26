@@ -1,10 +1,10 @@
-// Mission Control: ett trykk til Ring, Fokus, Spill og Lydarkiv.
+// Ring, Fokus, Spill og Lydarkiv. expo-haptics (MIT).
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { C, NIGHT } from '../lib/theme';
+import { C } from '../lib/theme';
 
 const ITEMS = [
   ['/call', 'call', 'mc.call'],
@@ -15,12 +15,17 @@ const ITEMS = [
 
 export default function MissionBar({ t }) {
   return (
-    <View style={{ flexDirection: 'row', marginHorizontal: -4, marginBottom: 14 }}>
+    <View style={{ flexDirection: 'row', marginBottom: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, padding: 4, borderRadius: 18 }}>
       {ITEMS.map(([href, icon, key]) => (
-        <Pressable key={href} onPress={() => { Haptics.selectionAsync().catch(() => {}); router.navigate(href); }}
-          style={({ pressed }) => ({ flex: 1, marginHorizontal: 4, minHeight: 72, borderRadius: 18, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.86 : 1, shadowColor: NIGHT ? '#6B8CFF' : '#121826', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } })}>
-          <Ionicons name={icon} size={22} color={C.pri} />
-          <Text style={{ marginTop: 4, fontSize: 12, fontWeight: '800', color: C.ink }}>{t(key)}</Text>
+        <Pressable key={href} accessibilityRole="button" onPress={() => {
+          Haptics.selectionAsync().catch(() => {});
+          router.navigate(href);
+        }} style={({ pressed }) => ({
+          flex: 1, minHeight: 54, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
+          opacity: pressed ? .65 : 1, backgroundColor: href === '/focus' ? C.mine : 'transparent',
+        })}>
+          <Ionicons name={icon} size={20} color={C.pri} />
+          <Text style={{ marginTop: 2, textAlign: 'center', fontSize: 12, fontWeight: '700', color: C.ink }}>{t(key)}</Text>
         </Pressable>
       ))}
     </View>

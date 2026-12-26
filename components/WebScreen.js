@@ -1,6 +1,8 @@
 // Viser en skjerm fra nettversjonen i fullskjerm inne i appen, med appens egen innlogging.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, AppState, Linking, Text, View } from 'react-native';
+import { Animated, AppState, Linking, Platform, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { homeLayout } from '../lib/homeLayout';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { WebView } from 'react-native-webview';
@@ -62,6 +64,7 @@ function LoadScreen({ mode, t }) {
 }
 
 export default function WebScreen({ mode, active = true }) {
+  const iosHome = mode === 'home' && Platform.OS === 'ios' && !Platform.isPad;
   const { family, lang, t } = useFamily();
   const theater = useTheater();
   const [src, setSrc] = useState(null);
@@ -94,7 +97,10 @@ export default function WebScreen({ mode, active = true }) {
       if (at && web.current) web.current.injectJavaScript('window.__setToken(' + JSON.stringify(at) + ');true;');
     } else if (d === 'theater:on') setTheater(true);
     else if (d === 'theater:off') setTheater(false);
-    else if (d.indexOf('go:') === 0 && GO[d.slice(3)]) router.navigate(GO[d.slice(3)]);
+    else if (d.indexOf('go:') === 0 && GO[d.slice(3)]) {
+      if (iosHome) Haptics.selectionAsync().catch(() => {});
+      router.navigate(GO[d.slice(3)]);
+    }
   };
   const onNav = (r) => {
     if (/^(facetime|tel):/.test(r.url)) { Linking.openURL(r.url).catch(() => {}); return false; }
@@ -103,10 +109,13 @@ export default function WebScreen({ mode, active = true }) {
 
   useEffect(() => { if (!active) setTheater(false); }, [active]);
   return (
-    <SafeAreaView style={[s.screen, theater ? { backgroundColor: '#070B14' } : null]} edges={theater ? [] : ['top']}>
+    <SafeAreaView style={[s.screen, { backgroundColor: theater ? '#070B14' : C.bg }]}
+      edges={theater ? [] : iosHome ? ['top', 'left', 'right'] : ['top']}>
       <View style={{ flex: 1 }}>
         {src && !failed ? (
           <WebView ref={web} source={{ uri: src }} onMessage={onMessage} onShouldStartLoadWithRequest={onNav} onError={() => setFailed(true)}
+            injectedJavaScriptBeforeContentLoaded={iosHome ? homeLayout : undefined}
+            automaticallyAdjustContentInsets={!iosHome}
             onContentProcessDidTerminate={open} originWhitelist={['https://*', 'facetime:*', 'tel:*']}
             allowsInlineMediaPlayback={true} mediaPlaybackRequiresUserAction={false} allowsFullscreenVideo={true}
             mediaCapturePermissionGrantType="grant" allowsBackForwardNavigationGestures={false} javaScriptEnabled={true} domStorageEnabled={true}
