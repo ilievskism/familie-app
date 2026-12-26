@@ -10,3 +10,6 @@ verify_jwt = true
 
 [functions.digest]
 verify_jwt = false
+
+[functions.turn-credentials]
+verify_jwt = true
