@@ -8,6 +8,7 @@ import puppeteer from 'puppeteer-core';
 
 const live = readFileSync(new URL('../web/live.js', import.meta.url), 'utf8');
 const call = readFileSync(new URL('../web/call.js', import.meta.url), 'utf8');
+const media = readFileSync(new URL('../web/media.js', import.meta.url), 'utf8');
 const mission = readFileSync(new URL('../web/mission.css', import.meta.url), 'utf8');
 
 test('live.js har Snakk, Vis meg og Phoenix-signalering', () => {
@@ -76,6 +77,7 @@ window.FH = {
   burst: function () {}, toast: function () {}, run: function (p) { return p; }
 };
 </script>
+<script src="/media.js"></script>
 <script src="/live.js"></script>
 </body></html>`;
 }
@@ -83,6 +85,11 @@ window.FH = {
 test('To faner kobler WebRTC, og Snakk/Vis meg finnes', { timeout: 60000 }, async (t) => {
   const chrome = process.env.CHROME || '/usr/local/bin/google-chrome';
   const http = createServer((req, res) => {
+    if (req.url === '/media.js') {
+      res.writeHead(200, { 'Content-Type': 'application/javascript' });
+      res.end(media);
+      return;
+    }
     if (req.url === '/live.js') {
       res.writeHead(200, { 'Content-Type': 'application/javascript' });
       res.end(live);
@@ -197,6 +204,7 @@ document.addEventListener('click', function (ev) {
   if (window.FHX && FHX.click) FHX.click(el.getAttribute('data-act'), el, el.getAttribute('data-id'), ev);
 });
 </script>
+<script src="/media.js"></script>
 <script src="/call.js"></script>
 <script>window.FH.render();</script>
 </body></html>`;
@@ -215,6 +223,11 @@ async function waitFor(page, fn, timeout) {
 test('To faner ringer, får remote video og Tilkoblet, og knappene synes på liggende iPad', { timeout: 90000 }, async (t) => {
   const chrome = process.env.CHROME || '/usr/local/bin/google-chrome';
   const http = createServer((req, res) => {
+    if (req.url === '/media.js') {
+      res.writeHead(200, { 'Content-Type': 'application/javascript' });
+      res.end(media);
+      return;
+    }
     if (req.url === '/call.js') {
       res.writeHead(200, { 'Content-Type': 'application/javascript' });
       res.end(call);

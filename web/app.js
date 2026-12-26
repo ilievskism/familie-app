@@ -12,6 +12,7 @@
   // ------------------------------------------------------------------ Tekster
   var D = {
     no: {
+      keepCam: 'Hold kamera klart', keepCamSub: 'Safari på iPad spør om kamera hver gang. Med denne på spør den bare én gang så lenge fanen er åpen.', keepOn: 'På', keepOff: 'Av', camReady: 'Kamera klart – ingen flere spørsmål i denne fanen', camOff: 'Slå av kamera', camTip: 'Tips: Slå på Begrenset tilgang (Innstillinger → Tilgjengelighet), så holder Safari-fanen seg åpen.',
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
       full: 'Fullskjerm', fullT: 'Fullskjerm uten adresselinje', full1: 'Trykk på Del-knappen i Safari: firkanten med pil opp, øverst til høyre.', full2: 'Velg «Legg til på Hjem-skjerm», og trykk «Legg til».', full3: 'Åpne Familie fra det nye ikonet. iPaden logger seg inn selv.', fullCam: 'Er dette en kamera-iPad? Da trenger du ikke gjøre dette. Kameraet går i fullskjerm når du trykker på skjermen.', quickPh: 'Hva skjer hos deg?', pic: 'Bilde', now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', moreNext: 'Vis mer som skjer', morning: 'God morgen', day: 'Hei', evening: 'God kveld', night: 'God natt', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
       noFt: 'Mangler FaceTime', ft: 'FaceTime', invite: 'Inviter familien', inviteTxt: 'Del koden eller lenken. iPhone: last ned appen. Alle andre: åpne lenken.',
@@ -44,6 +45,7 @@
       badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
+      keepCam: 'Камерата нека биде подготвена', keepCamSub: 'Safari на iPad прашува за камера секој пат. Со ова вклучено прашува само еднаш додека табот е отворен.', keepOn: 'Вклучено', keepOff: 'Исклучено', camReady: 'Камерата е подготвена – нема повеќе прашања во овој таб', camOff: 'Исклучи ја камерата', camTip: 'Совет: Вклучи Водич за пристап (Поставки → Пристапност), за табот во Safari да остане отворен.',
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
       full: 'Цел екран', fullT: 'Цел екран без лента за адреса', full1: 'Допри го копчето Сподели во Safari: квадрат со стрелка нагоре.', full2: 'Избери „Add to Home Screen“ и потврди.', full3: 'Отвори Familie од новата икона.', fullCam: 'Ако овој iPad е камера, ова не е потребно. Камерата оди на цел екран кога ќе го допреш екранот.', quickPh: 'Што има кај тебе?', pic: 'Слика', now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', moreNext: 'Покажи уште', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', night: 'Добра ноќ', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
       noFt: 'Нема FaceTime', ft: 'FaceTime', invite: 'Покани го семејството', inviteTxt: 'Сподели го кодот или линкот.',
@@ -76,6 +78,7 @@
       badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
+      keepCam: 'Keep camera ready', keepCamSub: 'Safari on iPad asks about the camera every time. With this on it asks only once while the tab stays open.', keepOn: 'On', keepOff: 'Off', camReady: 'Camera ready – no more prompts in this tab', camOff: 'Turn off camera', camTip: 'Tip: Turn on Guided Access (Settings → Accessibility) so the Safari tab stays open.',
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
       full: 'Full screen', fullT: 'Full screen without the address bar', full1: 'Tap the Share button in Safari: the square with an arrow.', full2: 'Choose “Add to Home Screen”, then “Add”.', full3: 'Open Familie from the new icon. The iPad signs in by itself.', fullCam: 'Is this a camera iPad? Then you can skip this. The camera goes full screen when you tap it.', quickPh: 'What is going on?', pic: 'Photo', now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', moreNext: 'Show what else is on', morning: 'Good morning', day: 'Hi', evening: 'Good evening', night: 'Good night', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
       noFt: 'No FaceTime yet', ft: 'FaceTime', invite: 'Invite your family', inviteTxt: 'Share the code or the link. iPhone: get the app. Everyone else: open the link.',
@@ -541,6 +544,7 @@
     var isHome = S.me.role === 'home';
     var out = '<header class="bar"><div class="grow fam">' + (isHome ? '' : esc(S.family.name || '')) + '</div>' + fullBtn() + '<button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
     out += '<div class="hello part-' + part + '">' + MARK + '<div class="hgrow"><h1>' + esc(hi) + ', ' + esc(isHome ? (S.family.name || '') : firstName(S.me.name)) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div></div>';
+    out += camPill();
     // Familieraden står øverst: hvem som har noe nytt, hjemme-iPaden, så resten
     out += '<div class="famrow"><div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div></div>';
     // Skriveboksen: det du skriver her, kommer opp hos alle
@@ -1979,9 +1983,25 @@
   }
 
   // ---------- Innstillinger
+  // Én linje på Hjem og Kamera: strømmen lever, Safari spør ikke igjen så lenge fanen er åpen
+  function camPill() {
+    var M = window.F_MEDIA; if (!M || !M.ready()) return '';
+    return '<div class="campill" id="campill"><i class="camdot" aria-hidden="true"></i><span class="camtxt">' + esc(t('camReady')) + '</span>' +
+      '<button class="camtipb" data-act="camtip" aria-label="i">ⓘ</button>' +
+      (M.busy() ? '' : '<button class="camoff" data-act="camoff">' + esc(t('camOff')) + '</button>') + '</div>' +
+      (S.camTip ? '<div class="camtip">' + esc(t('camTip')) + '</div>' : '');
+  }
+  function keepCard() {
+    var M = window.F_MEDIA; if (!M || !(IOS || S.me.role === 'home')) return '';
+    var on = M.keep();
+    return '<div class="card"><h2>📷 ' + esc(t('keepCam')) + '</h2><p class="mute">' + esc(t('keepCamSub')) + '</p>' +
+      '<div class="wrapflex"><button class="chip ' + (on ? 'on' : '') + '" data-act="keepcam" data-on="1">' + esc(t('keepOn')) + '</button>' +
+      '<button class="chip ' + (on ? '' : 'on') + '" data-act="keepcam" data-on="0">' + esc(t('keepOff')) + '</button></div></div>';
+  }
   function settings() {
     var out = '<div class="row top"><h1 class="grow">' + esc(t('set')) + '</h1><button class="ghost" data-tab="home">✕</button></div>';
     out += '<div class="card"><h2>' + esc(t('lang')) + '</h2><div class="wrapflex">' + LANGS.map(function (l) { return '<button class="chip ' + (S.lang === l[0] ? 'on' : '') + '" data-act="lang" data-l="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div></div>';
+    out += keepCard();
     var nMem = S.members.filter(function (m) { return m.user_id; }).length;
     out += '<div class="card secpanel"><h2>' + esc(t('secTitle')) + '</h2><ul><li>' + esc(t('secRls')) + '</li><li>' + esc(t('secAnon')) + '</li><li>' + esc(t('secTrack')) + '</li></ul><p class="mute">' + nMem + ' ' + esc(t('secMem')) + '</p>' +
       (isAdult() ? '<button class="big" data-act="newcode">🔄 ' + esc(t('newCode')) + '</button>' : '') + '</div>';
@@ -2081,6 +2101,9 @@
     ev.preventDefault();
 
     if (window.FHX && FHX.click && FHX.click(a, el, id, ev) === true) return;
+    if (a === 'keepcam') { window.F_MEDIA.setKeep(el.getAttribute('data-on') === '1'); render(); return; }
+    if (a === 'camoff') { window.F_MEDIA.stopAll(); S.camTip = false; render(); return; }
+    if (a === 'camtip') { S.camTip = !S.camTip; render(); return; }
     if (a === 'lang') { S.lang = el.getAttribute('data-l'); ls('lang', S.lang); if (S.me) patch('members', 'id=eq.' + S.me.id, { lang: S.lang }).catch(function () {}); render(); return; }
     if (a === 'mode') { S.onb.mode = el.getAttribute('data-m'); render(); return; }
     if (a === 'addother') { saveOnbFields(); var r = el.getAttribute('data-r'); S.onb.others.push({ name: '', role: r, avatar: r === 'kid' ? '👧' : r === 'grand' ? '👵' : '👩', color: COLORS[(S.onb.others.length + 1) % COLORS.length], lang: S.lang }); render(); return; }
@@ -2400,6 +2423,6 @@
 
   window.FH = { fsGo: fsGo, fsCan: fsCan, fsOn: fsOn, burst: burst, S: S, D: D, t: t, esc: esc, $: $, av: av, toast: toast, api: api, rest: rest, insert: insert, patch: patch, remove: remove, rpc: rpc,
     render: render, memberById: memberById, isAdult: isAdult, kids: kids, ymd: ymd, run: run, refreshNow: refreshNow, ls: ls, URL0: URL0, KEY: KEY, SELF: SELF,
-    ensureSession: ensureSession, saveSess: saveSess };
+    ensureSession: ensureSession, saveSess: saveSess, camPill: camPill };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
 })();

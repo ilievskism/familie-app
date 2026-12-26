@@ -6,6 +6,7 @@
   'use strict';
   var F = window.FH; if (!F) return;
   var S = F.S, t0 = F.t, esc = F.esc, $ = F.$;
+  var MED = window.F_MEDIA;   // felles kamera/mikrofon for fanen (media.js)
 
   var TX = {
     no: {
@@ -277,7 +278,8 @@
       if (location.protocol !== 'https:' && location.hostname !== 'localhost') return camFail('Insecure', location.protocol);
       return camFail('Unknown', 'mediaDevices mangler');
     }
-    md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
+    // Hjemme-iPaden gjenbruker strømmen den alt har, så Safari 12 ikke spør på nytt
+    MED.get('station', { audio: true, video: true }, { video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: false } }).then(function (stream) {
       ST.err = null;
       ST.stream = stream; ST.active = true;
       F.ls('station', { mode: ST.mode, name: ST.name, sens: ST.sens });
@@ -351,12 +353,23 @@
     if (NL.rows.length) { var rest = NL.rows; NL.rows = []; F.api('POST', '/rest/v1/sleep_log', rest, { Prefer: 'return=minimal' }).catch(function () {}); }
     ST.timers.forEach(clearInterval); ST.timers = [];
     Object.keys(ST.peers).forEach(function (k) { try { ST.peers[k].close(); } catch (e) {} }); ST.peers = {}; ST.viewers = {};
-    if (ST.stream) ST.stream.getTracks().forEach(function (tr) { tr.stop(); }); ST.stream = null;
+    MED.drop('station'); ST.stream = null;     // dempes bare i Hjemme-iPad-modus, ellers stoppes sporene
     rtBroadcast({ t: 'gone', to: '*' });
     noise(false); keepAwake(false);
     theaterOn(false);
     F.render();
   }
+  // Byttet media.js et spor (fanen kom tilbake, eller nytt kamera)? Send det nye til alle som ser på, uten ny oppkobling.
+  MED.on(function (ev) {
+    if (ev.type !== 'swap' || !ST.active || !ST.stream || !ev.track) return;
+    ST.stream.getTracks().forEach(function (tr) { if (tr.kind === ev.kind && tr !== ev.track) ST.stream.removeTrack(tr); });
+    if (ST.stream.getTracks().indexOf(ev.track) < 0) ST.stream.addTrack(ev.track);
+    Object.keys(ST.peers).forEach(function (k) {
+      var pc = ST.peers[k]; if (!pc.getSenders) return;
+      pc.getSenders().forEach(function (snd) { if (snd.track && snd.track.kind === ev.kind && snd.replaceTrack) snd.replaceTrack(ev.track); });
+    });
+    var sv = $('selfv'); if (sv) { sv.srcObject = ST.stream; playVid(sv); }
+  });
   function startDetectors() {
     if (!ST.active || ST.mode === 'normal') return;
     var mv = motionMeter(function () { return $('selfv'); });
@@ -724,7 +737,7 @@
   function viewerClose(silent) {
     if (VW.target) rtBroadcast({ t: 'bye', to: VW.target });
     if (VW.pc) { try { VW.pc.close(); } catch (e) {} }
-    [VW.mic, VW.cam].forEach(function (s) { if (s) s.getTracks().forEach(function (tr) { tr.stop(); }); });
+    MED.drop('vtalk'); MED.drop('vshow');
     VW.pc = null; VW.target = null; VW.stream = null; VW.mic = null; VW.cam = null; VW.meter = null; VW.iceQ = []; VW.linked = false; VW.needTap = false;
     theaterOn(false);
     if (!silent) F.render();
@@ -749,7 +762,7 @@
   }
   function toggleTalk() {
     VW.talk = !VW.talk;
-    var go = VW.talk && !VW.mic ? navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { VW.mic = s; }) : Promise.resolve();
+    var go = VW.talk && !VW.mic ? MED.get('vtalk', { audio: true }).then(function (s) { VW.mic = s; }) : Promise.resolve();
     go.then(function () {
       var snd = sender('audio'); if (snd) snd.replaceTrack(VW.talk && VW.mic ? VW.mic.getAudioTracks()[0] : null);
       rtBroadcast({ t: 'talk', to: VW.target, on: VW.talk });
@@ -758,7 +771,7 @@
   }
   function toggleShow() {
     VW.show = !VW.show;
-    var go = VW.show && !VW.cam ? navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 480 } } }).then(function (s) { VW.cam = s; }) : Promise.resolve();
+    var go = VW.show && !VW.cam ? MED.get('vshow', { video: true }, { video: { facingMode: 'user', width: { ideal: 480 } } }).then(function (s) { VW.cam = s; }) : Promise.resolve();
     go.then(function () {
       var snd = sender('video'); if (snd) snd.replaceTrack(VW.show && VW.cam ? VW.cam.getVideoTracks()[0] : null);
       rtBroadcast({ t: 'show', to: VW.target, on: VW.show });
@@ -938,7 +951,7 @@
     theaterOn(false);
     var saved = F.ls('station') || {};
     ST.mode = ST.mode || saved.mode || 'normal'; ST.name = ST.name || saved.name || t('camNames').split(',')[0]; ST.sens = saved.sens || ST.sens;
-    var out = '<h1 class="top">' + esc(t('watch')) + '</h1>';
+    var out = '<h1 class="top">' + esc(t('watch')) + '</h1>' + (F.camPill ? F.camPill() : '');
     // Si fra med én gang, i stedet for å la dem trykke «Start kamera» forgjeves
     if (!ST.err && !S.embed && navigator.standalone === true && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) ST.err = { kind: 'Standalone', detail: 'hjem-skjerm-ikon' };
     if (ST.err) out += camErrCard();
