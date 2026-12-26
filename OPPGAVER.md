@@ -229,7 +229,7 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
       men `web/call.js:435-465` pakker ikke `FHX.onToken`. På iPad som står på lenge mister `call:<family>`
       gyldig token slik at innkommende anrop kan feile stille. Eier: **Claude** (`web/call.js`).
 
-- [ ] **G2. WebRTC mangler TURN-server i produksjon (`window.TURN_CONFIG` settes aldri).**
+- [ ] **G2. WebRTC mangler TURN-server i produksjon (`window.TURN_CONFIG` settes aldri).** [Vega]
       Både `web/call.js:18` og `web/live.js:94` leser `window.TURN_CONFIG`, men den er ikke konfigurert
       noen steder. Mellom 4G/5G (symmetrisk NAT) og hjemme-WiFi holder ikke bare STUN – bildet blir svart.
       Anbefaling: ikke legg faste TURN-passord i `web/`; bygg en JWT-beskyttet Edge Function i `supabase/functions/`
