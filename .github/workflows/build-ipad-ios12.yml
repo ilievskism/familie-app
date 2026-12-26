@@ -1,0 +1,102 @@
+name: Familie iPad – iOS 12
+
+on:
+  pull_request:
+    paths: ['ipad-native/**', '.github/workflows/build-ipad-ios12.yml']
+  push:
+    paths: ['ipad-native/**', '.github/workflows/build-ipad-ios12.yml']
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: Registrer iPaden hos Apple og eksporter Ad Hoc for manuell installasjon
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: ipad-native
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Velg Xcode 16.4, installer XcodeGen og hent WebRTC M159
+        run: bash ci/prepare.sh
+      - name: Bygg usignert for iPad
+        run: |
+          xcodebuild build -project FamilieIPad.xcodeproj -scheme FamilieIPad \
+            -destination 'generic/platform=iOS' -configuration Release \
+            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO ARCHS=arm64
+      - name: Bekreft arm64 og iOS 12.0 i appen og WebRTC
+        run: |
+          set -euo pipefail
+          app=build/DerivedData/Build/Products/Release-iphoneos/FamilieIPad.app
+          for binary in "$app/FamilieIPad" "$app/Frameworks/WebRTC.framework/WebRTC"; do
+            xcrun lipo -verify_arch arm64 "$binary"
+            xcrun vtool -arch arm64 -show-build "$binary" | tee build/load-commands.txt
+            grep -Eq '^[[:space:]]*minos[[:space:]]+12\.0(\.0)?[[:space:]]*$' build/load-commands.txt
+          done
+          ditto -c -k --keepParent "$app" build/FamilieIPad-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FamilieIPad-usignert
+          path: ipad-native/build/FamilieIPad-unsigned.zip
+          if-no-files-found: error
+
+  signing-available:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign
+    runs-on: macos-15
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - id: check
+        working-directory: .
+        env:
+          READY: ${{ secrets.IPAD_UDID != '' && secrets.ASC_KEY_P8 != '' }}
+        run: |
+          echo "enabled=$READY" >> "$GITHUB_OUTPUT"
+          if [[ "$READY" != true ]]; then
+            echo "::notice::Hopper over signering. IPAD_UDID eller ASC_KEY_P8 mangler."
+          fi
+
+  sign:
+    needs: [build, signing-available]
+    if: github.event_name == 'workflow_dispatch' && inputs.sign && needs.signing-available.outputs.enabled == 'true'
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      # De samme offentlige identifikatorene som i ios.yml.
+      EXPO_ASC_KEY_ID: X9Z827QL5V
+      EXPO_ASC_ISSUER_ID: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+      EXPO_APPLE_TEAM_ID: B3VZA53YVZ
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ci/prepare.sh
+      - name: Registrer enhet, opprett Ad Hoc-profil via Xcode og kontroller UDID
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          IPAD_UDID: ${{ secrets.IPAD_UDID }}
+          OTA_BASE_URL: ${{ vars.IPAD_OTA_BASE_URL }}
+        run: bash ci/sign.sh
+      # Publiser begge filer manuelt på HTTPS (f.eks. GitHub Pages).
+      # itms-services://?action=download-manifest&url=https://<vertsnavn>/<sti>/manifest.plist
+      # En privat Actions-lenke krever innlogging og kan ikke brukes direkte av iOS.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FamilieIPad-AdHoc
+          path: |
+            ipad-native/build/ota/FamilieIPad.ipa
+            ipad-native/build/ota/manifest.plist
+          if-no-files-found: error
+          retention-days: 7
