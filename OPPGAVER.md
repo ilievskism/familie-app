@@ -245,8 +245,9 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 
 - [ ] **G4. Slett bildefiler i Storage (`chat`-bøtta) når album eller albumbilder slettes.**
       `lib/family.js:285-292` (`deleteAlbumPhoto` / `deleteAlbum`) og tilsvarende i `web/app.js` sletter kun
-      databaseraden, slik at bildefilene blir liggende i Storage. Etter at `chat_delete`-policyen er lagt til i
-      `20261226230000_commercial_security_rls.sql`, kan klientene nå også fjerne filene fra Storage ved sletting.
+      databaseraden, slik at bildefilene blir liggende i Storage. `chat_delete`-policyen er fjernet fra
+      `20261226230000_commercial_security_rls.sql`, og Storage-opprydding er utsatt til `web/live.js` filtrerer
+      `&favorite=is.false` og en smal policy kun for `sleep/` er lagt til.
       Eier: **Astra** (`lib/family.js`) og **Claude** (`web/app.js`).
 
 - [ ] **G5. Sikkerhet rundt beta-deling og TestFlight-invitasjoner.**

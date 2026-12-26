@@ -5,8 +5,8 @@
 --   2. Kryptografisk sikker invitasjonskode (gen_random_bytes) + fast search_path på alle funksjoner.
 --   3. Kryss-familie fremmednøkkelsjekk i RLS (star_goals, star_log, messages, items, events, game_scores, client_log).
 --   4. Read-only notify_log for klienter (hindrer sletting av logg / push-spam).
---   5. Storage-herding på 'chat'-bøtta: trygg tekst-sjekk uten UUID-krasj, DELETE-policy for 14-dagers
---      opprydding av søvnklipp, 15 MB filgrense og trygge MIME-typer (bilder og lyd).
+--   5. Storage-herding på 'chat'-bøtta: trygg tekst-sjekk uten UUID-krasj, 15 MB filgrense og
+--      trygge MIME-typer (bilder og lyd); sletting i Storage er utsatt.
 --   6. Realtime-publikasjoner (tv_picks, tv_votes, lamp, reactions, dinners, dinner_spins, challenges, challenge_shots)
 --      + REPLICA IDENTITY FULL for ren familiefiltrering ved DELETE/UPDATE.
 --   7. Skaleringsindekser for multi-familie (bl.a. dekkende indeks for my_family_ids/is_adult_in, locations, star_goals).
@@ -346,7 +346,7 @@ set
   ]
 where id = 'chat';
 
--- Trygg tekst-sammenligning (krasjer aldri på ugyldig UUID) + DELETE-policy for 14-dagers søvnklipp-opprydding
+-- Trygg tekst-sammenligning (krasjer aldri på ugyldig UUID); sletting i Storage er utsatt
 drop policy if exists chat_read on storage.objects;
 create policy chat_read on storage.objects for select to authenticated
   using (
@@ -368,13 +368,6 @@ create policy chat_update on storage.objects for update to authenticated
     and (storage.foldername(name))[1] in (select f::text from public.my_family_ids() f)
   )
   with check (
-    bucket_id = 'chat'
-    and (storage.foldername(name))[1] in (select f::text from public.my_family_ids() f)
-  );
-
-drop policy if exists chat_delete on storage.objects;
-create policy chat_delete on storage.objects for delete to authenticated
-  using (
     bucket_id = 'chat'
     and (storage.foldername(name))[1] in (select f::text from public.my_family_ids() f)
   );
