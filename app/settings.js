@@ -23,6 +23,7 @@ export default function Settings() {
   const [tfLink, setTfLink] = useState('');
   useEffect(() => { pushAllowed().then(setPush); }, []);
   useEffect(() => { AsyncStorage.getItem('tfLink').then((v) => { if (v) setTfLink(v); }).catch(() => {}); }, []);
+  useEffect(() => { if (act.refreshMembers) act.refreshMembers(); }, [act.refreshMembers]);
 
   // Profilbilde skal være hovedveien – emoji er reserven for den som ikke har lagt inn bilde
   const pickFace = async (m) => {
@@ -105,10 +106,12 @@ export default function Settings() {
             </Pressable>
           ))}
           {isAdult && (
-            <View style={[s.row, { marginTop: 10 }]}>
+            <View style={[s.row, { marginTop: 10, flexWrap: 'wrap' }]}>
               <Btn small title={t('set.addKid')} onPress={() => setEdit({ name: '', role: 'kid', avatar: '👧', lang })} />
               <View style={{ width: 8 }} />
               <Btn small title={t('set.add')} onPress={() => setEdit({ name: '', role: 'adult', avatar: '🙂', lang })} />
+              <View style={{ width: 8 }} />
+              <Btn small title={t('set.addHome')} onPress={() => setEdit({ name: '', role: 'home', avatar: '🏠', lang, color: '#d6f3df' })} />
             </View>
           )}
         </Card>

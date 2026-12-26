@@ -81,4 +81,5 @@ Hjem-kortene sorteres etter tid på døgnet: morgen = kalender og utfordring fø
 - `sky.test.mjs` / `sleep.test.mjs` – himmel og søvnkurve
 - `hunt.test.mjs` / `places.test.mjs` / `runde3.test.mjs` – Stjernejakten, OSM-steder, dB og oppvåkninger
 - `kamera.test.mjs` – WebRTC mellom to faner over falsk Phoenix-kanal
+- `medlemmer.test.mjs` – nye medlemmer og hjemme-iPad vises og synkes
 - `focus.test.mjs` / `games.test.mjs` / `archive.test.mjs` / `mission.test.mjs` – Fokus, arkade, lydarkiv, samtale og Safari 12
