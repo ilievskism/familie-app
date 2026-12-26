@@ -50,6 +50,15 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   Samme skjerm i iPhone-appen samme dag (Lister → 🔭 Himmelen), der kompasset er et ekte kompass:
   pila peker mens du snur deg, og det kiler når du treffer objektet. *25.12.2026*
 
+- ✅ **Album** – hver familie lager sine egne bildealbum og deler dem med hele familien. Profilbilde i stedet for
+  emoji, og «Himmelen i kveld» henter familiens eget bilde av kveldens objekt når de har tatt et.
+  Aleksanders DWARF-bilder blir hans families album. *26.12.2026*
+- ✅ **Stjernejakten** – himmelen husker hva familien har funnet. Hvert objekt de huker av med «Vi så den!» blir
+  et kort i en samling på  16: kortet vendes med stjerneglans, og viser hvem som fant det og når. Kort de ikke
+  har funnet ligger med ryggen opp – trykker de på et av dem, står det hvor objektet er på himmelen i kveld, og
+  «Jakt på denne i kveld» gjør det til kveldens mål på hovedkortet. To merker å låse opp: alle planetene (5)
+  og hele himmelen (16). Ny tabell `sky_finds`. Ingen nye biblioteker. *26.12.2026*
+
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
 - 🛠️ Kart med posisjonsdeling (barn bare med foreldregodkjenning)
@@ -221,7 +230,7 @@ med [Turf distance](https://turfjs.org/docs/api/distance) (MIT) og fiktive punkt
 Dette er forslag. Bibliotekene er ikke lagt til i appen. Alle skjermene skal virke på tre språk.
 
 ### 25.12.2026
-- 💡 **Stjernejakten** – Himmelen i kveld husker hva familien har sett. Hvert nye objekt de huker av blir et kort i
+- ✅ **Stjernejakten** (bygget 26.12.2026) – Himmelen i kveld husker hva familien har sett. Hvert nye objekt de huker av blir et kort i
   en samling, med dato, hvem som fant det og pappas bilde hvis han har tatt et. 16 kort å fylle, og et merke når
   alle planetene er funnet.
   - *Hvorfor:* Gir en grunn til å gå ut igjen i morgen og i overmorgen, i stedet for å se én ting én gang. Barna
@@ -259,3 +268,26 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
    Album som alle familier kan lage, ikke bare hardkodede filer i `web/foto/` og `assets/sky/`.
    Aleksanders DWARF-bilder blir da *hans families album*, og Himmelen henter derfra når familien
    har et eget bilde av kveldens objekt. Claude bygger dette nå.
+
+### 26.12.2026
+- 💡 **Morgenruta** – Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen: hvem skal hvor i dag
+  (hentet fra familiekalenderen), været, hva som må i sekken, og en nedtelling til «ut døra». Ilina og Matteo
+  huker av tannpuss, sekk og sko selv, og hele rekka gir en stjerne.
+  - *Hvorfor:* Morgenen er den travleste halvtimen i uka, og i dag er det pappa og mamma som er klokka. Her ser
+    barna selv hvor lang tid de har igjen, og iPaden gjør noe nyttig i stedet for å stå og vente på natta.
+  - *Magien:* skjermen skifter rolig fra grønn til gul til rød mens tida går, og døra åpner seg med lyd når alle
+    er ferdige. Lykta kan følge med i samme farge.
+  - *Vanskelighet:* lett/middels (ny tabell `routine_ticks` per dag og person; kalender, stjerner og vær finnes alt).
+- 💡 **Gjett hvor jeg er** – Den som er ute tar et bilde og sender det som en gåte. De hjemme setter en nål
+  på kartet, og får poeng etter hvor nærme de kom. Baba og dedo kan sende fra Ohrid, og barna fra skoleveien.
+  - *Hvorfor:* Morsomt på avstand og lærerikt på én gang – barna lærer kartet og hvor Makedonia faktisk ligger,
+    uten at det føles som skole. Kartet med Leaflet finnes alt i appen.
+  - *Magien:* kartet som zoomer fra gjettet til fasiten med en strek mellom, mens avstanden teller nedover i km.
+  - *Vanskelighet:* middels (nye tabeller `guess_rounds` og `guesses`, bildet i chat-bøtta som i dag; kartet finnes).
+- 💡 **Tidsmaskinen – «på denne dagen»** – Et lite kort på Hjem viser familiens egne bilder tatt samme dato
+  tidligere år. Baba og dedo kan legge inn gamle, skannede bilder i et eget album, så barna ser mamma og pappa
+  som små.
+  - *Hvorfor:* Albumene kom 26.12, og dette er det som gjør dem levende i stedet for en mappe ingen åpner.
+    Gir en grunn til å åpne appen hver dag, og en naturlig oppgave til besteforeldrene.
+  - *Magien:* bildet som «fremkalles» fra svart-hvitt til farge når kortet åpnes.
+  - *Vanskelighet:* lett (`album_photos.taken_at` finnes alt – trengs bare en dato-velger ved opplasting og et kort på Hjem).

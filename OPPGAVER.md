@@ -95,6 +95,22 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       **4. Han er med til 8. januar 2027.** Første oppgavene hans er R1–R4 nederst i denne fila.
       R2 («mer kompakt») og R3 (invitasjon) er de Aleksander venter på.
 
+- [ ] **A11. Stjernejakten i iPhone-appen.** Nettversjonen har den fra 26.12.2026 (`huntFind()`, `huntSave()`,
+      `huntGrid()`, `huntSheet()` i `web/app.js`, CSS-klassene `.hu*` i `web/familie.css`).
+      Tabell: `sky_finds` (family_id, sky_key, sky_name, emoji, found_by, found_on) – **unik på family_id+sky_key**,
+      så bruk upsert med `resolution=merge-duplicates`; første funn teller, og raden skrives når noen trykker
+      «Vi så den!» – ikke når stjerna deles ut. `sky_key` er samme nøkkel som `album_photos.sky_object`
+      (`skyKey()` i `web/app.js`: planetnavn, eller `rd<ra*100>_<dec*100>` for faste objekter), så familiens
+      eget bilde av objektet kan vises på kortet.
+      Legg samlingen inn i `app/(tabs)/sky.js` rett under kveldens kort: 16 ruter i rutenett, framgangslinje
+      («3 av 16 funnet»), og to merker – «alle planetene» (5) og «hele himmelen» (16).
+      Trykk på en rute som ikke er funnet → ark med hvor objektet står i kveld, faktaet, og knappen
+      «Jakt på denne i kveld» som setter kveldens objekt til det (i nettversjonen er det `S.skyWant`,
+      som `skyPick()` slår opp før døgnets vanlige valg, også når objektet står lavere enn 20°).
+      Appens fordel framfor nettversjonen: haptikk når kortet vendes, og `react-native-reanimated` til selve
+      vendingen (nettversjonen bruker en `rotateY`-animasjon).
+      Nye tekstnøkler: alle `hu*`-nøklene i `D` i `web/app.js`, på alle tre språk – kopier dem til `lib/i18n.js`.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [ ] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
