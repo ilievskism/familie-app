@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           app=build/DerivedData/Build/Products/Release-iphoneos/FamilieIPad.app
           for binary in "$app/FamilieIPad" "$app/Frameworks/WebRTC.framework/WebRTC"; do
-            xcrun lipo -verify_arch arm64 "$binary"
+            xcrun lipo "$binary" -verify_arch arm64
             xcrun vtool -arch arm64 -show-build "$binary" | tee build/load-commands.txt
             grep -Eq '^[[:space:]]*minos[[:space:]]+12\.0(\.0)?[[:space:]]*$' build/load-commands.txt
           done
