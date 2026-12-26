@@ -1,0 +1,154 @@
+# Sender TestFlight-invitasjon til én e-post (kona, baba, …).
+# Bruker samme App Store Connect-nøkkel som iOS-bygget: ASC_KEY_P8.
+name: Inviter til TestFlight-beta
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: 'E-post til den som skal få betaen'
+        required: true
+      first_name:
+        description: 'Fornavn'
+        required: true
+        default: 'Andrijana'
+      last_name:
+        description: 'Etternavn'
+        required: true
+        default: 'Ilievski'
+      group_name:
+        description: 'Navn på ekstern testgruppe'
+        required: false
+        default: 'Familie'
+jobs:
+  invite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sjekk at Apple-nøkkelen finnes
+        env:
+          HAS_P8: ${{ secrets.ASC_KEY_P8 != '' }}
+        run: |
+          if [ "$HAS_P8" != "true" ]; then
+            echo "Mangler hemmeligheten ASC_KEY_P8 (App Store Connect-nøkkelen)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Mangler ASC_KEY_P8"
+            exit 1
+          fi
+      - name: Inviter tester
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          EMAIL: ${{ inputs.email }}
+          FIRST: ${{ inputs.first_name }}
+          LAST: ${{ inputs.last_name }}
+          GROUP: ${{ inputs.group_name }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+900))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          export TOKEN="$h.$p.$sig"
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, urllib.parse
+          API = 'https://api.appstoreconnect.apple.com/v1/'
+          H = {'Authorization': 'Bearer ' + os.environ['TOKEN'], 'Content-Type': 'application/json'}
+
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, headers=H, method=method)
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  raw = e.read() or b'{}'
+                  try: detail = json.loads(raw)
+                  except Exception: detail = {'raw': raw.decode('utf-8', 'replace')}
+                  return {'FEIL': e.code, 'detalj': detail}
+
+          summary = []
+          def note(line):
+              print(line)
+              summary.append(line)
+
+          apps = call('GET', 'apps?filter[bundleId]=com.ilievskism.familie&limit=5')
+          if 'FEIL' in apps or not apps.get('data'):
+              note('Fant ikke appen com.ilievskism.familie i App Store Connect.')
+              note(json.dumps(apps, ensure_ascii=False)[:500])
+              open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(summary))
+              raise SystemExit(1)
+          app = apps['data'][0]
+          app_id = app['id']
+          note('App: ' + app['attributes'].get('name', '') + ' (' + app_id + ')')
+
+          navn = (os.environ.get('GROUP') or 'Familie').strip() or 'Familie'
+          grupper = call('GET', 'apps/%s/betaGroups?limit=50' % app_id).get('data', [])
+          ekstern = next((g for g in grupper if g['attributes'].get('name') == navn and not g['attributes'].get('isInternalGroup')), None)
+          if not ekstern:
+              body = {'data': {'type': 'betaGroups', 'attributes': {
+                  'name': navn, 'publicLinkEnabled': True, 'publicLinkLimitEnabled': False, 'hasAccessToAllBuilds': True,
+              }, 'relationships': {'app': {'data': {'type': 'apps', 'id': app_id}}}}}
+              r = call('POST', 'betaGroups', body)
+              if 'FEIL' in r:
+                  note('Kunne ikke lage ekstern gruppe «%s».' % navn)
+                  note(json.dumps(r, ensure_ascii=False)[:600])
+                  open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(summary))
+                  raise SystemExit(1)
+              ekstern = r['data']
+              note('Opprettet ekstern gruppe «%s».' % navn)
+          else:
+              note('Fant ekstern gruppe «%s».' % navn)
+
+          gid = ekstern['id']
+          patch = call('PATCH', 'betaGroups/' + gid, {'data': {'type': 'betaGroups', 'id': gid, 'attributes': {'publicLinkEnabled': True, 'publicLinkLimitEnabled': False}}})
+          if 'FEIL' in patch:
+              note('Offentlig lenke kunne ikke slås på (ofte fordi gruppa er intern, eller Apple venter på beta-vurdering).')
+              note(json.dumps(patch.get('detalj'), ensure_ascii=False)[:400])
+          info = call('GET', 'betaGroups/' + gid)
+          attrs = (info.get('data') or {}).get('attributes') or ekstern.get('attributes') or {}
+          link = attrs.get('publicLink') or ''
+          note('Offentlig TestFlight-lenke: ' + (link or '(Apple har ikke laget lenken ennå)'))
+
+          email = os.environ['EMAIL'].strip()
+          first = os.environ.get('FIRST', '').strip()
+          last = os.environ.get('LAST', '').strip()
+          body = {'data': {'type': 'betaTesters', 'attributes': {
+              'email': email, 'firstName': first, 'lastName': last,
+          }, 'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': gid}]}}}}
+          r = call('POST', 'betaTesters', body)
+          if 'FEIL' in r:
+              # Hvis testeren finnes fra før, knytt henne til gruppa.
+              found = call('GET', 'betaTesters?filter[email]=%s&limit=5' % urllib.parse.quote(email))
+              testers = found.get('data') or []
+              if testers:
+                  tid = testers[0]['id']
+                  add = call('POST', 'betaGroups/%s/relationships/betaTesters' % gid, {'data': [{'type': 'betaTesters', 'id': tid}]})
+                  if 'FEIL' in add:
+                      note('Fant %s, men fikk ikke lagt henne i gruppa.' % email)
+                      note(json.dumps(add, ensure_ascii=False)[:400])
+                      open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(['## TestFlight-invitasjon', ''] + summary))
+                      raise SystemExit(1)
+                  note('La eksisterende tester %s inn i gruppa «%s».' % (email, navn))
+              else:
+                  note('Kunne ikke invitere %s.' % email)
+                  note(json.dumps(r, ensure_ascii=False)[:500])
+                  open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(['## TestFlight-invitasjon', ''] + summary))
+                  raise SystemExit(1)
+          else:
+              note('Invitasjon sendt til %s %s <%s>.' % (first, last, email))
+
+          note('')
+          note('Andrijana (eller den du skrev inn) får e-post fra Apple med TestFlight-invitasjon.')
+          if link:
+              note('Du kan også sende den offentlige lenken: ' + link)
+          open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(['## TestFlight-invitasjon', ''] + summary))
+          PY

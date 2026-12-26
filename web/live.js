@@ -34,7 +34,7 @@
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
       lastSeen: 'sist', ago: 'siden', now: 'nå', min: 'min', h: 't', noLoc: 'Ingen deler posisjon ennå', approve: 'Barn som kan dele posisjon', approved: 'Godkjent', notApproved: 'Ikke godkjent',
       locOff: 'Deling av posisjon er avslått', geoErr: 'Fikk ikke posisjonen. Sjekk at stedstjenester er på.', whereAll: 'Vis alle', keepOpen: 'Posisjonen oppdateres mens denne siden er åpen. Bruk iPhone-appen for deling i bakgrunnen.',
-      home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her'
+      home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her', tapPlay: 'Trykk for lyd og bilde', liveOn: 'Tilkoblet', liveDot: 'Direktesendt'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -57,7 +57,7 @@
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
-      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука'
+      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука', tapPlay: 'Допри за звук и слика', liveOn: 'Поврзано', liveDot: 'Во живо'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -81,11 +81,71 @@
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
-      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here'
+      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here', tapPlay: 'Tap for sound and picture', liveOn: 'Connected', liveDot: 'Live'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
-  var ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+  function iceConf() {
+    var servers = [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
+    ];
+    var turn = window.TURN_CONFIG;
+    if (turn) {
+      if (turn.iceServers) return turn;
+      servers.push(turn);
+    }
+    return { iceServers: servers };
+  }
+  function descOf(sdp) {
+    if (!sdp) return sdp;
+    if (window.RTCSessionDescription) { try { return new RTCSessionDescription(sdp); } catch (e) { return sdp; } }
+    return sdp;
+  }
+  function candOf(c) {
+    if (!c) return c;
+    if (window.RTCIceCandidate) { try { return new RTCIceCandidate(c); } catch (e) { return c; } }
+    return c;
+  }
+  function pcDo(pc, name, arg) {
+    return new Promise(function (ok, bad) {
+      try {
+        var ret;
+        if (name === 'createOffer' || name === 'createAnswer') ret = arg ? pc[name](arg) : pc[name]();
+        else ret = arg === undefined ? pc[name]() : pc[name](arg);
+        if (ret && typeof ret.then === 'function') { ret.then(ok, bad); return; }
+      } catch (e1) {}
+      try {
+        if (name === 'createOffer' || name === 'createAnswer') { if (arg) pc[name](ok, bad, arg); else pc[name](ok, bad); }
+        else if (arg === undefined) pc[name](ok, bad);
+        else pc[name](arg, ok, bad);
+      } catch (e2) { bad(e2); }
+    });
+  }
+  function addIce(pc, c) {
+    if (!pc || !c) return;
+    try {
+      var ret = pc.addIceCandidate(candOf(c));
+      if (ret && ret.catch) ret.catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); });
+    } catch (e2) { log('addIce-FEIL: ' + (e2 && e2.message)); }
+  }
+  function flushIce(pc, q) {
+    if (!pc || !pc.remoteDescription || !q) return;
+    while (q.length) addIce(pc, q.shift());
+  }
+  function theaterOn(on) {
+    var html = document.documentElement;
+    html.className = html.className.replace(/ ?\btheater\b/g, '');
+    if (on) html.className += ' theater';
+    if (S.embed && window.ReactNativeWebView) window.ReactNativeWebView.postMessage(on ? 'theater:on' : 'theater:off');
+  }
+  function playVid(el) {
+    if (!el) return;
+    el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+    var pr = el.play();
+    if (pr && pr.catch) pr.catch(function () { VW.needTap = true; var b = $('vtap'); if (b) b.className = 'calltap'; });
+  }
   var myKey = Math.random().toString(36).slice(2, 10);
   var LOGQ = [], LOGT = null, LOGN = 0;
   function log(msg) {
@@ -169,7 +229,7 @@
   }
 
   // ================================================================== Kamera-stasjon (iPaden hjemme)
-  var ST = { active: false, stream: null, peers: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {} };
+  var ST = { active: false, stream: null, peers: {}, iceQ: {}, iceT: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {} };
   var SENS = { low: { snd: 72, mot: 12 }, mid: { snd: 60, mot: 6 }, high: { snd: 48, mot: 3 } };
 
   function audioCtx() { var c = levelMeter.ctx || (AC ? (levelMeter.ctx = new AC()) : null); if (c && c.state === 'suspended' && c.resume) c.resume(); return c; }
@@ -294,6 +354,7 @@
     if (ST.stream) ST.stream.getTracks().forEach(function (tr) { tr.stop(); }); ST.stream = null;
     rtBroadcast({ t: 'gone', to: '*' });
     noise(false); keepAwake(false);
+    theaterOn(false);
     F.render();
   }
   function startDetectors() {
@@ -483,7 +544,11 @@
     if (!ST.active) return;
     if (p.t === 'who') rtBroadcast({ t: 'here', to: p.from, member: S.me.id, name: ST.name, mode: ST.mode });
     else if (p.t === 'offer') stationAnswer(p);
-    else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); ST.peers[p.from].addIceCandidate(new RTCIceCandidate(p.c)).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
+    else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) {
+      log('kandidat inn: ' + candType(p.c.candidate));
+      if (!ST.peers[p.from].remoteDescription) { (ST.iceQ[p.from] || (ST.iceQ[p.from] = [])).push(p.c); }
+      else addIce(ST.peers[p.from], p.c);
+    }
     else if (p.t === 'bye') dropViewer(p.from);
     else if (p.t === 'ping') attention(p.name);
     else if (p.t === 'react') F.burst(p.e, 12, (p.name || '') + ' ' + p.e);
@@ -492,7 +557,8 @@
   function stationAnswer(p) {
     log('fikk offer fra ' + p.from + ' (' + (p.name || '') + ')');
     dropViewer(p.from);
-    var pc = new RTCPeerConnection(ICE); ST.peers[p.from] = pc;
+    var pc = new RTCPeerConnection(iceConf()); ST.peers[p.from] = pc;
+    ST.iceQ[p.from] = ST.iceQ[p.from] || [];
     ST.viewers[p.from] = { name: p.name || '', show: false, talk: false, stream: null };
     pc.onicecandidate = function (e) { if (e.candidate) { rtBroadcast({ t: 'ice', to: p.from, c: cand(e.candidate) }); log('kandidat ut: ' + candType(e.candidate.candidate)); } };
     var onRemote = function (stream) { if (ST.viewers[p.from]) { ST.viewers[p.from].stream = stream; updateParentBox(); } };
@@ -500,17 +566,26 @@
     pc.ontrack = function (e) {
       var v = ST.viewers[p.from]; if (!v) return;
       if (!v.stream) v.stream = (e.streams && e.streams[0]) || new MediaStream();
-      if (v.stream.getTracks().indexOf(e.track) < 0) v.stream.addTrack(e.track);
+      if (e.track && v.stream.getTracks().indexOf(e.track) < 0) v.stream.addTrack(e.track);
       v.stream._v = (v.stream._v || 0) + 1; updateParentBox();
     };
     pc.onaddstream = function (e) { onRemote(e.stream); };
-    pc.oniceconnectionstatechange = function () { log('ice ' + p.from + ': ' + pc.iceConnectionState); if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') dropViewer(p.from); };
-    pc.onicecandidate0 = null;
-    pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).then(function () {
+    pc.oniceconnectionstatechange = function () {
+      log('ice ' + p.from + ': ' + pc.iceConnectionState);
+      if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'disconnected') {
+        clearTimeout(ST.iceT[p.from]);
+        ST.iceT[p.from] = setTimeout(function () {
+          if (ST.peers[p.from] === pc && (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'disconnected')) dropViewer(p.from);
+        }, 5000);
+      }
+      if (pc.iceConnectionState === 'closed') dropViewer(p.from);
+    };
+    pcDo(pc, 'setRemoteDescription', descOf(p.sdp)).then(function () {
+      flushIce(pc, ST.iceQ[p.from]);
       if (pc.addTrack) ST.stream.getTracks().forEach(function (tr) { pc.addTrack(tr, ST.stream); });
       else pc.addStream(ST.stream);
-      return pc.createAnswer();
-    }).then(function (a) { return pc.setLocalDescription(a); }).then(function () {
+      return pcDo(pc, 'createAnswer');
+    }).then(function (a) { return pcDo(pc, 'setLocalDescription', a); }).then(function () {
       rtBroadcast({ t: 'answer', to: p.from, sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
       log('sendte answer (' + pc.localDescription.sdp.length + ' tegn, kandidater: ' + candTypes(pc.localDescription.sdp) + ')');
       updateParentBox();
@@ -519,6 +594,7 @@
   function dropViewer(k) {
     if (ST.peers[k]) { try { ST.peers[k].close(); } catch (e) {} delete ST.peers[k]; }
     if (ST.viewers[k]) { delete ST.viewers[k]; updateParentBox(); }
+    if (ST.iceQ) delete ST.iceQ[k];
   }
   // Viser foreldrene på iPaden når de har trykket «Vis meg», og spiller av når de snakker
   function updateParentBox() {
@@ -564,12 +640,18 @@
   }
 
   // ================================================================== Seer (telefon, PC, iPhone-appen)
-  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '' };
+  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false };
   rtOn(function (p) {
     if (p.t === 'here') { VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() }; if (S.tab === 'cam' && !ST.active) drawStations(); }
     else if (p.t === 'gone') { delete VW.stations[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
-    else if (p.t === 'answer' && VW.pc && p.from === VW.target) { VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')'); VW.pc.setRemoteDescription(new RTCSessionDescription(p.sdp)).catch(function (e) { diag('sdp: ' + (e && e.message)); }); diag(''); }
-    else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c && p.c.candidate) { log('kandidat inn: ' + candType(p.c.candidate)); VW.pc.addIceCandidate(p.c).catch(function (e) { log('addIce-FEIL: ' + (e && e.message)); }); }
+    else if (p.t === 'answer' && VW.pc && p.from === VW.target) {
+      VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')');
+      pcDo(VW.pc, 'setRemoteDescription', descOf(p.sdp)).then(function () { flushIce(VW.pc, VW.iceQ); diag(''); }).catch(function (e) { diag('sdp: ' + (e && e.message)); });
+    }
+    else if (p.t === 'ice' && VW.pc && p.from === VW.target && p.c && p.c.candidate) {
+      log('kandidat inn: ' + candType(p.c.candidate));
+      if (!VW.pc.remoteDescription) VW.iceQ.push(p.c); else addIce(VW.pc, p.c);
+    }
     else if (p.t === 'react' && !ST.active) { F.burst(p.e, 12, (p.name || '') + ' ' + p.e); }
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
@@ -578,37 +660,60 @@
     viewerClose(true);
     log('åpner ' + key + ' | ' + navigator.userAgent);
     VW.target = key; VW.answered = 0; VW.opened = Date.now(); VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
-    var pc = new RTCPeerConnection(ICE); VW.pc = pc;
-    pc.addTransceiver('audio', { direction: 'sendrecv' });
-    pc.addTransceiver('video', { direction: 'sendrecv' });
+    VW.iceQ = []; VW.needTap = false; VW.linked = false;
+    var pc = new RTCPeerConnection(iceConf()); VW.pc = pc;
+    if (pc.addTransceiver) {
+      pc.addTransceiver('audio', { direction: 'sendrecv' });
+      pc.addTransceiver('video', { direction: 'sendrecv' });
+    }
     pc.onicecandidate = function (e) { if (e.candidate) { rtBroadcast({ t: 'ice', to: key, c: cand(e.candidate) }); log('kandidat ut: ' + candType(e.candidate.candidate)); } };
     pc.ontrack = function (e) {
       log('spor inn: ' + e.track.kind);
       VW.stream = e.streams && e.streams[0] ? e.streams[0] : (VW.stream || new MediaStream());
-      if (!e.streams || !e.streams[0]) VW.stream.addTrack(e.track);
-      var v = $('remotev'); if (v && v.srcObject !== VW.stream) { v.srcObject = VW.stream; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if ((!e.streams || !e.streams[0]) && e.track && VW.stream.getTracks().indexOf(e.track) < 0) VW.stream.addTrack(e.track);
+      var v = $('remotev'); if (v && v.srcObject !== VW.stream) { v.srcObject = VW.stream; playVid(v); }
       if (e.track.kind === 'audio') VW.meter = levelMeter(VW.stream);
     };
+    pc.onaddstream = function (e) {
+      VW.stream = e.stream;
+      var v = $('remotev'); if (v) { v.srcObject = VW.stream; playVid(v); }
+    };
     pc.oniceconnectionstatechange = function () {
-      var st = $('vstate'); if (!st) return;
       var s = pc.iceConnectionState; log('ice: ' + s);
-      st.textContent = s === 'connected' || s === 'completed' ? '' : s === 'failed' ? t('noNet') : t('connecting');
+      if (s === 'connected' || s === 'completed') { VW.linked = true; clearTimeout(VW.iceLost); }
+      if (s === 'failed' || s === 'disconnected') {
+        clearTimeout(VW.iceLost);
+        VW.iceLost = setTimeout(function () {
+          if (VW.pc !== pc) return;
+          if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'disconnected') viewerRestart(pc, key);
+        }, 5000);
+      }
+      vstateSync();
     };
     // Si fra hva som er galt hvis det henger
     clearTimeout(VW.watchdog);
     VW.watchdog = setTimeout(function check() {
       if (VW.pc !== pc) return;
+      var v = $('remotev');
+      if (v && v.videoWidth > 0) { VW.linked = true; vstateSync(); return; }
       var s = pc.iceConnectionState;
-      if (s === 'connected' || s === 'completed') return;
+      if (s === 'connected' || s === 'completed') { VW.linked = true; vstateSync(); return; }
       if (!VW.answered) diag(t('noAnswer')); else diag(t('noNet') + ' (' + s + ')');
       VW.watchdog = setTimeout(check, 4000);
     }, 9000);
     var me = S.me || {};
-    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+    var offerOpts = pc.addTransceiver ? undefined : { offerToReceiveAudio: true, offerToReceiveVideo: true };
+    pcDo(pc, 'createOffer', offerOpts).then(function (o) { return pcDo(pc, 'setLocalDescription', o); }).then(function () {
       rtBroadcast({ t: 'offer', to: key, name: me.name || '', sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
       log('sendte offer (' + pc.localDescription.sdp.length + ' tegn, sanntid tilkoblet=' + RT.joined + ')');
     }).catch(function (e) { log('offer-FEIL: ' + (e && e.message)); });
     F.render();
+  }
+  function viewerRestart(pc, key) {
+    log('iceRestart');
+    pcDo(pc, 'createOffer', { iceRestart: true }).then(function (o) { return pcDo(pc, 'setLocalDescription', o); }).then(function () {
+      rtBroadcast({ t: 'offer', to: key, name: (S.me && S.me.name) || '', sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
+    }).catch(function (e) { log('restart-FEIL: ' + (e && e.message)); diag(t('noNet')); });
   }
   // Gammel Safari gjør kandidaten om til {} i JSON – send feltene eksplisitt
   function cand(c) { return { candidate: c.candidate, sdpMid: c.sdpMid, sdpMLineIndex: c.sdpMLineIndex }; }
@@ -620,20 +725,28 @@
     if (VW.target) rtBroadcast({ t: 'bye', to: VW.target });
     if (VW.pc) { try { VW.pc.close(); } catch (e) {} }
     [VW.mic, VW.cam].forEach(function (s) { if (s) s.getTracks().forEach(function (tr) { tr.stop(); }); });
-    VW.pc = null; VW.target = null; VW.stream = null; VW.mic = null; VW.cam = null; VW.meter = null;
+    VW.pc = null; VW.target = null; VW.stream = null; VW.mic = null; VW.cam = null; VW.meter = null; VW.iceQ = []; VW.linked = false; VW.needTap = false;
+    theaterOn(false);
     if (!silent) F.render();
   }
   // Hva skal stå i statusfeltet akkurat nå? (Tegnes skjermen på nytt, må den vite dette.)
   function vstateText() {
     if (!VW.pc) return t('connecting');
+    var v = $('remotev');
+    if (VW.linked || (v && v.videoWidth > 0)) return '● ' + t('liveOn');
     var s2 = VW.pc.iceConnectionState;
-    return (s2 === 'connected' || s2 === 'completed') ? '' : s2 === 'failed' ? t('noNet') : t('connecting');
+    return s2 === 'failed' ? t('noNet') : t('connecting');
   }
   function vstateSync() { var st = $('vstate'); if (st && !/<button/.test(st.innerHTML)) st.textContent = vstateText(); }
   // Oppdater bare knappen, ikke hele skjermen – ellers mister vi bildet og statusen
-  function vbtn(act, on) { var b = document.querySelector('[data-act="' + act + '"]'); if (b) b.className = 'grow' + (on ? ' pri' : ''); }
+  function vbtn(act, on) { var b = document.querySelector('[data-act="' + act + '"]'); if (b) b.className = 'theico' + (on ? ' on' : ''); }
 
-  function sender(kind) { var r = null; if (VW.pc) VW.pc.getTransceivers().forEach(function (x) { if (x.receiver && x.receiver.track && x.receiver.track.kind === kind) r = x.sender; }); return r; }
+  function sender(kind) {
+    var r = null; if (!VW.pc) return r;
+    if (VW.pc.getTransceivers) VW.pc.getTransceivers().forEach(function (x) { if (x.receiver && x.receiver.track && x.receiver.track.kind === kind) r = x.sender; });
+    else if (VW.pc.getSenders) VW.pc.getSenders().forEach(function (x) { if (x.track && x.track.kind === kind) r = x; });
+    return r;
+  }
   function toggleTalk() {
     VW.talk = !VW.talk;
     var go = VW.talk && !VW.mic ? navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { VW.mic = s; }) : Promise.resolve();
@@ -822,6 +935,7 @@
   function camView() {
     if (ST.active) return stationView();
     if (VW.target) return viewerView();
+    theaterOn(false);
     var saved = F.ls('station') || {};
     ST.mode = ST.mode || saved.mode || 'normal'; ST.name = ST.name || saved.name || t('camNames').split(',')[0]; ST.sens = saved.sens || ST.sens;
     var out = '<h1 class="top">' + esc(t('watch')) + '</h1>';
@@ -857,25 +971,36 @@
   function drawStations() { var b = $('stations'); if (b) b.innerHTML = stationsHtml(); }
   function viewerView() {
     var s = VW.stations[VW.target] || { name: '', mode: 'normal' };
-    return '<div class="row top"><h1 class="grow">' + (s.mode === 'sleep' ? '🌙 ' : s.mode === 'dog' ? '🐶 ' : '📷 ') + esc(s.name) + '</h1><button class="ghost" data-act="vclose">✕ ' + esc(t('close')) + '</button></div>' +
-      '<div class="vidwrap"><video id="remotev" playsinline autoplay class="' + (VW.night ? 'night' : '') + '"></video><div id="vstate" class="vstate">' + esc(vstateText()) + '</div></div>' +
-      '<div class="jar" style="margin-top:10px"><i id="rlvl" style="width:0%"></i></div><div class="mute">' + esc(t('level')) + '</div>' +
-      '<div class="row" style="margin-top:12px"><button class="grow ' + (VW.talk ? 'pri' : '') + '" data-act="vtalk">🎙️ ' + esc(t('talk')) + '</button><button class="grow ' + (VW.show ? 'pri' : '') + '" data-act="vshow">📹 ' + esc(t('showMe')) + '</button><button class="grow ' + (VW.night ? 'pri' : '') + '" data-act="vnight">🌙</button></div>' +
-      '<button class="big" data-act="vping" style="margin-top:10px">📣 ' + esc(t('ping')) + '</button>' +
-      '<div class="reacts">' + ['❤️', '👋', '😘', '😂', '🐶', '⭐'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>';
+    theaterOn(true);
+    return '<div class="theaterbox" id="theaterbox">' +
+      '<video id="remotev" class="theater remotev' + (VW.night ? ' night' : '') + '" playsinline webkit-playsinline autoplay></video>' +
+      '<div class="thehud"><button class="theback" data-act="vclose">‹ ' + esc(t('close')) + '</button>' +
+      '<div class="thepill" id="vstate">' + esc(vstateText()) + '</div>' +
+      '<div class="thelvlbar"><i id="rlvl" style="width:0%"></i></div></div>' +
+      '<button class="calltap' + (VW.needTap ? '' : ' hide') + '" id="vtap" data-act="vtap">' + esc(t('tapPlay')) + '</button>' +
+      '<div class="thebar" id="camctrls">' +
+      '<button class="theico ' + (VW.talk ? 'on' : '') + '" data-act="vtalk"><b>🎙️</b><span>' + esc(t('talk')) + '</span></button>' +
+      '<button class="theico ' + (VW.show ? 'on' : '') + '" data-act="vshow"><b>📹</b><span>' + esc(t('showMe')) + '</span></button>' +
+      '<button class="theico ' + (VW.night ? 'on' : '') + '" data-act="vnight"><b>🌙</b><span>' + esc(t('night')) + '</span></button>' +
+      '<button class="theico" data-act="vping"><b>📣</b><span>' + esc(t('ping')) + '</span></button>' +
+      '<button class="thehang" data-act="vclose">' + esc(t('close')) + '</button></div>' +
+      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂', '🐶', '⭐'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div></div>';
   }
   function stationView() {
     var sleep = ST.mode === 'sleep';
-    return '<div class="station ' + (sleep ? 'sleep' : '') + '"><div class="row top"><h1 class="grow">' + (sleep ? '🌙 ' : ST.mode === 'dog' ? '🐶 ' : '📷 ') + esc(ST.name) + '</h1></div>' +
-      '<div class="vidwrap small"><video id="selfv" playsinline autoplay muted></video></div>' +
-      '<div class="card" style="margin-top:10px"><b>● ' + esc(t('camOn')) + '</b><div id="viewcount" class="mute">' + esc(t('nobodyW')) + '</div>' +
-      (ST.mode !== 'normal' ? '<div class="jar"><i id="lvlbar" style="width:0%"></i></div><div class="mute" id="lvldb">' + esc(t('level')) + '</div>' : '') +
-      (sleep ? '<div class="mute" id="coughnow"></div>' : '') +
-      (REC.on ? '<div class="recnow">' + esc(t('recNow')) + '</div>' : '') + '</div>' +
-      (sleep ? '<button class="big" data-act="noise" style="margin-bottom:10px">🌊 ' + esc(t('noise')) + (ST.noise ? ' ✓' : '') + '</button>' : '') +
-      '<div class="reacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
-      '<button class="big" id="stopbtn">⏹ ' + esc(t('holdStop')) + '</button>' +
-      '<div id="parentbox" class="parentbox hide"><div class="mute" style="color:#fff">' + esc(t('dad')) + '</div><video id="parentv" playsinline autoplay></video></div></div>';
+    theaterOn(true);
+    return '<div class="theaterbox station ' + (sleep ? 'sleep' : '') + '" id="theaterbox">' +
+      '<video id="selfv" class="theater remotev" playsinline webkit-playsinline autoplay muted></video>' +
+      '<div class="thehud"><div class="thepill">● ' + esc(t('camOn')) + ' · ' + esc(ST.name) + '</div>' +
+      '<div id="viewcount" class="thepill dim">' + esc(t('nobodyW')) + '</div>' +
+      (ST.mode !== 'normal' ? '<div class="thelvlbar"><i id="lvlbar" style="width:0%"></i></div><div class="thepill dim" id="lvldb">' + esc(t('level')) + '</div>' : '') +
+      (sleep ? '<div class="thepill dim" id="coughnow"></div>' : '') +
+      (REC.on ? '<div class="thepill recnow">' + esc(t('recNow')) + '</div>' : '') + '</div>' +
+      '<div class="thebar" id="camctrls">' +
+      (sleep ? '<button class="theico' + (ST.noise ? ' on' : '') + '" data-act="noise"><b>🌊</b><span>' + esc(t('noise')) + '</span></button>' : '') +
+      '<button class="thehang" id="stopbtn">⏹ ' + esc(t('holdStop')) + '</button></div>' +
+      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
+      '<div id="parentbox" class="parentbox hide"><div class="mute" style="color:#fff">' + esc(t('dad')) + '</div><video id="parentv" playsinline webkit-playsinline autoplay></video></div></div>';
   }
   // ---------------------------------------------------------------- Kart
   var MP = { map: null, markers: {}, locs: [], watch: null, timer: null, lastSent: 0, fitted: false };
@@ -964,13 +1089,15 @@
         loadAlerts();
         if (Date.now() - SLP.at > 20000) loadSleep();
         if (ST.active) {
-          var sv = $('selfv'); if (sv) { sv.srcObject = ST.stream; var pr = sv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          theaterOn(true);
+          var sv = $('selfv'); if (sv) { sv.srcObject = ST.stream; playVid(sv); }
           bindStop(); updateParentBox();
         } else if (VW.target) {
-          var rv = $('remotev'); if (rv && VW.stream) { rv.srcObject = VW.stream; var p2 = rv.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+          theaterOn(true);
+          var rv = $('remotev'); if (rv && VW.stream) { rv.srcObject = VW.stream; playVid(rv); }
           vstateSync();
           clearInterval(VW.lvl); VW.lvl = setInterval(function () { var b = $('rlvl'); if (!b) { clearInterval(VW.lvl); return; } b.style.width = (VW.meter ? VW.meter() : 0) + '%'; }, 300);
-        }
+        } else theaterOn(false);
       }
       if (tab === 'cam') darkRearm();
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
@@ -1000,7 +1127,8 @@
       if (a === 'vretry') { var k = VW.target; if (k) viewerOpen(k); return true; }
       if (a === 'vping') { rtBroadcast({ t: 'ping', to: VW.target, name: (S.me && S.me.name) || '' }); F.toast(t('pingSent')); return true; }
       if (a === 'vshow') { toggleShow(); return true; }
-      if (a === 'vnight') { VW.night = !VW.night; var v = $('remotev'); if (v) v.className = VW.night ? 'night' : ''; el.className = 'grow' + (VW.night ? ' pri' : ''); return true; }
+      if (a === 'vnight') { VW.night = !VW.night; var v = $('remotev'); if (v) v.className = 'theater remotev' + (VW.night ? ' night' : ''); el.className = 'theico' + (VW.night ? ' on' : ''); return true; }
+      if (a === 'vtap') { VW.needTap = false; var tv = $('remotev'); if (tv) { tv.muted = false; playVid(tv); } var tb = $('vtap'); if (tb) tb.className = 'calltap hide'; return true; }
       if (a === 'focusloc') { MP.locs.forEach(function (l) { if (l.member_id === id && MP.map) MP.map.setView([l.lat, l.lng], 15); }); return true; }
       return false;
     },

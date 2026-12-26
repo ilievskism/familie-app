@@ -9,6 +9,7 @@ import { useFamily } from '../lib/family';
 import { supabase } from '../lib/supabase';
 import { WEB_URL } from '../lib/config';
 import { C, s, isNight } from '../lib/theme';
+import { setTheater, useTheater } from '../lib/theater';
 import { Btn } from './ui';
 
 const GO = {
@@ -62,6 +63,7 @@ function LoadScreen({ mode, t }) {
 
 export default function WebScreen({ mode, active = true }) {
   const { family, lang, t } = useFamily();
+  const theater = useTheater();
   const [src, setSrc] = useState(null);
   const [failed, setFailed] = useState(false);
   const web = useRef(null);
@@ -90,21 +92,26 @@ export default function WebScreen({ mode, active = true }) {
       await supabase.auth.refreshSession().catch(() => {});
       const at = await token();
       if (at && web.current) web.current.injectJavaScript('window.__setToken(' + JSON.stringify(at) + ');true;');
-    } else if (d.indexOf('go:') === 0 && GO[d.slice(3)]) router.navigate(GO[d.slice(3)]);
+    } else if (d === 'theater:on') setTheater(true);
+    else if (d === 'theater:off') setTheater(false);
+    else if (d.indexOf('go:') === 0 && GO[d.slice(3)]) router.navigate(GO[d.slice(3)]);
   };
   const onNav = (r) => {
     if (/^(facetime|tel):/.test(r.url)) { Linking.openURL(r.url).catch(() => {}); return false; }
     return true;
   };
 
+  useEffect(() => { if (!active) setTheater(false); }, [active]);
   return (
-    <SafeAreaView style={s.screen} edges={['top']}>
+    <SafeAreaView style={[s.screen, theater ? { backgroundColor: '#070B14' } : null]} edges={theater ? [] : ['top']}>
       <View style={{ flex: 1 }}>
         {src && !failed ? (
           <WebView ref={web} source={{ uri: src }} onMessage={onMessage} onShouldStartLoadWithRequest={onNav} onError={() => setFailed(true)}
-            onContentProcessDidTerminate={open} originWhitelist={['https://*', 'facetime:*', 'tel:*']} allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false}
-            mediaCapturePermissionGrantType="grant" allowsBackForwardNavigationGestures={false} javaScriptEnabled domStorageEnabled
-            style={{ flex: 1, backgroundColor: mode === 'cam' ? '#070B14' : C.bg }} startInLoadingState renderLoading={() => <LoadScreen mode={mode} t={t} />} renderError={() => <View />} />
+            onContentProcessDidTerminate={open} originWhitelist={['https://*', 'facetime:*', 'tel:*']}
+            allowsInlineMediaPlayback={true} mediaPlaybackRequiresUserAction={false} allowsFullscreenVideo={true}
+            mediaCapturePermissionGrantType="grant" allowsBackForwardNavigationGestures={false} javaScriptEnabled={true} domStorageEnabled={true}
+            onPermissionRequest={(req) => { if (req && req.nativeEvent && req.nativeEvent.request && req.nativeEvent.request.grant) req.nativeEvent.request.grant(req.nativeEvent.resources); }}
+            style={{ flex: 1, backgroundColor: mode === 'cam' || mode === 'call' ? '#070B14' : C.bg }} startInLoadingState renderLoading={() => <LoadScreen mode={mode} t={t} />} renderError={() => <View />} />
         ) : failed ? (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
             <Text style={[s.h2, { textAlign: 'center' }]}>{t('err.offline')}</Text>

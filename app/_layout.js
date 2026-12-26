@@ -1,7 +1,7 @@
 // Rot: laster skrift, kobler til familien, og viser enten oppstart (lag/bli med) eller appen
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Text, View } from 'react-native';
-import { Stack, router } from 'expo-router';
+import { Stack, router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
@@ -10,6 +10,7 @@ import { FamilyProvider, useFamily } from '../lib/family';
 import { listenLampWidget, syncLampWidget } from '../lib/lampWidget';
 import '../lib/location'; // bakgrunnsoppgave for posisjonsdeling må registreres ved oppstart
 import { C, s, NIGHT, refreshNight } from '../lib/theme';
+import { useTheater } from '../lib/theater';
 import { Btn } from '../components/ui';
 import Onboarding from '../components/Onboarding';
 import CallBanner from '../components/CallBanner';
@@ -67,6 +68,14 @@ function Gate() {
   );
 }
 
+function Bar() {
+  const path = usePathname();
+  const theater = useTheater();
+  const darkVideo = theater || path === '/games';
+  // Lys dag: mørke ikoner. Kveld/natt og mørk video/spill: lyse ikoner.
+  return <StatusBar style={NIGHT || darkVideo ? 'light' : 'dark'} />;
+}
+
 export default function Root() {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -77,8 +86,8 @@ export default function Root() {
   }, []);
   return (
     <SafeAreaProvider>
-      <StatusBar style={NIGHT ? 'light' : 'dark'} />
       <FamilyProvider>
+        <Bar />
         <Gate />
       </FamilyProvider>
     </SafeAreaProvider>
