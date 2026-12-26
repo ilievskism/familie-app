@@ -1,8 +1,8 @@
 /* Mission Control: fokus, samtale, spill, lydarkiv. Safari 12: ingen gap/clamp/inset. */
-.missionbar { display: -webkit-flex; display: flex; margin: 0 -4px 14px; }
-.missionbar button { -webkit-flex: 1; flex: 1; margin: 0 4px; min-height: 72px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 8px 4px; }
-.missionbar b { display: block; font-size: 12px; margin-top: 4px; }
-.missionbar svg { width: 22px; height: 22px; color: var(--acc); }
+.missionbar { display: -webkit-flex; display: flex; margin: 0 -4px 10px; }
+.missionbar button { -webkit-flex: 1; flex: 1; margin: 0 4px; min-height: 56px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 6px 4px; }
+.missionbar b { display: block; font-size: 12px; margin-top: 2px; }
+.missionbar svg { width: 20px; height: 20px; color: var(--acc); }
 .focuscard { background: -webkit-linear-gradient(160deg, #1b2150, #131A2B); background: linear-gradient(160deg, #1b2150, #131A2B); color: #F4F7FF; }
 html:not(.night) .focuscard { background: -webkit-linear-gradient(160deg, #EEF0FF, #FFFFFF); background: linear-gradient(160deg, #EEF0FF, #FFFFFF); color: var(--ink); }
 .focustask { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin: 10px 0 14px; line-height: 1.2; }
@@ -88,3 +88,17 @@ html.theater .wrap, .theaterwrap { max-width: none; padding: 0; margin: 0; }
   .theaterreacts { bottom: 148px; }
   .theaterbox .parentbox { bottom: 228px; bottom: calc(228px + env(safe-area-inset-bottom)); }
 }
+
+/* Fokus-magi: raketten rir på fremdriftslinja. Glitter i halen mens tida går, oppskyting når den er ute. */
+.fotrack { position: relative; padding-top: 14px; }
+.fokomet { position: absolute; top: -2px; margin-left: -13px; font-size: 22px; line-height: 1; font-weight: 400; -webkit-transform: rotate(45deg); transform: rotate(45deg); -webkit-transition: left .25s linear; transition: left .25s linear; text-shadow: 0 0 10px rgba(245, 197, 107, .8); }
+.fotrack.run .fokomet { -webkit-animation: komBob 1.4s ease-in-out infinite; animation: komBob 1.4s ease-in-out infinite; }
+.fotrack.run .foring i { background: -webkit-linear-gradient(left, #F5C56B, #FFE6A8, #F5C56B); background: linear-gradient(90deg, #F5C56B, #FFE6A8, #F5C56B); background-size: 200% 100%; -webkit-animation: komGlitter 1.6s linear infinite; animation: komGlitter 1.6s linear infinite; box-shadow: 0 0 12px rgba(245, 197, 107, .7); }
+.fotrack.done .fokomet { -webkit-animation: komLift 1.2s ease-in forwards; animation: komLift 1.2s ease-in forwards; }
+@-webkit-keyframes komBob { 0%, 100% { -webkit-transform: rotate(45deg) translate(0, 0); } 50% { -webkit-transform: rotate(45deg) translate(1px, -3px); } }
+@keyframes komBob { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 50% { transform: rotate(45deg) translate(1px, -3px); } }
+@-webkit-keyframes komGlitter { 0% { background-position: 200% 0; } 100% { background-position: 0 0; } }
+@keyframes komGlitter { 0% { background-position: 200% 0; } 100% { background-position: 0 0; } }
+@-webkit-keyframes komLift { 0% { -webkit-transform: rotate(45deg); opacity: 1; } 100% { -webkit-transform: rotate(0deg) translateY(-70px) scale(1.4); opacity: 0; } }
+@keyframes komLift { 0% { transform: rotate(45deg); opacity: 1; } 100% { transform: rotate(0deg) translateY(-70px) scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fotrack.run .fokomet, .fotrack.run .foring i, .fotrack.done .fokomet { -webkit-animation: none; animation: none; } }

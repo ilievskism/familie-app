@@ -9,7 +9,7 @@
     en: { title: 'Games', sub: 'Snake and ping pong for the whole family.', snake: 'Snake', pong: 'Ping pong', again: 'Try again', score: 'Score', kid: 'Kids / Easy', pro: 'Adult / Pro', one: '1 player', two: '2 players', top: 'Family records', local: 'Saved on this device', crown: 'Record holder', wait: 'Tap to start' }
   };
   function tx(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t(k); }
-  var G = { mode: 'menu', game: 'snake', diff: 'kid', pongMode: '1p', scores: [], local: false, raf: 0, snake: null, pong: null, keys: {} };
+  var G = { mode: 'menu', game: 'snake', diff: 'kid', pongMode: '1p', scores: [], local: false, raf: 0, snake: null, pong: null, keys: {}, fx: [] };
   var COLS = 16, ROWS = 16;
 
   function loadScores() {
@@ -70,11 +70,37 @@
     var c = free[Math.floor(Math.random() * free.length)] || { x: 0, y: 0 };
     c.gold = Math.random() < 0.18; return c;
   }
+  // Stjernestøv: små gnister og en svevende «+1» når noe treffer. Ren canvas, ingen bibliotek.
+  function sparkle(x, y, color, n, txt) {
+    var i, a, v;
+    for (i = 0; i < n; i++) {
+      a = Math.random() * Math.PI * 2; v = 0.8 + Math.random() * 2.2;
+      G.fx.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 1, c: color, r: 1.5 + Math.random() * 2.5 });
+    }
+    if (txt) G.fx.push({ x: x, y: y - 6, vx: 0, vy: -0.9, life: 1, c: color, txt: txt });
+    if (G.fx.length > 90) G.fx = G.fx.slice(G.fx.length - 90);
+  }
+  function drawFx(ctx) {
+    var i, f, keep = [];
+    for (i = 0; i < G.fx.length; i++) {
+      f = G.fx[i];
+      f.x += f.vx; f.y += f.vy; f.vy += f.txt ? 0 : 0.06; f.life -= f.txt ? 0.018 : 0.03;
+      if (f.life <= 0) continue;
+      keep.push(f);
+      ctx.globalAlpha = f.life; ctx.fillStyle = f.c; ctx.shadowColor = f.c; ctx.shadowBlur = 10;
+      if (f.txt) { ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.txt, f.x, f.y); ctx.textAlign = 'start'; }
+      else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r * f.life + 0.5, 0, Math.PI * 2); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    G.fx = keep;
+  }
   function startSnake() {
+    G.fx = [];
     G.snake = { body: [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: null, score: 0, alive: true, wait: 0, speed: 8 };
     G.snake.food = food(G.snake.body);
   }
   function startPong() {
+    G.fx = [];
     G.pong = { ball: { x: 0.5, y: 0.5, vx: 0.012, vy: 0.009 }, left: 0.5, right: 0.5, sl: 0, sr: 0, over: false };
   }
   function draw() {
@@ -83,6 +109,7 @@
     ctx.fillStyle = '#070B14'; ctx.fillRect(0, 0, w, h);
     if (G.game === 'snake' && G.snake) drawSnake(ctx, w, h);
     if (G.game === 'pong' && G.pong) drawPong(ctx, w, h);
+    if (G.fx.length) drawFx(ctx);
   }
   function drawSnake(ctx, w, h) {
     var s = G.snake, cw = w / COLS, ch = h / ROWS, i, p;
@@ -115,7 +142,7 @@
     if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) { s.alive = false; saveScore('snake', s.score); return; }
     for (i = 0; i < s.body.length; i++) if (s.body[i].x === nx && s.body[i].y === ny) { s.alive = false; saveScore('snake', s.score); return; }
     s.body.unshift({ x: nx, y: ny });
-    if (s.food && s.food.x === nx && s.food.y === ny) { s.score += s.food.gold ? 3 : 1; s.food = food(s.body); if (s.speed > 4) s.speed--; }
+    if (s.food && s.food.x === nx && s.food.y === ny) { sparkle((nx + 0.5) * 320 / COLS, (ny + 0.5) * 320 / ROWS, s.food.gold ? '#F5C56B' : '#FF8A7A', s.food.gold ? 22 : 12, s.food.gold ? '+3' : '+1'); s.score += s.food.gold ? 3 : 1; s.food = food(s.body); if (s.speed > 4) s.speed--; }
     else s.body.pop();
   }
   function stepPong() {
@@ -132,8 +159,8 @@
       if (G.keys.up) p.right = Math.max(0.1, p.right - 0.03);
       if (G.keys.dn) p.right = Math.min(0.9, p.right + 0.03);
     }
-    if (b.x < 0.06 && Math.abs(b.y - p.left) < 0.1 && b.vx < 0) { b.vx = Math.abs(b.vx) * 1.04; b.x = 0.06; }
-    if (b.x > 0.94 && Math.abs(b.y - p.right) < 0.1 && b.vx > 0) { b.vx = -Math.abs(b.vx) * 1.04; b.x = 0.94; }
+    if (b.x < 0.06 && Math.abs(b.y - p.left) < 0.1 && b.vx < 0) { b.vx = Math.abs(b.vx) * 1.04; b.x = 0.06; sparkle(b.x * 320, b.y * 320, '#A5B4FC', 10); }
+    if (b.x > 0.94 && Math.abs(b.y - p.right) < 0.1 && b.vx > 0) { b.vx = -Math.abs(b.vx) * 1.04; b.x = 0.94; sparkle(b.x * 320, b.y * 320, '#F5C56B', 10); }
     if (b.x < 0) { p.sr++; b.x = 0.5; b.y = 0.5; b.vx = 0.012; }
     if (b.x > 1) { p.sl++; b.x = 0.5; b.y = 0.5; b.vx = -0.012; }
     if (p.sl >= 7 || p.sr >= 7) { p.over = true; saveScore('pong', Math.max(p.sl, p.sr)); }
