@@ -55,9 +55,11 @@
     TMR.left = Math.max(0, TMR.left - (now - TMR.at));
     TMR.at = now;
     if (TMR.left <= 0) { TMR.run = false; TMR.done = true; TMR.left = 0; clearInterval(TMR.h); TMR.h = null; F.burst('\u2728', 12, tx('cheer')); }
-    var clock = $('foclock'), ring = $('foring');
+    var clock = $('foclock'), ring = $('foring'), kom = $('fokomet'), pct = Math.round((1 - TMR.left / TMR.total) * 100) + '%';
     if (clock) clock.textContent = fmt(TMR.left);
-    if (ring) ring.style.width = Math.round((1 - TMR.left / TMR.total) * 100) + '%';
+    if (ring) ring.style.width = pct;
+    if (kom) kom.style.left = pct;
+    if (TMR.done && kom) kom.parentNode.className = 'fotrack done';
   }
   function arm() {
     clearInterval(TMR.h);
@@ -83,7 +85,9 @@
     if (task) out += '<div class="focustask">' + esc(task.text) + '</div><button class="pri big" data-act="fodone" data-id="' + task.id + '">' + esc(tx('done')) + '</button>';
     else out += '<p class="mute">' + esc(tx('empty')) + '</p>';
     var pct = Math.round((1 - TMR.left / TMR.total) * 100);
-    out += '<div class="mission"><div class="foring"><i id="foring" style="width:' + pct + '%"></i></div>';
+    // Raketten rir på fremdriften med glitrende hale, og skyter opp når tida er ute
+    out += '<div class="mission"><div class="fotrack' + (TMR.run ? ' run' : TMR.done ? ' done' : '') + '"><div class="foring"><i id="foring" style="width:' + pct + '%"></i></div>';
+    out += '<b class="fokomet" id="fokomet" aria-hidden="true" style="left:' + pct + '%">🚀</b></div>';
     out += '<div class="foclock" id="foclock">' + esc(fmt(TMR.left)) + '</div>';
     out += '<div class="wrapflex fomin"><button class="chip ' + (TMR.minutes === 5 ? 'on' : '') + '" data-act="fomin" data-n="5">' + esc(tx('m5')) + '</button>';
     out += '<button class="chip ' + (TMR.minutes === 15 ? 'on' : '') + '" data-act="fomin" data-n="15">' + esc(tx('m15')) + '</button>';
