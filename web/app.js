@@ -1571,7 +1571,9 @@
     if (huntFind(key)) return Promise.resolve(null);
     var pl0 = huntPlanets(), all0 = huntCount();
     var row = { family_id: S.family.id, sky_key: key, sky_name: o.n.no, emoji: o.e, found_by: S.me.id, found_on: ymd(new Date()) };
-    return api('POST', '/rest/v1/sky_finds', row, { Prefer: 'resolution=merge-duplicates,return=representation' })
+    // on_conflict må peke på den unike nøkkelen – ellers ser PostgREST bare id, og to enheter som
+    // trykker samtidig gir 409 i stedet for én rad
+    return api('POST', '/rest/v1/sky_finds?on_conflict=family_id,sky_key', row, { Prefer: 'resolution=merge-duplicates,return=representation' })
       .then(function (r) {
         if (!huntFind(key)) (S.finds = S.finds || []).unshift((r && r[0]) || row);
         S.huntNew = key;

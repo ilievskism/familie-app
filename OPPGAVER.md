@@ -132,6 +132,13 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `web/live.js`. Vis tidspunkt og nivå (0–100) for høyeste måling i valgt stolpe,
       antall hoster og en egen tekst ved hull i dataene. Bruk `sleep_log`, tre språk og Safari 12.
 
+- [ ] **C8. Dagens utfordring: upsert peker ikke på riktig nøkkel.** `chSendPhoto()` i `web/app.js` sender
+      `Prefer: resolution=merge-duplicates` mot `challenge_shots` uten `on_conflict`. Tabellen har `id` som
+      primærnøkkel og `unique (family_id, day, member_id)` ved siden av, så PostgREST ser bare `id` – sender
+      samme person et nytt bilde samme dag, blir det 409 i stedet for at bildet byttes ut. Legg på
+      `?on_conflict=family_id,day,member_id` (se `huntSave()` i samme fil, som gjør det riktig).
+      Sjekk samtidig `tv_votes` og `dinner_spins` på samme måte. Funnet 26.12.2026. [Claude]
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
