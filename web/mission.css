@@ -61,6 +61,9 @@ html.theater .wrap, .theaterwrap { max-width: none; padding: 0; margin: 0; }
 .thelvlbar i { display: block; height: 8px; background: #4ADE80; }
 .selfv.pip, .theaterbox .selfv { position: absolute; right: 12px; bottom: 108px; width: 92px; height: 124px; border-radius: 16px; border: 2px solid rgba(255,255,255,.35); background: #131A2B; z-index: 4; -o-object-fit: cover; object-fit: cover; }
 .thebar { position: absolute; left: 10px; right: 10px; bottom: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5; background: rgba(10,14,24,.78); border: 1px solid rgba(255,255,255,.12); border-radius: 28px; padding: 8px 8px; text-align: center; }
+.thedock { position: absolute; left: 10px; right: 10px; bottom: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.thedock .thebar { position: relative; left: auto; right: auto; bottom: auto; }
+.thedock .theaterreacts { position: relative; left: auto; right: auto; bottom: auto; margin: 0 -4px 10px; z-index: 4; }
 .theico { display: inline-block; width: 62px; min-height: 52px; margin: 0 2px; padding: 4px 0; background: rgba(255,255,255,.08); color: #F4F7FF; vertical-align: middle; border-radius: 18px; }
 .theico b { display: block; font-size: 20px; font-weight: 400; line-height: 24px; }
 .theico span { display: block; font-size: 10px; opacity: .9; line-height: 14px; }
@@ -72,7 +75,7 @@ html.theater .wrap, .theaterwrap { max-width: none; padding: 0; margin: 0; }
 .waitbox { color: #F4F7FF; text-align: center; padding-top: 22%; }
 .theaterreacts { position: absolute; left: 10px; right: 10px; bottom: 86px; z-index: 4; text-align: center; }
 .theaterreacts button { margin: 0 3px; background: rgba(7,11,20,.45); }
-.theaterbox .parentbox { bottom: 108px; }
+.theaterbox .parentbox { bottom: 168px; bottom: calc(168px + env(safe-area-inset-bottom)); }
 @media (max-height: 768px) {
   .selfv.pip, .theaterbox .selfv { width: 76px; height: 102px; bottom: 96px; }
   .theico { width: 54px; }
@@ -83,4 +86,5 @@ html.theater .wrap, .theaterwrap { max-width: none; padding: 0; margin: 0; }
   .thehang { display: block; width: 86%; margin: 4px auto 0; }
   .selfv.pip, .theaterbox .selfv { bottom: 148px; }
   .theaterreacts { bottom: 148px; }
+  .theaterbox .parentbox { bottom: 228px; bottom: calc(228px + env(safe-area-inset-bottom)); }
 }

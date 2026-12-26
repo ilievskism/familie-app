@@ -978,13 +978,14 @@
       '<div class="thepill" id="vstate">' + esc(vstateText()) + '</div>' +
       '<div class="thelvlbar"><i id="rlvl" style="width:0%"></i></div></div>' +
       '<button class="calltap' + (VW.needTap ? '' : ' hide') + '" id="vtap" data-act="vtap">' + esc(t('tapPlay')) + '</button>' +
+      '<div class="thedock">' +
+      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂', '🐶', '⭐'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
       '<div class="thebar" id="camctrls">' +
       '<button class="theico ' + (VW.talk ? 'on' : '') + '" data-act="vtalk"><b>🎙️</b><span>' + esc(t('talk')) + '</span></button>' +
       '<button class="theico ' + (VW.show ? 'on' : '') + '" data-act="vshow"><b>📹</b><span>' + esc(t('showMe')) + '</span></button>' +
       '<button class="theico ' + (VW.night ? 'on' : '') + '" data-act="vnight"><b>🌙</b><span>' + esc(t('night')) + '</span></button>' +
       '<button class="theico" data-act="vping"><b>📣</b><span>' + esc(t('ping')) + '</span></button>' +
-      '<button class="thehang" data-act="vclose">' + esc(t('close')) + '</button></div>' +
-      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂', '🐶', '⭐'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div></div>';
+      '<button class="thehang" data-act="vclose">' + esc(t('close')) + '</button></div></div></div>';
   }
   function stationView() {
     var sleep = ST.mode === 'sleep';
@@ -996,10 +997,11 @@
       (ST.mode !== 'normal' ? '<div class="thelvlbar"><i id="lvlbar" style="width:0%"></i></div><div class="thepill dim" id="lvldb">' + esc(t('level')) + '</div>' : '') +
       (sleep ? '<div class="thepill dim" id="coughnow"></div>' : '') +
       (REC.on ? '<div class="thepill recnow">' + esc(t('recNow')) + '</div>' : '') + '</div>' +
+      '<div class="thedock">' +
+      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
       '<div class="thebar" id="camctrls">' +
       (sleep ? '<button class="theico' + (ST.noise ? ' on' : '') + '" data-act="noise"><b>🌊</b><span>' + esc(t('noise')) + '</span></button>' : '') +
-      '<button class="thehang" id="stopbtn">⏹ ' + esc(t('holdStop')) + '</button></div>' +
-      '<div class="reacts theaterreacts">' + ['❤️', '👋', '😘', '😂'].map(function (e) { return '<button data-act="react" data-e="' + e + '">' + e + '</button>'; }).join('') + '</div>' +
+      '<button class="thehang" id="stopbtn">⏹ ' + esc(t('holdStop')) + '</button></div></div>' +
       '<div id="parentbox" class="parentbox hide"><div class="mute" style="color:#fff">' + esc(t('dad')) + '</div><video id="parentv" playsinline webkit-playsinline autoplay></video></div></div>';
   }
   // ---------------------------------------------------------------- Kart
