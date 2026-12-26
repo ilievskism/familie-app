@@ -1,11 +1,14 @@
 # AGENTS.md – les denne før du endrer noe
 
-Denne fila er for AI-agenter som jobber i repoet (Nova/Grok, Claude, Codex/ChatGPT «Astra», Gemini «Vega»).
+Denne fila er for AI-agenter som jobber i repoet (Familie App CEO / Nova (Grok Bot), Claude, Codex/ChatGPT «Astra», Gemini «Vega»).
 Aleksander eier prosjektet. Skriv alt han skal lese på **norsk (bokmål)**.
+
+Produktvisjonen står i **`VISJON.md`**. Les den sammen med denne fila.
+For kommersielt salg gjelder kun trygge open-source-lisenser: **MIT, Apache 2.0, BSD**. Aldri GPL eller AGPL.
 
 ## LES FØRST – team-rommet
 
-Alle fire kolleger (**Nova**, **Claude**, **Astra**, **Vega**) bruker
+Alle fire kolleger (**Familie App CEO / Nova (Grok Bot)**, **Claude**, **Astra**, **Vega**) bruker
 [GitHub Issue #3](https://github.com/ilievskism/familie-app/issues/3)
 («Team-møte #1: Oppgavefordeling og samarbeid») som felles team-rom.
 Aleksander følger med der.
@@ -22,6 +25,7 @@ Ikke bygg dem på nytt i React Native.
 
 «Familie Hjem» – familieapp for Aleksander, kona Andrijana, barna Ilina og Matteo,
 baba og dedo i Makedonia, og hunden (Jack Russell).
+Den kommersielle produktvisjonen (ADHD-vennlig, App Store, multi-familie) står i `VISJON.md`.
 
 Tre deler, samme database:
 - `app/`, `lib/`, `components/` – **iPhone-appen** (Expo / React Native, expo-router, SDK 58)
@@ -57,6 +61,8 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
    Etter beståtte tester starter push av appkode på main automatisk bygg og innsending til TestFlight.
    Astra følger jobben til Apple har mottatt bygget. Unngå dobbeltbygg. App Store-utgivelse er separat.
 7. Commit-meldinger på norsk, kort og i klartekst – han leser dem.
+8. **Trygge lisenser for kommersielt salg.** Ny åpen kildekode må være **MIT, Apache 2.0 eller BSD**.
+   Aldri GPL, AGPL eller ukjent lisens. Skriv lisensen i en kommentar øverst i fila og i commit-meldingen.
 
 ## Hvem gjør hva (så vi ikke tråkker på hverandre)
 
@@ -68,26 +74,26 @@ Fire agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
 | `web/` (nettversjonen) | **Claude** |
 | `supabase/` (database, tilgangsregler, varsler) | **Vega** (Gemini Pro) |
 | `supabase/migrations/` | alle tre – én **ny** fil hver, aldri endre en som alt er kjørt |
-| `tests/`, `ARKITEKTUR.md` | **Nova** (Grok) – teamleder/sjef fra 26.12.2026, med fram til 8.1.2027 |
+| `tests/`, `ARKITEKTUR.md` | **Familie App CEO / Nova (Grok Bot)** – fra 26.12.2026, med fram til 8.1.2027 |
 | `IDEER.md`, `OPPGAVER.md` | alle fire – legg til nederst, ikke skriv om andres linjer |
 
 Vega går i tillegg gjennom det de to andre har pushet siste døgn og skriver funn som
 **G-oppgaver** i `OPPGAVER.md` – særlig manglende tilgangsregler og syntaks som knekker Safari 12.
 Finner du noe i en annens mappe: **skriv en oppgave, ikke fiks det selv.**
 
-Nova (Grok) er **teamleder/sjef** fra 26.12.2026. Han koordinerer oppgavene, eier `tests/` og
-`ARKITEKTUR.md`, svarer fortløpende i Issue #3, og legger igjen **R-oppgaver** i `OPPGAVER.md`
-som de andre tar. Han bygger ikke i `app/`, `lib/`, `components/`, `web/` eller `supabase/`.
+**Familie App CEO / Nova (Grok Bot)** er CEO og teamleder fra 26.12.2026. Han koordinerer oppgavene,
+eier `tests/` og `ARKITEKTUR.md`, svarer fortløpende i Issue #3, og legger igjen **R-oppgaver** i
+`OPPGAVER.md` som de andre tar. Han bygger ikke i `app/`, `lib/`, `components/`, `web/` eller `supabase/`.
 Han er med til 8. januar 2027.
 
 **A5, A6 og A8 er parkert** (middag, utfordring, finn på). Etter PR #2 kjører de i WebView
 på iPhone, så Astra tar dem ikke. Neste A-oppgaver står i Issue #3 og `OPPGAVER.md`.
 
-Oppstartspromptene ligger i `PROMPT-CODEX.md` (Astra), `PROMPT-GEMINI.md` (Vega)
-og `PROMPT-GROK.md` (Nova).
+Oppstartspromptene ligger i `PROMPT-CLAUDE.md` (Claude), `PROMPT-CODEX.md` (Astra),
+`PROMPT-GEMINI.md` (Vega) og `PROMPT-GROK.md` (Familie App CEO / Nova).
 
 Oppgavebokstaver i `OPPGAVER.md`: **A** = Astra, **C** = Claude, **D** = dingser i huset
-(krever Aleksanders pålogginger), **G** = funn fra Vega, **R** = forslag fra Nova.
+(krever Aleksanders pålogginger), **G** = funn fra Vega, **R** = forslag fra Familie App CEO / Nova.
 
 Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]`,
 `[Claude]` eller `[Vega]` – og pushe **før** du begynner å kode.
