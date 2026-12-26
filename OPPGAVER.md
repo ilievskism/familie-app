@@ -221,3 +221,39 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [x] Fullskjerm theater for Ring familien og Kamera/Monitor, med kontroller over bunnmenyen.
 - [x] StatusBar følger dag/natt og mørk video. TestFlight-kort i innstillinger + `invite-beta.yml`.
 - [ ] Speil den nye `web/` til iPadene etter merge.
+
+## Funn fra gjennomgang (Vega)
+
+- [ ] **G1. `web/call.js`: mangler fornyelse av JWT (`onToken`) på sanntidskanalen `call:<family>`.**
+      `web/live.js:1137` sender nytt `access_token` på Phoenix-kanalen når sesjonen fornyes etter ~1 time,
+      men `web/call.js:435-465` pakker ikke `FHX.onToken`. På iPad som står på lenge mister `call:<family>`
+      gyldig token slik at innkommende anrop kan feile stille. Eier: **Claude** (`web/call.js`).
+
+- [ ] **G2. WebRTC mangler TURN-server i produksjon (`window.TURN_CONFIG` settes aldri).**
+      Både `web/call.js:18` og `web/live.js:94` leser `window.TURN_CONFIG`, men den er ikke konfigurert
+      noen steder. Mellom 4G/5G (symmetrisk NAT) og hjemme-WiFi holder ikke bare STUN – bildet blir svart.
+      Anbefaling: ikke legg faste TURN-passord i `web/`; bygg en JWT-beskyttet Edge Function i `supabase/functions/`
+      som utsteder kortsiktige TURN-tokens (f.eks. Cloudflare Calls TURN) som `web/call.js` og `web/live.js` henter.
+      Eier: **Vega** (`supabase/functions/`) + **Claude** (`web/call.js`, `web/live.js`).
+
+- [ ] **G3. `lib/family.js`: mangler `family_id`-filter på Realtime `DELETE`/`tv_votes`, og mangler `familyId` i `digest`.**
+      `lib/family.js:143` lytter på `DELETE` uten `filter: 'family_id=eq.' + fid` (samme for `tv_votes` på linje 146).
+      Etter migrasjonen `20261226230000_commercial_security_rls.sql` har tabellene `REPLICA IDENTITY FULL`, så filteret
+      kan legges på for å unngå unødvendig Realtime-last ved multi-familie. Send også `familyId: fid` i `notify`
+      `type: 'digest'`-kallene (`lib/family.js:201-204`) så brukere med flere familier får varsel for riktig familie.
+      Eier: **Astra** (`lib/family.js`).
+
+- [ ] **G4. Slett bildefiler i Storage (`chat`-bøtta) når album eller albumbilder slettes.**
+      `lib/family.js:285-292` (`deleteAlbumPhoto` / `deleteAlbum`) og tilsvarende i `web/app.js` sletter kun
+      databaseraden, slik at bildefilene blir liggende i Storage. `chat_delete`-policyen er fjernet fra
+      `20261226230000_commercial_security_rls.sql`, og Storage-opprydding er utsatt til `web/live.js` filtrerer
+      `&favorite=is.false` og en smal policy kun for `sleep/` er lagt til.
+      Eier: **Astra** (`lib/family.js`) og **Claude** (`web/app.js`).
+
+- [ ] **G5. Sikkerhet rundt beta-deling og TestFlight-invitasjoner.**
+      1) `.github/workflows/invite-beta.yml:116-153` skriver mottakers e-postadresse og offentlig TestFlight-lenke
+      i klar tekst til workflow-logg og `GITHUB_STEP_SUMMARY` i et offentlig repo (`ilievskism/familie-app`) –
+      masker verdiene med `::add-mask::` og unngå å skrive e-post/lenke i sammendraget.
+      2) `app/settings.js:52-58` og `web/app.js:2103` bør sjekke at TestFlight-lenken starter med
+      `https://testflight.apple.com/` før lagring og deling sammen med familiekoden.
+      Eier: **Nova** (`.github/workflows/invite-beta.yml`), **Astra** (`app/settings.js`), **Claude** (`web/app.js`).
