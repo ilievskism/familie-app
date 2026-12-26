@@ -69,16 +69,18 @@
     } catch (e) {}
     if (navigator.vibrate) try { navigator.vibrate([80, 40, 80]); } catch (e2) {}
   }
+  // Kamera og mikrofon går via media.js: har fanen alt en levende strøm (Hjemme-iPad), brukes den igjen uten nytt spørsmål
   function gum(video) {
-    var md = navigator.mediaDevices;
-    var cons = { audio: true, video: video ? { facingMode: C.face } : false };
-    if (md && md.getUserMedia) return md.getUserMedia(cons);
-    var old = navigator.getUserMedia || navigator.webkitGetUserMedia;
-    return new Promise(function (ok, bad) {
-      if (!old) { bad(new Error('media')); return; }
-      old.call(navigator, cons, ok, bad);
-    });
+    return window.F_MEDIA.get('call', { audio: true, video: !!video }, { video: { facingMode: C.face }, face: C.face });
   }
+  // media.js hentet et nytt spor (fanen kom tilbake): bytt det inn i samtalen uten å ringe på nytt
+  window.F_MEDIA.on(function (ev) {
+    if (ev.type !== 'swap' || !C.local || !ev.track || C.mode !== 'live') return;
+    C.local.getTracks().forEach(function (tr) { if (tr.kind === ev.kind && tr !== ev.track) C.local.removeTrack(tr); });
+    if (C.local.getTracks().indexOf(ev.track) < 0 && (ev.kind === 'audio' || C.video)) C.local.addTrack(ev.track);
+    if (C.pc && C.pc.getSenders) C.pc.getSenders().forEach(function (snd) { if (snd.track && snd.track.kind === ev.kind && snd.replaceTrack) snd.replaceTrack(ev.track); });
+    attach();
+  });
   function stopStream(s) { if (s && s.getTracks) s.getTracks().forEach(function (tr) { tr.stop(); }); }
   function theaterOn(on) {
     var html = document.documentElement;
@@ -89,7 +91,7 @@
   function hang(silent) {
     if (!silent && C.callId) rtBroadcast({ t: 'hangup', to: C.peer || '*', callId: C.callId });
     if (C.pc) try { C.pc.close(); } catch (e) {}
-    stopStream(C.local); stopStream(C.remote);
+    window.F_MEDIA.drop('call'); stopStream(C.remote);
     clearInterval(C.tick); clearTimeout(C.iceLost);
     C.pc = null; C.local = null; C.remote = null; C.mode = 'lobby'; C.callId = ''; C.peer = ''; C.incoming = null;
     C.iceQ = []; C.linked = false; C.needTap = false; C.fail = ''; C.started = 0; C.makingOffer = false;
@@ -412,8 +414,7 @@
   function flip() {
     C.face = C.face === 'user' ? 'environment' : 'user';
     if (C.mode !== 'live' || !C.video) return;
-    stopStream(C.local);
-    gum(true).then(function (stream) {
+    window.F_MEDIA.flip('call', C.face).then(function (stream) {
       C.local = stream;
       var track = stream.getVideoTracks()[0];
       if (C.pc && C.pc.getSenders) {
