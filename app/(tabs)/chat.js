@@ -1,6 +1,6 @@
 // Familiechat: tekst, klistremerker og bilder, med push-varsel til de andre
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { useFamily } from '../../lib/family';
@@ -24,7 +24,7 @@ export default function Chat() {
 
   const send = async (kind, body, path) => {
     setSending(true);
-    try { await act.sendMessage(kind, body, path); } catch (e) {}
+    try { await act.sendMessage(kind, body, path); } catch (e) { Alert.alert(t('chat.sendFail')); }
     setSending(false);
   };
   const sendText = () => { const v = text.trim(); if (!v) return; setText(''); send('text', v); };
@@ -46,7 +46,7 @@ export default function Chat() {
         {m.kind === 'sticker' ? (
           <Text style={{ fontSize: 60, marginHorizontal: 8 }}>{m.body}</Text>
         ) : (
-          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10,
+          <View style={{ maxWidth: '78%', marginHorizontal: 8, backgroundColor: mine ? C.blue : C.card, borderRadius: 18, padding: 10, borderWidth: 1, borderColor: C.line,
             borderBottomLeftRadius: mine ? 18 : 6, borderBottomRightRadius: mine ? 6 : 18 }}>
             {!mine && <Text style={{ fontWeight: '700', fontSize: 13, marginBottom: 2, color: C.mute }}>{from ? from.name : '?'}</Text>}
             {m.kind === 'image' ? <ChatImage path={m.image_path} act={act} /> : <Text style={[s.txt, mine && { color: C.ink }]}>{m.body}</Text>}

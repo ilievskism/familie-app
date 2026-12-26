@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Btn, Card, Chip } from '../../components/ui';
+import BackLink from '../../components/BackLink';
 
 const MODES = [['calm', 'lamp.calm'], ['rainbow', 'lamp.rainbow'], ['night', 'lamp.night'], ['party', 'lamp.party'], ['stars', 'lamp.stars']];
 const COLORS = ['#ffb36b', '#ff8fb1', '#7bc6ff', '#8ce0b0', '#c79bff', '#fff2d9'];
@@ -20,6 +21,7 @@ export default function Lamp() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
+        <BackLink />
         <Text style={[s.h1, { marginBottom: 4 }]}>💡 {t('lamp.title')}</Text>
         <Text style={[s.mute, { marginBottom: 14 }]}>{t('lamp.sub')}</Text>
 

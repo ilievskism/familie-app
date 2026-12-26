@@ -183,7 +183,7 @@ function Report({ familyId, t }) {
     return () => { active = false; };
   }, [familyId, start, retry]);
 
-  const nights = nightList(report?.all || [], today);
+  const nights = nightList(report?.all || [], today, report?.logAts);
   return (
     <ScrollView contentContainerStyle={[s.pad, styles.page]}>
       <Pressable accessibilityRole="button" onPress={() => router.navigate('/lists')} style={styles.back}>

@@ -24,12 +24,22 @@ export default function Onboarding() {
   const [code, setCode] = useState('');
   const [peek, setPeek] = useState(null);
   const [joinName, setJoinName] = useState('');
+  const [joinAsHint, setJoinAsHint] = useState(null);
 
   // Åpnet fra en invitasjonslenke (familie://join/KODE): fyll inn koden og finn familien
   useEffect(() => {
     const handle = (url) => {
-      const m = /join\/([A-Za-z0-9]{6,12})/.exec(url || '');
-      if (m) { const c = m[1].toUpperCase(); setCode(c); setMode('join'); act.peekInvite(c).then((r) => { if (r) { setPeek(r); setMode('pick'); } }).catch(() => {}); }
+      const m = /join\/([A-Za-z0-9]{6,12})/.exec(url || '') || /[?&#](?:kode|code|join)=([A-Za-z0-9]{6,12})/.exec(url || '');
+      const som = /[?&]som=([0-9a-f-]{36})/.exec(url || '');
+      if (m) {
+        const c = m[1].toUpperCase(); setCode(c); setMode('join');
+        act.peekInvite(c).then((r) => {
+          if (!r) return;
+          setPeek(r); setMode('pick');
+          const hit = som && (r.open || []).find((p) => p.id === som[1]);
+          if (hit) setJoinAsHint(hit);
+        }).catch(() => {});
+      }
     };
     Linking.getInitialURL().then(handle);
     const sub = Linking.addEventListener('url', (e) => handle(e.url));
@@ -121,6 +131,7 @@ export default function Onboarding() {
           {mode === 'pick' && peek && (
             <View>
               <Text style={[s.h1, { marginBottom: 4 }]}>{peek.family}</Text>
+              {joinAsHint ? <View style={{ marginTop: 12 }}><Btn primary title={t('ob.joinAs', { name: joinAsHint.name })} onPress={() => joinAs(joinAsHint.id)} disabled={busy} /></View> : null}
               <Text style={[s.h2, { marginTop: 10 }]}>{t('ob.whoAreYou')}</Text>
               {(peek.open || []).map((m) => (
                 <Pressable key={m.id} onPress={() => joinAs(m.id)} style={[s.card, s.row]} disabled={busy}>

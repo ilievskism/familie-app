@@ -1,16 +1,20 @@
 // Viser en skjerm fra nettversjonen i fullskjerm inne i appen, med appens egen innlogging.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, Linking, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { router } from 'expo-router';
 import { useFamily } from '../lib/family';
 import { supabase } from '../lib/supabase';
 import { WEB_URL } from '../lib/config';
-import { C, s, NIGHT } from '../lib/theme';
+import { C, s, isNight } from '../lib/theme';
 import { Btn } from './ui';
 
-const GO = { set: '/settings', chat: '/chat', cal: '/calendar', stars: '/stars', lists: '/lists', map: '/map', cam: '/camera' };
+const GO = {
+  set: '/settings', chat: '/chat', cal: '/calendar', stars: '/stars', lists: '/lists',
+  map: '/map', cam: '/camera', home: '/', sky: '/sky', tips: '/tips', chall: '/challenge',
+  dinner: '/dinner', album: '/album', lamp: '/lamp', tv: '/tonight', tonight: '/tonight', sleep: '/sleep',
+};
 const Center = ({ children }) => <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: C.bg, padding: 24 }}>{children}</View>;
 
 export default function WebScreen({ mode, active = true }) {
@@ -27,11 +31,15 @@ export default function WebScreen({ mode, active = true }) {
   const open = useCallback(() => {
     setFailed(false);
     token().then((at) => {
-      if (at) setSrc(WEB_URL + '?v=' + Date.now() + '#embed=' + mode + '&at=' + encodeURIComponent(at) + '&fid=' + fid + '&lang=' + lang + '&tema=' + (NIGHT ? 'night' : 'day'));
+      if (at) setSrc(WEB_URL + '?v=' + Date.now() + '#embed=' + mode + '&at=' + encodeURIComponent(at) + '&fid=' + fid + '&lang=' + lang + '&tema=' + (isNight() ? 'night' : 'day'));
       else setFailed(true);
     }).catch(() => setFailed(true));
   }, [token, mode, fid, lang]);
   useEffect(() => { if (active && fid) open(); else setSrc(null); }, [active, fid, open]);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active' && active && fid) open(); });
+    return () => sub.remove();
+  }, [active, fid, open]);
 
   const onMessage = async (e) => {
     const d = e.nativeEvent.data;

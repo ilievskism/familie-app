@@ -5,13 +5,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFamily } from '../../lib/family';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Avatar, Btn, Card, Chip, Empty, Jar } from '../../components/ui';
+import BackLink from '../../components/BackLink';
 
 const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 export default function Tonight() {
   const { t, tv_picks, tv_votes, members, memberById, me, isAdult, act } = useFamily();
   const today = ymd(new Date());
-  const tomorrow = ymd(new Date(Date.now() + 864e5));
+  const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+  const tomorrow = ymd(tmr);
   const [day, setDay] = useState(today);
   const [title, setTitle] = useState('');
   const [where, setWhere] = useState('');
@@ -37,6 +39,7 @@ export default function Tonight() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
+        <BackLink />
         <Text style={[s.h1, { marginBottom: 12 }]}>🍿 {t('tv.title')}</Text>
 
         <View style={[s.row, { marginBottom: 12 }]}>

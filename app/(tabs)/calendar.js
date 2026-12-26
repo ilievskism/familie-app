@@ -6,6 +6,7 @@ import { useFamily } from '../../lib/family';
 import { dateLong, dayName } from '../../lib/i18n';
 import { C, s, NIGHT } from '../../lib/theme';
 import { Btn, Card, Chip, Empty } from '../../components/ui';
+import BackLink from '../../components/BackLink';
 
 const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -32,6 +33,7 @@ export default function Calendar() {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
       <ScrollView contentContainerStyle={[s.pad, { maxWidth: 900, width: '100%', alignSelf: 'center' }]} keyboardShouldPersistTaps="handled">
+        <BackLink />
         <Text style={[s.h1, { marginBottom: 12 }]}>{t('tab.cal')}</Text>
         <Card>
           <TextInput placeholderTextColor={C.mute} keyboardAppearance={NIGHT ? 'dark' : 'light'} style={s.input} value={title} onChangeText={setTitle} placeholder={t('cal.title')} />

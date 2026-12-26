@@ -17,7 +17,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 - [ ] **A3. Lykta som Hjem-skjerm-widget.** Expo SDK 56+ har `expo/widgets` (iOS 17+).
       Én knapp på låseskjermen som slår Lykta av/på og setter nattlys.
       Se `lamp`-tabellen og `act.setLamp` i `lib/family.js`.
-- [ ] **A4. Rydd opp i fanelinja.** Kalender, Stjerner, I kveld, Lykta og (snart) Søvn
+- [x] **A4. Rydd opp i fanelinja.** Kalender, Stjerner, I kveld, Lykta og (snart) Søvn
       ligger alle som skjulte ruter man når fra Lister. Lag én oversiktsskjerm i stedet,
       i tråd med designregelen: store, levende kort – ikke en liste med lenker.
 
@@ -121,18 +121,18 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 - [ ] **C1. dB-tall ved siden av nattkurven.**
 - [ ] **C2. Hostealarm** – kjenner igjen korte, kraftige lyd-støt og teller hoster per natt.
 - [ ] **C3. Oppvåkninger i søvnrapporten** – tell periodene med lyd, ikke bare toppen.
-- [ ] **C5. Vis «hørt» først når lyden spiller.** I `web/live.js` setter `playClip()` nå
+- [x] **C5. Vis «hørt» først når lyden spiller.** I `web/live.js` setter `playClip()` nå
       `sleep_clips.heard` før avspilling er bekreftet. Speil `Playback` i `app/(tabs)/sleep.js`.
       Vent til lyden har kommet i gang, behold «ny» ved feil og la brukeren prøve igjen.
       Må virke i Safari 12.
-- [ ] **C6. Vis hentefeil i søvnrapporten.** `loadSleep()` i `web/live.js` tolker feil fra
+- [x] **C6. Vis hentefeil i søvnrapporten.** `loadSleep()` i `web/live.js` tolker feil fra
       `sleep_log` og `sleep_clips` som tomme svar. Vis en feilmelding og «Prøv igjen» som i
       `app/(tabs)/sleep.js`, så en nettfeil ikke ser ut som en rolig natt. Tre språk og Safari 12.
-- [ ] **C7. Utforsk nattkurven med fingeren.** Speil `NightGraph` i `app/(tabs)/sleep.js` i
+- [x] **C7. Utforsk nattkurven med fingeren.** Speil `NightGraph` i `app/(tabs)/sleep.js` i
       `web/live.js`. Vis tidspunkt og nivå (0–100) for høyeste måling i valgt stolpe,
       antall hoster og en egen tekst ved hull i dataene. Bruk `sleep_log`, tre språk og Safari 12.
 
-- [ ] **C8. Dagens utfordring: upsert peker ikke på riktig nøkkel.** `chSendPhoto()` i `web/app.js` sender
+- [x] **C8. Dagens utfordring: upsert peker ikke på riktig nøkkel.** `chSendPhoto()` i `web/app.js` sender
       `Prefer: resolution=merge-duplicates` mot `challenge_shots` uten `on_conflict`. Tabellen har `id` som
       primærnøkkel og `unique (family_id, day, member_id)` ved siden av, så PostgREST ser bare `id` – sender
       samme person et nytt bilde samme dag, blir det 409 i stedet for at bildet byttes ut. Legg på
@@ -189,3 +189,17 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 - [ ] **R4. Det du mener bør kastes.** Fire agenter har bygget én funksjon om dagen i en uke.
       Noe av det er sikkert ikke verdt å holde i live. Si hvilke, og hvorfor – érlig.
       Dette er den eneste oppgaven der du ikke trenger å være diplomatisk.
+
+## 26.12.2026 – løft mot topp-10 (denne økta)
+
+- [x] Hjem-kort på iPhone åpner ekte skjermer, ikke en fane inne i Hjem.
+- [x] Lister er en oversikt med levende kort. Middag, utfordring og finn på vises som WebView.
+- [x] Safari 12-skanner, dato/natt-tester, «i morgen» tåler sommertid, utfordringsbilde kan byttes.
+- [x] Speilet `web/` til `ilievskism/hjemmemonitor-` under `familie/` (commit `46c4fb2`).
+
+## 26.12.2026 – runde 2
+
+- [x] Visuell polish: kort, nattstemning, feiring når noe krysses av, tom-tilstander.
+- [x] Invitasjon med `som=` – lenken kan gjøre mottakeren til riktig person.
+- [x] C5, C6, C7 og C8. Lister på iPad i to rader.
+- [x] Speilet runde 2 av `web/` til `hjemmemonitor-` (commit `8e511b3`).

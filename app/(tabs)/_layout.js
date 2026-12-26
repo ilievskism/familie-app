@@ -1,29 +1,39 @@
-import React from 'react';
-import { Tabs } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { Tabs, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFamily } from '../../lib/family';
 import { C } from '../../lib/theme';
 
-const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb', sky: 'telescope', album: 'images' };
+const ICON = { index: 'home', chat: 'chatbubble-ellipses', camera: 'videocam', map: 'map', lists: 'checkbox', calendar: 'calendar', stars: 'star', tonight: 'tv', lamp: 'bulb', sky: 'telescope', album: 'images', dinner: 'restaurant', challenge: 'camera', tips: 'leaf' };
 
 export default function TabsLayout() {
   const { t, messages, me } = useFamily();
-  const unread = 0; // (kan utvides: uleste meldinger)
+  const path = usePathname();
+  const [lastSeen, setLastSeen] = useState('');
+  useEffect(() => { AsyncStorage.getItem('lastSeenChat').then((v) => { if (v) setLastSeen(v); }); }, []);
+  useEffect(() => {
+    if (path !== '/chat' || !messages.length) return;
+    const at = messages[messages.length - 1].created_at;
+    setLastSeen(at);
+    AsyncStorage.setItem('lastSeenChat', at).catch(() => {});
+  }, [path, messages]);
+  const last = messages.length ? messages[messages.length - 1] : null;
+  const unread = !!(last && me && last.sender_id !== me.id && last.created_at > lastSeen && path !== '/chat');
   return (
     <Tabs screenOptions={({ route }) => ({
       headerShown: false,
       tabBarActiveTintColor: C.ink,
       tabBarInactiveTintColor: C.mute,
       tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-      tabBarStyle: { backgroundColor: C.bg, borderTopColor: C.line },
+      tabBarStyle: { backgroundColor: C.bg, borderTopColor: C.line, height: 58, paddingTop: 4 },
       tabBarIcon: ({ color, size, focused }) => <Ionicons name={ICON[route.name] + (focused ? '' : '-outline')} size={size + 2} color={color} />,
     })}>
       <Tabs.Screen name="index" options={{ title: t('tab.home') }} />
-      <Tabs.Screen name="chat" options={{ title: t('tab.chat'), tabBarBadge: unread || undefined }} />
+      <Tabs.Screen name="chat" options={{ title: t('tab.chat'), tabBarBadge: unread ? '' : undefined }} />
       <Tabs.Screen name="camera" options={{ title: t('tab.cam') }} />
       <Tabs.Screen name="map" options={{ title: t('tab.map') }} />
       <Tabs.Screen name="lists" options={{ title: t('tab.lists') }} />
-      {/* Kalender og stjerner åpnes fra Hjem (for å holde fanelinja enkel) */}
       <Tabs.Screen name="calendar" options={{ title: t('tab.cal'), href: null }} />
       <Tabs.Screen name="stars" options={{ title: t('tab.stars'), href: null }} />
       <Tabs.Screen name="tonight" options={{ title: t('tv.tonight'), href: null }} />
@@ -31,6 +41,9 @@ export default function TabsLayout() {
       <Tabs.Screen name="sleep" options={{ title: t('sleep.sleepRep'), href: null }} />
       <Tabs.Screen name="sky" options={{ title: t('sky.tab'), href: null }} />
       <Tabs.Screen name="album" options={{ title: t('al.title'), href: null }} />
+      <Tabs.Screen name="dinner" options={{ title: t('dn.tab'), href: null }} />
+      <Tabs.Screen name="challenge" options={{ title: t('ch.tab'), href: null }} />
+      <Tabs.Screen name="tips" options={{ title: t('tp.tab'), href: null }} />
     </Tabs>
   );
 }

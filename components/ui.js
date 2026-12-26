@@ -1,6 +1,7 @@
 // Små felles byggeklosser for skjermene
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { C, s } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 
@@ -31,7 +32,7 @@ export function Avatar({ m, size = 44, dot }) {
 
 export function Btn({ title, onPress, primary, color, style, disabled, small }) {
   return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button"
+    <Pressable onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); if (onPress) onPress(); }} disabled={disabled} accessibilityRole="button"
       style={({ pressed }) => [s.btn, primary && s.btnPri, color && { backgroundColor: color, borderColor: color }, small && { minHeight: 38, paddingVertical: 7, paddingHorizontal: 12 },
         { opacity: disabled ? 0.5 : pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] }, style]}>
       <Text style={[s.btnTxt, (primary || color) && s.btnTxtPri, small && { fontSize: 15 }]}>{title}</Text>
@@ -58,9 +59,20 @@ export function Card({ title, children, style }) {
 
 export function Empty({ emoji, text }) {
   return (
-    <View style={{ alignItems: 'center', paddingVertical: 26 }}>
-      <Text style={{ fontSize: 44 }}>{emoji}</Text>
-      <Text style={[s.mute, { marginTop: 6, textAlign: 'center' }]}>{text}</Text>
+    <View style={{ alignItems: 'center', paddingVertical: 22 }}>
+      <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 36 }}>{emoji}</Text>
+      </View>
+      <Text style={[s.mute, { marginTop: 10, textAlign: 'center', paddingHorizontal: 12 }]}>{text}</Text>
+    </View>
+  );
+}
+
+export function Celebrate({ show, text }) {
+  if (!show) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 16, right: 16, bottom: 18, backgroundColor: C.ink, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' }}>
+      <Text style={{ color: C.bg, fontWeight: '700', fontSize: 16 }}>{text}</Text>
     </View>
   );
 }
