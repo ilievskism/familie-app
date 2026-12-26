@@ -229,6 +229,25 @@
   function rpc(fn, args) { return api('POST', '/rest/v1/rpc/' + fn, args || {}); }
 
   // ------------------------------------------------------------------ Hente data
+  function applyMembers(rows) {
+    S.members = rows || [];
+    S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
+    if (!S.me) { S.family = null; ls('fid', null); }
+  }
+  function loadMembers() {
+    var fid = S.family.id;
+    return rest('members', 'family_id=eq.' + fid + '&select=*&order=created_at').then(applyMembers);
+  }
+  function homeSpotId(peek) {
+    var id = null;
+    ((peek && peek.open) || []).forEach(function (p) { if (!id && p.role === 'home') id = p.id; });
+    return id;
+  }
+  function joinAsHome(code, peek) {
+    var hid = homeSpotId(peek);
+    if (hid) return rpc('join_family', { p_code: code, p_member_id: hid, p_me: null });
+    return rpc('join_family', { p_code: code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } });
+  }
   function loadAll() {
     var fid = S.family.id;
     var y = new Date(); y.setDate(y.getDate() - 1);
@@ -253,12 +272,10 @@
       rest('sky_finds', 'family_id=eq.' + fid + '&select=*&order=found_on.desc').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
-      S.members = r[1] || []; S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
+      applyMembers(r[1]); S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
       if (r[13]) S.chall = r[13][0] || null; if (r[14]) S.shots = r[14];
       if (r[15]) S.albums = r[15]; if (r[16] && !S.albumBusy) S.albumPics = r[16];
       if (r[17]) S.finds = r[17];
-      S.me = null; S.members.forEach(function (m) { if (m.user_id === S.sess.uid) S.me = m; });
-      if (!S.me) { S.family = null; ls('fid', null); }
     });
   }
   function loadMessages(onlyNew) {
@@ -281,7 +298,7 @@
     if (!S.family) return;
     var fast = !document.hidden;
     tick++;
-    var jobs = [loadMessages(true)];
+    var jobs = [loadMessages(true), loadMembers()];
     if (tick % 3 === 0) jobs.push(loadAll());
     Promise.all(jobs).then(function (r) {
       if (!S.family) { render(); return; }
@@ -329,7 +346,7 @@
       (mine || []).forEach(function (x) { if (x.family_id === saved) fid = saved; });
       if (!fid && mine && mine[0]) fid = mine[0].family_id;
       // Åpnet fra det nye ikonet på hjemme-iPaden: bli med i familien av seg selv
-      if (!fid && app1 && navigator.standalone && S.onb.code) return rpc('join_family', { p_code: S.onb.code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } }).then(openFamily);
+      if (!fid && app1 && navigator.standalone && S.onb.code) return rpc('peek_invite', { p_code: S.onb.code }).then(function (r) { return joinAsHome(S.onb.code, r); }).then(openFamily);
       if (fid && app1 && !navigator.standalone) { S.tab = 'home'; return openFamily(fid).then(fullSheet); }
       if (!fid) { S.family = null; render(); if (S.onb.code) findFamily(S.onb.code); return; }
       return openFamily(fid);
@@ -453,7 +470,7 @@
     // Mangler personen bilde, ligger det et lite kamera i hjørnet som åpner bildevelgeren
     var add = !m.photo && (m.id === S.me.id || isAdult())
       ? '<label class="addface" title="' + esc(t('alAddFace')) + '">' + ICON.photo + '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' : '';
-    return '<div class="facewrap"><button class="face' + (n ? ' new' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + '</span><span class="fname">' + esc(firstName(m.name)) + '</span></button>' + add + '</div>';
+    return '<div class="facewrap"><button class="face' + (n ? ' new' : '') + (m.role === 'home' ? ' home' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + '</span><span class="fname">' + esc(firstName(m.name)) + '</span></button>' + add + '</div>';
   }
   function likesFor(id) { return (S.likes || []).filter(function (l) { return l.message_id === id; }); }
   function likeRow(id) {
@@ -509,11 +526,14 @@
     H.splice(Math.min(2, H.length), 0, postSky());
     return H.join('');
   }
+  function homePeople() {
+    return S.members.map(function (m, i) { return { m: m, r: (unseen(m) ? 0 : (S.me && m.id === S.me.id) ? 200 : 100) + i }; });
+  }
   function home() {
     var wide = window.innerWidth >= 900;
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
-    var people = S.members.filter(function (m) { return m.role !== 'home'; }).map(function (m, i) { return { m: m, r: (unseen(m) ? 0 : m.id === S.me.id ? 200 : 100) + i }; });
+    var people = homePeople();
     people.sort(function (a, b) { return a.r - b.r; });
     var now = '<div class="now"><span class="clock" id="clock">' + clockTxt() + '</span><span class="wx" id="wx">' + wxHtml() + '</span></div>';
     var part = dayPart(), hi = t(part);
@@ -2020,7 +2040,7 @@
       out += '<h1>' + esc(o.peek.family) + '</h1>';
       if (o.joinAs) out += '<button class="pri big joinas" data-act="joinas" data-id="' + o.joinAs.id + '">' + esc(t('joinAs').replace('{name}', o.joinAs.name)) + '</button>';
       out += '<h2 style="margin-top:14px">' + esc(t('whoAreYou')) + '</h2>' +
-        (o.peek.open || []).map(function (m) { return '<button class="card row big" style="text-align:left" data-act="joinas" data-id="' + m.id + '">' + av({ avatar: m.avatar, color: '#ffe3d8' }) + '<div class="grow"><b>' + esc(m.name) + '</b><div class="mute">' + esc(t(m.role)) + '</div></div></button>'; }).join('') +
+        (o.peek.open || []).map(function (m) { return '<button class="card row big" style="text-align:left" data-act="joinas" data-id="' + m.id + '">' + av({ avatar: m.avatar, color: '#ffe3d8' }) + '<div class="grow"><b>' + esc(m.name) + '</b><div class="mute">' + esc(t(m.role === 'home' ? 'homeR' : m.role)) + '</div></div></button>'; }).join('') +
         '<button class="big" data-act="joinhome" style="margin-bottom:16px">' + esc(t('isHome')) + '</button>' +
         '<div class="mute">' + esc(t('newPerson')) + '</div><form class="row" id="joinnew" style="margin-top:6px"><input class="grow" id="joinname" placeholder="' + esc(t('name')) + '"><button class="pri" type="submit">' + esc(t('join')) + '</button></form>' +
         '<div style="height:14px"></div><button class="big" data-act="mode" data-m="join">' + esc(t('back')) + '</button>';
@@ -2062,7 +2082,7 @@
     if (a === 'addother') { saveOnbFields(); var r = el.getAttribute('data-r'); S.onb.others.push({ name: '', role: r, avatar: r === 'kid' ? '👧' : r === 'grand' ? '👵' : '👩', color: COLORS[(S.onb.others.length + 1) % COLORS.length], lang: S.lang }); render(); return; }
     if (a === 'rmother') { saveOnbFields(); S.onb.others.splice(+el.getAttribute('data-i'), 1); render(); return; }
     if (a === 'joinas') { run(rpc('join_family', { p_code: S.onb.code, p_member_id: id, p_me: null }).then(joined)); return; }
-    if (a === 'joinhome') { run(rpc('join_family', { p_code: S.onb.code, p_member_id: null, p_me: { name: t('homeR'), role: 'home', avatar: '🏠', lang: S.lang, color: '#d6f3df' } }).then(joined)); return; }
+    if (a === 'joinhome') { run(joinAsHome(S.onb.code, S.onb.peek).then(joined)); return; }
 
     if (a === 'gohome') {
       if (S.embed && goNative('home')) return;
