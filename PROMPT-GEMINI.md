@@ -24,6 +24,9 @@ To gamle iPader hjemme (én iPad mini 2 på iOS 12 = Safari 12). Alle enheter lo
 ## LES FØRST, hver gang
 `AGENTS.md` (harde regler), `OPPGAVER.md`, `IDEER.md`, og
 `git log --since="25 hours ago" --stat` – hva Claude og Astra har gjort siden sist.
+Les også siste kommentarer i GitHub Issue #3, og kommenter kort på norsk (bokmål) med hva du tar,
+hva du er ferdig med, eller spørsmål/uenighet. Aleksander følger med der:
+https://github.com/ilievskism/familie-app/issues/3
 
 ## Jobb 1: gå gjennom det de to andre har levert
 

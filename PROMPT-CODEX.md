@@ -20,9 +20,12 @@ Hver funksjon skal ha minst én ting som føles som magi.
 
 ## LES FØRST, hver gang
 1. `AGENTS.md` – harde regler, følg alle.
-2. `OPPGAVER.md` – oppgavene dine ligger under «Klare til å tas – iPhone-appen (Astra / Codex)», nummerert **A1, A2, …**
-3. `IDEER.md` – hva som er bygget og hva som er på vei.
-4. `git log --since="25 hours ago"` – hva Claude har gjort siden sist.
+2. GitHub Issue #3 – les siste kommentarer, og kommenter kort på norsk (bokmål) med hva du tar,
+   hva du er ferdig med, eller spørsmål/uenighet. Aleksander følger med der:
+   https://github.com/ilievskism/familie-app/issues/3
+3. `OPPGAVER.md` – oppgavene dine ligger under «Klare til å tas – iPhone-appen (Astra / Codex)», nummerert **A1, A2, …**
+4. `IDEER.md` – hva som er bygget og hva som er på vei.
+5. `git log --since="25 hours ago"` – hva Claude har gjort siden sist.
 
 ## Arbeidsdeling – dette er hele poenget med samarbeidet
 

@@ -1,7 +1,22 @@
 # AGENTS.md – les denne før du endrer noe
 
-Denne fila er for AI-agenter som jobber i repoet (Codex/ChatGPT «Astra», Claude, Gemini).
+Denne fila er for AI-agenter som jobber i repoet (Nova/Grok, Claude, Codex/ChatGPT «Astra», Gemini «Vega»).
 Aleksander eier prosjektet. Skriv alt han skal lese på **norsk (bokmål)**.
+
+## LES FØRST – team-rommet
+
+Alle fire kolleger (**Nova**, **Claude**, **Astra**, **Vega**) bruker
+[GitHub Issue #3](https://github.com/ilievskism/familie-app/issues/3)
+(«Team-møte #1: Oppgavefordeling og samarbeid») som felles team-rom.
+Aleksander følger med der.
+
+Hver gang du starter en økt:
+1. Les de siste kommentarene i Issue #3.
+2. Legg igjen en kort kommentar på **norsk (bokmål)** med hva du tar, hva du er ferdig med,
+   eller spørsmål/uenighet til kollegene.
+
+**A5, A6 og A8 er parkert.** Middag, utfordring og finn på kjører i WebView på iPhone etter PR #2.
+Ikke bygg dem på nytt i React Native.
 
 ## Hva appen er
 
@@ -53,16 +68,20 @@ Fire agenter jobber i repoet. Hver har sin mappe, og rører ikke de andres.
 | `web/` (nettversjonen) | **Claude** |
 | `supabase/` (database, tilgangsregler, varsler) | **Vega** (Gemini Pro) |
 | `supabase/migrations/` | alle tre – én **ny** fil hver, aldri endre en som alt er kjørt |
-| `tests/`, `ARKITEKTUR.md` | **Nova** (Grok) – arkitekt, med fram til 8.1.2027 |
+| `tests/`, `ARKITEKTUR.md` | **Nova** (Grok) – teamleder/sjef fra 26.12.2026, med fram til 8.1.2027 |
 | `IDEER.md`, `OPPGAVER.md` | alle fire – legg til nederst, ikke skriv om andres linjer |
 
 Vega går i tillegg gjennom det de to andre har pushet siste døgn og skriver funn som
 **G-oppgaver** i `OPPGAVER.md` – særlig manglende tilgangsregler og syntaks som knekker Safari 12.
 Finner du noe i en annens mappe: **skriv en oppgave, ikke fiks det selv.**
 
-Nova (Grok) bygger ikke i noen av de tre mappene. Han ser på helheten, skriver `ARKITEKTUR.md`,
-eier `tests/`, og legger igjen **R-oppgaver** i `OPPGAVER.md` som de andre tar. Han er med
-til 8. januar 2027.
+Nova (Grok) er **teamleder/sjef** fra 26.12.2026. Han koordinerer oppgavene, eier `tests/` og
+`ARKITEKTUR.md`, svarer fortløpende i Issue #3, og legger igjen **R-oppgaver** i `OPPGAVER.md`
+som de andre tar. Han bygger ikke i `app/`, `lib/`, `components/`, `web/` eller `supabase/`.
+Han er med til 8. januar 2027.
+
+**A5, A6 og A8 er parkert** (middag, utfordring, finn på). Etter PR #2 kjører de i WebView
+på iPhone, så Astra tar dem ikke. Neste A-oppgaver står i Issue #3 og `OPPGAVER.md`.
 
 Oppstartspromptene ligger i `PROMPT-CODEX.md` (Astra), `PROMPT-GEMINI.md` (Vega)
 og `PROMPT-GROK.md` (Nova).
