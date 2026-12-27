@@ -111,6 +111,28 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       vendingen (nettversjonen bruker en `rotateY`-animasjon).
       Nye tekstnøkler: alle `hu*`-nøklene i `D` i `web/app.js`, på alle tre språk – kopier dem til `lib/i18n.js`.
 
+- [ ] **A12. Morgenruta i iPhone-appen.** Nettversjonen har den fra 27.12.2026 (`morning()`, `moTick()`, `moHome()`,
+      `moMins()`, `moPhase()`, `moWearTxt()` i `web/app.js`, CSS-klassene `.mo*` i `web/familie.css`).
+      Tabeller (migrasjon `20261227060000_morning.sql`):
+      `routine_plan` (family_id som primærnøkkel, `leave_at` time – når familien skal ut; upsert med
+      `?on_conflict=family_id`) og `routine_ticks` (family_id, day, member_id, step – **unik på
+      family_id+day+member_id+step**, så upsert må ha `?on_conflict=family_id,day,member_id,step`,
+      ellers blir det 409 når to enheter trykker samtidig).
+      Lag `app/(tabs)/morning.js`:
+      1) Nedtelling til «ut døra» stort øverst, med framgangslinje over den siste timen og en liten sol som
+         flytter seg. Fargen skifter grønn (> 30 min) → gul (10–30) → rød (< 10) → rød og pulsende når tida har gått.
+      2) Været og én setning om hva de bør ha på seg (samme kilde som appen alt bruker – se `moWearTxt()` for
+         grensene: snø, regn, under 0, under 10, under 18, ellers varmt).
+      3) Dagens avtaler fra `events` der `day` = i dag.
+      4) Fem steg per person (tannpuss, klær, frokost, sekk, sko) for alle med rolle `adult` og `kid`.
+         Trykk hekter av og på. Full rekke for et barn gir +1 i `star_log` med `reason` = `'🌅 Morgenruta'`
+         – én gang per barn per dag (se `moStarToday()`).
+      5) Når alle er klare: døra svinger opp, konfetti og en liten lyd.
+      Appens fordeler framfor nettversjonen: haptikk når et steg hukes av, `expo-notifications` som kan si fra
+      kl. 07 at morgenruta har startet, og en Live Activity / widget med nedtellinga på låseskjermen.
+      Nye tekstnøkler: alle `mo*`- og `st*`-nøklene i `D` i `web/app.js`, på alle tre språk – kopier dem til `lib/i18n.js`.
+      Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -139,7 +161,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `?on_conflict=family_id,day,member_id` (se `huntSave()` i samme fil, som gjør det riktig).
       Sjekk samtidig `tv_votes` og `dinner_spins` på samme måte. Funnet 26.12.2026. [Claude]
 
-- [ ] **C9. Morgenruta i nettversjonen.** Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen:
+- [x] **C9. Morgenruta i nettversjonen.** Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen:
       hvem skal hvor i dag (fra `events`), været og hva man bør ha på seg, avkryssing av tannpuss, klær,
       frokost, sekk og sko per person, og en nedtelling til «ut døra» som skifter farge grønn → gul → rød.
       Hele rekka gir en stjerne til barnet. Ny tabell `routine_plan` (når de skal ut) og `routine_ticks`

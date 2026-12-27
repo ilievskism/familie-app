@@ -53,6 +53,11 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 - ✅ **Album** – hver familie lager sine egne bildealbum og deler dem med hele familien. Profilbilde i stedet for
   emoji, og «Himmelen i kveld» henter familiens eget bilde av kveldens objekt når de har tatt et.
   Aleksanders DWARF-bilder blir hans families album. *26.12.2026*
+- ✅ **Morgenruta** – fra tidlig morgen viser iPaden og telefonen en rolig rute: hvor lang tid familien har igjen
+  før de skal ut døra, hva de bør ha på seg etter været, hvem som skal hvor i dag, og fem steg hver – tannpuss,
+  klær, frokost, sekk og sko – som barna huker av selv. Nedtellinga skifter farge grønn → gul → rød mens tida går,
+  og sola går opp langs linja. Full rekke gir barnet en stjerne, og når alle er klare svinger døra opp med konfetti
+  og en liten lyd. Nye tabeller `routine_plan` og `routine_ticks`. Ingen nye biblioteker. *27.12.2026*
 - ✅ **Stjernejakten** – himmelen husker hva familien har funnet. Hvert objekt de huker av med «Vi så den!» blir
   et kort i en samling på  16: kortet vendes med stjerneglans, og viser hvem som fant det og når. Kort de ikke
   har funnet ligger med ryggen opp – trykker de på et av dem, står det hvor objektet er på himmelen i kveld, og
@@ -271,7 +276,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
    har et eget bilde av kveldens objekt. Claude bygger dette nå.
 
 ### 26.12.2026
-- 💡 **Morgenruta** – Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen: hvem skal hvor i dag
+- ✅ **Morgenruta** (bygget 27.12.2026) – Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen: hvem skal hvor i dag
   (hentet fra familiekalenderen), været, hva som må i sekken, og en nedtelling til «ut døra». Ilina og Matteo
   huker av tannpuss, sekk og sko selv, og hele rekka gir en stjerne.
   - *Hvorfor:* Morgenen er den travleste halvtimen i uka, og i dag er det pappa og mamma som er klokka. Her ser
@@ -292,3 +297,25 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     Gir en grunn til å åpne appen hver dag, og en naturlig oppgave til besteforeldrene.
   - *Magien:* bildet som «fremkalles» fra svart-hvitt til farge når kortet åpnes.
   - *Vanskelighet:* lett (`album_photos.taken_at` finnes alt – trengs bare en dato-velger ved opplasting og et kort på Hjem).
+
+### 27.12.2026
+- 💡 **Kveldsruta og godnatt-nedtelling** – Morgenrutas lillebror: fra kl. 19 teller iPaden ned til leggetid
+  med samme linje, men motsatt vei – lyset blir varmere og roligere for hvert steg (rydde, pyjamas, tannpuss, bok).
+  Lykta følger med og blir dårligere og mer gyllen jo nærmere leggetid de kommer.
+  - *Hvorfor:* Kvelden er den andre travle halvtimen i døgnet, og nå finnes både stegene, stjernene og Lykta.
+    Barna ser selv hvor lang tid de har igjen i stedet for at mamma og pappa er klokka.
+  - *Magien:* rommet blir gradvis mørkere og varmere mens nedtellinga går – ingen knapp, det bare skjer.
+  - *Vanskelighet:* lett (gjenbruker `routine_ticks` med egne steg og `lamp`-tabellen som alt finnes).
+- 💡 **Ukens helt** – Søndag kveld kaarer appen ukens helt av seg selv: hvem som fikk flest stjerner, hvem som
+  krysset av flest morgensteg, hvem som sendte flest bilder. Et lite diplom med navn og dato, som kan deles i chatten
+  og sendes til baba og dedo.
+  - *Hvorfor:* Stjernene og stegene samler seg opp uten at noen ser helheten. Dette er uka oppsummert på ett kort,
+    og en grunn til å heie på hverandre i stedet for å konkurrere om premien.
+  - *Magien:* diplomet som skriver seg selv ut, bokstav for bokstav, med familiens egne profilbilder på.
+  - *Vanskelighet:* lett/middels (regnes ut av `star_log`, `routine_ticks` og `messages` – ingen ny tabell).
+- 💡 **Makedonsk ord for dagen med baba og dedo** – Hver morgen ett nytt makedonsk ord på Morgenruta, med bilde
+  og lyd. Baba eller dedo kan spille inn ordet selv fra telefonen i Ohrid, og barna svarer med sitt eget opptak.
+  - *Hvorfor:* Aleksander ba om lærerike ting for barna, og dette er det eneste de ikke kan få av en app alene –
+    det er besteforeldrene som er inneholdet. Lydopptak i WAV finnes alt i `web/live.js`.
+  - *Magien:* barnets eget opptak legges rett ved siden av babas, så de hører seg selv nærme seg.
+  - *Vanskelighet:* middels (ny tabell `words` + `word_clips`, lyd i `chat`-bøtta som i dag; opptaket finnes i `recFinish`).

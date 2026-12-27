@@ -541,3 +541,52 @@ button:active { -webkit-transform: scale(.97); transform: scale(.97); }
 .camtip { max-width: 560px; margin: -4px auto 10px; padding: 0 14px; font-size: 13px; color: var(--mute); text-align: center; }
 @-webkit-keyframes camBreath { 0%, 100% { box-shadow: 0 0 0 0 rgba(31, 157, 99, .45); } 50% { box-shadow: 0 0 0 6px rgba(31, 157, 99, 0); } }
 @keyframes camBreath { 0%, 100% { box-shadow: 0 0 0 0 rgba(31, 157, 99, .45); } 50% { box-shadow: 0 0 0 6px rgba(31, 157, 99, 0); } }
+
+/* ---------- Morgenruta (C9, 27.12.2026): nedtelling til «ut døra», avkryssing og dør som åpner seg.
+   Safari 12-regler: rutenettet er inline-block, og animasjoner og transformer har -webkit-varianter. */
+.mocard { position: relative; overflow: hidden; }
+.mocard .mobig { font-size: 29px; font-weight: 800; letter-spacing: -.6px; line-height: 1.12; margin: 12px 0 14px; }
+.mo-green .mobig { color: #2f9e68; }
+.mo-yellow .mobig { color: #c2860f; }
+.mo-red .mobig { color: #d9503f; }
+.mo-late .mobig { color: #d9503f; -webkit-animation: mopulse 1.7s ease-in-out infinite; animation: mopulse 1.7s ease-in-out infinite; }
+html.night .mo-green .mobig { color: #7fe0ab; }
+html.night .mo-yellow .mobig { color: #f5c56b; }
+html.night .mo-red .mobig, html.night .mo-late .mobig { color: #ff8a7a; }
+@-webkit-keyframes mopulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes mopulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+.mobar { position: relative; height: 12px; border-radius: 999px; background: var(--soft); margin: 0 0 18px; }
+.mobar i { display: block; height: 12px; border-radius: 999px; background: var(--acc); -webkit-transition: width .7s ease; transition: width .7s ease; }
+.mo-green .mobar i { background: -webkit-linear-gradient(left, #8ce0b0, #2f9e68); background: linear-gradient(to right, #8ce0b0, #2f9e68); }
+.mo-yellow .mobar i { background: -webkit-linear-gradient(left, #ffd98a, #e0a21c); background: linear-gradient(to right, #ffd98a, #e0a21c); }
+.mo-red .mobar i, .mo-late .mobar i { background: -webkit-linear-gradient(left, #ffb0a4, #d9503f); background: linear-gradient(to right, #ffb0a4, #d9503f); }
+.mosun { position: absolute; top: -10px; margin-left: -16px; width: 32px; text-align: center; font-size: 20px; -webkit-transition: left .7s ease; transition: left .7s ease; }
+.morow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 14px; }
+.morow .mowx { margin-left: auto; color: var(--mute); white-space: nowrap; }
+.mowear { margin-top: 10px; background: var(--soft); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.35; }
+.modoor { margin-top: 12px; text-align: center; font-size: 56px; line-height: 1; -webkit-animation: modoor 1.2s ease-out; animation: modoor 1.2s ease-out; }
+@-webkit-keyframes modoor { 0% { -webkit-transform: perspective(500px) rotateY(0deg); opacity: .4; } 100% { -webkit-transform: perspective(500px) rotateY(-58deg); opacity: 1; } }
+@keyframes modoor { 0% { transform: perspective(500px) rotateY(0deg); opacity: .4; } 100% { transform: perspective(500px) rotateY(-58deg); opacity: 1; } }
+.modoor { -webkit-transform: perspective(500px) rotateY(-58deg); transform: perspective(500px) rotateY(-58deg); }
+.moopentxt { margin-top: 6px; text-align: center; font-size: 15px; font-weight: 700; color: #2f9e68; }
+html.night .moopentxt { color: #7fe0ab; }
+.moperson { margin-top: 14px; }
+.moperson + .moperson { border-top: 1px solid var(--line); padding-top: 14px; }
+.moperson .moph b { font-size: 16px; }
+.moperson.on .moph b { color: #2f9e68; }
+html.night .moperson.on .moph b { color: #7fe0ab; }
+.mosteps { margin: 8px -4px 0; font-size: 0; }
+.mostep { display: inline-block; vertical-align: top; width: 20%; -webkit-box-sizing: border-box; box-sizing: border-box; padding: 4px; margin: 0; background: none; border: 0; min-height: 0; }
+.mostep .moemo { display: block; height: 50px; line-height: 50px; text-align: center; font-size: 23px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+.mostep .mosn { display: block; margin-top: 4px; font-size: 11px; line-height: 1.2; height: 26px; overflow: hidden; word-wrap: break-word; text-align: center; color: var(--mute); }
+.mostep.on .moemo { background: -webkit-linear-gradient(top, #8ce0b0, #3fae76); background: linear-gradient(to bottom, #8ce0b0, #3fae76); border-color: rgba(47, 158, 104, .6); box-shadow: 0 0 12px rgba(63, 174, 118, .4); -webkit-animation: mopop .5s ease-out; animation: mopop .5s ease-out; }
+.mostep.on .mosn { color: #2f9e68; font-weight: 600; }
+html.night .mostep.on .mosn { color: #7fe0ab; }
+.mostep:active .moemo { -webkit-transform: scale(.94); transform: scale(.94); }
+@-webkit-keyframes mopop { 0% { -webkit-transform: scale(.8); } 60% { -webkit-transform: scale(1.12); } 100% { -webkit-transform: none; } }
+@keyframes mopop { 0% { transform: scale(.8); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+.morow2 input[type=time] { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; padding: 10px 12px; border-radius: 14px; font-size: 16px; }
+.monext.mo-red b, .monext.mo-late b { color: #d9503f; }
+html.night .monext.mo-red b, html.night .monext.mo-late b { color: #ff8a7a; }
+@media (min-width: 700px) { .mocard .mobig { font-size: 34px; } .mostep .moemo { height: 56px; line-height: 56px; font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .mo-late .mobig, .modoor, .mostep.on .moemo { -webkit-animation: none; animation: none; } }
