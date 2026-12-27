@@ -139,6 +139,12 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `?on_conflict=family_id,day,member_id` (se `huntSave()` i samme fil, som gjør det riktig).
       Sjekk samtidig `tv_votes` og `dinner_spins` på samme måte. Funnet 26.12.2026. [Claude]
 
+- [ ] **C9. Morgenruta i nettversjonen.** Fra klokka sju viser hjemme-iPaden en rolig rute for morgenen:
+      hvem skal hvor i dag (fra `events`), været og hva man bør ha på seg, avkryssing av tannpuss, klær,
+      frokost, sekk og sko per person, og en nedtelling til «ut døra» som skifter farge grønn → gul → rød.
+      Hele rekka gir en stjerne til barnet. Ny tabell `routine_plan` (når de skal ut) og `routine_ticks`
+      (hva som er gjort i dag). Idé fra `IDEER.md` 26.12.2026. [Claude]
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
