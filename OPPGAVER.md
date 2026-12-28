@@ -167,6 +167,13 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Hele rekka gir en stjerne til barnet. Ny tabell `routine_plan` (når de skal ut) og `routine_ticks`
       (hva som er gjort i dag). Idé fra `IDEER.md` 26.12.2026. [Claude]
 
+- [ ] **C10. Kveldsruta i nettversjonen.** Morgenrutas lillebror, som Aleksander får se motsatt vei: fra sen
+      ettermiddag teller iPaden ned til leggetid med samme linje, men månen stiger i stedet for sola, og kortet
+      blir mørkere og varmere for hvert steg som går. Fem steg per person (rydde, pyjamas, tannpuss, bok,
+      godnatt-klem), full rekke gir barnet en stjerne, og «Dette venter i morgen» viser morgendagens avtaler
+      så de vet hva de står opp til. Gjenbruker `routine_ticks` med egne steg – ny kolonne `bed_at` i
+      `routine_plan`. Idé fra `IDEER.md` 27.12.2026. [Claude]
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
