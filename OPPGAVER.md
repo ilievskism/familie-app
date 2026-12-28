@@ -209,6 +209,28 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       noe annet fra Emoji 11 eller eldre, så ser de to rutene like ut på alle enheter.
       Funnet 28.12.2026 under bygging av C10. Eier: **Claude** (`web/app.js`).
 
+- [ ] **C12. Oversiktsveggen – se alle kameraene samtidig.** **Bedt om av Aleksander 28.12.2026**, og han
+      valgte stillbilde-varianten framfor live video i alle rutene. Dette er neste dags funksjon.
+      I dag finnes flere kameraer allerede (`VW.stations` i `web/live.js`, «Gjør denne til kamera» med navn
+      og modus), men de vises som en liste, og `viewerOpen()` lukker forrige kamera fordi `VW.target` er ett
+      enkelt kamera med ett `<video id="remotev">`.
+      **Bygg et rutenett over «Kameraer hjemme» i `camView()`:**
+      1) Hvert kamera som står på tar et lite stillbilde av seg selv: tegn `selfv` til et canvas på 320 px
+         bredde og hent `toDataURL('image/jpeg', 0.5)` – ca. 15–25 kB. Safari 12 klarer dette fint.
+      2) Send bildet på sanntidskanalen som alt finnes (`rtBroadcast`), som `{ t: 'snap', img: ... }`.
+         **Ingen lagring noe sted** – bildene går bare til familiens egen kanal og lever i minnet.
+         Det er også svaret på personvernet: ingenting havner i databasen eller i Storage.
+      3) **Bare når noen ser på.** Seeren kringkaster `{ t: 'wall', on: true }` når kameraskjermen er åpen,
+         og kameraene sender da ett bilde hvert 5. sekund i 30 sekunder før de må bli spurt på nytt.
+         Står ingen på skjermen, sendes ingenting – da koster veggen null om natta.
+      4) Hver rute viser navn, modus-ikon (📷/🌙/🐶), lydnivå fra `levelMeter` og «sist sett».
+      5) **Magien:** ruta der det er lyd eller bevegelse lyser opp og pulserer av seg selv, så øyet går dit
+         uten å lete. Gjenbruk grensene fra gråtvarselet og hostetellinga – ikke bygg ny lyddeteksjon.
+      6) Trykk på en rute → `viewerOpen(key)` akkurat som i dag, med full live video, snakk, vis meg og nattsyn.
+      **Rør ikke** søvnmonitor, gråtvarsel og hostetelling – veggen skal være et tillegg oppå det som virker.
+      Tre språk. Senere (egen oppgave, ikke nå): en «vis live i alle ruter»-knapp for telefon og PC, som er
+      for tung for iPad mini 2 og dessuten bør vente på TURN-fiksen i PR #16.
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.

@@ -329,6 +329,17 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Vanskelighet:* middels (ny tabell `words` + `word_clips`, lyd i `chat`-bøtta som i dag; opptaket finnes i `recFinish`).
 
 ### 28.12.2026
+- 💡 **Oversiktsveggen** (ønske fra Aleksander 28.12.2026 – bygges neste dag, se C12) – Alle kameraene
+  hjemme i ett rutenett i stedet for en liste du må åpne ett og ett. Hver rute er et ferskt stillbilde som
+  kameraet tar av seg selv med noen sekunders mellomrom, med navn, modus og lydnivå. Trykk på en rute, og
+  den åpnes som full live video som i dag.
+  - *Hvorfor:* Aleksander spurte rett ut om han kunne ha oversikt over flere kameraer samtidig. Flere kameraer
+    finnes allerede i koden – det som mangler er å se dem på ett blikk. Stillbilder i stedet for live video i
+    alle rutene gjør at det også virker på iPad mini 2, og at det ikke hamrer på nettet hjemme.
+  - *Magien:* ruta der det er lyd eller bevegelse lyser opp og pulserer av seg selv, så du ser hvor det skjer
+    noe uten å lete.
+  - *Vanskelighet:* lett/middels (canvas-stillbilde på sanntidskanalen som alt finnes – ingen ny tabell,
+    ingenting lagres).
 - 💡 **Stjernekartet over uka** – Et lite kort som viser uka som sju ruter: hver dag et barn fikk alle
   morgenstegene eller alle kveldsstegene, lyser ruta opp. Sju på rad gir et merke, og rekka er synlig for
   hele familien – også for baba og dedo.
