@@ -590,3 +590,49 @@ html.night .mostep.on .mosn { color: #7fe0ab; }
 html.night .monext.mo-red b, html.night .monext.mo-late b { color: #ff8a7a; }
 @media (min-width: 700px) { .mocard .mobig { font-size: 34px; } .mostep .moemo { height: 56px; line-height: 56px; font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .mo-late .mobig, .modoor, .mostep.on .moemo { -webkit-animation: none; animation: none; } }
+
+/* ---------- Kveldsruta (C10, 28.12.2026): nedtelling til leggetid, månen som stiger,
+   og et kort som blir mørkere og varmere av seg selv jo nærmere senga de kommer.
+   Safari 12-regler: ingen gap/clamp/:is/inset, -webkit-varianter på alt som beveger seg. */
+.kvcard { position: relative; overflow: hidden; -webkit-transition: color .9s ease; transition: color .9s ease; }
+.kvveil { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; border-radius: inherit; pointer-events: none;
+  background: -webkit-linear-gradient(top, #4a3b6b, #1b1430 58%, #2a1c3d); background: linear-gradient(to bottom, #4a3b6b, #1b1430 58%, #2a1c3d);
+  -webkit-transition: opacity 1.4s ease; transition: opacity 1.4s ease; }
+.kvstars { position: absolute; top: 10px; left: 14px; width: 3px; height: 3px; display: block; border-radius: 50%; background: #fff6d9; pointer-events: none;
+  box-shadow: 34px 8px 0 -1px #fff6d9, 92px 2px 0 0 #ffeec2, 150px 22px 0 -1px #fff6d9, 206px 6px 0 0 #ffd9a8, 262px 30px 0 -1px #fff6d9, 318px 12px 0 0 #fff6d9, 60px 44px 0 -1px #ffeec2, 124px 58px 0 -1px #fff6d9, 240px 52px 0 0 #fff6d9;
+  -webkit-transition: opacity 1.6s ease; transition: opacity 1.6s ease; -webkit-animation: kvtwinkle 4.5s ease-in-out infinite; animation: kvtwinkle 4.5s ease-in-out infinite; }
+@-webkit-keyframes kvtwinkle { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.5); } }
+@keyframes kvtwinkle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+.kvin { position: relative; z-index: 1; }
+.kvmute { color: var(--mute); font-size: 14px; }
+.kvcard .kvbig { font-size: 29px; font-weight: 800; letter-spacing: -.6px; line-height: 1.12; margin: 12px 0 14px; color: #6b5bb0; }
+.kv-near .kvbig { color: #8a6fc4; }
+.kv-now .kvbig { color: #b07fd0; }
+.kv-past .kvbig { color: #9b7ac4; }
+/* Når veilen har tatt over, snur teksten til kremfarge – det er da «lyset er dempet» */
+.kvdark, .kvdark h2, .kvdark .kvbig { color: #fdf3e0; }
+.kvdark .kvmute { color: rgba(253, 243, 224, .72); }
+.kvdark .kvbig { text-shadow: 0 0 22px rgba(255, 200, 120, .45); }
+.kvbar { position: relative; height: 12px; border-radius: 999px; background: rgba(140, 125, 180, .22); margin: 0 0 18px; }
+.kvbar i { display: block; height: 12px; border-radius: 999px; -webkit-transition: width .9s ease; transition: width .9s ease;
+  background: -webkit-linear-gradient(left, #ffd9a8, #a07fd8); background: linear-gradient(to right, #ffd9a8, #a07fd8); }
+.kvmoon { position: absolute; top: -11px; margin-left: -17px; width: 34px; text-align: center; font-size: 21px; -webkit-transition: left .9s ease; transition: left .9s ease; }
+.kvrow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 14px; }
+.kvrow .kvright { margin-left: auto; white-space: nowrap; }
+.kvzz { margin-top: 12px; text-align: center; font-size: 52px; line-height: 1; -webkit-animation: kvbreath 3.6s ease-in-out infinite; animation: kvbreath 3.6s ease-in-out infinite; }
+@-webkit-keyframes kvbreath { 0%, 100% { -webkit-transform: scale(1); opacity: .9; } 50% { -webkit-transform: scale(1.06); opacity: 1; } }
+@keyframes kvbreath { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: 1; } }
+.kvnighttxt { margin-top: 6px; text-align: center; font-size: 15px; font-weight: 700; color: #8a6fc4; }
+.kvdark .kvnighttxt { color: #ffd9a8; }
+.kvlampbtn { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 0; border-radius: 16px; font-size: 15px; font-weight: 700; color: #3a2b10;
+  background: -webkit-linear-gradient(top, #ffd9a8, #ffb36b); background: linear-gradient(to bottom, #ffd9a8, #ffb36b); }
+.kvlampbtn:active { -webkit-transform: scale(.98); transform: scale(.98); }
+.kvperson.on .moph b { color: #8a6fc4; }
+html.night .kvperson.on .moph b { color: #d3b8ff; }
+.kvstep.on .moemo { background: -webkit-linear-gradient(top, #d9c6ff, #8a6fc4); background: linear-gradient(to bottom, #d9c6ff, #8a6fc4); border-color: rgba(138, 111, 196, .6); box-shadow: 0 0 14px rgba(138, 111, 196, .45); }
+.kvstep.on .mosn { color: #8a6fc4; font-weight: 600; }
+html.night .kvstep.on .mosn { color: #d3b8ff; }
+.kvnext b { color: #8a6fc4; }
+html.night .kvnext b { color: #d3b8ff; }
+@media (min-width: 700px) { .kvcard .kvbig { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { .kvstars, .kvzz { -webkit-animation: none; animation: none; } }

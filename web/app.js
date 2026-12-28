@@ -43,6 +43,7 @@
       alTab: 'Album', alTitle: 'Album', alSub: 'Familiens egne bilder. Alle i familien ser dem, ingen andre.', alNew: 'Navn på nytt album …', alNoneT: 'Lag det første albumet', alNoneS: 'Ferieturen, teleskopet, bursdagen – samle bildene ett sted, så ser baba og dedo dem med en gang.', alPics: 'bilder', alPic1: 'bilde', alAdd: '📷 Legg til bilder', alAdded: 'Lagt i albumet', alUploading: 'Laster opp …', alEmptyT: 'Tomt album', alEmptyS: 'Trykk «Legg til bilder». Du kan velge flere på én gang.', alDelAlbum: 'Slett albumet', alDelPic: 'Slett bildet', alDelQ: 'Slette albumet og alle bildene i det?', alSky: 'Er dette et bilde av noe på himmelen?', alNoSky: 'Nei', alSkySet: 'Satt – vises i Himmelen ⭐', alOurs: 'Familiens eget bilde', alHomeCard: 'i albumet', alAddFace: 'Legg til bilde av deg', alFaceWho: 'Hvem er dette?', alFaceTip: 'Bytt emoji med et ekte bilde – da kjenner barna igjen hverandre på skjermen.',
       huTitle: 'Stjernejakten', huSub: 'Hvert himmelobjekt dere huker av blir et kort i samlingen.', huOf: 'av', huFound: 'funnet', huHint: 'Trykk på et kort – da ser dere hvor det står i kveld.', huNew: 'Nytt kort i samlingen!', huLocked: 'Ikke funnet ennå', huHunt: '🎯 Jakt på denne i kveld', huTonight: 'I kveld står den', huLow: 'Den står ikke høyt nok i natt – prøv igjen om noen uker.', huBy: 'Funnet av', huSomeone: 'familien', huWant: 'Dere leter etter', huWantOff: 'Tilbake til kveldens forslag', huPlanets: 'Alle planetene', huAllSky: 'Hele himmelen', huBadge: 'Nytt merke!', huDone: 'Dere har funnet alt på himmelen! 🎉', huFirstT: 'Tomt samlealbum ennå', huFirstS: 'Gå ut i kveld, finn kveldens objekt og trykk «Vi så den!» – da får dere det første kortet.',
       moTab: 'Morgen', moTitle: 'Morgenruta', moSub: 'Hvem skal hvor i dag, og hvor lang tid dere har igjen.', moLeaveIn: 'Ut døra om', moMin: 'min', moHour: 't', moNowOut: 'Ut døra nå!', moLate: 'Dere skulle vært ut for', moAgo: 'siden', moStart: 'Morgenruta starter kl.', moOut: 'Ut døra kl.', moSet: 'Når skal dere ut?', moSave: 'Lagre tida', moSaved: 'Ny tid lagret ⏰', moAllDone: 'Alle er klare! 🚪', moReady: 'er klar', moOpen: 'Døra er åpen – god tur!', moLeft: 'igjen', moMissing: 'mangler', moOf: 'av', moSteps: 'Morgenstegene', moStar: '🌅 Morgenruta', moHomeCard: 'Morgenruta', moNobody: 'Legg til familien under Innstillinger, så dukker morgenstegene opp her.', moToday: 'På planen i dag', moNothing: 'Ingenting i kalenderen i dag.', moWear: 'Kle dere etter været', moCold: 'Kaldt – lue, votter og ordentlig jakke.', moChill: 'Kjølig – ta jakke.', moMild: 'Mildt – tynn jakke holder.', moWarm: 'Varmt – t-skjorte er nok.', moRain: 'Det kommer nedbør – regntøy og støvler.', moSnow: 'Snø – votter, lue og vinterstøvler.', moClear: 'Fint vær – nyt turen ut.', moUndo: 'Trykk igjen for å angre', stTeeth: 'Tannpuss', stDress: 'Klær', stFood: 'Frokost', stBag: 'Sekk', stShoes: 'Sko',
+      kvTab: 'Kveld', kvTitle: 'Kveldsruta', kvSub: 'Rolig vei til senga – ett steg om gangen.', kvBedIn: 'Senga om', kvNowBed: 'Leggetid nå', kvLate: 'Leggetida var for', kvBedAt: 'Leggetid kl.', kvSet: 'Når er leggetid?', kvSave: 'Lagre leggetida', kvSaved: 'Ny leggetid lagret \uD83C\uDF19', kvAllDone: 'Alle er klare for senga', kvReady: 'er klar for senga', kvNight: 'God natt – sov godt.', kvSteps: 'Kveldsstegene', kvHomeCard: 'Kveldsruta', kvNobody: 'Legg til familien under Innstillinger, så dukker kveldsstegene opp her.', kvTomorrow: 'Dette venter i morgen', kvNoTomorrow: 'Ingenting i kalenderen i morgen.', kvLamp: 'Skru Lykta til nattlys', kvLampOn: 'Lykta lyser nattlys \uD83C\uDF19', kvQuiet: 'Rolig tid', stTidy: 'Rydde', stPjs: 'Pyjamas', stBook: 'Bok', stHug: 'Godnatt-klem',
       badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -77,6 +78,7 @@
       alTab: 'Албуми', alTitle: 'Албуми', alSub: 'Сопствени слики на семејството. Ги гледаат само вашите.', alNew: 'Име на нов албум …', alNoneT: 'Направете го првиот албум', alNoneS: 'Летувањето, телескопот, роденденот – соберете ги сликите на едно место.', alPics: 'слики', alPic1: 'слика', alAdd: '📷 Додај слики', alAdded: 'Додадено во албумот', alUploading: 'Се качува …', alEmptyT: 'Празен албум', alEmptyS: 'Притисни „Додај слики“. Можеш да избереш повеќе одеднаш.', alDelAlbum: 'Избриши го албумот', alDelPic: 'Избриши ја сликата', alDelQ: 'Да се избрише албумот и сите слики во него?', alSky: 'Дали ова е слика од небото?', alNoSky: 'Не', alSkySet: 'Поставено – се гледа во Небото ⭐', alOurs: 'Сопствена слика на семејството', alHomeCard: 'во албумот', alAddFace: 'Додај своја слика', alFaceWho: 'Кој е ова?', alFaceTip: 'Замени го емоџито со вистинска слика – децата се препознаваат полесно.',
       huTitle: 'Лов на ѕвезди', huSub: 'Секој небесен објект што ќе го обележите станува картичка во збирката.', huOf: 'од', huFound: 'најдени', huHint: 'Допри картичка – ќе видиш каде стои вечерва.', huNew: 'Нова картичка во збирката!', huLocked: 'Сè уште не е најдено', huHunt: '🎯 Барај го ова вечерва', huTonight: 'Вечерва стои', huLow: 'Вечерва е прениско – пробајте за неколку недели.', huBy: 'Најдено од', huSomeone: 'семејството', huWant: 'Го барате', huWantOff: 'Назад на предлогот за вечерва', huPlanets: 'Сите планети', huAllSky: 'Цело небо', huBadge: 'Нова значка!', huDone: 'Го најдовте целото небо! 🎉', huFirstT: 'Збирката е сè уште празна', huFirstS: 'Излезете вечерва, најдете го објектот и допрете „Ја видовме!“ – ќе ја добиете првата картичка.',
       moTab: 'Утро', moTitle: 'Утринска рутина', moSub: 'Кој каде оди денес и колку време ви останало.', moLeaveIn: 'Излегување за', moMin: 'мин', moHour: 'ч', moNowOut: 'Излегувајте сега!', moLate: 'Требаше да излезете пред', moAgo: 'наназад', moStart: 'Утринската рутина почнува во', moOut: 'Излегување во', moSet: 'Кога треба да излезете?', moSave: 'Зачувај го времето', moSaved: 'Новото време е зачувано ⏰', moAllDone: 'Сите се подготвени! 🚪', moReady: 'е подготвен', moOpen: 'Вратата е отворена – со среќа!', moLeft: 'уште', moMissing: 'недостига', moOf: 'од', moSteps: 'Утрински чекори', moStar: '🌅 Утринска рутина', moHomeCard: 'Утринска рутина', moNobody: 'Додај го семејството во Поставки за да се појават утринските чекори.', moToday: 'На план денес', moNothing: 'Ништо во календарот денес.', moWear: 'Облечете се според времето', moCold: 'Студено – капа, ракавици и дебела јакна.', moChill: 'Свежо – земете јакна.', moMild: 'Благо – доволна е тенка јакна.', moWarm: 'Топло – доволна е маица.', moRain: 'Ќе врне – кабаница и чизми.', moSnow: 'Снег – ракавици, капа и зимски чизми.', moClear: 'Убаво време – уживајте надвор.', moUndo: 'Допри пак за да вратиш', stTeeth: 'Заби', stDress: 'Облека', stFood: 'Појадок', stBag: 'Ранец', stShoes: 'Чевли',
+      kvTab: 'Вечер', kvTitle: 'Вечерна рутина', kvSub: 'Смирен пат до кревет – чекор по чекор.', kvBedIn: 'Спиење за', kvNowBed: 'Време за спиење', kvLate: 'Спиењето беше пред', kvBedAt: 'Спиење во', kvSet: 'Кога е време за спиење?', kvSave: 'Зачувај го времето за спиење', kvSaved: 'Новото време за спиење е зачувано \uD83C\uDF19', kvAllDone: 'Сите се подготвени за спиење', kvReady: 'е подготвен за спиење', kvNight: 'Добра ноќ – спијте убаво.', kvSteps: 'Вечерни чекори', kvHomeCard: 'Вечерна рутина', kvNobody: 'Додај го семејството во Поставки за да се појават вечерните чекори.', kvTomorrow: 'Ова ве чека утре', kvNoTomorrow: 'Ништо во календарот утре.', kvLamp: 'Вклучи ноќно светло на Фенерот', kvLampOn: 'Фенерот свети како ноќно светло \uD83C\uDF19', kvQuiet: 'Мирно време', stTidy: 'Раскренување', stPjs: 'Пижами', stBook: 'Книга', stHug: 'Прегратка за лека ноќ',
       badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -111,6 +113,7 @@
       alTab: 'Albums', alTitle: 'Albums', alSub: 'Your family’s own photos. Everyone in the family sees them, nobody else.', alNew: 'Name of new album …', alNoneT: 'Make the first album', alNoneS: 'The holiday, the telescope, the birthday – gather the photos in one place so baba and dedo see them right away.', alPics: 'photos', alPic1: 'photo', alAdd: '📷 Add photos', alAdded: 'Added to the album', alUploading: 'Uploading …', alEmptyT: 'Empty album', alEmptyS: 'Tap “Add photos”. You can pick several at once.', alDelAlbum: 'Delete album', alDelPic: 'Delete photo', alDelQ: 'Delete the album and every photo in it?', alSky: 'Is this a photo of something in the sky?', alNoSky: 'No', alSkySet: 'Set – it will show up in The sky ⭐', alOurs: 'Our own photo', alHomeCard: 'in the album', alAddFace: 'Add a photo of you', alFaceWho: 'Who is this?', alFaceTip: 'Swap the emoji for a real photo – then the children recognise each other on screen.',
       huTitle: 'The star hunt', huSub: 'Every object you tick off becomes a card in the collection.', huOf: 'of', huFound: 'found', huHint: 'Tap a card to see where it sits tonight.', huNew: 'A new card in the collection!', huLocked: 'Not found yet', huHunt: '🎯 Hunt for this one tonight', huTonight: 'Tonight it sits', huLow: 'It sits too low tonight – try again in a few weeks.', huBy: 'Found by', huSomeone: 'the family', huWant: 'You are looking for', huWantOff: 'Back to tonight\u2019s pick', huPlanets: 'All the planets', huAllSky: 'The whole sky', huBadge: 'New badge!', huDone: 'You have found the whole sky! 🎉', huFirstT: 'The collection is still empty', huFirstS: 'Head out tonight, find the object and tap \u201cWe saw it!\u201d \u2013 that is your first card.',
       moTab: 'Morning', moTitle: 'The morning routine', moSub: 'Who goes where today, and how long you have left.', moLeaveIn: 'Out the door in', moMin: 'min', moHour: 'h', moNowOut: 'Out the door now!', moLate: 'You should have left', moAgo: 'ago', moStart: 'The morning routine starts at', moOut: 'Out the door at', moSet: 'When do you leave?', moSave: 'Save the time', moSaved: 'New time saved ⏰', moAllDone: 'Everyone is ready! 🚪', moReady: 'is ready', moOpen: 'The door is open – have a good day!', moLeft: 'left', moMissing: 'missing', moOf: 'of', moSteps: 'Morning steps', moStar: '🌅 The morning routine', moHomeCard: 'The morning routine', moNobody: 'Add the family under Settings and the morning steps will show up here.', moToday: 'On the plan today', moNothing: 'Nothing in the calendar today.', moWear: 'Dress for the weather', moCold: 'Cold – hat, mittens and a proper jacket.', moChill: 'Chilly – take a jacket.', moMild: 'Mild – a light jacket is enough.', moWarm: 'Warm – a t-shirt will do.', moRain: 'Rain is coming – rain gear and boots.', moSnow: 'Snow – mittens, hat and winter boots.', moClear: 'Nice weather – enjoy the trip out.', moUndo: 'Tap again to undo', stTeeth: 'Teeth', stDress: 'Clothes', stFood: 'Breakfast', stBag: 'Bag', stShoes: 'Shoes',
+      kvTab: 'Evening', kvTitle: 'The evening routine', kvSub: 'A calm way to bed – one step at a time.', kvBedIn: 'Bedtime in', kvNowBed: 'Bedtime now', kvLate: 'Bedtime was', kvBedAt: 'Bedtime at', kvSet: 'When is bedtime?', kvSave: 'Save the bedtime', kvSaved: 'New bedtime saved \uD83C\uDF19', kvAllDone: 'Everyone is ready for bed', kvReady: 'is ready for bed', kvNight: 'Good night – sleep well.', kvSteps: 'Evening steps', kvHomeCard: 'The evening routine', kvNobody: 'Add the family under Settings and the evening steps will show up here.', kvTomorrow: 'Waiting for you tomorrow', kvNoTomorrow: 'Nothing in the calendar tomorrow.', kvLamp: 'Set the Lantern to night light', kvLampOn: 'The Lantern is a night light \uD83C\uDF19', kvQuiet: 'Quiet time', stTidy: 'Tidy up', stPjs: 'Pyjamas', stBook: 'Book', stHug: 'Goodnight hug',
       badCode: 'No family found with that code', joinAs: 'Join as {name}', shopDone: 'Checked off 🛒', todoDone: 'Well done! ✅', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', mcCall: 'Call', mcFocus: 'Focus', mcGames: 'Games', mcArchive: 'Sounds', secTitle: 'Security', secRls: 'Only your family can see the data. The database is locked with Row-Level Security.', secAnon: 'No email or password is stored. Each device signs in anonymously.', secTrack: 'No tracking and no ads.', secMem: 'connected family members', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -378,7 +381,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'morn' ? listSeg() + morning() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'morn' ? listSeg() + morning() : S.listTab === 'kveld' ? listSeg() + evening() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
     var theater = window.FHX && FHX.theater && FHX.theater();
     $('app').innerHTML = '<div class="wrap' + (theater ? ' theaterwrap' : '') + '" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed || theater ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
@@ -570,9 +573,10 @@
       chall: '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
         esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>',
       morn: moHome(),
+      kveld: kvHome(),
       dinner: dm ? '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' : ''
     };
-    var order = part === 'morning' ? ['morn', 'cal', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tips', 'chall', 'cal', 'dinner', 'sky'] : part === 'evening' ? ['dinner', 'sky', 'chall', 'tips', 'cal'] : ['sky', 'dinner', 'chall', 'cal', 'tips'];
+    var order = part === 'morning' ? ['morn', 'cal', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tips', 'chall', 'cal', 'dinner', 'kveld', 'sky'] : part === 'evening' ? ['kveld', 'dinner', 'sky', 'chall', 'tips', 'cal'] : ['kveld', 'sky', 'dinner', 'chall', 'cal', 'tips'];
     if (sx && skyPrime() && part !== 'night' && part !== 'evening') order = ['sky'].concat(order.filter(function (k) { return k !== 'sky'; }));
     var shown = order.map(function (k) { return cards[k]; }).filter(Boolean);
     var hid = !wide && !NEXTALL && shown.length > 2 ? shown.length - 2 : 0;
@@ -865,7 +869,7 @@
       '<button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div><div class="segrow">' +
       segBtn('tv', t('tvTab'), L === 'tv') + segBtn('dinner', t('dnTab'), L === 'dinner') + segBtn('tips', t('tpTab'), L === 'tips') +
       segBtn('chall', t('chTab'), L === 'chall') + segBtn('sky', t('skTab'), L === 'sky') + segBtn('album', t('alTab'), L === 'album') +
-      segBtn('morn', t('moTab'), L === 'morn') + segBtn('lamp', t('lampTab'), L === 'lamp') + '</div></div>';
+      segBtn('morn', t('moTab'), L === 'morn') + segBtn('kveld', t('kvTab'), L === 'kveld') + segBtn('lamp', t('lampTab'), L === 'lamp') + '</div></div>';
   }
 
   // ---------- Morgenruta: nedtelling til «ut døra», avkryssing og en stjerne når rekka er full
@@ -1012,6 +1016,145 @@
     job = job.then(function () {
       if (!(full && m && m.role === 'kid') || moStarToday(mid)) return null;
       return insert('star_log', { family_id: S.family.id, kid_id: mid, delta: 1, reason: MOREASON, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); });
+    });
+    run(job.then(function () { S.tickBusy = false; return refreshNow(); }, function (e) { S.tickBusy = false; throw e; }));
+  }
+
+  // ---------- Kveldsruta: nedtelling til leggetid, månen som stiger og et kort som blir mørkere og varmere
+  // Idé fra IDEER.md 27.12.2026. Gjenbruker `routine_ticks` med egne steg (`e_*`) og `routine_plan.bed_at`.
+  // Emojiene er med vilje fra Emoji 11 eller eldre, ellers blir de tomme ruter på iPad mini 2 (iOS 12).
+  var KVSTEPS = [['e_tidy', '\uD83E\uDDFA', 'stTidy'], ['e_pjs', '\uD83D\uDC5A', 'stPjs'], ['e_teeth', '\uD83E\uDDFC', 'stTeeth'], ['e_book', '\uD83D\uDCD6', 'stBook'], ['e_hug', '\uD83E\uDD17', 'stHug']];
+  var KVREASON = '\uD83C\uDF1C Kveldsruta';
+  var KVMOON = ['\uD83C\uDF12', '\uD83C\uDF13', '\uD83C\uDF14', '\uD83C\uDF15'];
+  function kvBedTxt() { return String((S.plan && S.plan.bed_at) || '20:00').slice(0, 5); }
+  // Minutter til leggetid. Negativt tall betyr at leggetida har gått.
+  function kvMins() {
+    var p = kvBedTxt().split(':'), d = new Date();
+    var bed = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0] || 0, +p[1] || 0, 0, 0);
+    return Math.round((bed.getTime() - d.getTime()) / 60000);
+  }
+  // Motsatt vei av morgenen: ingen rød stress-fase, bare roligere og roligere
+  function kvPhase() { var m = kvMins(); return m < 0 ? 'past' : m <= 15 ? 'now' : m <= 45 ? 'near' : 'soon'; }
+  // Hvor langt på vei kvelden er – siste timen og tre kvarter før leggetid
+  function kvPct() { var m = kvMins(); return Math.max(0, Math.min(100, Math.round((105 - m) / 105 * 100))); }
+  // Magien: rommet på skjermen blir mørkere og varmere av seg selv, uten at noen trykker på noe
+  function kvDim() { return Math.round(kvPct() * 0.82) / 100; }
+  function kvMoon() { return KVMOON[Math.min(KVMOON.length - 1, Math.floor(kvPct() / 26))]; }
+  function kvCountTxt() {
+    var m = kvMins();
+    if (m === 0) return t('kvNowBed');
+    if (m < 0) return t('kvLate') + ' ' + moDur(-m) + ' ' + t('moAgo');
+    return t('kvBedIn') + ' ' + moDur(m);
+  }
+  function kvDoneCount(id) { var tk = moTicks(id), n = 0; KVSTEPS.forEach(function (st) { if (tk[st[0]]) n++; }); return n; }
+  function kvAllReady() {
+    var P = moPeople(), i;
+    if (!P.length) return false;
+    for (i = 0; i < P.length; i++) if (kvDoneCount(P[i].id) < KVSTEPS.length) return false;
+    return true;
+  }
+  // Stjerna gis én gang per barn per dag, selv om noen hekter av og på igjen
+  function kvStarToday(id) {
+    var day = ymd(new Date()), got = false;
+    (S.log || []).forEach(function (x) { if (x.kid_id === id && x.reason === KVREASON && ymd(new Date(x.created_at)) === day) got = true; });
+    return got;
+  }
+  // Myk godnatt-klang: tre toner nedover, motsatt av døra om morgenen
+  function kvSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var c = kvSound.c || (kvSound.c = new AC()); if (c.resume) c.resume();
+      var t0 = c.currentTime + 0.05;
+      [[0, 783.99], [0.22, 587.33], [0.46, 392]].forEach(function (x) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = x[1];
+        g.gain.setValueAtTime(0.0001, t0 + x[0]);
+        g.gain.exponentialRampToValueAtTime(0.1, t0 + x[0] + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + x[0] + 1.1);
+        o.connect(g); g.connect(c.destination); o.start(t0 + x[0]); o.stop(t0 + x[0] + 1.2);
+      });
+    } catch (e) {}
+  }
+  // Oppdaterer bare nedtellinga og lyset, så man ikke mister det man holder på med
+  function kvPaint() {
+    var card = document.querySelector('.kvcard'); if (!card) return;
+    var all = kvAllReady(), pct = kvPct(), dim = kvDim();
+    card.className = 'card kvcard kv-' + kvPhase() + (dim > 0.45 ? ' kvdark' : '') + (all ? ' kvdone' : '');
+    var v = card.querySelector('.kvveil'); if (v) v.style.opacity = dim;
+    var st = card.querySelector('.kvstars'); if (st) st.style.opacity = Math.max(0, (pct - 35) / 65);
+    var b = $('kvbig'); if (b) b.innerHTML = esc(all ? t('kvAllDone') + ' \uD83C\uDF19' : kvCountTxt());
+    var f = card.querySelector('.kvbar i'); if (f) f.style.width = pct + '%';
+    var mn = card.querySelector('.kvmoon'); if (mn) { mn.style.left = pct + '%'; mn.innerHTML = kvMoon(); }
+  }
+  setInterval(function () { if (S.family && S.me && S.tab === 'lists' && S.listTab === 'kveld') kvPaint(); }, 20000);
+  // Kort på Hjem på ettermiddagen og kvelden: hvor lenge til senga, og hvem som mangler noe
+  function kvHome() {
+    var m = kvMins(), h = new Date().getHours();
+    if (h < 14 || m < -90 || m > 195) return '';
+    var P = moPeople(); if (!P.length) return '';
+    if (kvAllReady()) return '<button class="next kvnext" data-act="gokveld"><span class="av s nx dnemo">\uD83C\uDF19</span><span><b>' + esc(t('kvAllDone')) + '</b> ' + esc(t('kvHomeCard')) + '</span></button>';
+    var miss = [];
+    P.forEach(function (x) { if (kvDoneCount(x.id) < KVSTEPS.length) miss.push(firstName(x.name)); });
+    return '<button class="next kvnext kv-' + kvPhase() + '" data-act="gokveld"><span class="av s nx dnemo">' + kvMoon() + '</span><span><b>' + esc(kvCountTxt()) + '</b> ' +
+      esc(miss.length ? t('moMissing') + ': ' + miss.slice(0, 3).join(', ') : t('kvHomeCard')) + '</span></button>';
+  }
+  function evening() {
+    var tm = new Date(); tm.setDate(tm.getDate() + 1);
+    var tomorrow = ymd(tm);
+    var evs = S.events.filter(function (e) { return e.day === tomorrow; });
+    var all = kvAllReady(), pct = kvPct(), dim = kvDim(), P = moPeople();
+    var hasHome = S.members.some(function (x) { return x.role === 'home'; });
+    var out = '<div class="card kvcard kv-' + kvPhase() + (dim > 0.45 ? ' kvdark' : '') + (all ? ' kvdone' : '') + '">' +
+      '<i class="kvveil" style="opacity:' + dim + '"></i><i class="kvstars" style="opacity:' + Math.max(0, (pct - 35) / 65) + '"></i>' +
+      '<div class="kvin">' +
+      '<h2>\uD83C\uDF19 ' + esc(t('kvTitle')) + '</h2>' +
+      '<div class="kvmute">' + esc(t('kvSub')) + '</div>' +
+      '<div class="kvbig" id="kvbig">' + esc(all ? t('kvAllDone') + ' \uD83C\uDF19' : kvCountTxt()) + '</div>' +
+      '<div class="kvbar"><i style="width:' + pct + '%"></i><span class="kvmoon" style="left:' + pct + '%">' + kvMoon() + '</span></div>' +
+      '<div class="kvrow"><span class="kvmute">' + esc(t('kvBedAt') + ' ' + kvBedTxt()) + '</span>' +
+      '<span class="kvmute kvright">' + esc(t('kvQuiet')) + '</span></div>' +
+      (all ? '<div class="kvzz">\uD83D\uDECC</div><div class="kvnighttxt">' + esc(t('kvNight')) + '</div>' +
+        (hasHome ? '<button class="kvlampbtn" data-act="kvlamp">' + esc(lamp().is_on && lamp().mode === 'night' ? t('kvLampOn') : t('kvLamp')) + '</button>' : '') : '') +
+      '</div></div>';
+    out += '<div class="card"><h2>\u2705 ' + esc(t('kvSteps')) + '</h2>';
+    if (!P.length) out += '<div class="mute">' + esc(t('kvNobody')) + '</div>';
+    out += P.map(function (m) {
+      var tk = moTicks(m.id), n = kvDoneCount(m.id), full = n >= KVSTEPS.length;
+      return '<div class="moperson kvperson' + (full ? ' on' : '') + '">' +
+        '<div class="row moph">' + av(m, 's') + '<div class="grow"><b>' + esc(firstName(m.name)) + '</b>' +
+        '<div class="mute">' + (full ? esc(t('kvReady')) + ' \uD83C\uDF19' : n + ' ' + esc(t('moOf')) + ' ' + KVSTEPS.length) + '</div></div></div>' +
+        '<div class="mosteps">' + KVSTEPS.map(function (st) {
+          return '<button class="mostep kvstep' + (tk[st[0]] ? ' on' : '') + '" data-act="kvtick" data-m="' + esc(m.id) + '" data-s="' + st[0] + '" aria-label="' + esc(t(st[2])) + '">' +
+            '<span class="moemo">' + st[1] + '</span><span class="mosn">' + esc(t(st[2])) + '</span></button>';
+        }).join('') + '</div></div>';
+    }).join('') + '</div>';
+    out += '<div class="card"><h2>\uD83D\uDCC5 ' + esc(t('kvTomorrow')) + '</h2>' +
+      (evs.length ? evs.map(evRow).join('') : '<div class="mute">' + esc(t('kvNoTomorrow')) + '</div>') + '</div>';
+    if (isAdult()) out += '<div class="card"><h2>\uD83D\uDECF ' + esc(t('kvSet')) + '</h2>' +
+      '<div class="row morow2"><input type="time" id="kvat" value="' + esc(kvBedTxt()) + '">' +
+      '<button class="pri" data-act="kvsave">' + esc(t('kvSave')) + '</button></div></div>';
+    return out;
+  }
+  // Hekter av og på. Samme tabell som morgenen, men med egne steg – unik på familie+dag+person+steg.
+  function kvTick(mid, step) {
+    if (!S.family || !mid || !step) return;
+    var day = ymd(new Date()), had = !!moTicks(mid)[step];
+    var before = kvDoneCount(mid), wasAll = kvAllReady();
+    S.ticks = S.ticks || [];
+    if (had) S.ticks = S.ticks.filter(function (x) { return !(x.member_id === mid && x.step === step && x.day === day); });
+    else S.ticks.push({ family_id: S.family.id, day: day, member_id: mid, step: step });
+    S.tickBusy = true;
+    var full = !had && kvDoneCount(mid) >= KVSTEPS.length && before < KVSTEPS.length;
+    var nowAll = kvAllReady(), m = memberById(mid);
+    render();
+    if (full && m) burst('\u2728', 6, firstName(m.name) + ' ' + t('kvReady'));
+    if (nowAll && !wasAll && S.kvCheer !== day) { S.kvCheer = day; kvSound(); }
+    var q = 'family_id=eq.' + S.family.id + '&day=eq.' + day + '&member_id=eq.' + mid + '&step=eq.' + step;
+    var job = had ? remove('routine_ticks', q)
+      : api('POST', '/rest/v1/routine_ticks?on_conflict=family_id,day,member_id,step', { family_id: S.family.id, day: day, member_id: mid, step: step }, { Prefer: 'resolution=merge-duplicates,return=representation' });
+    job = job.then(function () {
+      if (!(full && m && m.role === 'kid') || kvStarToday(mid)) return null;
+      return insert('star_log', { family_id: S.family.id, kid_id: mid, delta: 1, reason: KVREASON, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); });
     });
     run(job.then(function () { S.tickBusy = false; return refreshNow(); }, function (e) { S.tickBusy = false; throw e; }));
   }
@@ -2365,6 +2508,18 @@
     }
     if (a === 'gomorn') { S.tab = 'lists'; S.listTab = 'morn'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'motick') { moTick(el.getAttribute('data-m'), el.getAttribute('data-s')); return; }
+    if (a === 'gokveld') { S.tab = 'lists'; S.listTab = 'kveld'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'kvtick') { kvTick(el.getAttribute('data-m'), el.getAttribute('data-s')); return; }
+    if (a === 'kvlamp') { lampSave({ is_on: true, mode: 'night', color: '#ffb36b' }); toast(t('kvLampOn')); return; }
+    if (a === 'kvsave') {
+      var kvv = $('kvat') ? $('kvat').value : '';
+      if (!/^\d\d:\d\d$/.test(kvv)) return;
+      S.plan = S.plan || { family_id: S.family.id };
+      S.plan.bed_at = kvv + ':00'; S.planBusy = true; render(); toast(t('kvSaved'));
+      run(api('POST', '/rest/v1/routine_plan?on_conflict=family_id', { family_id: S.family.id, bed_at: kvv + ':00', by_id: S.me.id }, { Prefer: 'resolution=merge-duplicates,return=representation' })
+        .then(function () { S.planBusy = false; return refreshNow(); }, function (e) { S.planBusy = false; throw e; }));
+      return;
+    }
     if (a === 'mosave') {
       var mi = $('moat'), v = mi && mi.value ? String(mi.value).slice(0, 5) : '';
       if (!/^[0-2][0-9]:[0-5][0-9]$/.test(v)) { toast(t('err')); return; }
