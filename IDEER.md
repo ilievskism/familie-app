@@ -58,6 +58,14 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   klær, frokost, sekk og sko – som barna huker av selv. Nedtellinga skifter farge grønn → gul → rød mens tida går,
   og sola går opp langs linja. Full rekke gir barnet en stjerne, og når alle er klare svinger døra opp med konfetti
   og en liten lyd. Nye tabeller `routine_plan` og `routine_ticks`. Ingen nye biblioteker. *27.12.2026*
+- ✅ **Kveldsruta** – morgenrutas lillebror, motsatt vei. Fra ettermiddagen teller iPaden ned til leggetid
+  med samme linje som om morgenen, men månen stiger i stedet for sola og vokser 🌒 → 🌕 mens tida går.
+  Fem steg hver – rydde, pyjamas, tannpuss, bok og godnatt-klem – som barna huker av selv, full rekke gir
+  barnet en stjerne, og «Dette venter i morgen» viser morgendagens avtaler så de vet hva de står opp til.
+  Er alle klare, puster en liten figur i senga, det står «God natt – sov godt», og ett trykk setter Lykta
+  til nattlys. Magien: kortet mørkner og blir varmere helt av seg selv, og stjerner tones inn over det –
+  ingen knapp, det bare skjer. Ny kolonne `routine_plan.bed_at`; stegene deler `routine_ticks` med morgenen.
+  Ingen nye biblioteker. *28.12.2026*
 - ✅ **Stjernejakten** – himmelen husker hva familien har funnet. Hvert objekt de huker av med «Vi så den!» blir
   et kort i en samling på  16: kortet vendes med stjerneglans, og viser hvem som fant det og når. Kort de ikke
   har funnet ligger med ryggen opp – trykker de på et av dem, står det hvor objektet er på himmelen i kveld, og
@@ -299,7 +307,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Vanskelighet:* lett (`album_photos.taken_at` finnes alt – trengs bare en dato-velger ved opplasting og et kort på Hjem).
 
 ### 27.12.2026
-- 💡 **Kveldsruta og godnatt-nedtelling** – Morgenrutas lillebror: fra kl. 19 teller iPaden ned til leggetid
+- ✅ **Kveldsruta og godnatt-nedtelling** (bygget 28.12.2026) – Morgenrutas lillebror: fra kl. 19 teller iPaden ned til leggetid
   med samme linje, men motsatt vei – lyset blir varmere og roligere for hvert steg (rydde, pyjamas, tannpuss, bok).
   Lykta følger med og blir dårligere og mer gyllen jo nærmere leggetid de kommer.
   - *Hvorfor:* Kvelden er den andre travle halvtimen i døgnet, og nå finnes både stegene, stjernene og Lykta.
@@ -319,3 +327,28 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     det er besteforeldrene som er inneholdet. Lydopptak i WAV finnes alt i `web/live.js`.
   - *Magien:* barnets eget opptak legges rett ved siden av babas, så de hører seg selv nærme seg.
   - *Vanskelighet:* middels (ny tabell `words` + `word_clips`, lyd i `chat`-bøtta som i dag; opptaket finnes i `recFinish`).
+
+### 28.12.2026
+- 💡 **Stjernekartet over uka** – Et lite kort som viser uka som sju ruter: hver dag et barn fikk alle
+  morgenstegene eller alle kveldsstegene, lyser ruta opp. Sju på rad gir et merke, og rekka er synlig for
+  hele familien – også for baba og dedo.
+  - *Hvorfor:* Morgenruta og Kveldsruta gir en stjerne for én dag om gangen, men det er rekka over tid barn
+    faktisk heier på. Alt som trengs ligger allerede i `routine_ticks` – ingen ny tabell, ingen ny plikt.
+  - *Magien:* ruta som tennes med et lite blink når dagen er fullført, og hele raden som lyser opp sammen
+    på dag sju.
+  - *Vanskelighet:* lett (regnes ut av `routine_ticks` og `star_log`; kortet kan ligge på Stjerner-skjermen).
+- 💡 **Godnatthistorie i Kveldsruta** – Siste steget «bok» kan være en innspilt stemme i stedet for en
+  papirbok: pappa, baba eller dedo leser inn en historie fra telefonen, og iPaden spiller den av når barnet
+  trykker på boka. Stjernehimmelen i Lykta kommer fram mens stemmen går.
+  - *Hvorfor:* Aleksander er ikke alltid hjemme til leggetid, og nå finnes både stegene og nedtellinga –
+    dette er den ene tingen som mangler for at kvelden skal kunne gjennomføres uten at han er i rommet.
+    WAV-opptaket finnes alt i `web/live.js` (gammel Safari kan ikke ta opp, men kan spille av).
+  - *Magien:* skjermen slukner til stjernehimmel av seg selv idet stemmen begynner.
+  - *Vanskelighet:* middels (ny tabell `bedtime_clips` i `chat`-bøtta, gjenbruker `recFinish`/`wavBlob`).
+- 💡 **Hvor lang tid tar det egentlig?** – Appen måler stille hvor lenge morgenen og kvelden faktisk tar
+  hos akkurat denne familien, og foreslår en bedre tid: «Dere er sjelden ute før 08:12 – skal vi flytte
+  nedtellinga dit?» eller «Kveldsrutene tar 40 minutter, ikke 20.»
+  - *Hvorfor:* Rutene er bare til hjelp hvis tida i dem stemmer. I dag gjetter man, og så ligger man etter
+    hver eneste morgen. Dette er den nyttige, ikke-maserende varianten: ett forslag i uka, som kan avvises.
+  - *Magien:* appen som sier fra at den har sett et mønster – uten å kjefte, og uten at noen har ført noe.
+  - *Vanskelighet:* lett/middels (tidsstemplene i `routine_ticks` finnes alt; bare utregning og ett kort).

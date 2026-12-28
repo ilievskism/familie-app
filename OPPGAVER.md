@@ -133,6 +133,32 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Nye tekstnøkler: alle `mo*`- og `st*`-nøklene i `D` i `web/app.js`, på alle tre språk – kopier dem til `lib/i18n.js`.
       Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
+- [ ] **A13. Kveldsruta i iPhone-appen.** Nettversjonen har den fra 28.12.2026 (`evening()`, `kvTick()`,
+      `kvPaint()`, `kvHome()`, `kvMins()`, `kvPct()`, `kvDim()`, `kvMoon()` i `web/app.js`, CSS-klassene
+      `.kv*` i `web/familie.css`).
+      Tabeller: ingen ny tabell. Stegene ligger i `routine_ticks` fra A12, bare med egne nøkler –
+      `e_tidy`, `e_pjs`, `e_teeth`, `e_book`, `e_hug` – så upserten må ha
+      `?on_conflict=family_id,day,member_id,step` akkurat som morgenstegene. Leggetida er den nye kolonnen
+      `bed_at` i `routine_plan` (migrasjon `20261228060000_evening.sql`), upsert med `?on_conflict=family_id`.
+      **Viktig:** send bare `bed_at` i den upserten, aldri `leave_at` sammen med den, ellers overskriver
+      kvelden morgenens tid.
+      Lag `app/(tabs)/evening.js`:
+      1) Nedtelling til leggetid stort øverst, med framgangslinje over de siste 105 minuttene og en måne som
+         stiger langs linja og vokser 🌒 → 🌓 → 🌔 → 🌕 etter hvor langt på vei kvelden er.
+      2) **Magien:** kortet mørkner og blir varmere av seg selv jo nærmere senga de kommer – ingen knapp.
+         I nettversjonen er det et lag med `opacity = kvPct() * 0.82`, og teksten snur til kremfarge når
+         laget er over 0,45. Stjerner tones inn over kortet fra 35 % og utover.
+      3) Fem steg per person (rydde, pyjamas, tannpuss, bok, godnatt-klem) for alle med rolle `adult` og `kid`.
+         Full rekke for et barn gir +1 i `star_log` med `reason` = `'🌜 Kveldsruta'` – én gang per barn per dag
+         (se `kvStarToday()`).
+      4) «Dette venter i morgen»: avtalene fra `events` der `day` = i morgen, så de vet hva de står opp til.
+      5) Når alle er klare: 🛌 som puster, «God natt – sov godt.», og en knapp som setter `lamp` til
+         `mode: 'night'` med fargen `#ffb36b`.
+      Appens fordeler framfor nettversjonen: haptikk når et steg hukes av, `expo-notifications` som kan si fra
+      en halvtime før leggetid, og en Live Activity med nedtellinga på låseskjermen.
+      Nye tekstnøkler: alle `kv*`-nøklene og `stTidy`, `stPjs`, `stBook`, `stHug` i `D` i `web/app.js`,
+      på alle tre språk – kopier dem til `lib/i18n.js`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -167,12 +193,21 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Hele rekka gir en stjerne til barnet. Ny tabell `routine_plan` (når de skal ut) og `routine_ticks`
       (hva som er gjort i dag). Idé fra `IDEER.md` 26.12.2026. [Claude]
 
-- [ ] **C10. Kveldsruta i nettversjonen.** Morgenrutas lillebror, som Aleksander får se motsatt vei: fra sen
+- [x] **C10. Kveldsruta i nettversjonen.** Morgenrutas lillebror, som Aleksander får se motsatt vei: fra sen
       ettermiddag teller iPaden ned til leggetid med samme linje, men månen stiger i stedet for sola, og kortet
       blir mørkere og varmere for hvert steg som går. Fem steg per person (rydde, pyjamas, tannpuss, bok,
       godnatt-klem), full rekke gir barnet en stjerne, og «Dette venter i morgen» viser morgendagens avtaler
       så de vet hva de står opp til. Gjenbruker `routine_ticks` med egne steg – ny kolonne `bed_at` i
       `routine_plan`. Idé fra `IDEER.md` 27.12.2026. [Claude]
+      **Ferdig 28.12.2026.** `evening()`, `kvTick()`, `kvPaint()`, `kvHome()` i `web/app.js`, `.kv*` i
+      `web/familie.css`, migrasjon `20261228060000_evening.sql`. Testet i Playwright: ingen JS-feil, kortet
+      mørkner riktig på 25 min igjen, Hjem-kortet dukker opp kl. 19:30, og Morgenruta er urørt.
+
+- [ ] **C11. Tannbørste-emojien i Morgenruta blir en tom rute på iPad mini 2.** `MOSTEPS` i `web/app.js`
+      bruker 🪥 (U+1FAA5), som kom i Emoji 13.0 – iOS 12 har bare til og med Emoji 11, så den eldste iPaden
+      viser en tom firkant der. Kveldsruta bruker 🧼 (Emoji 11) i stedet og er trygg. Bytt 🪥 til 🧼, eller
+      noe annet fra Emoji 11 eller eldre, så ser de to rutene like ut på alle enheter.
+      Funnet 28.12.2026 under bygging av C10. Eier: **Claude** (`web/app.js`).
 
 ## Dingser i huset – må avklares med Aleksander først
 
