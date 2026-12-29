@@ -713,7 +713,7 @@
   }
 
   // ================================================================== Seer (telefon, PC, iPhone-appen)
-  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '' };
+  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '', wallAsked: 0 };
   rtOn(function (p) {
     if (p.t === 'here') {
       var ny = !VW.stations[p.from];
@@ -1102,6 +1102,8 @@
     if (!on) return;
     var ask = function () {
       if (S.tab !== 'cam' || ST.active || VW.target) { wallWatch(false); return; }
+      if (Date.now() - (VW.wallAsked || 0) < 4000) return;   // skjermen kan tegnes flere ganger - ikke mas paa kameraene
+      VW.wallAsked = Date.now();
       rtBroadcast({ t: 'wall', to: '*', on: true });
     };
     ask();
