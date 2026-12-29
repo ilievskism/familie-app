@@ -209,7 +209,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       noe annet fra Emoji 11 eller eldre, så ser de to rutene like ut på alle enheter.
       Funnet 28.12.2026 under bygging av C10. Eier: **Claude** (`web/app.js`).
 
-- [ ] **C12. Oversiktsveggen – se alle kameraene samtidig.** **Bedt om av Aleksander 28.12.2026**, og han
+- [ ] **C12. Oversiktsveggen – se alle kameraene samtidig.** [Claude] **Bedt om av Aleksander 28.12.2026**, og han
       valgte stillbilde-varianten framfor live video i alle rutene. Dette er neste dags funksjon.
       I dag finnes flere kameraer allerede (`VW.stations` i `web/live.js`, «Gjør denne til kamera» med navn
       og modus), men de vises som en liste, og `viewerOpen()` lukker forrige kamera fordi `VW.target` er ett
