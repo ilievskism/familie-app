@@ -874,7 +874,7 @@
 
   // ---------- Morgenruta: nedtelling til «ut døra», avkryssing og en stjerne når rekka er full
   // Idé fra IDEER.md 26.12.2026. Tabellene er `routine_plan` (når de skal ut) og `routine_ticks` (i dag).
-  var MOSTEPS = [['teeth', '\uD83E\uDEA5', 'stTeeth'], ['dress', '\uD83D\uDC55', 'stDress'], ['food', '\uD83E\uDD63', 'stFood'], ['bag', '\uD83C\uDF92', 'stBag'], ['shoes', '\uD83D\uDC5F', 'stShoes']];
+  var MOSTEPS = [['teeth', '\uD83E\uDDFC', 'stTeeth'], ['dress', '\uD83D\uDC55', 'stDress'], ['food', '\uD83E\uDD63', 'stFood'], ['bag', '\uD83C\uDF92', 'stBag'], ['shoes', '\uD83D\uDC5F', 'stShoes']];
   var MOREASON = '\uD83C\uDF05 Morgenruta';
   function moLeaveTxt() { return String((S.plan && S.plan.leave_at) || '08:00').slice(0, 5); }
   // Minutter til «ut døra». Negativt tall betyr at de skulle vært ute alt.

@@ -159,6 +159,29 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Nye tekstnøkler: alle `kv*`-nøklene og `stTidy`, `stPjs`, `stBook`, `stHug` i `D` i `web/app.js`,
       på alle tre språk – kopier dem til `lib/i18n.js`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
+- [ ] **A14. Oversiktsveggen i iPhone-appen.** Nettversjonen har den fra 29.12.2026 (`wallSnap()`, `wallAsk()`,
+      `wallStop()`, `wallLevel()`, `wallMotion()` på kamerasiden, og `stationsHtml()`, `paintSnaps()`, `drawStations()`,
+      `wallWatch()`, `wallAgo()` på seersiden i `web/live.js`, CSS-klassene `.cw*` i `web/familie.css`).
+      **Bedt om av Aleksander 28.12.2026:** han vil se alle kameraene hjemme samtidig, og valgte stillbilder
+      framfor live video i alle rutene.
+      **Ingen tabell og ingen migrasjon.** Ingenting lagres – verken i databasen eller i Storage. Bildene går bare
+      på familiens egen sanntidskanal `cam:<familie-id>` og lever i minnet. Det er også svaret på personvernet.
+      Lag `app/(tabs)/wall.js` (eller legg veggen øverst i kameraskjermen appen alt har):
+      1) **Protokollen må være nøyaktig lik**, ellers ser ikke iPhone og iPad de samme kameraene:
+         seeren kringkaster `{ t: 'wall', to: '*', on: true }` når veggen er åpen, og gjentar hvert 12. sekund.
+         Kameraet svarer med `{ t: 'snap', to: '*', img, name, mode, lvl, mot, hot }` hvert 5. sekund i 30 sekunder,
+         og slutter når det ikke blir spurt på nytt. `img` er en `data:image/jpeg;base64`-streng på 320 px bredde.
+      2) Rutenett med to kolonner: navn, modus-ikon (📷 / 🌙 / 🐶), lydstolpe fra `lvl` (0–100) og «sist sett».
+      3) **Magien:** ruta med `hot: true` lyser opp og pulserer av seg selv. Grensene regnes ut på *kameraet*
+         med `SENS[ST.sens]` – ikke bygg ny lyddeteksjon i appen, bare vis `hot`-flagget.
+      4) Trykk på en rute → full live video som i dag.
+      5) Veggen skal **ikke** spørre om bilder når skjermen ikke er synlig – bruk `AppState` og skjermfokus,
+         slik nettversjonen bruker fanen. Står ingen og ser på, koster veggen null om natta.
+      Appens fordeler framfor nettversjonen: haptikk når en rute blir `hot`, `react-native-reanimated` til pulsen,
+      og at iPhone 17 Pro Max tåler flere ruter samtidig enn iPad mini 2.
+      Nye tekstnøkler: `wallHint`, `wallWait`, `wallHot`, `wallTap`, `sAgo`, `minAgo` i `TX` i `web/live.js`,
+      på alle tre språk – kopier dem til `lib/i18n.js`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -203,13 +226,15 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `web/familie.css`, migrasjon `20261228060000_evening.sql`. Testet i Playwright: ingen JS-feil, kortet
       mørkner riktig på 25 min igjen, Hjem-kortet dukker opp kl. 19:30, og Morgenruta er urørt.
 
-- [ ] **C11. Tannbørste-emojien i Morgenruta blir en tom rute på iPad mini 2.** `MOSTEPS` i `web/app.js`
+- [x] **C11. Tannbørste-emojien i Morgenruta blir en tom rute på iPad mini 2.** `MOSTEPS` i `web/app.js`
       bruker 🪥 (U+1FAA5), som kom i Emoji 13.0 – iOS 12 har bare til og med Emoji 11, så den eldste iPaden
       viser en tom firkant der. Kveldsruta bruker 🧼 (Emoji 11) i stedet og er trygg. Bytt 🪥 til 🧼, eller
       noe annet fra Emoji 11 eller eldre, så ser de to rutene like ut på alle enheter.
       Funnet 28.12.2026 under bygging av C10. Eier: **Claude** (`web/app.js`).
+      **Ferdig 29.12.2026.** `MOSTEPS` bruker nå 🧼 (U+1F9FC, Emoji 11) – samme emoji som Kveldsruta,
+      så de to rutene ser like ut på alle enheter.
 
-- [ ] **C12. Oversiktsveggen – se alle kameraene samtidig.** [Claude] **Bedt om av Aleksander 28.12.2026**, og han
+- [x] **C12. Oversiktsveggen – se alle kameraene samtidig.** [Claude] **Bedt om av Aleksander 28.12.2026**, og han
       valgte stillbilde-varianten framfor live video i alle rutene. Dette er neste dags funksjon.
       I dag finnes flere kameraer allerede (`VW.stations` i `web/live.js`, «Gjør denne til kamera» med navn
       og modus), men de vises som en liste, og `viewerOpen()` lukker forrige kamera fordi `VW.target` er ett
@@ -230,6 +255,16 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       **Rør ikke** søvnmonitor, gråtvarsel og hostetelling – veggen skal være et tillegg oppå det som virker.
       Tre språk. Senere (egen oppgave, ikke nå): en «vis live i alle ruter»-knapp for telefon og PC, som er
       for tung for iPad mini 2 og dessuten bør vente på TURN-fiksen i PR #16.
+      **Ferdig 29.12.2026.** `wallSnap()`, `wallAsk()`, `wallStop()`, `wallLevel()`, `wallMotion()` på kamerasiden
+      og `stationsHtml()`, `paintSnaps()`, `drawStations()`, `wallWatch()`, `wallAgo()` på seersiden i `web/live.js`,
+      CSS-klassene `.cw*` i `web/familie.css`. Ingen ny tabell, ingen migrasjon, ingenting lagres.
+      Bildet er 320 px JPEG (kvalitet 0,5) tegnet fra `selfv` til et canvas og sendt som `{ t: 'snap' }` på
+      `cam:<familie-id>`. Kameraet sender bare i 30 sekunder om gangen; seeren fornyer med `{ t: 'wall', on: true }`
+      hvert 12. sekund mens kameraskjermen er åpen, og slutter når live video åpnes eller fanen forlates.
+      `hot` regnes ut på kameraet med `SENS[ST.sens]` – samme grenser som gråtvarselet og hundevakta bruker.
+      Testet med Playwright: to Chromium-faner (kamera + seer) over en falsk Phoenix-kanal – ingen JS-feil,
+      stillbildet kommer fram som JPEG, ruta får `hot` og pulserer ved lyd, fire kameraer blir to kolonner,
+      trykk åpner live video og Lukk gir veggen tilbake. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
 ## Dingser i huset – må avklares med Aleksander først
 

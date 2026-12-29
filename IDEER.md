@@ -71,6 +71,12 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   har funnet ligger med ryggen opp – trykker de på et av dem, står det hvor objektet er på himmelen i kveld, og
   «Jakt på denne i kveld» gjør det til kveldens mål på hovedkortet. To merker å låse opp: alle planetene (5)
   og hele himmelen (16). Ny tabell `sky_finds`. Ingen nye biblioteker. *26.12.2026*
+- ✅ **Oversiktsveggen** – alle kameraene hjemme i ett rutenett i stedet for en liste du må åpne ett og ett.
+  Hvert kamera tegner et lite stillbilde av seg selv og sender det på familiens egen sanntidskanal hvert 5. sekund,
+  men **bare mens noen faktisk ser på veggen** – står ingen der, sendes ingenting, og veggen koster null om natta.
+  Ruta der det er lyd eller bevegelse lyser opp og pulserer av seg selv, så øyet går dit uten å lete. Trykk på en
+  rute og den åpnes som full live video med snakk, vis meg og nattsyn, som før. **Ingenting lagres** – verken i
+  databasen eller i Storage. Ønske fra Aleksander 28.12.2026. Ingen ny tabell, ingen nye biblioteker. *29.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
@@ -329,7 +335,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Vanskelighet:* middels (ny tabell `words` + `word_clips`, lyd i `chat`-bøtta som i dag; opptaket finnes i `recFinish`).
 
 ### 28.12.2026
-- 💡 **Oversiktsveggen** (ønske fra Aleksander 28.12.2026 – bygges neste dag, se C12) – Alle kameraene
+- ✅ **Oversiktsveggen** (bygget 29.12.2026 – ønske fra Aleksander 28.12.2026, se C12) – Alle kameraene
   hjemme i ett rutenett i stedet for en liste du må åpne ett og ett. Hver rute er et ferskt stillbilde som
   kameraet tar av seg selv med noen sekunders mellomrom, med navn, modus og lydnivå. Trykk på en rute, og
   den åpnes som full live video som i dag.
@@ -363,3 +369,26 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     hver eneste morgen. Dette er den nyttige, ikke-maserende varianten: ett forslag i uka, som kan avvises.
   - *Magien:* appen som sier fra at den har sett et mønster – uten å kjefte, og uten at noen har ført noe.
   - *Vanskelighet:* lett/middels (tidsstemplene i `routine_ticks` finnes alt; bare utregning og ett kort).
+
+### 29.12.2026
+- 💡 **Hjemme-tavla på døra** – En egen skjerm iPaden i gangen kan stå på: hvem som er hjemme og hvem som er ute
+  akkurat nå, hva som venter i dag, været, og én knapp som sier «jeg er på vei hjem» til resten av familien.
+  - *Hvorfor:* Aleksander spurte om nyttige ting for hjemmet. Posisjonsdelingen og kalenderen finnes alt, men ingen
+    ser dem på vei ut døra – det er der svaret trengs. Barneklokka til Ilina og Matteo kan ikke ha apper, men når de
+    kommer hjem ser de tavla.
+  - *Magien:* ansiktet til den som kommer hjem gliir inn på tavla av seg selv, med et lite lys, før døra går opp.
+  - *Vanskelighet:* lett/middels (gjenbruker `members`, `events` og posisjonene som alt finnes; ingen ny tabell).
+- 💡 **Send et lydbrev til baba og dedo** – Barna trykker på ett stort bilde av baba eller dedo, snakker inn
+  20 sekunder, og lydbrevet havner i chatten med et lite «nytt brev»-merke. Baba svarer med sitt eget, og de to
+  opptakene ligger ved siden av hverandre som en samtale uten at noen må være på samtidig.
+  - *Hvorfor:* Ohrid er langt unna, og videosamtaler krever at alle er ledige på likt. Et lydbrev krever ingenting.
+    WAV-opptaket finnes alt i `web/live.js`, og gammel Safari kan spille av selv om den ikke kan ta opp.
+  - *Magien:* konvolutten som åpner seg og bølgeformen som tegner seg mens stemmen spilles.
+  - *Vanskelighet:* lett/middels (ny tabell `voice_notes`, lyden i `chat`-bøtta som i dag; `recFinish`/`wavBlob` finnes).
+- 💡 **Hvem er hjemme-kart over huset** – En enkel plantegning av leiligheten der rommene med kamera lyser når
+  det er lyd eller bevegelse der. Ikke bilder – bare rom som pulserer, så man ser på ett blikk at hunden er i gangen
+  eller at noen er våkne på barnerommet.
+  - *Hvorfor:* Oversiktsveggen kom 29.12 og gir bildene. Dette er den samme informasjonen uten bilder i det hele tatt,
+    så den kan stå på iPaden hele natta uten at noen føler seg overvåket – og den er lett nok for iPad mini 2.
+  - *Magien:* rommet som lyser opp i varm farge akkurat der det skjer noe, som et hus sett ovenfra i mørket.
+  - *Vanskelighet:* lett (gjenbruker `hot`-flagget fra Oversiktsveggen; plantegningen er én SVG uten ny tabell).

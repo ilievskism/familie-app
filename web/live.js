@@ -35,7 +35,9 @@
       map: 'Kart', share: 'Del min posisjon', sharing: 'Du deler posisjonen din med familien', notShared: 'Du deler ikke posisjonen din', needApproval: 'En voksen må godkjenne at du kan dele posisjon.',
       lastSeen: 'sist', ago: 'siden', now: 'nå', min: 'min', h: 't', noLoc: 'Ingen deler posisjon ennå', approve: 'Barn som kan dele posisjon', approved: 'Godkjent', notApproved: 'Ikke godkjent',
       locOff: 'Deling av posisjon er avslått', geoErr: 'Fikk ikke posisjonen. Sjekk at stedstjenester er på.', whereAll: 'Vis alle', keepOpen: 'Posisjonen oppdateres mens denne siden er åpen. Bruk iPhone-appen for deling i bakgrunnen.',
-      home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her', tapPlay: 'Trykk for lyd og bilde', liveOn: 'Tilkoblet', liveDot: 'Direktesendt'
+      home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her', tapPlay: 'Trykk for lyd og bilde', liveOn: 'Tilkoblet', liveDot: 'Direktesendt',
+      wallHint: 'Hvert kamera sender et ferskt stillbilde hvert 5. sekund mens du ser på denne siden. Bildene lagres ingen steder. Trykk på en rute for live video.',
+      wallWait: 'Venter på bilde …', wallHot: 'Det skjer noe her', wallTap: 'Trykk for live', sAgo: 'sek. siden', minAgo: 'min. siden'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -58,7 +60,9 @@
       noise: 'Бел шум', level: 'Ниво на звук', sens: 'Чувствителност', low: 'Ниска', mid: 'Средна', high: 'Висока', dad: 'Тато/мама гледа', paused: 'Известувањата се исклучени 1 час',
       map: 'Мапа', share: 'Сподели ја мојата локација', sharing: 'Ја споделуваш локацијата', notShared: 'Не ја споделуваш локацијата', needApproval: 'Возрасен мора да одобри споделување.',
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
-      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука', tapPlay: 'Допри за звук и слика', liveOn: 'Поврзано', liveDot: 'Во живо'
+      locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука', tapPlay: 'Допри за звук и слика', liveOn: 'Поврзано', liveDot: 'Во живо',
+      wallHint: 'Секоја камера испраќа свежа слика на секои 5 секунди додека ја гледаш оваа страница. Сликите не се чуваат никаде. Допри на квадрат за видео во живо.',
+      wallWait: 'Се чека слика …', wallHot: 'Тука се случува нешто', wallTap: 'Допри за во живо', sAgo: 'сек. поминати', minAgo: 'мин. поминати'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -82,7 +86,9 @@
       dad: 'Mum/dad is watching', paused: 'Alerts paused for 1 hour', map: 'Map', share: 'Share my location', sharing: 'You are sharing your location with the family', notShared: 'You are not sharing your location',
       needApproval: 'An adult must approve location sharing for you.', lastSeen: '', ago: 'ago', now: 'now', min: 'min', h: 'h', noLoc: 'Nobody is sharing location yet', approve: 'Children allowed to share location',
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
-      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here', tapPlay: 'Tap for sound and picture', liveOn: 'Connected', liveDot: 'Live'
+      keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here', tapPlay: 'Tap for sound and picture', liveOn: 'Connected', liveDot: 'Live',
+      wallHint: 'Every camera sends a fresh still picture every 5 seconds while you are looking at this page. The pictures are never stored anywhere. Tap a tile for live video.',
+      wallWait: 'Waiting for a picture …', wallHot: 'Something is happening here', wallTap: 'Tap for live', sAgo: 'sec ago', minAgo: 'min ago'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
@@ -230,7 +236,7 @@
   }
 
   // ================================================================== Kamera-stasjon (iPaden hjemme)
-  var ST = { active: false, stream: null, peers: {}, iceQ: {}, iceT: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {} };
+  var ST = { active: false, stream: null, peers: {}, iceQ: {}, iceT: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {}, wall: { until: 0, timer: null, last: 0, cv: null, meter: null, mot: null } };
   var SENS = { low: { snd: 72, mot: 12 }, mid: { snd: 60, mot: 6 }, high: { snd: 48, mot: 3 } };
 
   function audioCtx() { var c = levelMeter.ctx || (AC ? (levelMeter.ctx = new AC()) : null); if (c && c.state === 'suspended' && c.resume) c.resume(); return c; }
@@ -349,6 +355,7 @@
   document.addEventListener('touchmove', function (ev) { if (ST.active && S.tab === 'cam' && F.fsOn()) ev.preventDefault(); }, { passive: false });
   function stationStop() {
     ST.active = false; dark(false);
+    wallStop();
     recStop();
     if (NL.rows.length) { var rest = NL.rows; NL.rows = []; F.api('POST', '/rest/v1/sleep_log', rest, { Prefer: 'return=minimal' }).catch(function () {}); }
     ST.timers.forEach(clearInterval); ST.timers = [];
@@ -551,11 +558,64 @@
       if (r) F.api('POST', '/functions/v1/notify', { type: 'alert', id: r.id }).catch(function () {});
     }).catch(function () {});
   }
+  // ============================================================ Oversiktsveggen: kameraet sender et lite stillbilde av seg selv
+  // Aleksander ba om aa se alle kameraene samtidig (C12). Loesningen er bevisst enkel: ett JPEG paa
+  // 320 px hvert 5. sekund, sendt paa familiens egen sanntidskanal. Ingenting lagres - verken i
+  // databasen eller i Storage - og ingenting sendes naar ingen staar og ser paa veggen.
+  var WALL_MS = 5000, WALL_WINDOW = 30000, WALL_W = 320;
+
+  // Lydnivaa til veggen. Soevnmonitor og hundevakt maaler alt (DET.peak), saa vi laaner det tallet.
+  // Vanlig kamera maaler ikke noe fra foer - der lages en maaler foerste gang veggen spoer.
+  function wallLevel() {
+    if (ST.mode !== 'normal' && DET) return DET.peak || 0;
+    if (!ST.wall.meter && ST.stream) ST.wall.meter = levelMeter(ST.stream);
+    return ST.wall.meter ? ST.wall.meter() : 0;
+  }
+  function wallMotion() {
+    if (!ST.wall.mot) ST.wall.mot = motionMeter(function () { return $('selfv'); });
+    return ST.wall.mot();
+  }
+  function wallSnap() {
+    if (!ST.active) return;
+    var v = $('selfv');
+    if (!v || !v.videoWidth) return;
+    var cv = ST.wall.cv;
+    if (!cv) { cv = ST.wall.cv = document.createElement('canvas'); }
+    var h = Math.round(WALL_W * (v.videoHeight / v.videoWidth)) || 240;
+    if (cv.width !== WALL_W || cv.height !== h) { cv.width = WALL_W; cv.height = h; }
+    var img = '';
+    try {
+      cv.getContext('2d').drawImage(v, 0, 0, WALL_W, h);
+      img = cv.toDataURL('image/jpeg', 0.5);
+    } catch (e) { return; }                      // gammel Safari kan nekte om sporet ikke er klart enda
+    if (!img || img.length < 200) return;
+    var lvl = wallLevel(), mot = wallMotion();
+    var th = SENS[ST.sens] || SENS.mid;          // samme grenser som graatvarselet og hundevakta bruker
+    ST.wall.last = Date.now();
+    rtBroadcast({ t: 'snap', to: '*', img: img, name: ST.name, mode: ST.mode, lvl: lvl, mot: mot, hot: lvl > th.snd || mot > th.mot });
+  }
+  // En seer har veggen aapen. Send bilder i 30 sekunder, saa maa vi bli spurt paa nytt.
+  function wallAsk() {
+    if (!ST.active) return;
+    ST.wall.until = Date.now() + WALL_WINDOW;
+    if (Date.now() - ST.wall.last > 1500) wallSnap();
+    if (ST.wall.timer) return;
+    ST.wall.timer = setInterval(function () {
+      if (!ST.active || Date.now() > ST.wall.until) { wallStop(); return; }
+      wallSnap();
+    }, WALL_MS);
+  }
+  function wallStop() {
+    clearInterval(ST.wall.timer);
+    ST.wall.timer = null; ST.wall.until = 0; ST.wall.meter = null; ST.wall.mot = null;
+  }
+
   // Kamera-iPaden svarer seere som vil koble til
   rtOn(function (p) {
     if (p.t === '_joined' && ST.active) rtBroadcast({ t: 'here', to: '*', member: S.me.id, name: ST.name, mode: ST.mode });
     if (!ST.active) return;
     if (p.t === 'who') rtBroadcast({ t: 'here', to: p.from, member: S.me.id, name: ST.name, mode: ST.mode });
+    else if (p.t === 'wall' && p.on) wallAsk();
     else if (p.t === 'offer') stationAnswer(p);
     else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) {
       log('kandidat inn: ' + candType(p.c.candidate));
@@ -653,10 +713,16 @@
   }
 
   // ================================================================== Seer (telefon, PC, iPhone-appen)
-  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false };
+  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '' };
   rtOn(function (p) {
-    if (p.t === 'here') { VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() }; if (S.tab === 'cam' && !ST.active) drawStations(); }
-    else if (p.t === 'gone') { delete VW.stations[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
+    if (p.t === 'here') {
+      var ny = !VW.stations[p.from];
+      VW.stations[p.from] = { key: p.from, member: p.member, name: p.name, mode: p.mode, seen: Date.now() };
+      // Et kamera som nettopp kom paa: be om bilde med det samme i stedet for aa vente paa neste runde
+      if (ny && VW.wallTimer && !ST.active) rtBroadcast({ t: 'wall', to: p.from, on: true });
+      if (S.tab === 'cam' && !ST.active) drawStations();
+    }
+    else if (p.t === 'gone') { delete VW.stations[p.from]; delete VW.snaps[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
     else if (p.t === 'answer' && VW.pc && p.from === VW.target) {
       VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')');
       pcDo(VW.pc, 'setRemoteDescription', descOf(p.sdp)).then(function () { flushIce(VW.pc, VW.iceQ); diag(''); }).catch(function (e) { diag('sdp: ' + (e && e.message)); });
@@ -665,11 +731,18 @@
       log('kandidat inn: ' + candType(p.c.candidate));
       if (!VW.pc.remoteDescription) VW.iceQ.push(p.c); else addIce(VW.pc, p.c);
     }
+    else if (p.t === 'snap' && !ST.active && p.img) {
+      VW.snaps[p.from] = { img: p.img, at: Date.now(), lvl: p.lvl || 0, mot: p.mot || 0, hot: !!p.hot };
+      if (!VW.stations[p.from]) VW.stations[p.from] = { key: p.from, name: p.name || '', mode: p.mode || 'normal', seen: Date.now() };
+      else VW.stations[p.from].seen = Date.now();
+      if (S.tab === 'cam' && !VW.target) drawStations();
+    }
     else if (p.t === 'react' && !ST.active) { F.burst(p.e, 12, (p.name || '') + ' ' + p.e); }
     else if (p.t === 'alert') { F.toast((p.kind === 'motion' ? '🐾 ' : '🔔 ') + t('a_' + p.kind) + (p.name ? ' – ' + p.name : '')); loadAlerts(); }
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
   });
   function viewerOpen(key) {
+    wallWatch(false);
     viewerClose(true);
     log('åpner ' + key + ' | ' + navigator.userAgent);
     VW.target = key; VW.answered = 0; VW.opened = Date.now(); VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
@@ -973,15 +1046,67 @@
     }
     return out;
   }
-  function stationsHtml() {
-    var now = Date.now(), keys = Object.keys(VW.stations).filter(function (k) { return now - VW.stations[k].seen < 12000; });
-    if (!keys.length) return '<div class="mute">' + esc(t('noCams')) + '</div>';
-    return keys.map(function (k) {
-      var s = VW.stations[k], icon = s.mode === 'sleep' ? '🌙' : s.mode === 'dog' ? '🐶' : '📷';
-      return '<button class="card row big" style="text-align:left;margin-bottom:8px" data-act="watch" data-id="' + k + '"><span class="av" style="background:#d6f3df">' + icon + '</span><div class="grow"><b>' + esc(s.name) + '</b><div class="mute">' + esc(t(s.mode === 'sleep' ? 'mSleep' : s.mode === 'dog' ? 'mDog' : 'mNormal')) + '</div></div><span style="color:#1f9d63;font-weight:700">● LIVE</span></button>';
-    }).join('');
+  // ---------------------------------------------------------------- Oversiktsveggen, seersiden
+  function wallKeys() {
+    var now = Date.now();
+    return Object.keys(VW.stations).filter(function (k) { return now - VW.stations[k].seen < 14000; }).sort();
   }
-  function drawStations() { var b = $('stations'); if (b) b.innerHTML = stationsHtml(); }
+  function modeIcon(m) { return m === 'sleep' ? '🌙' : m === 'dog' ? '🐶' : '📷'; }
+  function modeName(m) { return t(m === 'sleep' ? 'mSleep' : m === 'dog' ? 'mDog' : 'mNormal'); }
+  function wallAgo(at) {
+    var sec = Math.round((Date.now() - at) / 1000);
+    if (sec < 5) return t('now');
+    if (sec < 60) return sec + ' ' + t('sAgo');
+    return Math.round(sec / 60) + ' ' + t('minAgo');
+  }
+  function stationsHtml() {
+    var keys = wallKeys();
+    if (!keys.length) return '<div class="mute">' + esc(t('noCams')) + '</div>';
+    var html = '<div class="cwgrid">' + keys.map(function (k) {
+      var st = VW.stations[k], sn = VW.snaps[k];
+      return '<button class="cwtile' + (sn && sn.hot ? ' hot' : '') + '" id="cw' + k + '" data-act="watch" data-id="' + k + '">' +
+        '<span class="cwshot">' +
+          (sn ? '<img class="cwimg" id="cwi' + k + '" src="' + sn.img + '" alt="">' : '<img class="cwimg" id="cwi' + k + '" alt="">') +
+          '<span class="cwwait" id="cww' + k + '">' + esc(sn ? '' : t('wallWait')) + '</span>' +
+          '<span class="cwmode">' + modeIcon(st.mode) + '</span>' +
+          '<span class="cwglow"></span>' +
+        '</span>' +
+        '<span class="cwfoot"><b>' + esc(st.name || modeName(st.mode)) + '</b>' +
+          '<span class="cwbar"><i id="cwb' + k + '" style="width:' + (sn ? Math.max(2, Math.min(100, sn.lvl)) : 0) + '%"></i></span>' +
+          '<span class="mute cwseen" id="cws' + k + '">' + esc(sn ? wallAgo(sn.at) : t('wallTap')) + '</span>' +
+        '</span></button>';
+    }).join('') + '</div>';
+    return html + '<div class="mute cwhint">' + esc(t('wallHint')) + '</div>';
+  }
+  // Bildene byttes i de rutene som alt staar der, saa veggen ikke blinker hvert femte sekund
+  function paintSnaps() {
+    wallKeys().forEach(function (k) {
+      var sn = VW.snaps[k]; if (!sn) return;
+      var im = $('cwi' + k); if (im && im.getAttribute('src') !== sn.img) im.src = sn.img;
+      var w = $('cww' + k); if (w && w.innerHTML) w.innerHTML = '';
+      var b = $('cwb' + k); if (b) b.style.width = Math.max(2, Math.min(100, sn.lvl)) + '%';
+      var se = $('cws' + k); if (se) se.innerHTML = esc(sn.hot ? t('wallHot') : wallAgo(sn.at));
+      var ti = $('cw' + k);
+      if (ti) ti.className = 'cwtile' + (sn.hot && Date.now() - sn.at < 12000 ? ' hot' : '');
+    });
+  }
+  function drawStations() {
+    var b = $('stations'); if (!b) return;
+    var sig = wallKeys().join(',');
+    if (sig === VW.wallSig && b.firstChild) { paintSnaps(); return; }
+    VW.wallSig = sig; b.innerHTML = stationsHtml();
+  }
+  // Veggen koster ingenting naar ingen ser paa den: kameraene spoerres bare mens denne skjermen er aapen.
+  function wallWatch(on) {
+    clearInterval(VW.wallTimer); VW.wallTimer = null;
+    if (!on) return;
+    var ask = function () {
+      if (S.tab !== 'cam' || ST.active || VW.target) { wallWatch(false); return; }
+      rtBroadcast({ t: 'wall', to: '*', on: true });
+    };
+    ask();
+    VW.wallTimer = setInterval(ask, 12000);
+  }
   function viewerView() {
     var s = VW.stations[VW.target] || { name: '', mode: 'normal' };
     theaterOn(true);
@@ -1116,6 +1241,7 @@
       }
       if (tab === 'cam') darkRearm();
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
+      wallWatch(tab === 'cam' && !ST.active && !VW.target);
       if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
