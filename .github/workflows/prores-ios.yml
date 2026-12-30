@@ -1,0 +1,37 @@
+name: ProRes til MP4 (iPhone)
+# Push til grenen prores-ios: bare prøvebygging. Tag prores-ios-*: bygger og laster opp til TestFlight.
+on:
+  push:
+    branches: [prores-ios]
+    tags: ['prores-ios-*']
+permissions: { contents: read }
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults: { run: { working-directory: prores-ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen >/dev/null && xcodegen generate && xcodebuild -version
+      - name: Prøvebygg uten signering
+        run: |
+          set -o pipefail
+          xcodebuild -project ProResMP4.xcodeproj -scheme ProResMP4 -configuration Release \
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" | sort -u
+      - name: Bygg og last opp til TestFlight
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          ASC_KEY_ID: X9Z827QL5V
+          ASC_ISSUER_ID: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: B3VZA53YVZ
+        run: |
+          set -euo pipefail
+          K="$RUNNER_TEMP/AuthKey.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$K"); trap 'rm -f "$K"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ProResMP4.xcodeproj -scheme ProResMP4 -configuration Release -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/app.xcarchive" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${AUTH[@]}" archive | tail -n 40
+          sed "s/TEAM_ID/$APPLE_TEAM_ID/" ci/ExportOptions.plist > "$RUNNER_TEMP/Export.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/Export.plist" \
+            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}"
