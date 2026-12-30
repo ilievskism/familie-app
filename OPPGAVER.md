@@ -266,6 +266,25 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       stillbildet kommer fram som JPEG, ruta får `hot` og pulserer ved lyd, fire kameraer blir to kolonner,
       trykk åpner live video og Lukk gir veggen tilbake. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
+- [ ] **C13. Huskartet – hvem er hjemme, uten ett eneste bilde.** [Claude] Anbefalt idé fra 29.12.2026,
+      rett etter Oversiktsveggen. Veggen svarer på *hva* som skjer. Huskartet svarer på *hvor* – og gjør det
+      uten bilder i det hele tatt, så iPaden kan stå på hele natta uten at noen føler seg overvåket.
+      **Bygg en bryter over «Kameraer hjemme» i `camView()` med to visninger: 🔲 Veggen (som i dag) og 🏠 Huskart.**
+      1) En enkel plantegning av leiligheten som én SVG: Kjøkkenet og Barnerommet øverst, Gangen som korridor
+         på tvers, Stua nederst – de fire navnene «Gjør denne til kamera» allerede tilbyr (`camNames`).
+         Rommet finnes ved å slå opp kameranavnet i `camNames` på alle tre språk, så et kamera som er døpt
+         på makedonsk havner i riktig rom likevel.
+      2) **Ny melding `{ t: 'puls', on: true }` ved siden av `wall`** – kameraet svarer med `{ t: 'beat' }` som
+         bare har lydnivå, bevegelse og `hot`. **Ingen JPEG.** Et slag er noen titalls byte mot 15–25 kB for
+         et stillbilde, så kartet kan stå på hele natta på iPad mini 2 uten å koste noe.
+      3) Rommet lyser rolig når kameraet står der og det er stille, og varmt når det er lyd eller bevegelse.
+         Gjenbruk `hot` fra kameraet – ikke bygg ny lyddeteksjon.
+      4) **Magien:** rommet lyser opp i varm farge akkurat der det skjer noe, som et hus sett ovenfra i mørket,
+         og lydringer brer seg utover fra rommet mens lyden står på.
+      5) Trykk på et rom med kamera → `viewerOpen(key)` som i dag, med full live video.
+      **Rør ikke** søvnmonitor, kamera, gråtvarsel og hostetelling – kartet er et tillegg oppå det som virker.
+      Tre språk. Ingen ny tabell, ingen migrasjon, ingenting lagres.
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
