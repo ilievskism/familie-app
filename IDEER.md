@@ -385,10 +385,38 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     WAV-opptaket finnes alt i `web/live.js`, og gammel Safari kan spille av selv om den ikke kan ta opp.
   - *Magien:* konvolutten som åpner seg og bølgeformen som tegner seg mens stemmen spilles.
   - *Vanskelighet:* lett/middels (ny tabell `voice_notes`, lyden i `chat`-bøtta som i dag; `recFinish`/`wavBlob` finnes).
-- 💡 **Hvem er hjemme-kart over huset** – En enkel plantegning av leiligheten der rommene med kamera lyser når
-  det er lyd eller bevegelse der. Ikke bilder – bare rom som pulserer, så man ser på ett blikk at hunden er i gangen
-  eller at noen er våkne på barnerommet.
+- ✅ **Huskartet** (bygget 30.12.2026 – anbefalt idé fra 29.12.2026, se C13) – En enkel plantegning av
+  leiligheten der rommene med kamera lyser når det er lyd eller bevegelse der. Ikke bilder – bare rom som
+  pulserer, så man ser på ett blikk at hunden er i gangen eller at noen er våkne på barnerommet.
   - *Hvorfor:* Oversiktsveggen kom 29.12 og gir bildene. Dette er den samme informasjonen uten bilder i det hele tatt,
     så den kan stå på iPaden hele natta uten at noen føler seg overvåket – og den er lett nok for iPad mini 2.
   - *Magien:* rommet som lyser opp i varm farge akkurat der det skjer noe, som et hus sett ovenfra i mørket.
   - *Vanskelighet:* lett (gjenbruker `hot`-flagget fra Oversiktsveggen; plantegningen er én SVG uten ny tabell).
+
+### 30.12.2026
+- 💡 **Rop i rommet** – Hold inne et rom i Huskartet, og iPaden som står der lyser opp i en farge du velger
+  og gir fra seg en kort, vennlig lyd. «Middag!» til barnerommet uten å rope gjennom leiligheten – og uten at
+  noen trenger å ha telefonen i hånda.
+  - *Hvorfor:* Huskartet kom 30.12 og vet alt hvilken iPad som står i hvilket rom. Lykta vet alt hvordan man
+    får en iPad til å lyse. Dette er den ene knappen som mangler mellom dem, og den er nyttig hver eneste dag.
+    Andrijana slipper å rope, og barna får et varsel som ikke er en telefon.
+  - *Magien:* rommet du holder inne fylles opp med farge mens du holder – og i det du slipper, lyser rommet
+    både i kartet ditt og på iPaden der borte, i samme sekund.
+  - *Vanskelighet:* lett (`{ t: 'ping' }` finnes alt i `web/live.js`, fargene i Lykta; ingen ny tabell).
+- 💡 **Familiens platespiller** – «Hva ser vi i kveld?» for musikk: alle foreslår én låt, familien stemmer,
+  og vinneren vises på iPaden som en stor plate som snurrer med omslaget i midten. Ett trykk åpner låta i
+  musikkappen på telefonen.
+  - *Hvorfor:* Aleksander ba om musikk i appen. Vi kan ikke spille av strømmemusikk på en iPad mini 2, men vi
+    kan gjøre valget til noe felles – og det er egentlig det som mangler hjemme: hvem sin tur er det nå?
+    Avstemninga finnes ferdig i `tv_picks` + `tv_votes` og kan kopieres rett over.
+  - *Magien:* plata som begynner å snurre i det siste stemmen er gitt, og pickupen som legger seg ned.
+  - *Vanskelighet:* middels (ny tabell `song_picks` + `song_votes` etter mønsteret til `tv_picks`;
+    omslaget hentes som lenke, ingen lyd lagres).
+- 💡 **Regnetrappa** – Ett minutt regning om dagen på iPaden: hvert riktige svar er ett trinn opp i en trapp,
+  og på toppen står en stjerne som går rett inn i Stjerner. Oppgavene følger barnet – blir det for lett, blir
+  tallene større av seg selv.
+  - *Hvorfor:* Aleksander ba om smarte og lærerike ting for barna. Ilina og Matteo er på hver sin alder, og en
+    trapp som justerer seg selv er det eneste som passer begge. Ett minutt er kort nok til at det faktisk skjer.
+  - *Magien:* trappa som bygger seg selv trinn for trinn under føttene på figuren mens barnet svarer.
+  - *Vanskelighet:* lett/middels (ny tabell `math_runs` med `family_id`-RLS; stjerna gjenbruker `star_log`,
+    og regnestykkene lages lokalt – ingen nettverk, ingen nye biblioteker).

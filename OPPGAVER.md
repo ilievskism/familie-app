@@ -182,6 +182,37 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Nye tekstnøkler: `wallHint`, `wallWait`, `wallHot`, `wallTap`, `sAgo`, `minAgo` i `TX` i `web/live.js`,
       på alle tre språk – kopier dem til `lib/i18n.js`. Inngang: knapp i `app/(tabs)/lists.js` som de andre.
 
+- [ ] **A15. Huskartet i iPhone-appen.** Nettversjonen har det fra 30.12.2026 (`beatSend()`, `pulsAsk()`,
+      `beatStop()` på kamerasiden, og `HROOMS`, `roomIdx()`, `housePlan()`, `houseHtml()`, `houseLine()`,
+      `paintHouse()`, `mapWatch()`, `camWatch()`, `camViewTabs()` på seersiden i `web/live.js`,
+      CSS-klassene `.hk*` i `web/familie.css`). Anbefalt idé fra 29.12.2026, dagen etter Oversiktsveggen.
+      **Dette er Oversiktsveggens motsats:** veggen svarer på *hva* som skjer, kartet på *hvor* – og kartet
+      gjør det **uten ett eneste bilde**, så iPaden kan stå på hele natta uten at noen føler seg overvåket.
+      **Ingen tabell og ingen migrasjon.** Ingenting lagres noe sted.
+      Legg det inn som visning nummer to i kameraskjermen appen alt har (eller sammen med A14-veggen):
+      1) **Protokollen må være nøyaktig lik**, ellers ser ikke iPhone og iPad det samme:
+         seeren kringkaster `{ t: 'puls', to: '*', on: true }` når kartet er åpent, og gjentar hvert 12. sekund.
+         Kameraet svarer med `{ t: 'beat', to: '*', name, mode, lvl, mot, hot }` hvert 3. sekund i 30 sekunder.
+         **Ingen `img`** – det er hele poenget. Et slag er noen titalls byte mot 15–25 kB for et stillbilde.
+      2) En bryter øverst med to valg: 🔲 Veggen (A14) og 🏠 Huskart. Valget huskes mellom besøk.
+      3) Plantegninga er fire rom: Kjøkkenet og Barnerommet øverst, Gangen som korridor på tvers, Stua nederst –
+         de fire navnene `camNames` alt tilbyr. Finn rommet ved å slå opp kameranavnet i `camNames` på
+         **alle tre språk**, så et kamera døpt på makedonsk havner i riktig rom likevel. Et navn appen ikke
+         kjenner igjen blir en egen brikke under kartet.
+      4) Rommet er mørkt uten kamera, lyser rolig grønt når kameraet står der og det er stille, og varmt
+         oransje når `hot` er sant. `hot` regnes ut på *kameraet* med `SENS[ST.sens]` – ikke bygg ny
+         lyddeteksjon i appen, bare vis flagget. Et slag regnes som ferskt i 12 sekunder.
+      5) **Magien:** lydringer brer seg ut fra romikonet der det skjer noe. I appen kan dette bli penere enn
+         i nettversjonen: `react-native-svg` + `react-native-reanimated`, og haptikk når et rom blir varmt.
+      6) **Svaret først, som Aleksander vil ha det:** én fet linje over kartet –
+         «Det skjer noe i Barnerommet · 4 kameraer på», eller «Alt er rolig hjemme · 4 kameraer på».
+      7) Trykk på et rom med kamera → full live video som i dag.
+      8) Kartet skal **ikke** spørre når skjermen ikke er synlig – bruk `AppState` og skjermfokus.
+      Nye tekstnøkler i `TX` i `web/live.js`, på alle tre språk – kopier dem til `lib/i18n.js`:
+      `vwWall`, `vwMap`, `hkQuiet`, `hkNoCam`, `hkCalm`, `hkWhere`, `hkOn`, `hkOn1`, `hkHint`.
+      Emojiene i rommene er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
+
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -266,7 +297,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       stillbildet kommer fram som JPEG, ruta får `hot` og pulserer ved lyd, fire kameraer blir to kolonner,
       trykk åpner live video og Lukk gir veggen tilbake. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
-- [ ] **C13. Huskartet – hvem er hjemme, uten ett eneste bilde.** [Claude] Anbefalt idé fra 29.12.2026,
+- [x] **C13. Huskartet – hvem er hjemme, uten ett eneste bilde.** [Claude] Anbefalt idé fra 29.12.2026,
       rett etter Oversiktsveggen. Veggen svarer på *hva* som skjer. Huskartet svarer på *hvor* – og gjør det
       uten bilder i det hele tatt, så iPaden kan stå på hele natta uten at noen føler seg overvåket.
       **Bygg en bryter over «Kameraer hjemme» i `camView()` med to visninger: 🔲 Veggen (som i dag) og 🏠 Huskart.**
@@ -284,6 +315,15 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       5) Trykk på et rom med kamera → `viewerOpen(key)` som i dag, med full live video.
       **Rør ikke** søvnmonitor, kamera, gråtvarsel og hostetelling – kartet er et tillegg oppå det som virker.
       Tre språk. Ingen ny tabell, ingen migrasjon, ingenting lagres.
+      **Ferdig 30.12.2026.** `beatSend()`, `pulsAsk()`, `beatStop()` på kamerasiden og `HROOMS`, `roomIdx()`,
+      `housePlan()`, `houseHtml()`, `houseLine()`, `paintHouse()`, `mapWatch()`, `camWatch()`, `camViewTabs()`
+      på seersiden i `web/live.js`, CSS-klassene `.hk*` i `web/familie.css`. Bryteren over «Kameraer hjemme»
+      husker valget i localStorage (`camview`). Kameraet svarer på `{ t: 'puls' }` med `{ t: 'beat' }` hvert
+      3. sekund i 30 sekunder – uten bilde. Stillbildene fra veggen oppdaterer også kartet, så begge visninger
+      er ferske. Testet i Playwright med fire kameraer (ett døpt på makedonsk, ett med et navn kartet ikke
+      kjenner): ingen JS-feil, rommene får riktig klasse, `paintHouse()` flytter det varme rommet uten å tegne
+      kartet på nytt, lydringene animerer, og hele nettversjonen laster uten en eneste konsollfeil.
+      93 av 93 tester i `tests/` grønne. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
 ## Dingser i huset – må avklares med Aleksander først
 
