@@ -672,3 +672,51 @@ html.night .cwtile.hot .cwseen { color: #ffc45c; }
 .cwhint { font-size: 12px; line-height: 1.35; margin-top: 10px; }
 @media (min-width: 700px) { .cwtile { width: 33.33%; } }
 @media (prefers-reduced-motion: reduce) { .cwtile.hot .cwglow { -webkit-animation: none; animation: none; } }
+
+/* Huskartet (C13): plantegninga av leiligheten, uten ett eneste bilde.
+   Rommet lyser rolig naar kameraet staar der og det er stille, og varmt med lydringer naar det
+   skjer noe. Derfor kan kartet staa paa iPaden hele natta uten at noen foeler seg overvaaket.
+   Safari 12: ingen gap/clamp/:is()/aspect-ratio/inset - hoeyden settes med padding-top, og
+   klassen paa svg-gruppene byttes med setAttribute, ikke className. */
+.hktabs { margin: 0 0 12px; font-size: 0; }
+.hktab { display: inline-block; font-size: 14px; line-height: 1.1; padding: 8px 14px; margin: 0 6px 0 0;
+  border-radius: 999px; background: var(--soft); color: var(--mute); font-weight: 600; }
+.hktab.on { background: var(--ink); color: var(--bg); }
+.hkbox { position: relative; width: 100%; padding-top: 66.9%; border-radius: 18px; overflow: hidden;
+  background: #0d1120; box-shadow: 0 2px 12px rgba(20, 24, 40, .18); }
+.hksvg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.hkplan { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 1.5; }
+/* Rommene: mørke og stille som utgangspunkt */
+.hkfill { fill: rgba(255, 255, 255, .055); stroke: rgba(255, 255, 255, .14); stroke-width: 1.2;
+  -webkit-transition: fill .6s, stroke .6s; transition: fill .6s, stroke .6s; }
+.hkroom.calm .hkfill { fill: rgba(95, 214, 160, .13); stroke: rgba(95, 214, 160, .42); }
+.hkroom.hot .hkfill { fill: rgba(255, 164, 46, .34); stroke: rgba(255, 201, 104, 1); stroke-width: 2; }
+.hkico { font-size: 19px; text-anchor: middle; }
+.hkname { font-size: 13px; font-weight: 700; text-anchor: middle; fill: rgba(255, 255, 255, .52);
+  -webkit-transition: fill .5s; transition: fill .5s; }
+.hkroom.calm .hkname { fill: rgba(255, 255, 255, .92); }
+.hkroom.hot .hkname { fill: #fff; }
+.hkstate { font-size: 10px; text-anchor: middle; fill: rgba(255, 255, 255, .4); }
+.hkroom.calm .hkstate { fill: rgba(140, 230, 190, .85); }
+.hkroom.hot .hkstate { fill: #ffd089; font-weight: 700; }
+.hkroom.off .hkico, .hkroom.off .hkstate { opacity: .5; }
+/* Magien: lydringene brer seg utover fra rommet der det skjer noe */
+.hkring { fill: none; stroke: rgba(255, 196, 92, .8); stroke-width: 1.4; opacity: 0; }
+.hkroom.hot .hkring { -webkit-animation: hkwave 2.1s ease-out infinite; animation: hkwave 2.1s ease-out infinite; }
+.hkroom.hot .hkring.r2 { -webkit-animation-delay: .35s; animation-delay: .35s; }
+.hkroom.hot .hkring.r3 { -webkit-animation-delay: .7s; animation-delay: .7s; }
+@-webkit-keyframes hkwave { 0% { opacity: 0; } 25% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes hkwave { 0% { opacity: 0; } 25% { opacity: .75; } 100% { opacity: 0; } }
+.hkroom[data-act] { cursor: pointer; }
+.hkroom[data-act]:active .hkfill { fill: rgba(255, 255, 255, .22); }
+/* Kameraer med et navn vi ikke kjenner igjen faar sin egen brikke under kartet */
+.hkextra { margin: 10px 0 0; font-size: 0; }
+.hkchip { display: inline-block; font-size: 13px; line-height: 1.1; padding: 8px 12px; margin: 0 6px 6px 0;
+  border-radius: 999px; background: var(--soft); color: var(--ink); font-weight: 600; }
+.hkchip.hot { background: rgba(255, 180, 70, .22); color: #c97a13; box-shadow: 0 0 14px rgba(255, 180, 70, .45);
+  -webkit-animation: cwpulse 1.5s ease-in-out infinite; animation: cwpulse 1.5s ease-in-out infinite; }
+html.night .hkchip.hot { color: #ffc45c; }
+/* Svaret foerst: staar det noe paa gang, staar rommet her */
+.hkline { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+@media (min-width: 700px) { .hkbox { max-width: 520px; margin-left: auto; margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .hkroom.hot .hkring, .hkchip.hot { -webkit-animation: none; animation: none; } }

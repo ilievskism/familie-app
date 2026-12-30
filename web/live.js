@@ -37,7 +37,10 @@
       locOff: 'Deling av posisjon er avslått', geoErr: 'Fikk ikke posisjonen. Sjekk at stedstjenester er på.', whereAll: 'Vis alle', keepOpen: 'Posisjonen oppdateres mens denne siden er åpen. Bruk iPhone-appen for deling i bakgrunnen.',
       home: 'Hjemme', noAnswer: 'Kameraet svarer ikke. Last siden på nytt på iPaden (↻) og prøv igjen.', noNet: 'Kameraet svarer, men nettverket slipper ikke gjennom bildet.', retry: 'Prøv igjen', ping: 'Rop på dem', pingSent: 'Sendt – iPaden blinker og piper nå', wants: 'vil snakke med deg!', volUp: 'Skru opp lyden 🔊 og trykk her', tapPlay: 'Trykk for lyd og bilde', liveOn: 'Tilkoblet', liveDot: 'Direktesendt',
       wallHint: 'Hvert kamera sender et ferskt stillbilde hvert 5. sekund mens du ser på denne siden. Bildene lagres ingen steder. Trykk på en rute for live video.',
-      wallWait: 'Venter på bilde …', wallHot: 'Det skjer noe her', wallTap: 'Trykk for live', sAgo: 'sek. siden', minAgo: 'min. siden'
+      wallWait: 'Venter på bilde …', wallHot: 'Det skjer noe her', wallTap: 'Trykk for live', sAgo: 'sek. siden', minAgo: 'min. siden',
+      vwWall: 'Veggen', vwMap: 'Huskart', hkQuiet: 'Stille her', hkNoCam: 'Ingen kamera her', hkCalm: 'Alt er rolig hjemme',
+      hkWhere: 'Det skjer noe i', hkOn: 'kameraer på', hkOn1: '1 kamera på',
+      hkHint: 'Huskartet sender ingen bilder i det hele tatt – bare om det er lyd eller bevegelse i rommet. Derfor kan det stå på hele natta. Trykk på et rom for live video.'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -62,7 +65,10 @@
       lastSeen: 'пред', ago: '', now: 'сега', min: 'мин', h: 'ч', noLoc: 'Никој не споделува локација', approve: 'Деца што може да споделуваат', approved: 'Одобрено', notApproved: 'Не е одобрено',
       locOff: 'Споделувањето е исклучено', geoErr: 'Нема локација. Провери ги локациските услуги.', whereAll: 'Прикажи ги сите', keepOpen: 'Локацијата се ажурира додека страницата е отворена.', home: 'Дома', noAnswer: 'Камерата не одговара. Освежи ја страницата на iPad.', noNet: 'Мрежата не пропушта слика.', retry: 'Пробај пак', ping: 'Повикај ги', pingSent: 'Испратено', wants: 'сака да зборува со тебе!', volUp: 'Засили го звукот 🔊 и притисни тука', tapPlay: 'Допри за звук и слика', liveOn: 'Поврзано', liveDot: 'Во живо',
       wallHint: 'Секоја камера испраќа свежа слика на секои 5 секунди додека ја гледаш оваа страница. Сликите не се чуваат никаде. Допри на квадрат за видео во живо.',
-      wallWait: 'Се чека слика …', wallHot: 'Тука се случува нешто', wallTap: 'Допри за во живо', sAgo: 'сек. поминати', minAgo: 'мин. поминати'
+      wallWait: 'Се чека слика …', wallHot: 'Тука се случува нешто', wallTap: 'Допри за во живо', sAgo: 'сек. поминати', minAgo: 'мин. поминати',
+      vwWall: 'Ѕидот', vwMap: 'План на домот', hkQuiet: 'Тивко е тука', hkNoCam: 'Нема камера тука', hkCalm: 'Сè е мирно дома',
+      hkWhere: 'Нешто се случува во', hkOn: 'вклучени камери', hkOn1: '1 вклучена камера',
+      hkHint: 'Планот не испраќа никакви слики – само дали има звук или движење во собата. Затоа може да стои цела ноќ. Допри на соба за видео во живо.'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -88,7 +94,10 @@
       approved: 'Approved', notApproved: 'Not approved', locOff: 'Location sharing is off', geoErr: 'Could not get your location. Check that location services are on.', whereAll: 'Show everyone',
       keepOpen: 'Your location updates while this page is open. Use the iPhone app to share in the background.', home: 'Home', noAnswer: 'The camera is not answering. Reload the page on the iPad (↻) and try again.', noNet: 'The camera answers, but the network is not letting the picture through.', retry: 'Try again', ping: 'Get their attention', pingSent: 'Sent – the iPad is flashing and beeping', wants: 'wants to talk to you!', volUp: 'Turn the sound up 🔊 and tap here', tapPlay: 'Tap for sound and picture', liveOn: 'Connected', liveDot: 'Live',
       wallHint: 'Every camera sends a fresh still picture every 5 seconds while you are looking at this page. The pictures are never stored anywhere. Tap a tile for live video.',
-      wallWait: 'Waiting for a picture …', wallHot: 'Something is happening here', wallTap: 'Tap for live', sAgo: 'sec ago', minAgo: 'min ago'
+      wallWait: 'Waiting for a picture …', wallHot: 'Something is happening here', wallTap: 'Tap for live', sAgo: 'sec ago', minAgo: 'min ago',
+      vwWall: 'The wall', vwMap: 'House map', hkQuiet: 'Quiet in here', hkNoCam: 'No camera here', hkCalm: 'All quiet at home',
+      hkWhere: 'Something is happening in', hkOn: 'cameras on', hkOn1: '1 camera on',
+      hkHint: 'The house map sends no pictures at all – only whether there is sound or movement in the room. That is why it can stay on all night. Tap a room for live video.'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
@@ -236,7 +245,7 @@
   }
 
   // ================================================================== Kamera-stasjon (iPaden hjemme)
-  var ST = { active: false, stream: null, peers: {}, iceQ: {}, iceT: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {}, wall: { until: 0, timer: null, last: 0, cv: null, meter: null, mot: null } };
+  var ST = { active: false, stream: null, peers: {}, iceQ: {}, iceT: {}, mode: 'normal', name: '', timers: [], lastAlert: {}, sens: 'mid', noise: null, wake: null, viewers: {}, wall: { until: 0, timer: null, last: 0, cv: null, meter: null, mot: null }, beat: { until: 0, timer: null, last: 0 } };
   var SENS = { low: { snd: 72, mot: 12 }, mid: { snd: 60, mot: 6 }, high: { snd: 48, mot: 3 } };
 
   function audioCtx() { var c = levelMeter.ctx || (AC ? (levelMeter.ctx = new AC()) : null); if (c && c.state === 'suspended' && c.resume) c.resume(); return c; }
@@ -356,6 +365,7 @@
   function stationStop() {
     ST.active = false; dark(false);
     wallStop();
+    beatStop();
     recStop();
     if (NL.rows.length) { var rest = NL.rows; NL.rows = []; F.api('POST', '/rest/v1/sleep_log', rest, { Prefer: 'return=minimal' }).catch(function () {}); }
     ST.timers.forEach(clearInterval); ST.timers = [];
@@ -610,12 +620,42 @@
     ST.wall.timer = null; ST.wall.until = 0; ST.wall.meter = null; ST.wall.mot = null;
   }
 
+  // ============================================================ Huskartet: kameraet sender et slag, ikke et bilde
+  // Veggen (C12) sender stillbilder. Huskartet (C13) trenger bare aa vite OM det skjer noe i rommet, saa her
+  // sendes ingen bilder i det hele tatt - bare lydnivaa, bevegelse og hot. Et slag er noen titalls byte mot
+  // 15-25 kB for et stillbilde, saa kartet kan staa paa hele natta paa en iPad mini 2 uten aa koste noe.
+  // Ingenting lagres - verken i databasen eller i Storage - og ingenting sendes naar ingen ser paa kartet.
+  var BEAT_MS = 3000, BEAT_WINDOW = 30000;
+  function beatSend() {
+    if (!ST.active) return;
+    var lvl = wallLevel(), mot = wallMotion();
+    var th = SENS[ST.sens] || SENS.mid;          // samme grenser som graatvarselet og hundevakta bruker
+    ST.beat.last = Date.now();
+    rtBroadcast({ t: 'beat', to: '*', name: ST.name, mode: ST.mode, lvl: lvl, mot: mot, hot: lvl > th.snd || mot > th.mot });
+  }
+  // En seer har kartet aapent. Send slag i 30 sekunder, saa maa vi bli spurt paa nytt.
+  function pulsAsk() {
+    if (!ST.active) return;
+    ST.beat.until = Date.now() + BEAT_WINDOW;
+    if (Date.now() - ST.beat.last > 1200) beatSend();
+    if (ST.beat.timer) return;
+    ST.beat.timer = setInterval(function () {
+      if (!ST.active || Date.now() > ST.beat.until) { beatStop(); return; }
+      beatSend();
+    }, BEAT_MS);
+  }
+  function beatStop() {
+    clearInterval(ST.beat.timer);
+    ST.beat.timer = null; ST.beat.until = 0;
+  }
+
   // Kamera-iPaden svarer seere som vil koble til
   rtOn(function (p) {
     if (p.t === '_joined' && ST.active) rtBroadcast({ t: 'here', to: '*', member: S.me.id, name: ST.name, mode: ST.mode });
     if (!ST.active) return;
     if (p.t === 'who') rtBroadcast({ t: 'here', to: p.from, member: S.me.id, name: ST.name, mode: ST.mode });
     else if (p.t === 'wall' && p.on) wallAsk();
+    else if (p.t === 'puls' && p.on) pulsAsk();
     else if (p.t === 'offer') stationAnswer(p);
     else if (p.t === 'ice' && ST.peers[p.from] && p.c && p.c.candidate) {
       log('kandidat inn: ' + candType(p.c.candidate));
@@ -713,7 +753,7 @@
   }
 
   // ================================================================== Seer (telefon, PC, iPhone-appen)
-  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '', wallAsked: 0 };
+  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '', wallAsked: 0, beats: {}, mapTimer: null, mapAsked: 0, view: F.ls('camview') === 'map' ? 'map' : 'wall' };
   rtOn(function (p) {
     if (p.t === 'here') {
       var ny = !VW.stations[p.from];
@@ -722,7 +762,7 @@
       if (ny && VW.wallTimer && !ST.active) rtBroadcast({ t: 'wall', to: p.from, on: true });
       if (S.tab === 'cam' && !ST.active) drawStations();
     }
-    else if (p.t === 'gone') { delete VW.stations[p.from]; delete VW.snaps[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
+    else if (p.t === 'gone') { delete VW.stations[p.from]; delete VW.snaps[p.from]; delete VW.beats[p.from]; if (VW.target === p.from) viewerClose(); if (S.tab === 'cam') drawStations(); }
     else if (p.t === 'answer' && VW.pc && p.from === VW.target) {
       VW.answered = Date.now(); log('fikk answer (kandidater: ' + candTypes(p.sdp.sdp) + ')');
       pcDo(VW.pc, 'setRemoteDescription', descOf(p.sdp)).then(function () { flushIce(VW.pc, VW.iceQ); diag(''); }).catch(function (e) { diag('sdp: ' + (e && e.message)); });
@@ -731,8 +771,15 @@
       log('kandidat inn: ' + candType(p.c.candidate));
       if (!VW.pc.remoteDescription) VW.iceQ.push(p.c); else addIce(VW.pc, p.c);
     }
+    else if (p.t === 'beat' && !ST.active) {
+      VW.beats[p.from] = { at: Date.now(), lvl: p.lvl || 0, mot: p.mot || 0, hot: !!p.hot };
+      if (!VW.stations[p.from]) VW.stations[p.from] = { key: p.from, name: p.name || '', mode: p.mode || 'normal', seen: Date.now() };
+      else { VW.stations[p.from].seen = Date.now(); VW.stations[p.from].name = p.name || VW.stations[p.from].name; VW.stations[p.from].mode = p.mode || VW.stations[p.from].mode; }
+      if (S.tab === 'cam' && !VW.target) drawStations();
+    }
     else if (p.t === 'snap' && !ST.active && p.img) {
       VW.snaps[p.from] = { img: p.img, at: Date.now(), lvl: p.lvl || 0, mot: p.mot || 0, hot: !!p.hot };
+      VW.beats[p.from] = { at: Date.now(), lvl: p.lvl || 0, mot: p.mot || 0, hot: !!p.hot };
       if (!VW.stations[p.from]) VW.stations[p.from] = { key: p.from, name: p.name || '', mode: p.mode || 'normal', seen: Date.now() };
       else VW.stations[p.from].seen = Date.now();
       if (S.tab === 'cam' && !VW.target) drawStations();
@@ -742,7 +789,7 @@
     else if (p.t === '_joined' && !ST.active) rtBroadcast({ t: 'who', to: '*' });
   });
   function viewerOpen(key) {
-    wallWatch(false);
+    camWatch(false);
     viewerClose(true);
     log('åpner ' + key + ' | ' + navigator.userAgent);
     VW.target = key; VW.answered = 0; VW.opened = Date.now(); VW.talk = false; VW.show = false; VW.night = !!(VW.stations[key] && VW.stations[key].mode === 'sleep');
@@ -1033,7 +1080,8 @@
       var lbl = saved.mode === 'sleep' ? t('mSleep') : saved.mode === 'dog' ? t('mDog') : t('mNormal');
       out += '<button class="pri big resume" data-act="camresume">▶️ ' + esc(t('resume') + ' ' + lbl + (saved.name ? ' · ' + saved.name : '')) + '</button>';
     }
-    out += '<div class="card"><h2>' + esc(t('cams')) + '</h2><div id="stations">' + stationsHtml() + '</div></div>';
+    out += '<div class="card"><h2>' + esc(t('cams')) + '</h2>' + camViewTabs() +
+      '<div id="stations">' + (VW.view === 'map' ? houseHtml() : stationsHtml()) + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('alerts')) + '</h2><div id="alertlist">' + alertsHtml() + '</div></div>';
     out += '<div class="card"><h2>' + esc(t('sleepRep')) + '</h2><div id="sleepbox">' + sleepInner() + '</div><button class="big" data-act="gosleep" style="margin-top:10px">' + esc(t('sleepRep')) + ' →</button></div>';
     if (!S.embed) {
@@ -1092,9 +1140,9 @@
   }
   function drawStations() {
     var b = $('stations'); if (!b) return;
-    var sig = wallKeys().join(',');
-    if (sig === VW.wallSig && b.firstChild) { paintSnaps(); return; }
-    VW.wallSig = sig; b.innerHTML = stationsHtml();
+    var sig = VW.view + '|' + wallKeys().join(',');
+    if (sig === VW.wallSig && b.firstChild) { if (VW.view === 'map') paintHouse(); else paintSnaps(); return; }
+    VW.wallSig = sig; b.innerHTML = VW.view === 'map' ? houseHtml() : stationsHtml();
   }
   // Veggen koster ingenting naar ingen ser paa den: kameraene spoerres bare mens denne skjermen er aapen.
   function wallWatch(on) {
@@ -1109,6 +1157,118 @@
     ask();
     VW.wallTimer = setInterval(ask, 12000);
   }
+
+  // ---------------------------------------------------------------- Huskartet (C13), seersiden
+  // Plantegninga er EN svg, og det finnes ikke ett eneste bilde i den. Rommet lyser rolig naar kameraet
+  // staar der og det er stille, og varmt naar det er lyd eller bevegelse - saa kartet kan staa paa iPaden
+  // hele natta uten at noen foeler seg overvaaket. Rommene er de fire navnene «Gjoer denne til kamera»
+  // alt tilbyr, og kameranavnet slaas opp paa alle tre spraak, saa et kamera doept paa makedonsk havner
+  // likevel i riktig rom. Emojiene er fra Emoji 11 eller eldre, saa de finnes ogsaa paa iOS 12 (se C11).
+  var HROOMS = [
+    { i: 3, ico: '\uD83C\uDF7D\uFE0F', x: 12, y: 12, w: 140, h: 74 },
+    { i: 1, ico: '\uD83E\uDDF8', x: 168, y: 12, w: 140, h: 74 },
+    { i: 2, ico: '\uD83D\uDEAA', x: 12, y: 94, w: 296, h: 40 },
+    { i: 0, ico: '\uD83D\uDECB\uFE0F', x: 12, y: 142, w: 296, h: 60 }
+  ];
+  // Hvilket rom hoerer dette kameranavnet til? -1 = et navn vi ikke kjenner igjen.
+  function roomIdx(name) {
+    if (!name) return -1;
+    var langs = ['no', 'mk', 'en'], hit = -1;
+    langs.forEach(function (lg) {
+      if (hit >= 0 || !TX[lg]) return;
+      TX[lg].camNames.split(',').forEach(function (n, i) { if (hit < 0 && n === name) hit = i; });
+    });
+    return hit;
+  }
+  function roomName(i) { var a = t('camNames').split(','); return a[i] || ''; }
+  // Fordel kameraene paa rommene. To kameraer i samme rom: det foerste tar rommet, resten blir egne brikker.
+  function housePlan() {
+    var keys = wallKeys(), byRoom = {}, extra = [];
+    keys.forEach(function (k) {
+      var st = VW.stations[k], r = roomIdx(st.name);
+      if (r >= 0 && !byRoom[r]) byRoom[r] = k; else extra.push(k);
+    });
+    return { byRoom: byRoom, extra: extra, keys: keys };
+  }
+  // Et rom er «varmt» naar kameraet nettopp meldte lyd eller bevegelse. 12 sekunder, som paa veggen.
+  function beatHot(k) { var b = VW.beats[k]; return !!(b && b.hot && Date.now() - b.at < 12000); }
+  function roomCls(k) { return 'hkroom' + (!k ? ' off' : beatHot(k) ? ' hot' : ' calm'); }
+  function roomState(k) { return !k ? t('hkNoCam') : beatHot(k) ? t('wallHot') : t('hkQuiet'); }
+  function houseHtml() {
+    var plan = housePlan();
+    if (!plan.keys.length) return '<div class="mute">' + esc(t('noCams')) + '</div>';
+    var svg = '<svg class="hksvg" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<rect class="hkplan" x="3" y="3" width="314" height="208" rx="18" ry="18"></rect>';
+    HROOMS.forEach(function (r) {
+      var k = plan.byRoom[r.i], cx = r.x + r.w / 2, cy = r.y + r.h / 2, tall = r.h >= 60;
+      // Lydringene gaar ut fra romikonet, ikke tvers over navnet
+      var px = tall ? cx : r.x + 26, py = tall ? cy - 14 : cy + 6;
+      svg += '<g class="' + roomCls(k) + '" id="hkr' + r.i + '"' + (k ? ' data-act="watch" data-id="' + k + '"' : '') + '>' +
+        '<rect class="hkfill" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="12" ry="12"></rect>' +
+        '<circle class="hkring r1" cx="' + px + '" cy="' + py + '" r="10"></circle>' +
+        '<circle class="hkring r2" cx="' + px + '" cy="' + py + '" r="15"></circle>' +
+        '<circle class="hkring r3" cx="' + px + '" cy="' + py + '" r="21"></circle>' +
+        (tall ? '<text class="hkico" x="' + cx + '" y="' + (cy - 15) + '">' + r.ico + '</text>' : '') +
+        '<text class="hkname" x="' + cx + '" y="' + (tall ? cy + 7 : cy - 1) + '">' + (tall ? '' : r.ico + ' ') + esc(roomName(r.i)) + '</text>' +
+        '<text class="hkstate" id="hks' + r.i + '" x="' + cx + '" y="' + (tall ? cy + 23 : cy + 14) + '">' + esc(roomState(k)) + '</text>' +
+        '</g>';
+    });
+    svg += '</svg>';
+    var out = '<div class="hkline" id="hkline">' + esc(houseLine(plan)) + '</div><div class="hkbox">' + svg + '</div>';
+    if (plan.extra.length) {
+      out += '<div class="hkextra">' + plan.extra.map(function (k) {
+        var st = VW.stations[k];
+        return '<button class="hkchip' + (beatHot(k) ? ' hot' : '') + '" id="hkc' + k + '" data-act="watch" data-id="' + k + '">' +
+          modeIcon(st.mode) + ' ' + esc(st.name || modeName(st.mode)) + '</button>';
+      }).join('') + '</div>';
+    }
+    return out + '<div class="mute cwhint">' + esc(t('hkHint')) + '</div>';
+  }
+  // Svaret foerst, som Aleksander vil ha det: staar det noe paa gang, staar rommet her oeverst i setninga.
+  function houseLine(plan) {
+    var hot = [];
+    HROOMS.forEach(function (r) { if (plan.byRoom[r.i] && beatHot(plan.byRoom[r.i])) hot.push(roomName(r.i)); });
+    plan.extra.forEach(function (k) { if (beatHot(k)) hot.push(VW.stations[k].name || modeName(VW.stations[k].mode)); });
+    var n = plan.keys.length, on = n === 1 ? t('hkOn1') : n + ' ' + t('hkOn');
+    if (!hot.length) return t('hkCalm') + ' \u00b7 ' + on;
+    return t('hkWhere') + ' ' + hot.join(', ') + ' \u00b7 ' + on;
+  }
+  // Bare klassene og statusteksten byttes, saa kartet ikke tegnes paa nytt hvert tredje sekund
+  function paintHouse() {
+    var plan = housePlan();
+    HROOMS.forEach(function (r) {
+      var k = plan.byRoom[r.i], g = $('hkr' + r.i);
+      if (g && g.setAttribute) g.setAttribute('class', roomCls(k));
+      var se = $('hks' + r.i); if (se) se.innerHTML = esc(roomState(k));
+    });
+    plan.extra.forEach(function (k) { var c = $('hkc' + k); if (c) c.className = 'hkchip' + (beatHot(k) ? ' hot' : ''); });
+    var ln = $('hkline'); if (ln) ln.innerHTML = esc(houseLine(plan));
+  }
+  // Kartet koster ingenting naar ingen ser paa det: kameraene spoerres bare mens denne skjermen staar aapen.
+  function mapWatch(on) {
+    clearInterval(VW.mapTimer); VW.mapTimer = null;
+    if (!on) return;
+    var ask = function () {
+      if (S.tab !== 'cam' || ST.active || VW.target || VW.view !== 'map') { mapWatch(false); return; }
+      if (Date.now() - (VW.mapAsked || 0) < 4000) return;
+      VW.mapAsked = Date.now();
+      rtBroadcast({ t: 'puls', to: '*', on: true });
+    };
+    ask();
+    VW.mapTimer = setInterval(ask, 12000);
+  }
+  // En bryter, to visninger: veggen med bilder, eller kartet uten.
+  function camWatch(on) {
+    wallWatch(on && VW.view === 'wall');
+    mapWatch(on && VW.view === 'map');
+  }
+  function camViewTabs() {
+    return '<div class="hktabs">' +
+      [['wall', '\uD83D\uDD32 ' + t('vwWall')], ['map', '\uD83C\uDFE0 ' + t('vwMap')]].map(function (v) {
+        return '<button class="hktab' + (VW.view === v[0] ? ' on' : '') + '" data-act="camview" data-v="' + v[0] + '">' + esc(v[1]) + '</button>';
+      }).join('') + '</div>';
+  }
+
   function viewerView() {
     var s = VW.stations[VW.target] || { name: '', mode: 'normal' };
     theaterOn(true);
@@ -1243,7 +1403,7 @@
       }
       if (tab === 'cam') darkRearm();
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
-      wallWatch(tab === 'cam' && !ST.active && !VW.target);
+      camWatch(tab === 'cam' && !ST.active && !VW.target);
       if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
@@ -1259,6 +1419,14 @@
       if (a === 'sleepretry') { loadSleep(SLP.night); return true; }
       if (a === 'slpbin') { SLP.pick = +el.getAttribute('data-i'); var box = $('sleepbox'); if (box) box.innerHTML = sleepInner(); return true; }
       if (a === 'noise') { noise(!ST.noise); F.render(); return true; }
+      if (a === 'camview') {
+        var v = el.getAttribute('data-v'); if (v === VW.view) return true;
+        VW.view = v; F.ls('camview', v); VW.wallSig = '';
+        var tabs = document.querySelectorAll('.hktab');
+        for (var ti = 0; ti < tabs.length; ti++) tabs[ti].className = 'hktab' + (tabs[ti].getAttribute('data-v') === v ? ' on' : '');
+        drawStations(); camWatch(S.tab === 'cam' && !ST.active && !VW.target);
+        return true;
+      }
       if (a === 'watch') { viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
       if (a === 'react') {
