@@ -325,6 +325,22 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       kartet på nytt, lydringene animerer, og hele nettversjonen laster uten en eneste konsollfeil.
       93 av 93 tester i `tests/` grønne. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
+- [ ] **C14. Rop i rommet – hold inne et rom i Huskartet, så lyser iPaden der borte.** [Claude]
+      Anbefalt idé fra 30.12.2026, dagen etter Huskartet. Huskartet vet allerede hvilken iPad som står i
+      hvilket rom, og Lykta vet hvordan man får en iPad til å lyse. Dette er den ene knappen som mangler
+      mellom dem: «Middag!» til barnerommet uten å rope gjennom leiligheten, og uten at barna trenger telefon.
+      1) En rad med rop-brikker under kartet: 🍽️ Middag!, 👋 Kom hit, 🌙 Legge seg, ❤️ Glad i deg –
+         hver med sin egen farge. Valget huskes i localStorage.
+      2) **Hold inne et rom** (ikke trykk – trykk åpner fortsatt live video): rommet fylles med fargen
+         nedenfra og opp mens du holder, og i det det er fullt sendes ropet.
+      3) **Ny melding `{ t: 'shout' }` på samme sanntidskanal som `puls` og `wall`.** Ingenting lagres –
+         verken i databasen eller i Storage. Ingen ny tabell, ingen migrasjon.
+      4) iPaden i rommet våkner fra nattskjermen, lyser opp i fargen med stor emoji, teksten og hvem som
+         ropte, og spiller den vennlige klangen fra «Rop på dem». Forsvinner av seg selv.
+      5) **Magien:** rommet du holder inne fylles opp med farge mens du holder – og i det du slipper, lyser
+         rommet både i kartet ditt og på iPaden der borte, i samme sekund.
+      **Rør ikke** søvnmonitor, kamera, gråtvarsel og hostetelling. Tre språk.
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
