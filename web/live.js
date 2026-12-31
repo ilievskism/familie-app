@@ -40,7 +40,10 @@
       wallWait: 'Venter på bilde …', wallHot: 'Det skjer noe her', wallTap: 'Trykk for live', sAgo: 'sek. siden', minAgo: 'min. siden',
       vwWall: 'Veggen', vwMap: 'Huskart', hkQuiet: 'Stille her', hkNoCam: 'Ingen kamera her', hkCalm: 'Alt er rolig hjemme',
       hkWhere: 'Det skjer noe i', hkOn: 'kameraer på', hkOn1: '1 kamera på',
-      hkHint: 'Huskartet sender ingen bilder i det hele tatt – bare om det er lyd eller bevegelse i rommet. Derfor kan det stå på hele natta. Trykk på et rom for live video.'
+      hkHint: 'Huskartet sender ingen bilder i det hele tatt – bare om det er lyd eller bevegelse i rommet. Derfor kan det stå på hele natta. Trykk på et rom for live video.',
+      shoutPick: 'Rop i rommet', sh1: 'Middag!', sh2: 'Kom hit', sh3: 'Legge seg', sh4: 'Glad i deg',
+      shoutHold: 'Hold inne et rom til det er fullt av farge – da lyser iPaden som står der opp og sier fra. Ett kort trykk gir live video i stedet.',
+      shoutSent: 'Ropte i', shoutTap: 'Trykk for å lukke'
     },
     mk: {
       watch: 'Види дома', cams: 'Камери дома', noCams: 'Нема вклучени камери. Вклучете ја камерата на iPad дома.', beCam: 'Направи го ова камера', camName: 'Име на камерата', camNames: 'Дневна,Детска соба,Ходник,Кујна',
@@ -68,7 +71,10 @@
       wallWait: 'Се чека слика …', wallHot: 'Тука се случува нешто', wallTap: 'Допри за во живо', sAgo: 'сек. поминати', minAgo: 'мин. поминати',
       vwWall: 'Ѕидот', vwMap: 'План на домот', hkQuiet: 'Тивко е тука', hkNoCam: 'Нема камера тука', hkCalm: 'Сè е мирно дома',
       hkWhere: 'Нешто се случува во', hkOn: 'вклучени камери', hkOn1: '1 вклучена камера',
-      hkHint: 'Планот не испраќа никакви слики – само дали има звук или движење во собата. Затоа може да стои цела ноќ. Допри на соба за видео во живо.'
+      hkHint: 'Планот не испраќа никакви слики – само дали има звук или движење во собата. Затоа може да стои цела ноќ. Допри на соба за видео во живо.',
+      shoutPick: 'Извикај во собата', sh1: 'Вечера!', sh2: 'Дојди тука', sh3: 'Време за спиење', sh4: 'Те сакам',
+      shoutHold: 'Држи ја собата додека не се наполни со боја – тогаш iPad-от во собата светнува и се огласува. Еден краток допир дава видео во живо.',
+      shoutSent: 'Извикавте во', shoutTap: 'Допри за да затвориш'
     },
     en: {
       watch: 'Watch home', cams: 'Cameras at home', noCams: 'No cameras are on right now. Start the camera on the iPad at home: 📷 Camera → "Make this a camera".', beCam: 'Make this a camera', camName: 'Camera name', camNames: 'Living room,Kids\' room,Hallway,Kitchen',
@@ -97,7 +103,10 @@
       wallWait: 'Waiting for a picture …', wallHot: 'Something is happening here', wallTap: 'Tap for live', sAgo: 'sec ago', minAgo: 'min ago',
       vwWall: 'The wall', vwMap: 'House map', hkQuiet: 'Quiet in here', hkNoCam: 'No camera here', hkCalm: 'All quiet at home',
       hkWhere: 'Something is happening in', hkOn: 'cameras on', hkOn1: '1 camera on',
-      hkHint: 'The house map sends no pictures at all – only whether there is sound or movement in the room. That is why it can stay on all night. Tap a room for live video.'
+      hkHint: 'The house map sends no pictures at all – only whether there is sound or movement in the room. That is why it can stay on all night. Tap a room for live video.',
+      shoutPick: 'Shout into the room', sh1: 'Dinner!', sh2: 'Come here', sh3: 'Bedtime', sh4: 'Love you',
+      shoutHold: 'Hold a room until it is full of colour – then the iPad standing there lights up and chimes. A short tap gives live video instead.',
+      shoutSent: 'Shouted in', shoutTap: 'Tap to close'
     }
   };
   function t(k) { var d = TX[S.lang] || TX.en; return d[k] || TX.no[k] || t0(k); }
@@ -281,6 +290,33 @@
     ov.innerHTML = '<div><div style="font-size:90px">📣</div><div class="big1">' + esc(name || '') + ' ' + esc(t('wants')) + '</div><div class="big2">' + esc(t('volUp')) + '</div></div>';
     ov.onclick = function () { ov.className = 'attn hide'; var pv = $('parentv'); if (pv) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function () {}); } };
     clearTimeout(attention.h); attention.h = setTimeout(function () { ov.className = 'attn hide'; }, 15000);
+  }
+
+  // ============================================================ Rop i rommet (C14)
+  // Huskartet vet hvilken iPad som staar i hvilket rom, og Lykta vet hvordan man faar en iPad til aa lyse.
+  // Dette er knappen mellom dem: hold inne et rom, og iPaden der borte lyser opp, viser ropet og klinger.
+  // Det sendes INGEN tekst og INGEN farge over kanalen - bare noekkelen til ropet (sh1-sh4). iPaden slaar
+  // selv opp tekst og farge i sitt EGET spraak, saa baba sin iPad sier det paa makedonsk. Ingenting lagres.
+  var SHOUTS = [
+    { k: 'sh1', e: '\uD83C\uDF7D\uFE0F', c: '#f2802a' },
+    { k: 'sh2', e: '\uD83D\uDC4B', c: '#2f8fe0' },
+    { k: 'sh3', e: '\uD83C\uDF19', c: '#7a5fd6' },
+    { k: 'sh4', e: '\u2764\uFE0F', c: '#e05080' }
+  ];
+  function shoutOf(key) { for (var i = 0; i < SHOUTS.length; i++) if (SHOUTS[i].k === key) return SHOUTS[i]; return null; }
+  function shout(p) {
+    var s = shoutOf(p.k); if (!s) return;                      // ukjent noekkel: ignorer, ikke vis noe
+    dark(false);                                                // vekk nattskjermen, ellers ser ingen ropet
+    var ctx = audioCtx();
+    if (ctx) playChime(ctx, 0);
+    var ov = $('shoutov');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'shoutov'; document.body.appendChild(ov); }
+    ov.className = 'shoutov';
+    ov.style.background = s.c;
+    ov.innerHTML = '<div><div class="shemo">' + s.e + '</div><div class="big1">' + esc(t(s.k)) + '</div>' +
+      '<div class="big2">' + esc((p.name ? p.name + ' \u00b7 ' : '') + t('shoutTap')) + '</div></div>';
+    ov.onclick = function () { ov.className = 'shoutov hide'; };
+    clearTimeout(shout.h); shout.h = setTimeout(function () { ov.className = 'shoutov hide'; }, 20000);
   }
   function stationStart() {
     audioCtx();
@@ -664,6 +700,7 @@
     }
     else if (p.t === 'bye') dropViewer(p.from);
     else if (p.t === 'ping') attention(p.name);
+    else if (p.t === 'shout') shout(p);
     else if (p.t === 'react') F.burst(p.e, 12, (p.name || '') + ' ' + p.e);
     else if (p.t === 'show' || p.t === 'talk') { var v = ST.viewers[p.from]; if (v) { v[p.t] = !!p.on; updateParentBox(); } }
   });
@@ -753,7 +790,8 @@
   }
 
   // ================================================================== Seer (telefon, PC, iPhone-appen)
-  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '', wallAsked: 0, beats: {}, mapTimer: null, mapAsked: 0, view: F.ls('camview') === 'map' ? 'map' : 'wall' };
+  var VW = { stations: {}, pc: null, target: null, stream: null, mic: null, cam: null, talk: false, show: false, night: false, meter: null, alerts: [], seenAlert: F.ls('seenAlert') || '', iceQ: [], needTap: false, iceLost: 0, linked: false, snaps: {}, wallTimer: null, wallSig: '', wallAsked: 0, beats: {}, mapTimer: null, mapAsked: 0, view: F.ls('camview') === 'map' ? 'map' : 'wall', shout: 0, shoutAt: 0 };
+  var shoutSaved = +F.ls('shoutpick'); if (shoutSaved >= 0 && shoutSaved < SHOUTS.length) VW.shout = shoutSaved;
   rtOn(function (p) {
     if (p.t === 'here') {
       var ny = !VW.stations[p.from];
@@ -1143,6 +1181,7 @@
     var sig = VW.view + '|' + wallKeys().join(',');
     if (sig === VW.wallSig && b.firstChild) { if (VW.view === 'map') paintHouse(); else paintSnaps(); return; }
     VW.wallSig = sig; b.innerHTML = VW.view === 'map' ? houseHtml() : stationsHtml();
+    if (VW.view === 'map') bindShout();
   }
   // Veggen koster ingenting naar ingen ser paa den: kameraene spoerres bare mens denne skjermen er aapen.
   function wallWatch(on) {
@@ -1205,6 +1244,7 @@
       var px = tall ? cx : r.x + 26, py = tall ? cy - 14 : cy + 6;
       svg += '<g class="' + roomCls(k) + '" id="hkr' + r.i + '"' + (k ? ' data-act="watch" data-id="' + k + '"' : '') + '>' +
         '<rect class="hkfill" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="12" ry="12"></rect>' +
+        '<rect class="hkgrow" id="hkg' + r.i + '" x="' + r.x + '" y="' + (r.y + r.h) + '" width="' + r.w + '" height="0" rx="12" ry="12"></rect>' +
         '<circle class="hkring r1" cx="' + px + '" cy="' + py + '" r="10"></circle>' +
         '<circle class="hkring r2" cx="' + px + '" cy="' + py + '" r="15"></circle>' +
         '<circle class="hkring r3" cx="' + px + '" cy="' + py + '" r="21"></circle>' +
@@ -1222,7 +1262,89 @@
           modeIcon(st.mode) + ' ' + esc(st.name || modeName(st.mode)) + '</button>';
       }).join('') + '</div>';
     }
-    return out + '<div class="mute cwhint">' + esc(t('hkHint')) + '</div>';
+    return out + shoutsHtml() + '<div class="mute cwhint">' + esc(t('hkHint')) + '</div>';
+  }
+
+  // ---------------------------------------------------------------- Rop i rommet (C14), seersiden
+  // Fire rop med hver sin farge. Valget huskes, saa «Middag!» er ett hold unna neste gang.
+  function shoutsHtml() {
+    return '<div class="hkshouts"><div class="hkshead">\uD83D\uDCE3 ' + esc(t('shoutPick')) + '</div>' +
+      SHOUTS.map(function (sh, i) {
+        var on = VW.shout === i;
+        return '<button class="hksc' + (on ? ' on' : '') + '" id="hksc' + i + '" data-act="shoutpick" data-i="' + i + '"' +
+          (on ? ' style="background:' + sh.c + ';color:#fff"' : '') + '>' + sh.e + ' ' + esc(t(sh.k)) + '</button>';
+      }).join('') + '<div class="mute cwhint">' + esc(t('shoutHold')) + '</div></div>';
+  }
+  // Magien: rommet fylles med farge nedenfra mens du holder, og i det det er fullt gaar ropet av gaarde.
+  var HOLD_MS = 900;
+  function shoutNow() { return SHOUTS[VW.shout] || SHOUTS[0]; }
+  // Fargen i et rom er en vanlig <rect> som vokser med setAttribute - ingen CSS-animasjon aa vente paa,
+  // og ingenting gammel Safari ikke klarer.
+  function roomPaint(r) {
+    return function (f) {
+      var g = $('hkg' + r.i); if (!g || !g.setAttribute) return;
+      var h = Math.max(0, Math.min(1, f)) * r.h;
+      g.setAttribute('fill', shoutNow().c);
+      g.setAttribute('y', String(r.y + r.h - h));
+      g.setAttribute('height', String(h));
+    };
+  }
+  // Brikkene under kartet (kameraer i rom vi ikke kjenner igjen) fylles med en vanlig gradient
+  function chipPaint(el) {
+    return function (f) {
+      var pct = Math.round(Math.max(0, Math.min(1, f)) * 100);
+      if (!pct) { el.style.background = ''; el.style.color = ''; return; }
+      el.style.background = 'linear-gradient(to top, ' + shoutNow().c + ' ' + pct + '%, transparent ' + pct + '%)';
+      el.style.color = pct > 55 ? '#fff' : '';
+    };
+  }
+  // Hold inne = rop. Kort trykk = live video, som foer. Derfor ingen preventDefault her.
+  function holdBind(el, paint, key, label) {
+    if (!el || el.getAttribute('data-hb')) return;   // kartet kan tegnes to ganger - bind bare en gang
+    el.setAttribute('data-hb', '1');
+    var tick = null;
+    var stop = function () { clearInterval(tick); tick = null; paint(0); };
+    var down = function () {
+      if (tick) return;
+      var at = Date.now();
+      paint(0.02);
+      tick = setInterval(function () {
+        var f = (Date.now() - at) / HOLD_MS;
+        if (f < 1) { paint(f); return; }
+        clearInterval(tick); tick = null;
+        shoutFire(key, label);
+        paint(1);                                    // rommet staar fullt et oeyeblikk, saa slipper det
+        setTimeout(function () { paint(0); }, 1100);
+      }, 50);
+    };
+    el.addEventListener('touchstart', down);
+    el.addEventListener('mousedown', down);
+    el.addEventListener('touchmove', stop);
+    el.addEventListener('touchend', stop);
+    el.addEventListener('touchcancel', stop);
+    el.addEventListener('mouseup', stop);
+    el.addEventListener('mouseleave', stop);
+  }
+  function shoutFire(key, label) {
+    var sh = shoutNow();
+    VW.shoutAt = Date.now();                         // saa trykket som foelger ikke ogsaa aapner live video
+    rtBroadcast({ t: 'shout', to: key, k: sh.k, name: (S.me && S.me.name) || '' });
+    F.toast(sh.e + ' ' + t('shoutSent') + ' ' + label);
+    F.burst(sh.e, 8);
+  }
+  // Rommene tegnes paa nytt med innerHTML, saa hold-lytterne maa settes paa igjen hver gang
+  function bindShout() {
+    var plan = housePlan();
+    HROOMS.forEach(function (r) {
+      var k = plan.byRoom[r.i]; if (!k) return;
+      var g = $('hkr' + r.i); if (!g || !g.addEventListener) return;
+      holdBind(g, roomPaint(r), k, roomName(r.i));
+    });
+    plan.extra.forEach(function (k) {
+      var c = $('hkc' + k); if (!c || !c.addEventListener) return;
+      var st = VW.stations[k];
+      holdBind(c, chipPaint(c), k, (st && st.name) || modeName(st && st.mode));
+    });
   }
   // Svaret foerst, som Aleksander vil ha det: staar det noe paa gang, staar rommet her oeverst i setninga.
   function houseLine(plan) {
@@ -1404,6 +1526,7 @@
       if (tab === 'cam') darkRearm();
       else { clearTimeout(ST.dk); var dv = $('darkov'); if (dv && !ST.active) dv.parentNode.removeChild(dv); }
       camWatch(tab === 'cam' && !ST.active && !VW.target);
+      if (tab === 'cam' && VW.view === 'map') bindShout();   // camView() tegner kartet selv, foer drawStations()
       if (tab === 'map') mapAfter(); else if (MP.map) { MP.map.remove(); MP.map = null; }
     },
     soft: function (tab) { if (tab === 'cam' && !ST.active && !VW.target) drawStations(); if (tab === 'map') { var b = $('loclist'); if (b) b.innerHTML = locListHtml(); } },
@@ -1427,7 +1550,20 @@
         drawStations(); camWatch(S.tab === 'cam' && !ST.active && !VW.target);
         return true;
       }
-      if (a === 'watch') { viewerOpen(id); return true; }
+      if (a === 'shoutpick') {
+        var si = +el.getAttribute('data-i');
+        if (!(si >= 0 && si < SHOUTS.length)) return true;
+        VW.shout = si; F.ls('shoutpick', si);
+        var bs = document.querySelectorAll('.hksc');
+        for (var bi = 0; bi < bs.length; bi++) {
+          var bon = +bs[bi].getAttribute('data-i') === si;
+          bs[bi].className = 'hksc' + (bon ? ' on' : '');
+          bs[bi].style.background = bon ? SHOUTS[si].c : '';
+          bs[bi].style.color = bon ? '#fff' : '';
+        }
+        return true;
+      }
+      if (a === 'watch') { if (Date.now() - VW.shoutAt < 1000) return true; viewerOpen(id); return true; }
       if (a === 'vclose') { viewerClose(); return true; }
       if (a === 'react') {
         var em = el.getAttribute('data-e'); F.burst(em, 6);

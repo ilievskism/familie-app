@@ -720,3 +720,14 @@ html.night .hkchip.hot { color: #ffc45c; }
 .hkline { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 @media (min-width: 700px) { .hkbox { max-width: 520px; margin-left: auto; margin-right: auto; } }
 @media (prefers-reduced-motion: reduce) { .hkroom.hot .hkring, .hkchip.hot { -webkit-animation: none; animation: none; } }
+/* Rop i rommet (C14): hold inne et rom, og iPaden der borte lyser opp i samme sekund.
+   Fargen i rommet er en vanlig <rect> som vokser med setAttribute, saa det trengs ingen
+   CSS-animasjon og ingenting gammel Safari mangler. Reglene for gammel Safari er fulgt. */
+.hkgrow { opacity: .82; pointer-events: none; }
+.hkshouts { margin: 14px 0 0; }
+.hkshead { font-size: 13px; font-weight: 700; color: var(--mute); margin: 0 0 7px; }
+.hksc { display: inline-block; font-size: 14px; line-height: 1.1; padding: 9px 13px; margin: 0 7px 7px 0;
+  border-radius: 999px; background: var(--soft); color: var(--ink); font-weight: 700;
+  -webkit-transition: background .25s, color .25s; transition: background .25s, color .25s; }
+.hksc.on { box-shadow: 0 2px 12px rgba(20, 24, 40, .22); }
+.hkshouts .cwhint { margin-top: 2px; }
