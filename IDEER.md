@@ -77,6 +77,15 @@ Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
   Ruta der det er lyd eller bevegelse lyser opp og pulserer av seg selv, så øyet går dit uten å lete. Trykk på en
   rute og den åpnes som full live video med snakk, vis meg og nattsyn, som før. **Ingenting lagres** – verken i
   databasen eller i Storage. Ønske fra Aleksander 28.12.2026. Ingen ny tabell, ingen nye biblioteker. *29.12.2026*
+- ✅ **Huskartet** – en plantegning av leiligheten der rommet lyser der det skjer noe, helt uten bilder.
+  Kameraet sender bare et «slag» med lydnivå, bevegelse og `hot` – noen titalls byte – så kartet kan stå
+  på iPaden hele natta uten at noen føler seg overvåket. *30.12.2026*
+- ✅ **Rop i rommet** – hold inne et rom i Huskartet, og iPaden som står der lyser opp i fargen du valgte,
+  viser ropet på sitt eget språk og gir fra seg en vennlig klang. «Middag!» til barnerommet uten å rope
+  gjennom leiligheten, og uten at barna trenger telefon. Rommet fylles med farge mens du holder, og i det
+  det er fullt lyser det både i kartet ditt og på iPaden der borte – i samme sekund. Over kanalen sendes
+  **bare nøkkelen til ropet**, ikke teksten, så baba sin iPad sier det på makedonsk. **Ingenting lagres.**
+  Ingen ny tabell, ingen migrasjon, ingen nye biblioteker. *31.12.2026*
 
 ## Under arbeid
 - 🛠️ Se hjemme (kamera på iPaden), søvnmonitor, hundevakt
@@ -394,7 +403,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Vanskelighet:* lett (gjenbruker `hot`-flagget fra Oversiktsveggen; plantegningen er én SVG uten ny tabell).
 
 ### 30.12.2026
-- 💡 **Rop i rommet** – Hold inne et rom i Huskartet, og iPaden som står der lyser opp i en farge du velger
+- ✅ **Rop i rommet** (bygget 31.12.2026 – anbefalt idé fra 30.12.2026, se C14) – Hold inne et rom i Huskartet, og iPaden som står der lyser opp i en farge du velger
   og gir fra seg en kort, vennlig lyd. «Middag!» til barnerommet uten å rope gjennom leiligheten – og uten at
   noen trenger å ha telefonen i hånda.
   - *Hvorfor:* Huskartet kom 30.12 og vet alt hvilken iPad som står i hvilket rom. Lykta vet alt hvordan man
@@ -420,3 +429,34 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Magien:* trappa som bygger seg selv trinn for trinn under føttene på figuren mens barnet svarer.
   - *Vanskelighet:* lett/middels (ny tabell `math_runs` med `family_id`-RLS; stjerna gjenbruker `star_log`,
     og regnestykkene lages lokalt – ingen nettverk, ingen nye biblioteker).
+
+### 31.12.2026
+- 💡 **Hvem sin tur er det?** – Husarbeidet som husker seg selv: oppvaskmaskinen, hundeturen, søppelet.
+  Appen vet hvem som gjorde det sist, og viser bare én ting – hvem som står for tur nå. Ett trykk på
+  «gjort», og turen går videre av seg selv.
+  - *Hvorfor:* Aleksander har ADHD, og det er ikke selve oppgaven som er tung – det er å huske hvem sin tur
+    det var. Dette er den nyttige varianten som ikke maser: ingen lister å føre, ingen påminnelser, bare étt
+    svar på iPaden i gangen. Hunden må uansett ut to ganger om dagen, og det er den oftest det krangles om.
+  - *Magien:* når turen går videre, hopper det lille ikonet (🐕 eller 🍽️) bort til neste persons ansikt og
+    lander med et lite sprett – man ser turen flytte seg, i stedet for å lese det.
+  - *Vanskelighet:* middels (ny tabell `chores` + `chore_log` med `family_id`-RLS etter mønsteret til
+    `star_goals`/`star_log`; ansiktene finnes alt i `members`).
+- 💡 **Kinoplakaten** – Når «Hva ser vi i kveld?» har kåret en vinner, blir hjemme-iPaden til en
+  kinoplakat for kvelden: stor tittel, familien som rollebesetning, og en nedtelling til det begynner.
+  Barna kan rive av hver sin billett på skjermen før de setter seg.
+  - *Hvorfor:* Aleksander ba om TV. Avstemninga finnes fra 22.12, men øyeblikket mellom «vi har bestemt oss»
+    og «filmen starter» er tomt – og det er akkurat der forventninga bor når man er fem og seks år.
+    Ingen strømming, ingen rettigheter, ingen dingser: bare kvelden gjort til noe.
+  - *Magien:* billetten rives tvers av med lyd når barnet drar fingeren over den, og halvdelen faller nedover
+    og ut av skjermen.
+  - *Vanskelighet:* lett (gjenbruker `tv_picks` + `tv_votes` og nedtellinga fra Kveldsruta; ingen ny tabell).
+- 💡 **Klokkeskolen** – Ett minutt klokke om dagen på iPaden, men med barnets egen dag på skiva:
+  «sett viserne der vi spiser middag», «der du legger deg». Tidene hentes fra Morgenruta og Kveldsruta, så
+  det er deres egne klokkeslett – ikke oppgaver fra ei bok. Riktig svar gir en stjerne i Stjerner.
+  - *Hvorfor:* Aleksander ba om smarte og lærerike ting for barna. Analog klokke er det Ilina og Matteo skal
+    lære uansett, og det sitter mye bedre når klokka viser deres egen hverdag. Appen vet alt når de står opp
+    og legger seg, så oppgavene lager seg selv uten at noen må skrive dem inn.
+  - *Magien:* når viserne lander riktig, folder urskiva seg ut til bildet av det øyeblikket i dagen deres –
+    middagsbordet, senga, skoleveien – og klokka tikker videre derfra.
+  - *Vanskelighet:* lett/middels (urskiva er én SVG som i Huskartet; tidene ligger i `routine_ticks`, stjerna
+    i `star_log`. Ny tabell `clock_runs` med `family_id`-RLS om vi vil se framgang over tid).

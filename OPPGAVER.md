@@ -213,6 +213,34 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Emojiene i rommene er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
 
 
+- [ ] **A16. Rop i rommet i iPhone-appen.** Nettversjonen har det fra 31.12.2026 (`SHOUTS`, `shoutOf()`,
+      `shout()` på kamerasiden, og `shoutsHtml()`, `shoutNow()`, `roomPaint()`, `chipPaint()`,
+      `holdBind()`, `shoutFire()`, `bindShout()` på seersiden i `web/live.js`, CSS-klassene `.hkgrow`,
+      `.hkshouts`, `.hkshead`, `.hksc` i `web/familie.css` og `.shoutov` i `web/style.css`).
+      Dette er knappen som manglet mellom Huskartet (A15) og Lykta (A3): Huskartet vet hvilken iPad som
+      står i hvilket rom, og Lykta vet hvordan man får en skjerm til å lyse.
+      **Ingen tabell og ingen migrasjon.** Ingenting lagres noe sted.
+      Bygg det oppe på Huskartet i appen (A15):
+      1) **Protokollen må være nøyaktig lik**, ellers når ikke iPhone fram til iPaden:
+         seeren kringkaster `{ t: 'shout', to: <kameraets nøkkel>, k: 'sh1'..'sh4', name: <den som roper> }`
+         på samme sanntidskanal `cam:<familie-id>` som `puls` og `wall`.
+         **Ingen tekst og ingen farge over kanalen** – bare nøkkelen. Mottakeren slår selv opp tekst og
+         farge i sitt eget språk, så baba sin iPad sier det på makedonsk. Ukjent nøkkel skal ignoreres.
+      2) Fire rop med hver sin farge, nøyaktig de samme som i `SHOUTS` i `web/live.js`:
+         `sh1` 🍽️ `#f2802a` · `sh2` 👋 `#2f8fe0` · `sh3` 🌙 `#7a5fd6` · `sh4` ❤️ `#e05080`.
+         Valget huskes mellom besøk (`shoutpick` i nettversjonen).
+      3) **Hold inne et rom i 900 ms** – ikke trykk. Trykk skal fortsatt åpne live video som i dag, og et
+         hold som gikk helt inn skal ikke også åpne video (nettversjonen venter 1 sekund etter et rop).
+      4) **Magien:** rommet fylles med fargen nedenfra og opp mens du holder, og i det det er fullt lyser
+         rommet både i ditt eget kart og på iPaden der borte, i samme sekund. I appen kan dette bli penere
+         enn i nettversjonen: `react-native-reanimated` på fyllet, og haptikk når ropet går av gårde.
+      5) Får iPhonen selv et rop (den kan stå som kamera), skal hele skjermen lyse i fargen med stor emoji,
+         teksten og hvem som ropte, pluss klangen fra «Rop på dem» (`attention()`). Den skal forsvinne av seg
+         selv etter 20 sekunder. **Ikke** bruk push-varsel til dette – et rop er noe som skjer nå, i rommet.
+      Nye tekstnøkler i `TX` i `web/live.js`, på alle tre språk – kopier dem til `lib/i18n.js`:
+      `shoutPick`, `sh1`, `sh2`, `sh3`, `sh4`, `shoutHold`, `shoutSent`, `shoutTap`.
+      Emojiene er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -325,7 +353,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       kartet på nytt, lydringene animerer, og hele nettversjonen laster uten en eneste konsollfeil.
       93 av 93 tester i `tests/` grønne. Søvnmonitor, gråtvarsel og hostetelling er urørt.
 
-- [ ] **C14. Rop i rommet – hold inne et rom i Huskartet, så lyser iPaden der borte.** [Claude]
+- [x] **C14. Rop i rommet – hold inne et rom i Huskartet, så lyser iPaden der borte.** [Claude]
       Anbefalt idé fra 30.12.2026, dagen etter Huskartet. Huskartet vet allerede hvilken iPad som står i
       hvilket rom, og Lykta vet hvordan man får en iPad til å lyse. Dette er den ene knappen som mangler
       mellom dem: «Middag!» til barnerommet uten å rope gjennom leiligheten, og uten at barna trenger telefon.
@@ -340,6 +368,19 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       5) **Magien:** rommet du holder inne fylles opp med farge mens du holder – og i det du slipper, lyser
          rommet både i kartet ditt og på iPaden der borte, i samme sekund.
       **Rør ikke** søvnmonitor, kamera, gråtvarsel og hostetelling. Tre språk.
+      **Ferdig 31.12.2026.** `SHOUTS`, `shoutOf()` og `shout()` på kamerasiden, og `shoutsHtml()`,
+      `shoutNow()`, `roomPaint()`, `chipPaint()`, `holdBind()`, `shoutFire()` og `bindShout()` på seersiden
+      i `web/live.js`, `.hkgrow`/`.hkshouts`/`.hkshead`/`.hksc` i `web/familie.css` og `.shoutov` i
+      `web/style.css`. Over kanalen sendes **bare nøkkelen** (`sh1`–`sh4`) – ikke tekst og ikke farge – så
+      iPaden slår opp ropet i sitt eget språk, og en ukjent nøkkel blir ignorert. Fyllet i rommet er en
+      vanlig `<rect>` som vokser med `setAttribute`, så det virker på iPad mini 2 uten CSS-animasjon.
+      Ropet lukker nattskjermen (`dark(false)`) og ligger over den (z-index 61). Hold-lytterne bindes både
+      fra `drawStations()` og fra `FHX.after('cam')`, med `data-hb` som vakt mot dobbel binding.
+      Testet i Playwright med to faner (kamera + seer) over en falsk Phoenix-kanal: 23 av 23 sjekker grønne
+      og ingen JS-feil – rop-brikkene, valget som huskes, fyllet som vokser til riktig høyde i riktig farge,
+      ropet som når fram med riktig tekst og avsender, nattskjermen som våkner, og at et kort trykk
+      fortsatt ikke roper. 93 av 93 kjørbare tester i `tests/` grønne. Søvnmonitor, kamera, gråtvarsel og
+      hostetelling er urørt. **Ingen ny åpen kildekode** – klangen, plantegninga og fargene fantes alt i repoet.
 
 ## Dingser i huset – må avklares med Aleksander først
 
