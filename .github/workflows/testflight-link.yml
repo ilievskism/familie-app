@@ -22,7 +22,9 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           KID: X9Z827QL5V
           ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
-          GROUP: 8f236f69-bc28-4454-bda8-a0e7597ada9b
+          # Ekstern gruppe «Familien». Den gamle verdien her var den INTERNE gruppa
+          # «Team (Expo)», og Apple svarer 409 paa offentlig lenke for interne grupper.
+          GROUP: 78874a9f-317d-41a4-9e9f-77007c7b2472
           ON: ${{ inputs.enabled }}
           LIMIT: ${{ inputs.limit }}
         run: |

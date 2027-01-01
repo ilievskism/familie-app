@@ -440,6 +440,13 @@
   var oldBusy = prev.busy;
   prev._camBusy = oldBusy;
   prev.busy = function () { return C.mode === 'live' || C.mode === 'outing' || (oldBusy && oldBusy()); };
+  // G1: fornyet innlogging maa ogsaa sendes paa call:-kanalen. live.js gjoer det for
+  // cam:-kanalen sin; her pakker vi den inn saa begge faar det nye tokenet.
+  var oldToken = prev.onToken;
+  prev.onToken = function (at) {
+    if (oldToken) oldToken(at);
+    if (RT.ws && RT.ws.readyState === 1 && RT.joined) rtSend({ topic: RT.topic, event: 'access_token', payload: { access_token: at }, ref: String(++RT.ref) });
+  };
   var oldAfter = prev.after;
   prev.after = function (tab) {
     if (oldAfter) oldAfter(tab);

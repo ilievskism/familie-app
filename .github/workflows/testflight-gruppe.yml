@@ -34,6 +34,8 @@ jobs:
           MEDBYGG: ${{ inputs.legg_til_bygg }}
           EPOST: ${{ inputs.epost }}
         run: |
+          # Repoet er offentlig: masker e-posten saa den ikke blir liggende i loggen (G5).
+          if [ -n "$EPOST" ]; then echo "::add-mask::$EPOST"; fi
           printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
           b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
           now=$(date +%s); exp=$((now+900))
@@ -112,7 +114,7 @@ jobs:
               body = {'data': {'type': 'betaTesters', 'attributes': {'email': epost},
                       'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': gid}]}}}}
               r = call('POST', 'betaTesters', body)
-              print('TESTER', epost, 'ok' if 'FEIL' not in r else json.dumps(r, ensure_ascii=False)[:400])
+              print('TESTER lagt til:', 'ok' if 'FEIL' not in r else json.dumps(r, ensure_ascii=False)[:400])
 
           # 4. Hva mangler for beta-vurdering?
           d = call('GET', 'apps/%s/betaAppReviewDetail' % APP)

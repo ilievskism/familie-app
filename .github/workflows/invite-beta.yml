@@ -42,6 +42,9 @@ jobs:
           LAST: ${{ inputs.last_name }}
           GROUP: ${{ inputs.group_name }}
         run: |
+          # Repoet er offentlig: masker e-posten saa den ikke blir staaende i loggen
+          # og i sammendraget for alltid (G5).
+          echo "::add-mask::$EMAIL"
           printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
           b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
           now=$(date +%s); exp=$((now+900))
@@ -133,18 +136,18 @@ jobs:
                   tid = testers[0]['id']
                   add = call('POST', 'betaGroups/%s/relationships/betaTesters' % gid, {'data': [{'type': 'betaTesters', 'id': tid}]})
                   if 'FEIL' in add:
-                      note('Fant %s, men fikk ikke lagt henne i gruppa.' % email)
+                      note('Fant testeren, men fikk ikke lagt henne i gruppa.')
                       note(json.dumps(add, ensure_ascii=False)[:400])
                       open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(['## TestFlight-invitasjon', ''] + summary))
                       raise SystemExit(1)
-                  note('La eksisterende tester %s inn i gruppa «%s».' % (email, navn))
+                  note('La eksisterende tester inn i gruppa «%s».' % navn)
               else:
-                  note('Kunne ikke invitere %s.' % email)
+                  note('Kunne ikke invitere testeren.')
                   note(json.dumps(r, ensure_ascii=False)[:500])
                   open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'w').write('\n'.join(['## TestFlight-invitasjon', ''] + summary))
                   raise SystemExit(1)
           else:
-              note('Invitasjon sendt til %s %s <%s>.' % (first, last, email))
+              note('Invitasjon sendt til %s.' % (first or 'testeren'))
 
           note('')
           note('Andrijana (eller den du skrev inn) får e-post fra Apple med TestFlight-invitasjon.')
