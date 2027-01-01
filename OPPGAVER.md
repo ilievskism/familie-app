@@ -525,7 +525,12 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
 
 ## Funn fra gjennomgang (Vega)
 
-- [ ] **G1. `web/call.js`: mangler fornyelse av JWT (`onToken`) på sanntidskanalen `call:<family>`.**
+- [x] **G1. `web/call.js`: mangler fornyelse av JWT (`onToken`) på sanntidskanalen `call:<family>`.** [Claude]
+      **Fikset 1.1.2027.** Det var verre enn beskrevet: `FHX.onToken` ble bare kalt fra
+      `window.__setToken` i `web/app.js`, som er iPhone-appens vei inn. På iPadene fornyet
+      `refresh()` tokenet uten å si fra til **noen** av kanalene. Nå sier `saveSess()` fra hver
+      gang innloggingen fornyes, og `web/call.js` pakker `prev.onToken` slik `web/live.js` gjør,
+      så både `cam:` og `call:` får det nye tokenet. 12 av 12 nye sjekker grønne.
       `web/live.js:1137` sender nytt `access_token` på Phoenix-kanalen når sesjonen fornyes etter ~1 time,
       men `web/call.js:435-465` pakker ikke `FHX.onToken`. På iPad som står på lenge mister `call:<family>`
       gyldig token slik at innkommende anrop kan feile stille. Eier: **Claude** (`web/call.js`).
@@ -551,10 +556,40 @@ Les `PROMPT-GROK.md` først. Nova bygger ikke i `web/`, `app/`, `lib/`, `compone
       `&favorite=is.false` og en smal policy kun for `sleep/` er lagt til.
       Eier: **Astra** (`lib/family.js`) og **Claude** (`web/app.js`).
 
-- [ ] **G5. Sikkerhet rundt beta-deling og TestFlight-invitasjoner.**
+- [x] **G5. Sikkerhet rundt beta-deling og TestFlight-invitasjoner.** [Claude] **Fikset 1.1.2027.**
+      1) `invite-beta.yml` og `testflight-gruppe.yml` masker nå e-posten med `::add-mask::` og
+      skriver den ikke lenger i loggen eller i `GITHUB_STEP_SUMMARY`. Repoet **er** offentlig –
+      det er bekreftet, ikke antatt. 2) `web/app.js` har ny `tfOk()` som bare godtar lenker som
+      starter med `https://testflight.apple.com/`, både når den lagres og når den deles sammen
+      med familiekoden. Ny tekstnøkkel `tfBad` på tre språk.
+      **I tillegg funnet og fikset:** `testflight-link.yml` pekte på den **interne** gruppa
+      «Team (Expo)» (`8f236f69…`). Derfor svarte Apple 409 da den ble kjørt 25.12. Den peker nå
+      på den eksterne gruppa «Familien» (`78874a9f…`), og kjører grønt.
+      *Opprinnelig beskrivelse:*
       1) `.github/workflows/invite-beta.yml:116-153` skriver mottakers e-postadresse og offentlig TestFlight-lenke
       i klar tekst til workflow-logg og `GITHUB_STEP_SUMMARY` i et offentlig repo (`ilievskism/familie-app`) –
       masker verdiene med `::add-mask::` og unngå å skrive e-post/lenke i sammendraget.
       2) `app/settings.js:52-58` og `web/app.js:2103` bør sjekke at TestFlight-lenken starter med
       `https://testflight.apple.com/` før lagring og deling sammen med familiekoden.
       Eier: **Nova** (`.github/workflows/invite-beta.yml`), **Astra** (`app/settings.js`), **Claude** (`web/app.js`).
+
+## TestFlight – hvorfor lenken ikke virket (1.1.2027, Claude)
+
+Aleksander ba 1.1.2027 om lenken så Andrijana kan bli med. Status, undersøkt mot App Store Connect:
+
+- Den eksterne gruppa **«Familien»** finnes (`78874a9f-317d-41a4-9e9f-77007c7b2472`), og den
+  offentlige lenken er på: `https://testflight.apple.com/join/ufDm5jbD`.
+- Men lenken svarer **«This beta isn't accepting any new testers right now.»** Det er verifisert
+  ved å åpne den, ikke gjettet.
+- Grunnen er tre ting som alle sto tomme:
+  1. Gruppa ble laget med `hasAccessToAllBuilds: false`, og **ingen bygg** er lagt i den.
+     En ny tester har dermed ingenting å installere.
+  2. `betaAppReviewDetail` er **helt tom** (ingen kontaktperson). Apple krever den for eksterne testere.
+  3. `betaAppLocalizations` er **tom lista** – ingen beskrivelse, ingen e-post for tilbakemeldinger.
+- Nyeste bygg er **19** (`1cde757f…`), lastet opp 27.12.2026. Det er aldri sendt til beta-vurdering.
+
+- [ ] **C16. Kjør `testflight-klargjor.yml`.** Arbeidsflyten er skrevet og pushet 1.1.2027.
+      Den gjør alle fire tingene i riktig rekkefølge. Den mangler bare kontaktopplysningene,
+      som Apple krever og som ingen agent skal finne på selv: fornavn, etternavn, e-post og
+      telefon. De skrives inn når arbeidsflyten kjøres, ligger aldri i repoet, og maskeres i
+      loggen. Etter det tar Apples beta-vurdering vanligvis omtrent et døgn.
