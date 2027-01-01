@@ -1,0 +1,140 @@
+# Legger én person i den INTERNE testgruppa «Team (Expo)».
+#
+# Interne testere slipper Apples beta-vurdering og kan installere med en gang.
+# Prisen er at Apple krever at en intern tester også er BRUKER i App Store Connect.
+# Derfor er dette to steg, med at hun må trykke «godta» i en e-post imellom:
+#
+#   Steg 1 (inviter=true):  hun får en e-post fra Apple om å bli med i teamet.
+#   ——— hun åpner e-posten og godtar ———
+#   Steg 2 (inviter=false): hun legges i den interne TestFlight-gruppa.
+#
+# Rollen er satt til MARKETING, som er den minst vidtrekkende rollen Apple godtar
+# for interne testere. Hun kan da IKKE laste opp bygg, endre kode eller se avtaler.
+name: TestFlight – intern tester
+on:
+  workflow_dispatch:
+    inputs:
+      epost:
+        description: 'E-post til den som skal teste'
+        required: true
+      fornavn:
+        description: 'Fornavn'
+        required: true
+      etternavn:
+        description: 'Etternavn'
+        required: true
+      inviter:
+        description: 'Steg 1: send teaminvitasjon. Huk av DETTE først.'
+        type: boolean
+        default: true
+      legg_i_gruppa:
+        description: 'Steg 2: legg henne i den interne gruppa (først etter at hun har godtatt)'
+        type: boolean
+        default: false
+jobs:
+  intern:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intern tester
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          APP: '6850091728'
+          GROUP: 8f236f69-bc28-4454-bda8-a0e7597ada9b
+          EPOST: ${{ inputs.epost }}
+          FORNAVN: ${{ inputs.fornavn }}
+          ETTERNAVN: ${{ inputs.etternavn }}
+          INVITER: ${{ inputs.inviter }}
+          LEGGTIL: ${{ inputs.legg_i_gruppa }}
+        run: |
+          # Offentlig repo: ingen personopplysninger i loggen.
+          echo "::add-mask::$EPOST"
+          echo "::add-mask::$FORNAVN"
+          echo "::add-mask::$ETTERNAVN"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+900))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          export TOKEN="$h.$p.$sig"
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, urllib.parse
+          API = 'https://api.appstoreconnect.apple.com/v1/'
+          H = {'Authorization': 'Bearer ' + os.environ['TOKEN'], 'Content-Type': 'application/json'}
+          APP, GID = os.environ['APP'], os.environ['GROUP']
+          ut = []
+          def note(s):
+              print(s); ut.append(s)
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, headers=H, method=method)
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  raw = e.read() or b'{}'
+                  try: d = json.loads(raw)
+                  except Exception: d = {'raw': raw.decode('utf-8', 'replace')}
+                  return {'FEIL': e.code, 'detalj': d}
+          def kort(r):
+              e = ((r.get('detalj') or {}).get('errors') or [{}])[0]
+              return '%s %s' % (r.get('FEIL'), e.get('detail') or e.get('title') or '')
+
+          epost = os.environ['EPOST'].strip()
+          fornavn = os.environ['FORNAVN'].strip()
+          etternavn = os.environ['ETTERNAVN'].strip()
+          q = urllib.parse.quote(epost)
+
+          # Steg 1: teaminvitasjon, minst mulig rolle
+          if os.environ['INVITER'] == 'true':
+              finnes = call('GET', 'users?filter[username]=%s&limit=5' % q).get('data') or []
+              venter = call('GET', 'userInvitations?filter[email]=%s&limit=5' % q).get('data') or []
+              if finnes:
+                  note('Steg 1: hun er allerede bruker i App Store Connect. Hopp til steg 2.')
+              elif venter:
+                  note('Steg 1: en invitasjon er alt sendt og venter paa at hun godtar.')
+              else:
+                  body = {'data': {'type': 'userInvitations', 'attributes': {
+                      'email': epost, 'firstName': fornavn, 'lastName': etternavn,
+                      'roles': ['MARKETING'], 'allAppsVisible': False, 'provisioningAllowed': False},
+                      'relationships': {'visibleApps': {'data': [{'type': 'apps', 'id': APP}]}}}}
+                  r = call('POST', 'userInvitations', body)
+                  if 'FEIL' in r:
+                      note('Steg 1 FEILET: ' + kort(r))
+                  else:
+                      note('Steg 1: invitasjon sendt. Hun maa aapne e-posten fra Apple og godta.')
+                      note('Rollen er MARKETING og bare denne appen er synlig \u2013 hun kan ikke laste opp bygg.')
+
+          # Steg 2: inn i den interne gruppa
+          if os.environ['LEGGTIL'] == 'true':
+              brukere = call('GET', 'users?filter[username]=%s&limit=5' % q).get('data') or []
+              if not brukere:
+                  note('Steg 2: hun staar ikke som bruker enda \u2013 har hun godtatt e-posten fra Apple?')
+              else:
+                  funnet = call('GET', 'betaTesters?filter[email]=%s&limit=5' % q).get('data') or []
+                  if funnet:
+                      tid = funnet[0]['id']
+                      r = call('POST', 'betaGroups/%s/relationships/betaTesters' % GID, {'data': [{'type': 'betaTesters', 'id': tid}]})
+                  else:
+                      r = call('POST', 'betaTesters', {'data': {'type': 'betaTesters', 'attributes': {
+                          'email': epost, 'firstName': fornavn, 'lastName': etternavn},
+                          'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': GID}]}}}})
+                  note('Steg 2: ' + ('FEILET \u2013 ' + kort(r) if 'FEIL' in r else 'hun er lagt i den interne gruppa og faar TestFlight-invitasjon.'))
+
+          b = call('GET', 'builds?filter[app]=%s&limit=1&sort=-uploadedDate' % APP).get('data') or []
+          if b:
+              note('')
+              note('Nyeste bygg: %s' % b[0]['attributes'].get('version'))
+          open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/s.md'), 'w').write('\n'.join(['## TestFlight \u2013 intern tester', ''] + ut))
+          PY
