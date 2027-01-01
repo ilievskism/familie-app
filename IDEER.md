@@ -12,6 +12,9 @@ Hver idé under skal vurderes mot dette før den lages.
 Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 
 ## Ferdig
+- ✅ **Turtavla – «Hvem sin tur er det?»** – husarbeidet som husker seg selv. Oppvaskmaskinen, hundeturen,
+  søppelet: appen vet hvem som gjorde det sist og viser bare én ting – hvem som står for tur nå. Ett trykk på
+  «Gjort», og ikonet hopper bort til neste persons ansikt og lander med et sprett. *1.1.2027*
 - ✅ **Lykta** – hjemme-iPaden blir en lampe familien styrer fra telefonen: rolig pust, regnbue, nattlys,
   fest og stjernehimmel med Aleksanders egne DWARF 3-bilder. Hilsen vises stort på iPaden. *22.12.2026*
 - ✅ **Hva ser vi i kveld?** – forslag og avstemning, vinneren vises stort. *22.12.2026*
@@ -431,7 +434,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     og regnestykkene lages lokalt – ingen nettverk, ingen nye biblioteker).
 
 ### 31.12.2026
-- 💡 **Hvem sin tur er det?** – Husarbeidet som husker seg selv: oppvaskmaskinen, hundeturen, søppelet.
+- ✅ **Hvem sin tur er det?** (bygget 1.1.2027 som «Turtavla» – anbefalt idé fra 31.12.2026, se C15) – Husarbeidet som husker seg selv: oppvaskmaskinen, hundeturen, søppelet.
   Appen vet hvem som gjorde det sist, og viser bare én ting – hvem som står for tur nå. Ett trykk på
   «gjort», og turen går videre av seg selv.
   - *Hvorfor:* Aleksander har ADHD, og det er ikke selve oppgaven som er tung – det er å huske hvem sin tur
@@ -460,3 +463,27 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     middagsbordet, senga, skoleveien – og klokka tikker videre derfra.
   - *Vanskelighet:* lett/middels (urskiva er én SVG som i Huskartet; tidene ligger i `routine_ticks`, stjerna
     i `star_log`. Ny tabell `clock_runs` med `family_id`-RLS om vi vil se framgang over tid).
+
+### 1.1.2027
+- 💡 **Familiens tidsmaskin** – «I dag for ett år siden». Hjemme-iPaden og Hjem-skjermen henter fram et bilde
+  familien delte på samme dato i fjor (eller for en måned siden, hvis appen ikke er gammel nok ennå), og ett
+  trykk sender det i chatten med «husker dere denne?».
+  - *Hvorfor:* Bildene ligger der allerede – ingen må legge inn noe nytt, og det er akkurat den slags ting baba og
+    dedo får mest ut av. Albumet vokser hver uke, men ingen blar bakover i det. Dette gjør det av seg selv.
+  - *Magien:* bildet «fremkalles» som et polaroid på skjermen, fra hvitt til ferdig, med datoen som skrives under.
+  - *Vanskelighet:* lett (bruker `messages` og `album_photos` som alt finnes; ingen ny tabell, bare et datosøk).
+- 💡 **Sekkesjekken** – Kveldsruta sier hva som skal *i* sekken til i morgen, ikke bare at den skal pakkes:
+  gymtøy på tirsdager, svømming på torsdager, regnbukse når værmeldinga sier regn, og det som står i kalenderen.
+  - *Hvorfor:* Aleksander har ADHD, og det er ikke pakkinga som er tung – det er å huske hva som skulle ned i sekken,
+    klokka kvart på åtte. Kalenderen og været finnes alt i appen, og Kveldsruta har allerede «dette venter i morgen».
+    Dette er den manglende halvdelen: *hva betyr det for sekken?*
+  - *Magien:* sekken på skjermen fylles opp, ting for ting, mens barna huker av – og lukkes med et klikk når alt er i.
+  - *Vanskelighet:* lett/middels (ny tabell `bag_rules` med ukedag → ting og `family_id`-RLS; resten er `events` og været).
+- 💡 **Familiens kokebok** – Middagshjulet vet *hva* vi skal ha, men ikke *hvordan vi gjør det hjemme hos oss*.
+  Her legger en voksen inn framgangsmåten én gang, og barna tar bildet av den ferdige retten. Neste gang hjulet
+  lander på den, viser iPaden oppskriftskortet med familiens eget bilde.
+  - *Hvorfor:* Aleksander ba om nyttige ting for hjemmet, og dette er den halvdelen som mangler i noe vi alt bruker
+    hver dag. Baba og dedo kan legge inn de makedonske rettene sine fra Ohrid, så Ilina og Matteo vokser opp med dem
+    i appen – og kan lage dem selv når de blir store nok.
+  - *Magien:* kortet åpner seg som en kokebok, og familiens eget bilde toner fram på høyre side.
+  - *Vanskelighet:* lett/middels (ny tabell `recipes` knyttet til `dinners`, bildet i `chat`-bøtta som i dag).

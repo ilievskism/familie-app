@@ -241,6 +241,37 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       `shoutPick`, `sh1`, `sh2`, `sh3`, `sh4`, `shoutHold`, `shoutSent`, `shoutTap`.
       Emojiene er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
 
+- [ ] **A17. Turtavla i iPhone-appen.** Nettversjonen har den fra 1.1.2027 (`chores()`, `turTake()`,
+      `turSkip()`, `turHop()`, `turStarter()`, `turHome()`, `turDueIn()`, `turTurnTxt()` i `web/app.js`,
+      CSS-klassene `.tucard`, `.tufaces`, `.tuface`, `.tuhop`, `.turow`, `.tuevery` i `web/familie.css`).
+      «Hvem sin tur er det?» – husarbeidet som husker seg selv. Ingen lister å føre, ingen påminnelser:
+      **ett svar om gangen**, hvem som står for tur akkurat nå.
+      **Nye tabeller (migrasjonen er kjørt): `chores` og `chore_log`** –
+      `supabase/migrations/20270101060000_chores.sql`. Ikke lag nye, bruk disse.
+      1) **`chores`:** `title`, `emoji`, `turn_ids uuid[]` (rekkefølgen), `turn_idx` (hvem står for tur),
+         `every_days` (1–30), `last_day`, `last_by`, `sort`. **`chore_log`:** `chore_id`, `member_id`, `day`.
+      2) **Regelen for hva som står for tur** må være nøyaktig lik, ellers viser iPhone og iPad hver sin ting:
+         `last_day` tom = står først i køen. Ellers: forfaller `last_day + every_days`. Differansen i dager
+         mot i dag er «dueIn»; **0 eller mindre = står for tur nå**. Øverste kort er den med lavest dueIn.
+         Er ingen forfalt, vis «Alt er gjort» og den som kommer først.
+      3) **«Gjort»:** legg én rad i `chore_log` (`member_id` = den som sto for tur, ikke den som trykker),
+         og sett `turn_idx` = neste, `last_day` = i dag, `last_by` = den som sto for tur.
+         Personer som er slettet fra `members` skal **hoppes over**, ikke krasje – se `turIdx()`/`turNextIdx()`.
+      4) **«Hopp over»** (kun voksne) flytter bare `turn_idx`. Den skal **ikke** skrive i `chore_log`
+         og ikke røre `last_day` – ellers tror appen at jobben er gjort.
+      5) **Magien:** ikonet hopper i en bue bort til neste persons ansikt og lander med et lite sprett.
+         I nettversjonen er det en `position: fixed`-span som flytter seg med `transform`, og en indre span
+         som går opp og ned. På iPhone kan dette bli penere: `react-native-reanimated` på buen, og haptikk
+         i det ikonet lander. To myke toner (D → A) når turen går videre.
+      6) **Kort på Hjem:** bare den ene turen som står for tur nå – ikke en liste. Står du selv for tur,
+         skal kortet si det rett ut («Det er din tur»).
+      7) **Fem forslag** for en tom familie (`turStarter()`): oppvaskmaskinen, hundeturen, søppelet,
+         dekke bordet, vanne blomstene – på familiens eget språk, delt på alle voksne og barn.
+      Nye tekstnøkler i `D` i `web/app.js`, 42 stykker på alle tre språk – kopier dem til `lib/i18n.js`.
+      Merk `tuTurn`: den inneholder `%` der navnet skal inn (`'% sin tur'`, `'Ред на %'`, `'%’s turn'`),
+      fordi ordstillinga er ulik på makedonsk. Ikke bygg setninga av to halve nøkler.
+      Emojiene i `TU_EMO` er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -381,6 +412,33 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       ropet som når fram med riktig tekst og avsender, nattskjermen som våkner, og at et kort trykk
       fortsatt ikke roper. 93 av 93 kjørbare tester i `tests/` grønne. Søvnmonitor, kamera, gråtvarsel og
       hostetelling er urørt. **Ingen ny åpen kildekode** – klangen, plantegninga og fargene fantes alt i repoet.
+
+- [x] **C15. Turtavla – «Hvem sin tur er det?»** [Claude] Anbefalt idé fra 31.12.2026.
+      Husarbeidet som husker seg selv: oppvaskmaskinen, hundeturen, søppelet. Appen vet hvem som
+      gjorde det sist, og viser **bare én ting** – hvem som står for tur nå. Ett trykk på «Gjort»,
+      og turen går videre av seg selv. Ingen lister å føre, ingen påminnelser, ingen mas.
+      1) Ny skjerm **«Turer»** under Lister i `web/app.js`.
+      2) Ny migrasjon `supabase/migrations/20270101060000_chores.sql`: `chores` (rekkefølge som
+         `turn_ids uuid[]` + `turn_idx`, `every_days`, `last_day`, `last_by`) og `chore_log`
+         (hvem som faktisk gjorde det). Begge med RLS `family_id in (select public.my_family_ids())`.
+      3) Kort på Hjem med den ene turen som står for tur nå.
+      4) **Magien:** ikonet hopper i en bue bort til neste persons ansikt og lander med et lite sprett.
+      **Ferdig 1.1.2027.** `TU_EMO`, `TU_START`, `turAll()`, `turPeople()`, `turIdx()`, `turNextIdx()`,
+      `turDueIn()`, `turQueue()`, `turPick()`, `turTurnTxt()`, `turDueTxt()`, `turLastTxt()`, `turHop()`,
+      `turSound()`, `turHome()`, `turFaces()`, `chores()`, `turTake()`, `turSkip()`, `turAdd()` og
+      `turStarter()` i `web/app.js`, og `.tucard`/`.tufaces`/`.tuface`/`.tuhop`/`.turow`/`.tuevery`
+      i `web/familie.css`. 42 nye tekstnøkler på alle tre språk. `tuTurn` har `%` der navnet skal inn,
+      fordi makedonsk har motsatt ordstilling – ikke to halve nøkler (det første forsøket brukte tomme
+      strenger, og `t()` faller tilbake til nøkkelnavnet når verdien er tom; Playwright fanget det).
+      Turnavnene lagres slik familien skrev dem, så baba kan legge inn sine på makedonsk.
+      Personer som slettes fra `members` hoppes over i rekka i stedet for å knekke turen.
+      «Hopp over» flytter bare turen og skriver ingenting i `chore_log`.
+      Testet i Playwright mot en falsk Supabase: **37 av 37 sjekker grønne** og ingen JS-feil –
+      Hjem-kortet, skjermen, svaret øverst, hele rekka, hoppet som starter og rydder etter seg,
+      riktig person i loggen, «hopp over» som ikke logger, ny tur med rekkefølge og «hver uke»,
+      og hele skjermen på norsk, makedonsk og engelsk uten rå nøkler. 93 av 93 kjørbare tester
+      i `tests/` grønne. Søvnmonitor, kamera, gråtvarsel og hostetelling er urørt.
+      **Ingen ny åpen kildekode** – alt er bygget med det som lå i repoet fra før.
 
 ## Dingser i huset – må avklares med Aleksander først
 
