@@ -731,3 +731,62 @@ html.night .hkchip.hot { color: #ffc45c; }
   -webkit-transition: background .25s, color .25s; transition: background .25s, color .25s; }
 .hksc.on { box-shadow: 0 2px 12px rgba(20, 24, 40, .22); }
 .hkshouts .cwhint { margin-top: 2px; }
+
+/* ---------- Turtavla (C15, 1.1.2027): «Hvem sin tur er det?»
+   Svaret staar oeverst: ett ikon, ett navn, en knapp. Magien er ikonet som
+   hopper bort til neste persons ansikt og lander med et lite sprett.
+   Safari 12-regler er fulgt: bare egenskaper gammel Safari kjenner, var og function,
+   og -webkit-varianter paa alt som beveger seg. */
+.tucard { position: relative; overflow: hidden; }
+.tucard .tuhead { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+.tutop { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.tubigemo { font-size: 38px; line-height: 1; width: 52px; text-align: center; margin-right: 10px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.tubig { font-size: 27px; font-weight: 800; letter-spacing: -.5px; line-height: 1.12; }
+.tujob { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.tucard .tulast { font-size: 13px; margin-top: 3px; }
+.tubigav { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 10px; }
+.tudone { margin-top: 16px; }
+.tucard .tuafter { font-size: 13px; margin-top: 9px; text-align: center; }
+.tuclear { text-align: center; }
+.tuclear .tuok { font-size: 46px; line-height: 1; color: #2f9e68; margin-bottom: 6px; }
+html.night .tuclear .tuok { color: #7fe0ab; }
+.tuclear .tuafter { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
+/* Hele rekka synlig, saa man ser hvem som kommer etter */
+.tufaces { display: block; margin: 12px 0 0; font-size: 0; }
+.tuface { display: inline-block; vertical-align: middle; margin: 0 7px 0 0; opacity: .38;
+  -webkit-transition: opacity .4s, -webkit-transform .4s; transition: opacity .4s, transform .4s; }
+.tuface.on { opacity: 1; -webkit-transform: scale(1.18); transform: scale(1.18); margin-right: 11px; }
+.tuface.tuland { -webkit-animation: tupop .55s ease-out; animation: tupop .55s ease-out; }
+@-webkit-keyframes tupop { 0% { -webkit-transform: scale(1); } 45% { -webkit-transform: scale(1.4); } 100% { -webkit-transform: scale(1.18); } }
+@keyframes tupop { 0% { transform: scale(1); } 45% { transform: scale(1.4); } 100% { transform: scale(1.18); } }
+/* Magien: ikonet som hopper. Ytre span flytter seg bortover, indre i en bue oppover. */
+.tuhop { position: fixed; z-index: 90; width: 44px; height: 44px; pointer-events: none; text-align: center; }
+.tuhop.go { -webkit-transition: -webkit-transform .6s ease-in-out; transition: transform .6s ease-in-out; }
+.tuhopi { display: block; width: 44px; height: 44px; line-height: 44px; font-size: 30px; }
+.tuhop.go .tuhopi { -webkit-animation: tuarc .6s ease-in-out; animation: tuarc .6s ease-in-out; }
+@-webkit-keyframes tuarc { 0% { -webkit-transform: translateY(0); } 50% { -webkit-transform: translateY(-44px); } 100% { -webkit-transform: translateY(0); } }
+@keyframes tuarc { 0% { transform: translateY(0); } 50% { transform: translateY(-44px); } 100% { transform: translateY(0); } }
+/* Lista over alle turene */
+.turow { margin-top: 14px; }
+.turow + .turow { border-top: 1px solid var(--line); padding-top: 14px; }
+.turow .tuline .dnemo { font-size: 25px; width: 36px; text-align: center; margin-right: 9px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.turow .tuline b { font-size: 16px; }
+.turow.due .tuline b { color: #c2860f; }
+html.night .turow.due .tuline b { color: #f5c56b; }
+.turow .tufaces { margin-top: 8px; }
+.tuskip { font-size: 13px; padding: 6px 12px; margin-top: 6px; }
+.tudel { padding: 6px 10px; }
+/* Ny tur: ikon, navn, hvem som deler paa den, og hvor ofte */
+.tuwho { font-size: 13px; font-weight: 700; margin: 14px 0 6px; }
+.tupickrow .face { position: relative; }
+.tunum { position: absolute; top: 0; right: 2px; min-width: 18px; height: 18px; line-height: 18px; border-radius: 999px;
+  background: var(--acc); color: #fff; font-size: 11px; font-weight: 800; text-align: center; }
+.tuevery { font-size: 0; }
+.tuevery .chip { font-size: 14px; margin: 0 7px 7px 0; }
+.tuevery .chip.on { background: var(--acc); color: #fff; }
+.tunext.tumine b { color: #2f9e68; }
+html.night .tunext.tumine b { color: #7fe0ab; }
+@media (min-width: 700px) { .tubig { font-size: 32px; } .tubigemo { font-size: 46px; width: 62px; } }
+@media (prefers-reduced-motion: reduce) {
+  .tuhop.go, .tuhop.go .tuhopi, .tuface.tuland { -webkit-animation: none; animation: none; -webkit-transition: none; transition: none; }
+}

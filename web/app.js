@@ -44,6 +44,7 @@
       huTitle: 'Stjernejakten', huSub: 'Hvert himmelobjekt dere huker av blir et kort i samlingen.', huOf: 'av', huFound: 'funnet', huHint: 'Trykk på et kort – da ser dere hvor det står i kveld.', huNew: 'Nytt kort i samlingen!', huLocked: 'Ikke funnet ennå', huHunt: '🎯 Jakt på denne i kveld', huTonight: 'I kveld står den', huLow: 'Den står ikke høyt nok i natt – prøv igjen om noen uker.', huBy: 'Funnet av', huSomeone: 'familien', huWant: 'Dere leter etter', huWantOff: 'Tilbake til kveldens forslag', huPlanets: 'Alle planetene', huAllSky: 'Hele himmelen', huBadge: 'Nytt merke!', huDone: 'Dere har funnet alt på himmelen! 🎉', huFirstT: 'Tomt samlealbum ennå', huFirstS: 'Gå ut i kveld, finn kveldens objekt og trykk «Vi så den!» – da får dere det første kortet.',
       moTab: 'Morgen', moTitle: 'Morgenruta', moSub: 'Hvem skal hvor i dag, og hvor lang tid dere har igjen.', moLeaveIn: 'Ut døra om', moMin: 'min', moHour: 't', moNowOut: 'Ut døra nå!', moLate: 'Dere skulle vært ut for', moAgo: 'siden', moStart: 'Morgenruta starter kl.', moOut: 'Ut døra kl.', moSet: 'Når skal dere ut?', moSave: 'Lagre tida', moSaved: 'Ny tid lagret ⏰', moAllDone: 'Alle er klare! 🚪', moReady: 'er klar', moOpen: 'Døra er åpen – god tur!', moLeft: 'igjen', moMissing: 'mangler', moOf: 'av', moSteps: 'Morgenstegene', moStar: '🌅 Morgenruta', moHomeCard: 'Morgenruta', moNobody: 'Legg til familien under Innstillinger, så dukker morgenstegene opp her.', moToday: 'På planen i dag', moNothing: 'Ingenting i kalenderen i dag.', moWear: 'Kle dere etter været', moCold: 'Kaldt – lue, votter og ordentlig jakke.', moChill: 'Kjølig – ta jakke.', moMild: 'Mildt – tynn jakke holder.', moWarm: 'Varmt – t-skjorte er nok.', moRain: 'Det kommer nedbør – regntøy og støvler.', moSnow: 'Snø – votter, lue og vinterstøvler.', moClear: 'Fint vær – nyt turen ut.', moUndo: 'Trykk igjen for å angre', stTeeth: 'Tannpuss', stDress: 'Klær', stFood: 'Frokost', stBag: 'Sekk', stShoes: 'Sko',
       kvTab: 'Kveld', kvTitle: 'Kveldsruta', kvSub: 'Rolig vei til senga – ett steg om gangen.', kvBedIn: 'Senga om', kvNowBed: 'Leggetid nå', kvLate: 'Leggetida var for', kvBedAt: 'Leggetid kl.', kvSet: 'Når er leggetid?', kvSave: 'Lagre leggetida', kvSaved: 'Ny leggetid lagret \uD83C\uDF19', kvAllDone: 'Alle er klare for senga', kvReady: 'er klar for senga', kvNight: 'God natt – sov godt.', kvSteps: 'Kveldsstegene', kvHomeCard: 'Kveldsruta', kvNobody: 'Legg til familien under Innstillinger, så dukker kveldsstegene opp her.', kvTomorrow: 'Dette venter i morgen', kvNoTomorrow: 'Ingenting i kalenderen i morgen.', kvLamp: 'Skru Lykta til nattlys', kvLampOn: 'Lykta lyser nattlys \uD83C\uDF19', kvQuiet: 'Rolig tid', stTidy: 'Rydde', stPjs: 'Pyjamas', stBook: 'Bok', stHug: 'Godnatt-klem',
+      tuTab: 'Turer', tuTitle: 'Hvem sin tur er det?', tuSub: 'Husarbeidet som husker seg selv – ett svar om gangen.', tuTurn: '% sin tur', tuMine: 'Det er din tur', tuDone: 'Gjort ✓', tuThanks: 'Takk! Turen gikk videre til', tuDoneBy: 'gjorde det', tuNever: 'aldri gjort', tuNext: 'Neste', tuAllDone: 'Alt er gjort', tuNothingDue: 'Ingenting står for tur akkurat nå.', tuDueIn: 'om', tuDays: 'dager', tuDay1: '1 dag', tuToday: 'i dag', tuTomorrow: 'i morgen', tuOverdue: 'på overtid', tuList: 'Alle turene', tuNew: 'Ny tur', tuAdd: 'Hva heter den? F.eks. Hundetur', tuSave: 'Legg til turen', tuWho: 'Hvem deler på den? Trykk i den rekkefølgen dere vil ha.', tuEvery: 'Hvor ofte?', tuEvery1: 'Hver dag', tuEvery2: 'Annenhver dag', tuEvery3: 'Hver tredje dag', tuEvery7: 'Hver uke', tuEmpty: 'Ingen turer ennå. Legg inn det dere faktisk krangler om.', tuStarter: 'Start med fem vanlige', tuStarted: 'Fem turer lagt inn \uD83D\uDD01', tuSkip: 'Hopp over', tuSkipped: 'Turen gikk videre', tuNeedWho: 'Velg minst én person.', tuNeedName: 'Skriv hva turen heter.', tuDelQ: 'Slette denne turen?', tuHomeCard: 'Står for tur', tuS1: 'Oppvaskmaskinen', tuS2: 'Hundeturen', tuS3: 'Søppelet', tuS4: 'Dekke bordet', tuS5: 'Vanne blomstene',
       badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -79,6 +80,7 @@
       huTitle: 'Лов на ѕвезди', huSub: 'Секој небесен објект што ќе го обележите станува картичка во збирката.', huOf: 'од', huFound: 'најдени', huHint: 'Допри картичка – ќе видиш каде стои вечерва.', huNew: 'Нова картичка во збирката!', huLocked: 'Сè уште не е најдено', huHunt: '🎯 Барај го ова вечерва', huTonight: 'Вечерва стои', huLow: 'Вечерва е прениско – пробајте за неколку недели.', huBy: 'Најдено од', huSomeone: 'семејството', huWant: 'Го барате', huWantOff: 'Назад на предлогот за вечерва', huPlanets: 'Сите планети', huAllSky: 'Цело небо', huBadge: 'Нова значка!', huDone: 'Го најдовте целото небо! 🎉', huFirstT: 'Збирката е сè уште празна', huFirstS: 'Излезете вечерва, најдете го објектот и допрете „Ја видовме!“ – ќе ја добиете првата картичка.',
       moTab: 'Утро', moTitle: 'Утринска рутина', moSub: 'Кој каде оди денес и колку време ви останало.', moLeaveIn: 'Излегување за', moMin: 'мин', moHour: 'ч', moNowOut: 'Излегувајте сега!', moLate: 'Требаше да излезете пред', moAgo: 'наназад', moStart: 'Утринската рутина почнува во', moOut: 'Излегување во', moSet: 'Кога треба да излезете?', moSave: 'Зачувај го времето', moSaved: 'Новото време е зачувано ⏰', moAllDone: 'Сите се подготвени! 🚪', moReady: 'е подготвен', moOpen: 'Вратата е отворена – со среќа!', moLeft: 'уште', moMissing: 'недостига', moOf: 'од', moSteps: 'Утрински чекори', moStar: '🌅 Утринска рутина', moHomeCard: 'Утринска рутина', moNobody: 'Додај го семејството во Поставки за да се појават утринските чекори.', moToday: 'На план денес', moNothing: 'Ништо во календарот денес.', moWear: 'Облечете се според времето', moCold: 'Студено – капа, ракавици и дебела јакна.', moChill: 'Свежо – земете јакна.', moMild: 'Благо – доволна е тенка јакна.', moWarm: 'Топло – доволна е маица.', moRain: 'Ќе врне – кабаница и чизми.', moSnow: 'Снег – ракавици, капа и зимски чизми.', moClear: 'Убаво време – уживајте надвор.', moUndo: 'Допри пак за да вратиш', stTeeth: 'Заби', stDress: 'Облека', stFood: 'Појадок', stBag: 'Ранец', stShoes: 'Чевли',
       kvTab: 'Вечер', kvTitle: 'Вечерна рутина', kvSub: 'Смирен пат до кревет – чекор по чекор.', kvBedIn: 'Спиење за', kvNowBed: 'Време за спиење', kvLate: 'Спиењето беше пред', kvBedAt: 'Спиење во', kvSet: 'Кога е време за спиење?', kvSave: 'Зачувај го времето за спиење', kvSaved: 'Новото време за спиење е зачувано \uD83C\uDF19', kvAllDone: 'Сите се подготвени за спиење', kvReady: 'е подготвен за спиење', kvNight: 'Добра ноќ – спијте убаво.', kvSteps: 'Вечерни чекори', kvHomeCard: 'Вечерна рутина', kvNobody: 'Додај го семејството во Поставки за да се појават вечерните чекори.', kvTomorrow: 'Ова ве чека утре', kvNoTomorrow: 'Ништо во календарот утре.', kvLamp: 'Вклучи ноќно светло на Фенерот', kvLampOn: 'Фенерот свети како ноќно светло \uD83C\uDF19', kvQuiet: 'Мирно време', stTidy: 'Раскренување', stPjs: 'Пижами', stBook: 'Книга', stHug: 'Прегратка за лека ноќ',
+      tuTab: 'Ред', tuTitle: 'Чиј е редот?', tuSub: 'Куќните работи се памтат сами – еден одговор наеднаш.', tuTurn: 'Ред на %', tuMine: 'Твој ред е', tuDone: 'Готово ✓', tuThanks: 'Фала! Редот продолжи кај', tuDoneBy: 'го направи', tuNever: 'никогаш не е направено', tuNext: 'Следни', tuAllDone: 'Сё е направено', tuNothingDue: 'Ништо не е на ред сега.', tuDueIn: 'за', tuDays: 'дена', tuDay1: '1 ден', tuToday: 'денес', tuTomorrow: 'утре', tuOverdue: 'со задоцнување', tuList: 'Сите редови', tuNew: 'Нов ред', tuAdd: 'Како се вика? На пр. Шетање на кучето', tuSave: 'Додај го редот', tuWho: 'Кој го дели? Допри по редослед како сакате.', tuEvery: 'Колку често?', tuEvery1: 'Секој ден', tuEvery2: 'Секој втор ден', tuEvery3: 'Секој трет ден', tuEvery7: 'Секоја недела', tuEmpty: 'Уште нема редови. Додајте го она за што навистина се расправате.', tuStarter: 'Почни со пет вообичаени', tuStarted: 'Пет редови се додадени \uD83D\uDD01', tuSkip: 'Прескокни', tuSkipped: 'Редот продолжи', tuNeedWho: 'Избери барем една личност.', tuNeedName: 'Напиши како се вика редот.', tuDelQ: 'Да го избришам овој ред?', tuHomeCard: 'Е на ред', tuS1: 'Машината за садови', tuS2: 'Шетање на кучето', tuS3: 'Ѓубрето', tuS4: 'Поставување маса', tuS5: 'Полевање цвеќе',
       badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -114,6 +116,7 @@
       huTitle: 'The star hunt', huSub: 'Every object you tick off becomes a card in the collection.', huOf: 'of', huFound: 'found', huHint: 'Tap a card to see where it sits tonight.', huNew: 'A new card in the collection!', huLocked: 'Not found yet', huHunt: '🎯 Hunt for this one tonight', huTonight: 'Tonight it sits', huLow: 'It sits too low tonight – try again in a few weeks.', huBy: 'Found by', huSomeone: 'the family', huWant: 'You are looking for', huWantOff: 'Back to tonight\u2019s pick', huPlanets: 'All the planets', huAllSky: 'The whole sky', huBadge: 'New badge!', huDone: 'You have found the whole sky! 🎉', huFirstT: 'The collection is still empty', huFirstS: 'Head out tonight, find the object and tap \u201cWe saw it!\u201d \u2013 that is your first card.',
       moTab: 'Morning', moTitle: 'The morning routine', moSub: 'Who goes where today, and how long you have left.', moLeaveIn: 'Out the door in', moMin: 'min', moHour: 'h', moNowOut: 'Out the door now!', moLate: 'You should have left', moAgo: 'ago', moStart: 'The morning routine starts at', moOut: 'Out the door at', moSet: 'When do you leave?', moSave: 'Save the time', moSaved: 'New time saved ⏰', moAllDone: 'Everyone is ready! 🚪', moReady: 'is ready', moOpen: 'The door is open – have a good day!', moLeft: 'left', moMissing: 'missing', moOf: 'of', moSteps: 'Morning steps', moStar: '🌅 The morning routine', moHomeCard: 'The morning routine', moNobody: 'Add the family under Settings and the morning steps will show up here.', moToday: 'On the plan today', moNothing: 'Nothing in the calendar today.', moWear: 'Dress for the weather', moCold: 'Cold – hat, mittens and a proper jacket.', moChill: 'Chilly – take a jacket.', moMild: 'Mild – a light jacket is enough.', moWarm: 'Warm – a t-shirt will do.', moRain: 'Rain is coming – rain gear and boots.', moSnow: 'Snow – mittens, hat and winter boots.', moClear: 'Nice weather – enjoy the trip out.', moUndo: 'Tap again to undo', stTeeth: 'Teeth', stDress: 'Clothes', stFood: 'Breakfast', stBag: 'Bag', stShoes: 'Shoes',
       kvTab: 'Evening', kvTitle: 'The evening routine', kvSub: 'A calm way to bed – one step at a time.', kvBedIn: 'Bedtime in', kvNowBed: 'Bedtime now', kvLate: 'Bedtime was', kvBedAt: 'Bedtime at', kvSet: 'When is bedtime?', kvSave: 'Save the bedtime', kvSaved: 'New bedtime saved \uD83C\uDF19', kvAllDone: 'Everyone is ready for bed', kvReady: 'is ready for bed', kvNight: 'Good night – sleep well.', kvSteps: 'Evening steps', kvHomeCard: 'The evening routine', kvNobody: 'Add the family under Settings and the evening steps will show up here.', kvTomorrow: 'Waiting for you tomorrow', kvNoTomorrow: 'Nothing in the calendar tomorrow.', kvLamp: 'Set the Lantern to night light', kvLampOn: 'The Lantern is a night light \uD83C\uDF19', kvQuiet: 'Quiet time', stTidy: 'Tidy up', stPjs: 'Pyjamas', stBook: 'Book', stHug: 'Goodnight hug',
+      tuTab: 'Turns', tuTitle: 'Whose turn is it?', tuSub: 'The chores that remember themselves – one answer at a time.', tuTurn: '%’s turn', tuMine: 'It is your turn', tuDone: 'Done ✓', tuThanks: 'Thanks! The turn moved on to', tuDoneBy: 'did it', tuNever: 'never done', tuNext: 'Next', tuAllDone: 'Everything is done', tuNothingDue: 'Nothing is up right now.', tuDueIn: 'in', tuDays: 'days', tuDay1: '1 day', tuToday: 'today', tuTomorrow: 'tomorrow', tuOverdue: 'overdue by', tuList: 'All the turns', tuNew: 'New turn', tuAdd: 'What is it called? E.g. Dog walk', tuSave: 'Add the turn', tuWho: 'Who shares it? Tap them in the order you want.', tuEvery: 'How often?', tuEvery1: 'Every day', tuEvery2: 'Every other day', tuEvery3: 'Every third day', tuEvery7: 'Every week', tuEmpty: 'No turns yet. Add the one you actually argue about.', tuStarter: 'Start with five common ones', tuStarted: 'Five turns added \uD83D\uDD01', tuSkip: 'Skip', tuSkipped: 'The turn moved on', tuNeedWho: 'Pick at least one person.', tuNeedName: 'Write what the turn is called.', tuDelQ: 'Delete this turn?', tuHomeCard: 'Up now', tuS1: 'The dishwasher', tuS2: 'The dog walk', tuS3: 'The bin', tuS4: 'Setting the table', tuS5: 'Watering the plants',
       badCode: 'No family found with that code', joinAs: 'Join as {name}', shopDone: 'Checked off 🛒', todoDone: 'Well done! ✅', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', mcCall: 'Call', mcFocus: 'Focus', mcGames: 'Games', mcArchive: 'Sounds', secTitle: 'Security', secRls: 'Only your family can see the data. The database is locked with Row-Level Security.', secAnon: 'No email or password is stored. Each device signs in anonymously.', secTrack: 'No tracking and no ads.', secMem: 'connected family members', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -141,7 +144,7 @@
   // ------------------------------------------------------------------ Tilstand
   var S = {
     lang: ls('lang') || deviceLang(), sess: ls('sess'), family: null, me: null,
-    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0, finds: [], huntNew: '', skyWant: '', plan: null, ticks: [], tickBusy: false, moCheer: '', places: null, placeFor: '', placeBusy: false, placeErr: false,
+    members: [], messages: [], items: [], events: [], goals: [], log: [], picks: [], votes: [], lamp: null, meals: [], spin: null, wheelRot: 0, chall: null, shots: [], geo: ls('geo') || null, tipFilter: '', tipSkip: 0, skyPlace: ls('skyPlace') || 'here', skySkip: 0, skySeen: false, skyCompass: false, skyC: null, albums: [], albumPics: [], album: null, alEmo: 0, albumBusy: 0, finds: [], huntNew: '', skyWant: '', plan: null, ticks: [], tickBusy: false, moCheer: '', chores: [], choreLog: [], choreBusy: false, places: null, placeFor: '', placeBusy: false, placeErr: false,
     tab: ls('tab') || 'home', listTab: 'shop', online: true, view: null, onb: { mode: 'start' },
     speaker: ls('speaker'), lastSeen: ls('lastSeen') || '', imgCache: {}, busy: false
   };
@@ -280,7 +283,9 @@
       rest('album_photos', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=600').catch(function () { return null; }),
       rest('sky_finds', 'family_id=eq.' + fid + '&select=*&order=found_on.desc').catch(function () { return null; }),
       rest('routine_plan', 'family_id=eq.' + fid + '&select=*').catch(function () { return null; }),
-      rest('routine_ticks', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; })
+      rest('routine_ticks', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
+      rest('chores', 'family_id=eq.' + fid + '&select=*&order=sort,created_at').catch(function () { return null; }),
+      rest('chore_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=300').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
       applyMembers(r[1]); S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
@@ -289,6 +294,8 @@
       if (r[17]) S.finds = r[17];
       if (r[18] && !S.planBusy) S.plan = r[18][0] || S.plan;
       if (r[19] && !S.tickBusy) S.ticks = r[19];
+      if (r[20] && !S.choreBusy) S.chores = r[20];
+      if (r[21] && !S.choreBusy) S.choreLog = r[21];
     });
   }
   function loadMessages(onlyNew) {
@@ -381,7 +388,7 @@
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
     if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
     var X = window.FHX || {};
-    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'morn' ? listSeg() + morning() : S.listTab === 'kveld' ? listSeg() + evening() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
+    var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'morn' ? listSeg() + morning() : S.listTab === 'kveld' ? listSeg() + evening() : S.listTab === 'tur' ? listSeg() + chores() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
     var theater = window.FHX && FHX.theater && FHX.theater();
     $('app').innerHTML = '<div class="wrap' + (theater ? ' theaterwrap' : '') + '" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed || theater ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
@@ -573,10 +580,11 @@
       chall: '<button class="next chnext" data-act="gochall"><span class="av s nx dnemo">' + esc(ct.emoji) + '</span><span><b>' + esc(ct.txt) + '</b> ' +
         esc(chOpen() && cn ? t('chCollage') : cn ? cn + ' ' + t('chOfW') + ' ' + cp + ' ' + t('chDone') : t('chSend')) + '</span></button>',
       morn: moHome(),
+      tur: turHome(),
       kveld: kvHome(),
       dinner: dm ? '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' : ''
     };
-    var order = part === 'morning' ? ['morn', 'cal', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tips', 'chall', 'cal', 'dinner', 'kveld', 'sky'] : part === 'evening' ? ['kveld', 'dinner', 'sky', 'chall', 'tips', 'cal'] : ['kveld', 'sky', 'dinner', 'chall', 'cal', 'tips'];
+    var order = part === 'morning' ? ['morn', 'cal', 'tur', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tur', 'tips', 'chall', 'cal', 'dinner', 'kveld', 'sky'] : part === 'evening' ? ['kveld', 'tur', 'dinner', 'sky', 'chall', 'tips', 'cal'] : ['kveld', 'sky', 'dinner', 'chall', 'cal', 'tips'];
     if (sx && skyPrime() && part !== 'night' && part !== 'evening') order = ['sky'].concat(order.filter(function (k) { return k !== 'sky'; }));
     var shown = order.map(function (k) { return cards[k]; }).filter(Boolean);
     var hid = !wide && !NEXTALL && shown.length > 2 ? shown.length - 2 : 0;
@@ -869,7 +877,7 @@
       '<button data-tab="stars" class="' + (S.tab === 'stars' ? 'on' : '') + '">' + esc(t('stars')) + '</button></div><div class="segrow">' +
       segBtn('tv', t('tvTab'), L === 'tv') + segBtn('dinner', t('dnTab'), L === 'dinner') + segBtn('tips', t('tpTab'), L === 'tips') +
       segBtn('chall', t('chTab'), L === 'chall') + segBtn('sky', t('skTab'), L === 'sky') + segBtn('album', t('alTab'), L === 'album') +
-      segBtn('morn', t('moTab'), L === 'morn') + segBtn('kveld', t('kvTab'), L === 'kveld') + segBtn('lamp', t('lampTab'), L === 'lamp') + '</div></div>';
+      segBtn('morn', t('moTab'), L === 'morn') + segBtn('kveld', t('kvTab'), L === 'kveld') + segBtn('tur', t('tuTab'), L === 'tur') + segBtn('lamp', t('lampTab'), L === 'lamp') + '</div></div>';
   }
 
   // ---------- Morgenruta: nedtelling til «ut døra», avkryssing og en stjerne når rekka er full
@@ -1157,6 +1165,246 @@
       return insert('star_log', { family_id: S.family.id, kid_id: mid, delta: 1, reason: KVREASON, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); });
     });
     run(job.then(function () { S.tickBusy = false; return refreshNow(); }, function (e) { S.tickBusy = false; throw e; }));
+  }
+
+  // ---------- Turtavla: «Hvem sin tur er det?» – husarbeidet som husker seg selv.
+  // Idé fra IDEER.md 31.12.2026. Tabellene er `chores` (rekkefølge + hvor ofte) og
+  // `chore_log` (hvem som faktisk gjorde det). Ett svar om gangen: hvem står for tur nå.
+  // Magien: ikonet hopper bort til neste persons ansikt og lander med et lite sprett.
+  // Emojiene er Emoji 11 eller eldre av hensyn til iPad mini 2 (se C11).
+  var TU_EMO = ['\uD83C\uDF7D\uFE0F', '\uD83D\uDC15', '\uD83D\uDDD1\uFE0F', '\uD83E\uDDF9', '\uD83C\uDF31', '\uD83D\uDC55', '\uD83D\uDECF\uFE0F', '\uD83C\uDF74', '\uD83D\uDEBF', '\uD83D\uDCE6'];
+  var TU_START = [['tuS1', '\uD83C\uDF7D\uFE0F', 1], ['tuS2', '\uD83D\uDC15', 1], ['tuS3', '\uD83D\uDDD1\uFE0F', 3], ['tuS4', '\uD83C\uDF74', 1], ['tuS5', '\uD83C\uDF31', 4]];
+  var tuEmoPick = 0, tuPickWho = [], tuEveryPick = 1;
+
+  function turAll() {
+    var L = (S.chores || []).slice();
+    L.sort(function (a, b) { return (a.sort - b.sort) || (a.created_at < b.created_at ? -1 : 1); });
+    return L;
+  }
+  function turById(id) { var L = turAll(), i; for (i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  // Folk i rekkefølgen de ble lagt inn. Er noen slettet, hoppes de bare over.
+  function turPeople(c) {
+    var out = [];
+    ((c && c.turn_ids) || []).forEach(function (id) { var m = memberById(id); if (m) out.push(m); });
+    return out;
+  }
+  function turIdx(c) {
+    var L = (c && c.turn_ids) || [], n = L.length, i, k;
+    if (!n) return -1;
+    i = ((c.turn_idx || 0) % n + n) % n;
+    for (k = 0; k < n; k++) { if (memberById(L[i])) return i; i = (i + 1) % n; }
+    return -1;
+  }
+  function turWho(c) { var i = turIdx(c); return i < 0 ? null : memberById(c.turn_ids[i]); }
+  function turNextIdx(c) {
+    var L = (c && c.turn_ids) || [], n = L.length, i = turIdx(c), j, k;
+    if (i < 0) return -1;
+    j = (i + 1) % n;
+    for (k = 0; k < n; k++) { if (memberById(L[j])) return j; j = (j + 1) % n; }
+    return i;
+  }
+  function turNextWho(c) { var j = turNextIdx(c); return j < 0 ? null : memberById(c.turn_ids[j]); }
+  // Dager til den står for tur. 0 eller mindre betyr «nå». Aldri gjort = står først i køen.
+  function turDueIn(c) {
+    if (!c || !c.last_day) return -99;
+    var p = String(c.last_day).split('-');
+    var ev = Math.max(1, Math.min(30, c.every_days || 1));
+    var due = new Date(+p[0], (+p[1]) - 1, (+p[2]) + ev);
+    var n = new Date(), today0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((due.getTime() - today0.getTime()) / 864e5);
+  }
+  // Sorterer på hvem som har ventet lengst, så svaret står øverst
+  function turQueue() {
+    var L = turAll().filter(function (c) { return turPeople(c).length > 0; });
+    L.sort(function (a, b) { return turDueIn(a) - turDueIn(b); });
+    return L;
+  }
+  function turPick() { var q = turQueue(); return q.length && turDueIn(q[0]) <= 0 ? q[0] : null; }
+  function turSoon() { var q = turQueue(); return q.length ? q[0] : null; }
+  function turTurnTxt(m) {
+    if (!m) return '';
+    var nm = firstName(m.name);
+    return t('tuTurn').replace('%', function () { return nm; });
+  }
+  function turDueTxt(c) {
+    var d = turDueIn(c);
+    if (d <= -99) return t('tuNever');
+    if (d < 0) return t('tuOverdue') + ' ' + (-d === 1 ? t('tuDay1') : (-d) + ' ' + t('tuDays'));
+    if (d === 0) return t('tuToday');
+    if (d === 1) return t('tuTomorrow');
+    return t('tuDueIn') + ' ' + d + ' ' + t('tuDays');
+  }
+  function turLastTxt(c) {
+    if (!c.last_day) return t('tuNever');
+    var m = c.last_by ? memberById(c.last_by) : null;
+    var p = String(c.last_day).split('-'), d = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    var when = ymd(d) === ymd(new Date()) ? t('tuToday') : dateLong(d).replace(/^\S+ /, '');
+    return (m ? firstName(m.name) + ' ' : '') + t('tuDoneBy') + ' ' + when;
+  }
+  // Ansiktet i rekka, så ikonet vet hvor det skal hoppe fra og til
+  function turAvEl(cid, mid) {
+    return document.querySelector('[data-tuav="b-' + cid + '-' + mid + '"]') ||
+      document.querySelector('[data-tuav="l-' + cid + '-' + mid + '"]');
+  }
+  // Magien: ikonet hopper i en bue bort til neste ansikt og lander med et sprett
+  function turHop(emoji, a, b) {
+    if (!a || !b) return;
+    try {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      if (!ra.width || !rb.width) return;
+      var dx = Math.round((rb.left + rb.width / 2) - (ra.left + ra.width / 2));
+      var dy = Math.round((rb.top + rb.height / 2) - (ra.top + ra.height / 2));
+      var out = document.createElement('span');
+      out.className = 'tuhop';
+      out.style.left = Math.round(ra.left + ra.width / 2 - 22) + 'px';
+      out.style.top = Math.round(ra.top + ra.height / 2 - 22) + 'px';
+      out.innerHTML = '<span class="tuhopi"></span>';
+      out.firstChild.textContent = emoji;
+      document.body.appendChild(out);
+      setTimeout(function () {
+        out.className = 'tuhop go';
+        out.style.webkitTransform = 'translate(' + dx + 'px,' + dy + 'px)';
+        out.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      }, 20);
+      setTimeout(function () { if (b && b.className.indexOf('tuland') < 0) b.className += ' tuland'; }, 620);
+      setTimeout(function () { if (out.parentNode) out.parentNode.removeChild(out); }, 1000);
+    } catch (e) {}
+  }
+  // To myke toner når turen går videre – «gjort», ikke «pling, ny oppgave»
+  function turSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var c = turSound.c || (turSound.c = new AC()); if (c.resume) c.resume();
+      var t0 = c.currentTime + 0.04;
+      [[0, 587.33], [0.16, 880]].forEach(function (x) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = x[1];
+        g.gain.setValueAtTime(0.0001, t0 + x[0]);
+        g.gain.exponentialRampToValueAtTime(0.12, t0 + x[0] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + x[0] + 0.55);
+        o.connect(g); g.connect(c.destination); o.start(t0 + x[0]); o.stop(t0 + x[0] + 0.6);
+      });
+    } catch (e) {}
+  }
+  // Kort på Hjem: bare det ene som står for tur nå
+  function turHome() {
+    var c = turPick(); if (!c) return '';
+    var m = turWho(c); if (!m) return '';
+    var mine = m.id === S.me.id || (S.me.role === 'home' && m.role === 'kid');
+    return '<button class="next tunext' + (mine ? ' tumine' : '') + '" data-act="gotur"><span class="av s nx dnemo">' + esc(c.emoji) + '</span>' +
+      '<span><b>' + esc(c.title) + '</b> ' + esc(m.id === S.me.id ? t('tuMine') : turTurnTxt(m)) + '</span></button>';
+  }
+  function turFaces(c, where) {
+    var P = turPeople(c), cur = turWho(c);
+    return '<span class="tufaces">' + P.map(function (m) {
+      return '<span class="tuface' + (cur && m.id === cur.id ? ' on' : '') + '" data-tuav="' + where + '-' + c.id + '-' + m.id + '">' + av(m, 's') + '</span>';
+    }).join('') + '</span>';
+  }
+  function chores() {
+    var c = turPick(), soon = turSoon(), L = turAll(), out = '';
+    // Svaret først: ett kort, én person, én knapp
+    if (c) {
+      var m = turWho(c), nx = turNextWho(c);
+      out += '<div class="card tucard">' +
+        '<div class="mute tuhead">' + esc(t('tuTitle')) + '</div>' +
+        '<div class="tutop"><span class="tubigemo">' + esc(c.emoji) + '</span>' +
+        '<div class="grow"><div class="tubig">' + esc(turTurnTxt(m)) + '</div>' +
+        '<div class="tujob">' + esc(c.title) + '</div>' +
+        '<div class="mute tulast">' + esc(turLastTxt(c)) + '</div></div>' +
+        '<span class="tubigav">' + av(m, 'xl') + '</span></div>' +
+        turFaces(c, 'b') +
+        '<button class="pri big tudone" data-act="turdone" data-id="' + esc(c.id) + '">' + esc(t('tuDone')) + '</button>' +
+        (nx && nx.id !== m.id ? '<div class="mute tuafter">' + esc(t('tuNext')) + ': ' + esc(firstName(nx.name)) + '</div>' : '') +
+        '</div>';
+    } else if (soon) {
+      out += '<div class="card tucard tuclear"><div class="tuok">\u2713</div><div class="tubig">' + esc(t('tuAllDone')) + '</div>' +
+        '<div class="mute">' + esc(t('tuNothingDue')) + '</div>' +
+        '<div class="tuafter">' + esc(soon.emoji + ' ' + soon.title + ' \u2013 ' + turDueTxt(soon)) + '</div></div>';
+    } else {
+      out += '<div class="card tucard"><h2>\uD83D\uDD01 ' + esc(t('tuTitle')) + '</h2>' +
+        '<div class="mute">' + esc(t('tuEmpty')) + '</div>' +
+        (isAdult() ? '<button class="pri big" data-act="turstart" style="margin-top:12px">' + esc(t('tuStarter')) + '</button>' : '') + '</div>';
+    }
+    // Resten av turene, med hele rekka synlig
+    if (L.length) {
+      out += '<div class="card"><h2>\uD83D\uDCCB ' + esc(t('tuList')) + '</h2>' + L.map(function (x) {
+        var w = turWho(x), d = turDueIn(x);
+        return '<div class="turow' + (d <= 0 ? ' due' : '') + '">' +
+          '<div class="row tuline"><span class="dnemo">' + esc(x.emoji) + '</span>' +
+          '<div class="grow"><b>' + esc(x.title) + '</b><div class="mute">' + esc(w ? turTurnTxt(w) + ' \u00B7 ' + turDueTxt(x) : t('tuNeedWho')) + '</div></div>' +
+          (isAdult() ? '<button class="ghost tudel" data-act="turdel" data-id="' + esc(x.id) + '" aria-label="' + esc(t('del')) + '">\u2715</button>' : '') + '</div>' +
+          turFaces(x, 'l') +
+          (w && isAdult() ? '<button class="ghost tuskip" data-act="turskip" data-id="' + esc(x.id) + '">' + esc(t('tuSkip')) + '</button>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+    }
+    // Ny tur: ikon, navn, hvem som er med (i rekkefølgen de trykkes), og hvor ofte
+    if (isAdult()) {
+      var P = S.members.filter(function (m) { return m.role !== 'home'; });
+      out += '<form class="card" id="addtur"><h2>\u2795 ' + esc(t('tuNew')) + '</h2>' +
+        '<div class="row"><button type="button" class="chip dnemobtn" data-act="turemo" id="turemo">' + TU_EMO[tuEmoPick] + '</button>' +
+        '<input class="grow" id="turtxt" placeholder="' + esc(t('tuAdd')) + '" maxlength="40" autocomplete="off"></div>' +
+        '<div class="mute tuwho">' + esc(t('tuWho')) + '</div>' +
+        '<div class="faces mini tupickrow">' + P.map(function (m) {
+          var at = tuPickWho.indexOf(m.id);
+          return '<button type="button" class="face' + (at >= 0 ? ' pick' : '') + '" data-act="turwho" data-id="' + m.id + '">' + av(m, 'm') +
+            '<span class="fname">' + esc(firstName(m.name)) + '</span>' + (at >= 0 ? '<span class="tunum">' + (at + 1) + '</span>' : '') + '</button>';
+        }).join('') + '</div>' +
+        '<div class="mute tuwho">' + esc(t('tuEvery')) + '</div><div class="tuevery">' +
+        [[1, 'tuEvery1'], [2, 'tuEvery2'], [3, 'tuEvery3'], [7, 'tuEvery7']].map(function (x) {
+          return '<button type="button" class="chip' + (tuEveryPick === x[0] ? ' on' : '') + '" data-act="turevery" data-d="' + x[0] + '">' + esc(t(x[1])) + '</button>';
+        }).join('') + '</div>' +
+        '<button class="pri big" type="submit" style="margin-top:12px">' + esc(t('tuSave')) + '</button>' +
+        (L.length ? '' : '<button type="button" class="ghost" data-act="turstart" style="margin-top:8px">' + esc(t('tuStarter')) + '</button>') +
+        '</form>';
+    }
+    return out;
+  }
+  // Turen går videre: logg, flytt pekeren, og la ikonet hoppe før skjermen tegnes på nytt
+  function turTake(cid) {
+    var c = turById(cid); if (!c || !S.family) return;
+    var cur = turWho(c), nj = turNextIdx(c); if (!cur || nj < 0) return;
+    var nx = memberById(c.turn_ids[nj]) || cur;
+    var day = ymd(new Date());
+    var a = turAvEl(cid, cur.id), b = turAvEl(cid, nx.id);
+    S.choreBusy = true;
+    c.turn_idx = nj; c.last_day = day; c.last_by = cur.id;
+    S.choreLog = S.choreLog || [];
+    S.choreLog.unshift({ family_id: S.family.id, chore_id: cid, member_id: cur.id, day: day });
+    turSound();
+    if (a && b && a !== b) turHop(c.emoji, a, b);
+    toast(t('tuThanks') + ' ' + firstName(nx.name));
+    setTimeout(function () { if (S.tab === 'lists' && S.listTab === 'tur') render(); else softRender(false); }, a && b && a !== b ? 780 : 120);
+    run(insert('chore_log', { family_id: S.family.id, chore_id: cid, member_id: cur.id, day: day }).then(function () {
+      return patch('chores', 'id=eq.' + cid, { turn_idx: nj, last_day: day, last_by: cur.id });
+    }).then(function () { S.choreBusy = false; }, function (e) { S.choreBusy = false; throw e; }));
+  }
+  function turSkip(cid) {
+    var c = turById(cid); if (!c) return;
+    var nj = turNextIdx(c); if (nj < 0) return;
+    var nx = memberById(c.turn_ids[nj]);
+    S.choreBusy = true; c.turn_idx = nj; render(); toast(t('tuSkipped') + (nx ? ' \u2013 ' + firstName(nx.name) : ''));
+    run(patch('chores', 'id=eq.' + cid, { turn_idx: nj }).then(function () { S.choreBusy = false; }, function (e) { S.choreBusy = false; throw e; }));
+  }
+  function turAdd(title, emoji, ids, every) {
+    if (!S.family) return Promise.resolve();
+    return insert('chores', {
+      family_id: S.family.id, title: String(title).slice(0, 40), emoji: emoji,
+      turn_ids: ids, turn_idx: 0, every_days: every, sort: (S.chores || []).length, by_id: S.me.id
+    }).then(function (r) { if (r) { S.chores = (S.chores || []).concat([r]); } return r; });
+  }
+  // Fem vanlige turer, på familiens eget språk, delt på alle som ikke er hjemme-iPaden
+  function turStarter() {
+    var P = S.members.filter(function (m) { return m.role === 'adult' || m.role === 'kid'; });
+    var ids = P.map(function (m) { return m.id; });
+    if (!ids.length) { toast(t('tuNeedWho')); return; }
+    var i = 0;
+    function step() {
+      if (i >= TU_START.length) { burst('\uD83D\uDD01', 8, t('tuStarted')); return refreshNow(); }
+      var x = TU_START[i++];
+      return turAdd(t(x[0]), x[1], ids, x[2]).then(step);
+    }
+    run(step());
   }
 
   // ---------- Lykta: hjemme-iPaden blir en lampe familien styrer
@@ -2508,6 +2756,27 @@
     }
     if (a === 'gomorn') { S.tab = 'lists'; S.listTab = 'morn'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'motick') { moTick(el.getAttribute('data-m'), el.getAttribute('data-s')); return; }
+    if (a === 'gotur') { S.tab = 'lists'; S.listTab = 'tur'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
+    if (a === 'turdone') { turTake(id); return; }
+    if (a === 'turskip') { turSkip(id); return; }
+    if (a === 'turdel') {
+      if (!confirm(t('tuDelQ'))) return;
+      S.chores = (S.chores || []).filter(function (x) { return x.id !== id; });
+      render();
+      run(remove('chores', 'id=eq.' + id));
+      return;
+    }
+    if (a === 'turemo') { tuEmoPick = (tuEmoPick + 1) % TU_EMO.length; var te = $('turemo'); if (te) te.innerHTML = TU_EMO[tuEmoPick]; return; }
+    if (a === 'turevery') { tuEveryPick = +el.getAttribute('data-d') || 1; render(); return; }
+    if (a === 'turwho') {
+      var at0 = tuPickWho.indexOf(id);
+      if (at0 >= 0) tuPickWho.splice(at0, 1); else tuPickWho.push(id);
+      var keep = $('turtxt') ? $('turtxt').value : '';
+      render();
+      if ($('turtxt')) $('turtxt').value = keep;
+      return;
+    }
+    if (a === 'turstart') { turStarter(); return; }
     if (a === 'gokveld') { S.tab = 'lists'; S.listTab = 'kveld'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'kvtick') { kvTick(el.getAttribute('data-m'), el.getAttribute('data-s')); return; }
     if (a === 'kvlamp') { lampSave({ is_on: true, mode: 'night', color: '#ffb36b' }); toast(t('kvLampOn')); return; }
@@ -2687,6 +2956,15 @@
       var ln = $('lampmsg').value.trim().slice(0, 60);
       $('lampmsg').blur(); burst('💛', 6, t('hugSent'));
       lampSave({ note: ln || null, is_on: true });
+    } else if (f.id === 'addtur') {
+      var tt0 = $('turtxt') ? $('turtxt').value.replace(/^\s+|\s+$/g, '') : '';
+      if (!tt0) { toast(t('tuNeedName')); if ($('turtxt')) $('turtxt').focus(); return; }
+      if (!tuPickWho.length) { toast(t('tuNeedWho')); return; }
+      var ids0 = tuPickWho.slice(), emo0 = TU_EMO[tuEmoPick], ev0 = tuEveryPick;
+      tuPickWho = []; if ($('turtxt')) $('turtxt').value = '';
+      burst(emo0, 6, emo0 + ' ' + tt0);
+      run(turAdd(tt0, emo0, ids0, ev0).then(refreshNow));
+      return;
     } else if (f.id === 'adddinner') {
       var dv = $('dntxt').value.trim(); if (!dv) { $('dntxt').focus(); return; }
       var di = $('dning').value.split(',').map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(function (x) { return !!x; }).slice(0, 15).join(', ').slice(0, 500);
