@@ -1,0 +1,172 @@
+# Gjør den offentlige TestFlight-lenken klar til bruk.
+#
+# Lenken https://testflight.apple.com/join/ufDm5jbD finnes og er på, men Apple svarer
+# «This beta isn't accepting any new testers right now», fordi den eksterne gruppa
+# «Familien» ikke har noe bygg, og fordi Apple krever beta-vurdering for eksterne
+# testere. Beta-vurdering krever igjen en kontaktperson og en beskrivelse av appen.
+#
+# Denne arbeidsflyten gjør alle fire tingene i riktig rekkefølge:
+#   1. Gruppa får tilgang til alle bygg (hasAccessToAllBuilds).
+#   2. Beskrivelse av appen + e-post for tilbakemeldinger (betaAppLocalizations).
+#   3. Kontaktperson for beta-vurderingen (betaAppReviewDetail).
+#   4. Nyeste bygg legges i gruppa og sendes til beta-vurdering.
+#
+# Kontaktopplysningene skrives inn her når du kjører den – de ligger ALDRI i repoet,
+# og de maskeres i loggen, fordi dette repoet er offentlig.
+name: TestFlight – gjør lenken klar
+on:
+  workflow_dispatch:
+    inputs:
+      fornavn:
+        description: 'Kontaktperson fornavn (Apple krever det)'
+        required: true
+      etternavn:
+        description: 'Kontaktperson etternavn'
+        required: true
+      epost:
+        description: 'Kontakt-e-post (Apple bruker den ved spørsmål)'
+        required: true
+      telefon:
+        description: 'Kontakttelefon, f.eks. +47 12345678'
+        required: true
+      send_til_vurdering:
+        description: 'Send nyeste bygg til Apples beta-vurdering (tar ca. et døgn)'
+        type: boolean
+        default: true
+jobs:
+  klargjor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Klargjør
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: X9Z827QL5V
+          ISS: ed192da7-5521-4662-b6ca-8e4ab60f85a5
+          APP: '6850091728'
+          GROUP: 78874a9f-317d-41a4-9e9f-77007c7b2472
+          FORNAVN: ${{ inputs.fornavn }}
+          ETTERNAVN: ${{ inputs.etternavn }}
+          EPOST: ${{ inputs.epost }}
+          TELEFON: ${{ inputs.telefon }}
+          VURDER: ${{ inputs.send_til_vurdering }}
+        run: |
+          # Offentlig repo: ingen personopplysninger i loggen.
+          echo "::add-mask::$EPOST"
+          echo "::add-mask::$TELEFON"
+          echo "::add-mask::$FORNAVN"
+          echo "::add-mask::$ETTERNAVN"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > k.p8
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s); exp=$((now+900))
+          h=$(printf '{"alg":"ES256","kid":"%s","typ":"JWT"}' "$KID" | b64)
+          p=$(printf '{"iss":"%s","iat":%s,"exp":%s,"aud":"appstoreconnect-v1"}' "$ISS" "$now" "$exp" | b64)
+          der=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign k.p8 | xxd -p | tr -d '\n')
+          sig=$(python3 -c "
+          import binascii,base64
+          d=binascii.unhexlify('$der'); i=2
+          def rd(i):
+              l=d[i+1]; v=d[i+2:i+2+l]; return v.lstrip(b'\x00').rjust(32,b'\x00'), i+2+l
+          r,i=rd(i); s,i=rd(i)
+          print(base64.urlsafe_b64encode(r+s).decode().rstrip('='))")
+          rm -f k.p8
+          export TOKEN="$h.$p.$sig"
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          API = 'https://api.appstoreconnect.apple.com/v1/'
+          H = {'Authorization': 'Bearer ' + os.environ['TOKEN'], 'Content-Type': 'application/json'}
+          APP, GID = os.environ['APP'], os.environ['GROUP']
+          ut = []
+          def note(s):
+              print(s); ut.append(s)
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, headers=H, method=method)
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  raw = e.read() or b'{}'
+                  try: d = json.loads(raw)
+                  except Exception: d = {'raw': raw.decode('utf-8', 'replace')}
+                  return {'FEIL': e.code, 'detalj': d}
+          def feilkort(r):
+              d = r.get('detalj', {})
+              e = (d.get('errors') or [{}])[0]
+              return '%s %s' % (r.get('FEIL'), e.get('detail') or e.get('title') or json.dumps(d)[:200])
+
+          BESKRIVELSE = (
+              'Familie Hjem er en privat familieapp for \xe9n familie: chat, bilder, handleliste, '
+              'kalender, stjerner for barna, «hva ser vi i kveld?», middagshjul, morgen- og '
+              'kveldsrutine, og en babymonitor som kj\xf8rer p\xe5 en gammel iPad hjemme. '
+              'Alle enheter logger inn anonymt med en invitasjonskode \u2013 ingen e-post og ingen passord. '
+              'For \xe5 teste: \xe5pne appen, velg «Jeg har en invitasjonskode» og skriv inn koden du har f\xe5tt. '
+              'Da er du inne i familien og ser alle skjermene.'
+          )
+
+          # 1. Gruppa m\xe5 ha tilgang til bygg, ellers har en ny tester ingenting \xe5 installere
+          r = call('PATCH', 'betaGroups/' + GID, {'data': {'type': 'betaGroups', 'id': GID, 'attributes': {
+              'hasAccessToAllBuilds': True, 'publicLinkEnabled': True, 'publicLinkLimitEnabled': False}}})
+          if 'FEIL' in r:
+              note('1. Tilgang til bygg: FEILET \u2013 ' + feilkort(r))
+          else:
+              a = r['data']['attributes']
+              note('1. Tilgang til alle bygg: %s. Offentlig lenke: %s' % (a.get('hasAccessToAllBuilds'), a.get('publicLink')))
+
+          # 2. Beskrivelse + e-post for tilbakemeldinger
+          epost = os.environ['EPOST'].strip()
+          loc = call('GET', 'apps/%s/betaAppLocalizations' % APP).get('data', [])
+          attrs = {'description': BESKRIVELSE, 'feedbackEmail': epost}
+          if loc:
+              lid = loc[0]['id']
+              r = call('PATCH', 'betaAppLocalizations/' + lid, {'data': {'type': 'betaAppLocalizations', 'id': lid, 'attributes': attrs}})
+          else:
+              body = {'data': {'type': 'betaAppLocalizations', 'attributes': dict(attrs, locale='en-US'),
+                      'relationships': {'app': {'data': {'type': 'apps', 'id': APP}}}}}
+              r = call('POST', 'betaAppLocalizations', body)
+          note('2. Beskrivelse: ' + ('FEILET \u2013 ' + feilkort(r) if 'FEIL' in r else 'lagret'))
+
+          # 3. Kontaktperson for beta-vurderingen
+          ka = {'contactFirstName': os.environ['FORNAVN'].strip(),
+                'contactLastName': os.environ['ETTERNAVN'].strip(),
+                'contactEmail': epost,
+                'contactPhone': os.environ['TELEFON'].strip(),
+                'demoAccountRequired': False}
+          d = call('GET', 'apps/%s/betaAppReviewDetail' % APP)
+          did = (d.get('data') or {}).get('id')
+          if did:
+              r = call('PATCH', 'betaAppReviewDetails/' + did, {'data': {'type': 'betaAppReviewDetails', 'id': did, 'attributes': ka}})
+          else:
+              r = call('POST', 'betaAppReviewDetails', {'data': {'type': 'betaAppReviewDetails', 'attributes': ka,
+                      'relationships': {'app': {'data': {'type': 'apps', 'id': APP}}}}})
+          note('3. Kontaktperson: ' + ('FEILET \u2013 ' + feilkort(r) if 'FEIL' in r else 'lagret'))
+
+          # 4. Nyeste bygg i gruppa, og til vurdering
+          b = call('GET', 'builds?filter[app]=%s&limit=1&sort=-uploadedDate' % APP).get('data', [])
+          if not b:
+              note('4. Fant ingen bygg \xe5 legge i gruppa.')
+          else:
+              bid = b[0]['id']; bv = b[0]['attributes'].get('version')
+              r = call('POST', 'betaGroups/%s/relationships/builds' % GID, {'data': [{'type': 'builds', 'id': bid}]})
+              note('4a. Bygg %s i gruppa: %s' % (bv, 'FEILET \u2013 ' + feilkort(r) if 'FEIL' in r else 'ok'))
+              rev = call('GET', 'builds/%s/betaAppReviewSubmission' % bid)
+              alt = (rev.get('data') or {})
+              if alt:
+                  note('4b. Beta-vurdering finnes alt: ' + str(alt.get('attributes', {}).get('betaReviewState')))
+              elif os.environ['VURDER'] == 'true':
+                  r = call('POST', 'betaAppReviewSubmissions', {'data': {'type': 'betaAppReviewSubmissions',
+                          'relationships': {'build': {'data': {'type': 'builds', 'id': bid}}}}})
+                  if 'FEIL' in r:
+                      note('4b. Sending til vurdering FEILET \u2013 ' + feilkort(r))
+                  else:
+                      note('4b. Bygg %s er sendt til Apples beta-vurdering. Svar kommer vanligvis innen et d\xf8gn.' % bv)
+              else:
+                  note('4b. Ikke sendt til vurdering (du huket det av).')
+
+          g = call('GET', 'betaGroups/' + GID).get('data', {}).get('attributes', {})
+          note('')
+          note('Offentlig lenke: ' + str(g.get('publicLink')))
+          note('N\xe5r Apple har godkjent beta-vurderingen, slutter lenken \xe5 si')
+          note('«This beta isn\u2019t accepting any new testers right now», og Andrijana kommer rett inn.')
+          open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/s.md'), 'w').write('\n'.join(['## TestFlight', ''] + ut))
+          PY
