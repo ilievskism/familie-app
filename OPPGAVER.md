@@ -440,6 +440,19 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       i `tests/` grønne. Søvnmonitor, kamera, gråtvarsel og hostetelling er urørt.
       **Ingen ny åpen kildekode** – alt er bygget med det som lå i repoet fra før.
 
+- [ ] **C17. Sekkesjekken – hva skal *i* sekken til i morgen.** [Claude] Idé fra IDEER.md 1.1.2027.
+      Kveldsruta sier i dag bare at sekken skal pakkes. Den vet ikke *hva* som skal ned i den.
+      Gymtøy på tirsdager, svømming på torsdager, regnbukse når meldinga sier regn, og det som
+      står i kalenderen i morgen. Aleksander har ADHD: det er ikke pakkinga som er tung, det er
+      å huske hva som skulle i sekken klokka kvart på åtte.
+      1) Nytt kort **«🎒 Sekkesjekken»** i Kveldsruta i `web/app.js`, under «I morgen».
+      2) Ny migrasjon `supabase/migrations/20270102060000_bag.sql`: `bag_rules` (ukedag, ting,
+         emoji, hvem den gjelder, værregel) og `bag_packed` (hva som er huket av i dag).
+         Begge med RLS `family_id in (select public.my_family_ids())`.
+      3) Morgendagens værmelding hentes i samme kall som klokkeværet (Open-Meteo `daily`).
+      4) **Magien:** sekken på skjermen fylles opp, ting for ting, mens barna huker av –
+         og lukkes med et klikk når alt er i.
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.
