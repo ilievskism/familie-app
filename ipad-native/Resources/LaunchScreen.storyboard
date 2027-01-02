@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="launch-vc-001">
+    <device id="ipad9_7" orientation="portrait" layout="fullscreen"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="abc-12-xyz">
+            <objects>
+                <viewController id="launch-vc-001" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="bg0-01-vw1">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="🌙" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sky-01-abc">
+                                <rect key="frame" x="339" y="462" width="90" height="100"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="80"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" red="0.043" green="0.059" blue="0.102" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="sky-01-abc" firstAttribute="centerX" secondItem="bg0-01-vw1" secondAttribute="centerX" id="ctr-01-xxx"/>
+                            <constraint firstItem="sky-01-abc" firstAttribute="centerY" secondItem="bg0-01-vw1" secondAttribute="centerY" id="ctr-01-yyy"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="res-01-xyz" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+</document>

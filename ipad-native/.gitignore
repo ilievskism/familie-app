@@ -1,0 +1,8 @@
+Frameworks/
+*.xcodeproj/
+DerivedData/
+build/
+.checks/
+__pycache__/
+*.ipa
+*.xcarchive/
