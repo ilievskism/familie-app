@@ -45,6 +45,7 @@
       moTab: 'Morgen', moTitle: 'Morgenruta', moSub: 'Hvem skal hvor i dag, og hvor lang tid dere har igjen.', moLeaveIn: 'Ut døra om', moMin: 'min', moHour: 't', moNowOut: 'Ut døra nå!', moLate: 'Dere skulle vært ut for', moAgo: 'siden', moStart: 'Morgenruta starter kl.', moOut: 'Ut døra kl.', moSet: 'Når skal dere ut?', moSave: 'Lagre tida', moSaved: 'Ny tid lagret ⏰', moAllDone: 'Alle er klare! 🚪', moReady: 'er klar', moOpen: 'Døra er åpen – god tur!', moLeft: 'igjen', moMissing: 'mangler', moOf: 'av', moSteps: 'Morgenstegene', moStar: '🌅 Morgenruta', moHomeCard: 'Morgenruta', moNobody: 'Legg til familien under Innstillinger, så dukker morgenstegene opp her.', moToday: 'På planen i dag', moNothing: 'Ingenting i kalenderen i dag.', moWear: 'Kle dere etter været', moCold: 'Kaldt – lue, votter og ordentlig jakke.', moChill: 'Kjølig – ta jakke.', moMild: 'Mildt – tynn jakke holder.', moWarm: 'Varmt – t-skjorte er nok.', moRain: 'Det kommer nedbør – regntøy og støvler.', moSnow: 'Snø – votter, lue og vinterstøvler.', moClear: 'Fint vær – nyt turen ut.', moUndo: 'Trykk igjen for å angre', stTeeth: 'Tannpuss', stDress: 'Klær', stFood: 'Frokost', stBag: 'Sekk', stShoes: 'Sko',
       kvTab: 'Kveld', kvTitle: 'Kveldsruta', kvSub: 'Rolig vei til senga – ett steg om gangen.', kvBedIn: 'Senga om', kvNowBed: 'Leggetid nå', kvLate: 'Leggetida var for', kvBedAt: 'Leggetid kl.', kvSet: 'Når er leggetid?', kvSave: 'Lagre leggetida', kvSaved: 'Ny leggetid lagret \uD83C\uDF19', kvAllDone: 'Alle er klare for senga', kvReady: 'er klar for senga', kvNight: 'God natt – sov godt.', kvSteps: 'Kveldsstegene', kvHomeCard: 'Kveldsruta', kvNobody: 'Legg til familien under Innstillinger, så dukker kveldsstegene opp her.', kvTomorrow: 'Dette venter i morgen', kvNoTomorrow: 'Ingenting i kalenderen i morgen.', kvLamp: 'Skru Lykta til nattlys', kvLampOn: 'Lykta lyser nattlys \uD83C\uDF19', kvQuiet: 'Rolig tid', stTidy: 'Rydde', stPjs: 'Pyjamas', stBook: 'Bok', stHug: 'Godnatt-klem',
       tuTab: 'Turer', tuTitle: 'Hvem sin tur er det?', tuSub: 'Husarbeidet som husker seg selv – ett svar om gangen.', tuTurn: '% sin tur', tuMine: 'Det er din tur', tuDone: 'Gjort ✓', tuThanks: 'Takk! Turen gikk videre til', tuDoneBy: 'gjorde det', tuNever: 'aldri gjort', tuNext: 'Neste', tuAllDone: 'Alt er gjort', tuNothingDue: 'Ingenting står for tur akkurat nå.', tuDueIn: 'om', tuDays: 'dager', tuDay1: '1 dag', tuToday: 'i dag', tuTomorrow: 'i morgen', tuOverdue: 'på overtid', tuList: 'Alle turene', tuNew: 'Ny tur', tuAdd: 'Hva heter den? F.eks. Hundetur', tuSave: 'Legg til turen', tuWho: 'Hvem deler på den? Trykk i den rekkefølgen dere vil ha.', tuEvery: 'Hvor ofte?', tuEvery1: 'Hver dag', tuEvery2: 'Annenhver dag', tuEvery3: 'Hver tredje dag', tuEvery7: 'Hver uke', tuEmpty: 'Ingen turer ennå. Legg inn det dere faktisk krangler om.', tuStarter: 'Start med fem vanlige', tuStarted: 'Fem turer lagt inn \uD83D\uDD01', tuSkip: 'Hopp over', tuSkipped: 'Turen gikk videre', tuNeedWho: 'Velg minst én person.', tuNeedName: 'Skriv hva turen heter.', tuDelQ: 'Slette denne turen?', tuHomeCard: 'Står for tur', tuS1: 'Oppvaskmaskinen', tuS2: 'Hundeturen', tuS3: 'Søppelet', tuS4: 'Dekke bordet', tuS5: 'Vanne blomstene',
+      seTitle: 'Sekkesjekken', seSub: 'Hva skal i sekken til i morgen?', seBag: 'sin sekk', seAllIn: 'Alt er i sekken', seClosed: 'Sekken er lukket \u2013 klar til i morgen', seLeft: 'igjen', seOf: 'av', seNothing: 'Ingenting ekstra i sekken i morgen.', seNobody: 'Legg til familien under Innstillinger, s\u00e5 dukker sekkene opp her.', seEmpty: 'Ingen faste ting ennå. Legg inn det som skal med p\u00e5 de forskjellige dagene.', seStarter: 'Start med en vanlig skoleuke', seStarted: 'Ukeplanen er lagt inn', seNew: 'Legg noe i ukeplanen', seWhat: 'Hva skal med? F.eks. Gymt\u00f8y', seAdd: 'Legg til', seWhen: 'N\u00e5r skal den med?', seEveryDay: 'Hver dag', seOnDay: 'Fast ukedag', seOnWx: 'N\u00e5r v\u00e6ret krever det', seOnWord: 'N\u00e5r kalenderen sier det', seWordPh: 'Ordet i kalenderen, f.eks. sv\u00f8mming', seWho: 'Hvem sin sekk?', seAllKids: 'Alle barna', seRules: 'Ukeplanen for sekken', seWxRain: 'Regn', seWxCold: 'Kaldt', seWxSnow: 'Sn\u00f8', seWhyRain: 'det melder regn', seWhyCold: 'det blir kaldt', seWhySnow: 'det melder sn\u00f8', seWhyCal: 'det st\u00e5r i kalenderen', seWhyDay: 'det er', seWhyAlways: 'hver dag', seWxWait: 'V\u00e6rmeldinga for i morgen er ikke hentet enn\u00e5, s\u00e5 v\u00e6r-tingene er ikke med.', seNeedWhat: 'Skriv hva som skal med.', seNeedWord: 'Skriv ordet kalenderen skal inneholde.', seDelQ: 'Ta denne ut av ukeplanen?', seHomeCard: 'Sekkesjekken', seTomorrowIs: 'I morgen er det', seI1: 'Gymt\u00f8y', seI2: 'Sv\u00f8mmet\u00f8y', seI3: 'Matpakke', seI4: 'Drikkeflaske', seI5: 'Regnbukse og st\u00f8vler', seI6: 'Lue og votter', seD0: 's\u00f8ndag', seD1: 'mandag', seD2: 'tirsdag', seD3: 'onsdag', seD4: 'torsdag', seD5: 'fredag', seD6: 'l\u00f8rdag',
       badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
@@ -81,6 +82,7 @@
       moTab: 'Утро', moTitle: 'Утринска рутина', moSub: 'Кој каде оди денес и колку време ви останало.', moLeaveIn: 'Излегување за', moMin: 'мин', moHour: 'ч', moNowOut: 'Излегувајте сега!', moLate: 'Требаше да излезете пред', moAgo: 'наназад', moStart: 'Утринската рутина почнува во', moOut: 'Излегување во', moSet: 'Кога треба да излезете?', moSave: 'Зачувај го времето', moSaved: 'Новото време е зачувано ⏰', moAllDone: 'Сите се подготвени! 🚪', moReady: 'е подготвен', moOpen: 'Вратата е отворена – со среќа!', moLeft: 'уште', moMissing: 'недостига', moOf: 'од', moSteps: 'Утрински чекори', moStar: '🌅 Утринска рутина', moHomeCard: 'Утринска рутина', moNobody: 'Додај го семејството во Поставки за да се појават утринските чекори.', moToday: 'На план денес', moNothing: 'Ништо во календарот денес.', moWear: 'Облечете се според времето', moCold: 'Студено – капа, ракавици и дебела јакна.', moChill: 'Свежо – земете јакна.', moMild: 'Благо – доволна е тенка јакна.', moWarm: 'Топло – доволна е маица.', moRain: 'Ќе врне – кабаница и чизми.', moSnow: 'Снег – ракавици, капа и зимски чизми.', moClear: 'Убаво време – уживајте надвор.', moUndo: 'Допри пак за да вратиш', stTeeth: 'Заби', stDress: 'Облека', stFood: 'Појадок', stBag: 'Ранец', stShoes: 'Чевли',
       kvTab: 'Вечер', kvTitle: 'Вечерна рутина', kvSub: 'Смирен пат до кревет – чекор по чекор.', kvBedIn: 'Спиење за', kvNowBed: 'Време за спиење', kvLate: 'Спиењето беше пред', kvBedAt: 'Спиење во', kvSet: 'Кога е време за спиење?', kvSave: 'Зачувај го времето за спиење', kvSaved: 'Новото време за спиење е зачувано \uD83C\uDF19', kvAllDone: 'Сите се подготвени за спиење', kvReady: 'е подготвен за спиење', kvNight: 'Добра ноќ – спијте убаво.', kvSteps: 'Вечерни чекори', kvHomeCard: 'Вечерна рутина', kvNobody: 'Додај го семејството во Поставки за да се појават вечерните чекори.', kvTomorrow: 'Ова ве чека утре', kvNoTomorrow: 'Ништо во календарот утре.', kvLamp: 'Вклучи ноќно светло на Фенерот', kvLampOn: 'Фенерот свети како ноќно светло \uD83C\uDF19', kvQuiet: 'Мирно време', stTidy: 'Раскренување', stPjs: 'Пижами', stBook: 'Книга', stHug: 'Прегратка за лека ноќ',
       tuTab: 'Ред', tuTitle: 'Чиј е редот?', tuSub: 'Куќните работи се памтат сами – еден одговор наеднаш.', tuTurn: 'Ред на %', tuMine: 'Твој ред е', tuDone: 'Готово ✓', tuThanks: 'Фала! Редот продолжи кај', tuDoneBy: 'го направи', tuNever: 'никогаш не е направено', tuNext: 'Следни', tuAllDone: 'Сё е направено', tuNothingDue: 'Ништо не е на ред сега.', tuDueIn: 'за', tuDays: 'дена', tuDay1: '1 ден', tuToday: 'денес', tuTomorrow: 'утре', tuOverdue: 'со задоцнување', tuList: 'Сите редови', tuNew: 'Нов ред', tuAdd: 'Како се вика? На пр. Шетање на кучето', tuSave: 'Додај го редот', tuWho: 'Кој го дели? Допри по редослед како сакате.', tuEvery: 'Колку често?', tuEvery1: 'Секој ден', tuEvery2: 'Секој втор ден', tuEvery3: 'Секој трет ден', tuEvery7: 'Секоја недела', tuEmpty: 'Уште нема редови. Додајте го она за што навистина се расправате.', tuStarter: 'Почни со пет вообичаени', tuStarted: 'Пет редови се додадени \uD83D\uDD01', tuSkip: 'Прескокни', tuSkipped: 'Редот продолжи', tuNeedWho: 'Избери барем една личност.', tuNeedName: 'Напиши како се вика редот.', tuDelQ: 'Да го избришам овој ред?', tuHomeCard: 'Е на ред', tuS1: 'Машината за садови', tuS2: 'Шетање на кучето', tuS3: 'Ѓубрето', tuS4: 'Поставување маса', tuS5: 'Полевање цвеќе',
+      seTitle: 'Проверка на ранецот', seSub: 'Што треба во ранецот за утре?', seBag: 'ранецот на', seAllIn: 'Сè е во ранецот', seClosed: 'Ранецот е затворен \u2013 спремен за утре', seLeft: 'преостанати', seOf: 'од', seNothing: 'Ништо дополнително во ранецот утре.', seNobody: 'Додај го семејството во Поставки за да се појават ранците.', seEmpty: 'Уште нема постојани работи. Додај што треба да се носи по денови.', seStarter: 'Почни со вообичаена училишна недела', seStarted: 'Неделниот план е додаден', seNew: 'Додај нешто во неделниот план', seWhat: 'Што треба да се носи? На пр. Опрема за спорт', seAdd: 'Додај', seWhen: 'Кога треба да се носи?', seEveryDay: 'Секој ден', seOnDay: 'Постојан ден', seOnWx: 'Кога времето го бара', seOnWord: 'Кога календарот го кажува', seWordPh: 'Зборот во календарот, на пр. пливање', seWho: 'Чиј ранец?', seAllKids: 'Сите деца', seRules: 'Неделен план за ранецот', seWxRain: 'Дожд', seWxCold: 'Студено', seWxSnow: 'Снег', seWhyRain: 'се најавува дожд', seWhyCold: 'ќе биде студено', seWhySnow: 'се најавува снег', seWhyCal: 'пишува во календарот', seWhyDay: 'денот е', seWhyAlways: 'секој ден', seWxWait: 'Прогнозата за утре сè уште не е преземена, па работите за времето не се прикажани.', seNeedWhat: 'Напиши што треба да се носи.', seNeedWord: 'Напиши го зборот што треба да го содржи календарот.', seDelQ: 'Да го извадам ова од неделниот план?', seHomeCard: 'Проверка на ранецот', seTomorrowIs: 'Утре е', seI1: 'Опрема за спорт', seI2: 'Опрема за пливање', seI3: 'Сендвич', seI4: 'Шише за вода', seI5: 'Панталони за дожд и чизми', seI6: 'Капа и ракавици', seD0: 'недела', seD1: 'понеделник', seD2: 'вторник', seD3: 'среда', seD4: 'четврток', seD5: 'петок', seD6: 'сабота',
       badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
@@ -117,6 +119,7 @@
       moTab: 'Morning', moTitle: 'The morning routine', moSub: 'Who goes where today, and how long you have left.', moLeaveIn: 'Out the door in', moMin: 'min', moHour: 'h', moNowOut: 'Out the door now!', moLate: 'You should have left', moAgo: 'ago', moStart: 'The morning routine starts at', moOut: 'Out the door at', moSet: 'When do you leave?', moSave: 'Save the time', moSaved: 'New time saved ⏰', moAllDone: 'Everyone is ready! 🚪', moReady: 'is ready', moOpen: 'The door is open – have a good day!', moLeft: 'left', moMissing: 'missing', moOf: 'of', moSteps: 'Morning steps', moStar: '🌅 The morning routine', moHomeCard: 'The morning routine', moNobody: 'Add the family under Settings and the morning steps will show up here.', moToday: 'On the plan today', moNothing: 'Nothing in the calendar today.', moWear: 'Dress for the weather', moCold: 'Cold – hat, mittens and a proper jacket.', moChill: 'Chilly – take a jacket.', moMild: 'Mild – a light jacket is enough.', moWarm: 'Warm – a t-shirt will do.', moRain: 'Rain is coming – rain gear and boots.', moSnow: 'Snow – mittens, hat and winter boots.', moClear: 'Nice weather – enjoy the trip out.', moUndo: 'Tap again to undo', stTeeth: 'Teeth', stDress: 'Clothes', stFood: 'Breakfast', stBag: 'Bag', stShoes: 'Shoes',
       kvTab: 'Evening', kvTitle: 'The evening routine', kvSub: 'A calm way to bed – one step at a time.', kvBedIn: 'Bedtime in', kvNowBed: 'Bedtime now', kvLate: 'Bedtime was', kvBedAt: 'Bedtime at', kvSet: 'When is bedtime?', kvSave: 'Save the bedtime', kvSaved: 'New bedtime saved \uD83C\uDF19', kvAllDone: 'Everyone is ready for bed', kvReady: 'is ready for bed', kvNight: 'Good night – sleep well.', kvSteps: 'Evening steps', kvHomeCard: 'The evening routine', kvNobody: 'Add the family under Settings and the evening steps will show up here.', kvTomorrow: 'Waiting for you tomorrow', kvNoTomorrow: 'Nothing in the calendar tomorrow.', kvLamp: 'Set the Lantern to night light', kvLampOn: 'The Lantern is a night light \uD83C\uDF19', kvQuiet: 'Quiet time', stTidy: 'Tidy up', stPjs: 'Pyjamas', stBook: 'Book', stHug: 'Goodnight hug',
       tuTab: 'Turns', tuTitle: 'Whose turn is it?', tuSub: 'The chores that remember themselves – one answer at a time.', tuTurn: '%’s turn', tuMine: 'It is your turn', tuDone: 'Done ✓', tuThanks: 'Thanks! The turn moved on to', tuDoneBy: 'did it', tuNever: 'never done', tuNext: 'Next', tuAllDone: 'Everything is done', tuNothingDue: 'Nothing is up right now.', tuDueIn: 'in', tuDays: 'days', tuDay1: '1 day', tuToday: 'today', tuTomorrow: 'tomorrow', tuOverdue: 'overdue by', tuList: 'All the turns', tuNew: 'New turn', tuAdd: 'What is it called? E.g. Dog walk', tuSave: 'Add the turn', tuWho: 'Who shares it? Tap them in the order you want.', tuEvery: 'How often?', tuEvery1: 'Every day', tuEvery2: 'Every other day', tuEvery3: 'Every third day', tuEvery7: 'Every week', tuEmpty: 'No turns yet. Add the one you actually argue about.', tuStarter: 'Start with five common ones', tuStarted: 'Five turns added \uD83D\uDD01', tuSkip: 'Skip', tuSkipped: 'The turn moved on', tuNeedWho: 'Pick at least one person.', tuNeedName: 'Write what the turn is called.', tuDelQ: 'Delete this turn?', tuHomeCard: 'Up now', tuS1: 'The dishwasher', tuS2: 'The dog walk', tuS3: 'The bin', tuS4: 'Setting the table', tuS5: 'Watering the plants',
+      seTitle: 'The bag check', seSub: 'What goes in the bag for tomorrow?', seBag: 'bag', seAllIn: 'Everything is in the bag', seClosed: 'The bag is closed \u2013 ready for tomorrow', seLeft: 'left', seOf: 'of', seNothing: 'Nothing extra in the bag tomorrow.', seNobody: 'Add the family under Settings and the bags will show up here.', seEmpty: 'No regular items yet. Add what has to come along on the different days.', seStarter: 'Start with a normal school week', seStarted: 'The week plan is in', seNew: 'Add something to the week plan', seWhat: 'What comes along? E.g. Gym kit', seAdd: 'Add it', seWhen: 'When does it come along?', seEveryDay: 'Every day', seOnDay: 'A fixed weekday', seOnWx: 'When the weather calls for it', seOnWord: 'When the calendar says so', seWordPh: 'The word in the calendar, e.g. swimming', seWho: 'Whose bag?', seAllKids: 'All the kids', seRules: 'The week plan for the bag', seWxRain: 'Rain', seWxCold: 'Cold', seWxSnow: 'Snow', seWhyRain: 'rain is coming', seWhyCold: 'it will be cold', seWhySnow: 'snow is coming', seWhyCal: 'it is in the calendar', seWhyDay: 'it is', seWhyAlways: 'every day', seWxWait: 'Tomorrow\u2019s forecast has not arrived yet, so the weather items are left out.', seNeedWhat: 'Write what has to come along.', seNeedWord: 'Write the word the calendar should contain.', seDelQ: 'Take this out of the week plan?', seHomeCard: 'The bag check', seTomorrowIs: 'Tomorrow is', seI1: 'Gym kit', seI2: 'Swimming kit', seI3: 'Packed lunch', seI4: 'Water bottle', seI5: 'Rain trousers and boots', seI6: 'Hat and mittens', seD0: 'Sunday', seD1: 'Monday', seD2: 'Tuesday', seD3: 'Wednesday', seD4: 'Thursday', seD5: 'Friday', seD6: 'Saturday',
       badCode: 'No family found with that code', joinAs: 'Join as {name}', shopDone: 'Checked off 🛒', todoDone: 'Well done! ✅', hug: 'Hug', love: 'Love you', wave: 'Wave', laugh: 'Haha', hugSent: 'Sent to the family 💌', cam: 'Camera', map: 'Map', locAllow: 'May share location on the map (parent approved)', err: 'Something went wrong. Please try again.', mcCall: 'Call', mcFocus: 'Focus', mcGames: 'Games', mcArchive: 'Sounds', secTitle: 'Security', secRls: 'Only your family can see the data. The database is locked with Row-Level Security.', secAnon: 'No email or password is stored. Each device signs in anonymously.', secTrack: 'No tracking and no ads.', secMem: 'connected family members', offline: 'No connection – retrying …', copied: 'Copied ✅', share: 'Share link'
     }
   };
@@ -288,7 +291,9 @@
       rest('routine_plan', 'family_id=eq.' + fid + '&select=*').catch(function () { return null; }),
       rest('routine_ticks', 'family_id=eq.' + fid + '&day=eq.' + ymd(new Date()) + '&select=*').catch(function () { return null; }),
       rest('chores', 'family_id=eq.' + fid + '&select=*&order=sort,created_at').catch(function () { return null; }),
-      rest('chore_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=300').catch(function () { return null; })
+      rest('chore_log', 'family_id=eq.' + fid + '&select=*&order=created_at.desc&limit=300').catch(function () { return null; }),
+      rest('bag_rules', 'family_id=eq.' + fid + '&select=*&order=sort,created_at').catch(function () { return null; }),
+      rest('bag_packed', 'family_id=eq.' + fid + '&day=gte.' + ymd(new Date()) + '&select=*').catch(function () { return null; })
     ]).then(function (r) {
       if (r[0] && r[0][0]) S.family = r[0][0];
       applyMembers(r[1]); S.items = r[2] || []; S.events = r[3] || []; S.goals = r[4] || []; S.log = r[5] || []; S.pics = r[6] || []; if (!S.liking) S.likes = r[7] || []; if (!S.voting) { S.picks = r[8] || []; S.votes = r[9] || []; } if (!S.lamping) S.lamp = (r[10] && r[10][0]) || S.lamp; if (r[11]) S.meals = r[11]; if (r[12]) dnSeen(r[12][0] || null);
@@ -299,6 +304,8 @@
       if (r[19] && !S.tickBusy) S.ticks = r[19];
       if (r[20] && !S.choreBusy) S.chores = r[20];
       if (r[21] && !S.choreBusy) S.choreLog = r[21];
+      if (r[22] && !S.bagBusy) S.bagRules = r[22];
+      if (r[23] && !S.bagBusy) S.bagPacked = r[23];
     });
   }
   function loadMessages(onlyNew) {
@@ -403,7 +410,7 @@
     if (S.tab === 'lists' && S.listTab === 'chall') chAfter();
     if (S.tab === 'lists' && S.listTab === 'tips') tipGeo();
     if (S.tab === 'lists' && S.listTab === 'sky') skyAfter();
-    if (S.tab === 'home') loadWx();
+    if (S.tab === 'home' || (S.tab === 'lists' && S.listTab === 'kveld')) loadWx();
   }
   // Tegner på nytt uten å ødelegge det man skriver
   var lastHome = '';
@@ -585,9 +592,10 @@
       morn: moHome(),
       tur: turHome(),
       kveld: kvHome(),
+      sekk: seHome(),
       dinner: dm ? '<button class="next dnnext" data-act="godinner"><span class="av s nx dnemo">' + esc(dm.emoji) + '</span><span><b>' + esc(dm.name) + '</b> ' + esc(t('dnHome')) + '</span></button>' : ''
     };
-    var order = part === 'morning' ? ['morn', 'cal', 'tur', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tur', 'tips', 'chall', 'cal', 'dinner', 'kveld', 'sky'] : part === 'evening' ? ['kveld', 'tur', 'dinner', 'sky', 'chall', 'tips', 'cal'] : ['kveld', 'sky', 'dinner', 'chall', 'cal', 'tips'];
+    var order = part === 'morning' ? ['morn', 'cal', 'tur', 'chall', 'tips', 'dinner', 'sky'] : part === 'day' ? ['tur', 'tips', 'chall', 'cal', 'dinner', 'kveld', 'sekk', 'sky'] : part === 'evening' ? ['kveld', 'sekk', 'tur', 'dinner', 'sky', 'chall', 'tips', 'cal'] : ['kveld', 'sekk', 'sky', 'dinner', 'chall', 'cal', 'tips'];
     if (sx && skyPrime() && part !== 'night' && part !== 'evening') order = ['sky'].concat(order.filter(function (k) { return k !== 'sky'; }));
     var shown = order.map(function (k) { return cards[k]; }).filter(Boolean);
     var hid = !wide && !NEXTALL && shown.length > 2 ? shown.length - 2 : 0;
@@ -703,16 +711,24 @@
   }
   function clockTxt() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
-  var WX = { t: null, code: null, wind: null, at: 0 };
+  var WX = { t: null, code: null, wind: null, at: 0, tmr: null };
   function wxIcon(c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️'; }
   function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div>'; }
   function loadWx() {
     if (Date.now() - WX.at < 15 * 60000) return;
     WX.at = Date.now();
     var g0 = S.geo || { lat: 59.91, lon: 10.75 };
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g0.lat + '&longitude=' + g0.lon + '&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g0.lat + '&longitude=' + g0.lon + '&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_min,precipitation_sum&forecast_days=2&timezone=auto&wind_speed_unit=ms').then(function (r) { return r.json(); }).then(function (d) {
       var c = d && d.current; if (!c) throw new Error('wx');
       WX.t = c.temperature_2m; WX.code = c.weather_code; WX.wind = c.wind_speed_10m;
+      // Dag 2 er i morgen – Sekkesjekken bruker den til regn-, kulde- og snøreglene
+      var dd = d && d.daily;
+      if (dd && dd.weather_code && dd.weather_code.length > 1) {
+        var hadTmr = !!WX.tmr;
+        WX.tmr = { code: dd.weather_code[1], tmin: dd.temperature_2m_min ? dd.temperature_2m_min[1] : null, prec: dd.precipitation_sum ? dd.precipitation_sum[1] : null };
+        // Kom meldinga mens Kveldsruta sto åpen, må Sekkesjekken tegnes på nytt
+        if (!hadTmr && S.family && S.tab === 'lists' && S.listTab === 'kveld') render();
+      }
       var el = $('wx'); if (el) el.innerHTML = wxHtml();
     }).catch(function () {
       // Reserve: Meteorologisk institutt (yr.no sine data)
@@ -1141,6 +1157,7 @@
     }).join('') + '</div>';
     out += '<div class="card"><h2>\uD83D\uDCC5 ' + esc(t('kvTomorrow')) + '</h2>' +
       (evs.length ? evs.map(evRow).join('') : '<div class="mute">' + esc(t('kvNoTomorrow')) + '</div>') + '</div>';
+    out += seCard();
     if (isAdult()) out += '<div class="card"><h2>\uD83D\uDECF ' + esc(t('kvSet')) + '</h2>' +
       '<div class="row morow2"><input type="time" id="kvat" value="' + esc(kvBedTxt()) + '">' +
       '<button class="pri" data-act="kvsave">' + esc(t('kvSave')) + '</button></div></div>';
@@ -1168,6 +1185,294 @@
       return insert('star_log', { family_id: S.family.id, kid_id: mid, delta: 1, reason: KVREASON, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); });
     });
     run(job.then(function () { S.tickBusy = false; return refreshNow(); }, function (e) { S.tickBusy = false; throw e; }));
+  }
+
+  // ---------- Sekkesjekken: hva skal *i* sekken til i morgen, ikke bare at den skal pakkes.
+  // Idé fra IDEER.md 1.1.2027. Tabellene er `bag_rules` (ukeplanen) og `bag_packed` (huket av i dag).
+  // Ett sted å se etter om kvelden, i stedet for å huske klokka kvart på åtte om morgenen.
+  // Magien: sekken på skjermen fylles opp, ting for ting, og lukkes med et klikk når alt er i.
+  // Emojiene er med vilje Emoji 11 eller eldre, ellers blir de tomme ruter på iPad mini 2 (se C11).
+  var SE_EMO = ['\uD83C\uDF92', '\uD83D\uDC55', '\uD83D\uDC5F', '\uD83C\uDFCA', '\uD83E\uDD6A', '\uD83E\uDD64', '\uD83C\uDF27\uFE0F', '\uD83E\uDDE4', '\uD83E\uDDE2', '\uD83E\uDD7E', '\uD83D\uDCDA', '\uD83C\uDFBB', '\u26BD', '\uD83C\uDF82', '\uD83E\uDDF8', '\uD83D\uDD8D\uFE0F'];
+  var SE_REASON = '\uD83C\uDF92 Sekkesjekken';
+  // Vanlig norsk skoleuke: gym på tirsdag, svømming på torsdag, matpakke og flaske hver dag,
+  // og to ting som bare skal med når meldinga sier det.
+  var SE_START = [['seI1', '\uD83D\uDC55', 2, null], ['seI2', '\uD83C\uDFCA', 4, null], ['seI3', '\uD83E\uDD6A', null, null],
+    ['seI4', '\uD83E\uDD64', null, null], ['seI5', '\uD83C\uDF27\uFE0F', null, 'rain'], ['seI6', '\uD83E\uDDE4', null, 'cold']];
+  var seEmoPick = 0, seWhoPick = '', seModePick = 'all', seWdPick = 1, seWxPick = 'rain';
+
+  function seRules() {
+    var L = (S.bagRules || []).slice();
+    L.sort(function (a, b) { return (a.sort - b.sort) || (a.created_at < b.created_at ? -1 : 1); });
+    return L;
+  }
+  // Sekken pakkes for i MORGEN – det er hele poenget med å gjøre det om kvelden
+  function seDate() { var d = new Date(); d.setDate(d.getDate() + 1); return d; }
+  function seDay() { return ymd(seDate()); }
+  function seWd() { return seDate().getDay(); }
+  function seWdTxt(n) { return t('seD' + n); }
+  // Hva meldinga sier om i morgen. null betyr at vi ikke vet ennå.
+  function seWx() {
+    var w = WX.tmr; if (!w) return null;
+    var c = w.code, snow = (c >= 71 && c <= 77) || (c >= 85 && c <= 86);
+    return {
+      snow: snow,
+      rain: !snow && ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (w.prec != null && w.prec >= 1)),
+      cold: w.tmin != null && w.tmin < 1
+    };
+  }
+  function seCalHit(word) {
+    var needle = String(word || '').toLowerCase(), day = seDay(), hit = false;
+    if (!needle) return false;
+    S.events.forEach(function (e) {
+      if (e.day !== day) return;
+      if (String(e.title || '').toLowerCase().indexOf(needle) >= 0) hit = true;
+    });
+    return hit;
+  }
+  // Tomt svar = skal ikke med i morgen. Ellers hvorfor den skal med, så barnet skjønner det.
+  function seMatch(r) {
+    var why = '';
+    if (r.weekday != null) { if (r.weekday !== seWd()) return ''; why = 'day'; }
+    if (r.weather) { var w = seWx(); if (!w || !w[r.weather]) return ''; why = r.weather; }
+    if (r.on_word) { if (!seCalHit(r.on_word)) return ''; why = 'cal'; }
+    return why || 'always';
+  }
+  function seWhyTxt(r) {
+    var why = seMatch(r);
+    if (why === 'day') return t('seWhyDay') + ' ' + seWdTxt(r.weekday);
+    if (why === 'rain') return t('seWhyRain');
+    if (why === 'cold') return t('seWhyCold');
+    if (why === 'snow') return t('seWhySnow');
+    if (why === 'cal') return t('seWhyCal');
+    return t('seWhyAlways');
+  }
+  // Barna først. Er det ingen barn, tar vi hele husstanden, som Morgenruta gjør.
+  function sePeople() {
+    var K = kids(); if (!K.length) K = moPeople();
+    var out = K.slice();
+    seRules().forEach(function (r) {
+      if (!r.member_id) return;
+      var has = false, i;
+      for (i = 0; i < out.length; i++) if (out[i].id === r.member_id) has = true;
+      if (!has) { var m = memberById(r.member_id); if (m) out.push(m); }
+    });
+    return out;
+  }
+  function seFor(mid) {
+    return seRules().filter(function (r) {
+      if (r.member_id && r.member_id !== mid) return false;
+      return !!seMatch(r);
+    });
+  }
+  function sePacked(mid) {
+    var out = {}, day = seDay();
+    (S.bagPacked || []).forEach(function (x) { if (x.member_id === mid && x.day === day) out[x.rule_id] = 1; });
+    return out;
+  }
+  function seDone(mid) { var p = sePacked(mid), n = 0; seFor(mid).forEach(function (r) { if (p[r.id]) n++; }); return n; }
+  function seFull(mid) { var L = seFor(mid); return L.length > 0 && seDone(mid) >= L.length; }
+  function seTotal() { var n = 0; sePeople().forEach(function (m) { n += seFor(m.id).length; }); return n; }
+  function seLeft() { var n = 0; sePeople().forEach(function (m) { n += seFor(m.id).length - seDone(m.id); }); return n; }
+  function seAllIn() { return seTotal() > 0 && seLeft() === 0; }
+  // Sant hvis familien har værregler som er holdt utenfor fordi meldinga ikke er hentet ennå
+  function seWxWaiting() {
+    if (seWx()) return false;
+    var any = false;
+    seRules().forEach(function (r) { if (r.weather) any = true; });
+    return any;
+  }
+  // Stjerna gis én gang per barn per kveld, selv om noen hekter av og på igjen
+  function seStarToday(id) {
+    var day = ymd(new Date()), got = false;
+    (S.log || []).forEach(function (x) { if (x.kid_id === id && x.reason === SE_REASON && ymd(new Date(x.created_at)) === day) got = true; });
+    return got;
+  }
+  // Klikket når sekken lukkes: to korte, tørre smell – ikke en melodi
+  function seClick() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var c = seClick.c || (seClick.c = new AC()); if (c.resume) c.resume();
+      var t0 = c.currentTime + 0.03;
+      [[0, 1320], [0.09, 990]].forEach(function (x) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'square'; o.frequency.value = x[1];
+        g.gain.setValueAtTime(0.0001, t0 + x[0]);
+        g.gain.exponentialRampToValueAtTime(0.06, t0 + x[0] + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + x[0] + 0.07);
+        o.connect(g); g.connect(c.destination); o.start(t0 + x[0]); o.stop(t0 + x[0] + 0.09);
+      });
+    } catch (e) {}
+  }
+  // Selve sekken. Lokket står åpent til alt er i, og legger seg ned når sekken er full.
+  function seBagSvg(mid) {
+    var items = seFor(mid), p = sePacked(mid), inBag = [], i;
+    for (i = 0; i < items.length; i++) if (p[items[i].id]) inBag.push(items[i]);
+    var full = items.length > 0 && inBag.length >= items.length;
+    // Opptil seks ting synlig inni sekken, i to rader
+    var slots = [[42, 84], [60, 84], [78, 84], [42, 108], [60, 108], [78, 108]];
+    var things = '';
+    inBag.slice(0, 6).forEach(function (r, n) {
+      var s = slots[n];
+      things += '<text class="sething' + (S.seJust === r.id ? ' sedrop' : '') + '" x="' + s[0] + '" y="' + s[1] + '" text-anchor="middle">' + esc(r.emoji || '\uD83C\uDF92') + '</text>';
+    });
+    if (inBag.length > 6) things += '<text class="semore" x="60" y="134" text-anchor="middle">+' + (inBag.length - 6) + '</text>';
+    // Lokket ligger nede når alt er i, og er løftet opp så man ser rett ned i sekken ellers
+    // Er alt i, er sekken lukket – da ser man ikke inn i den, og tingene tegnes ikke
+    return '<svg class="sebag' + (full ? ' sefull' : '') + '" viewBox="0 0 120 150" aria-hidden="true">' +
+      '<path class="sestrap" d="M44 44 C44 18 76 18 76 44" />' +
+      '<rect class="sebody" x="16" y="48" width="88" height="94" rx="18" ry="18" />' +
+      (full ? '' : '<rect class="seinside" x="26" y="58" width="68" height="58" rx="12" ry="12" />' + things) +
+      '<rect class="sepocket" x="32" y="114" width="56" height="26" rx="10" ry="10" />' +
+      '<g class="seflap" transform="translate(0 ' + (full ? '0' : '-36') + ')">' +
+      '<path d="M16 62 C16 48 26 40 60 40 C94 40 104 48 104 62 L104 72 C104 79 97 82 60 82 C23 82 16 79 16 72 Z" />' +
+      '<rect class="seclip" x="52" y="78" width="16" height="11" rx="4" ry="4" />' +
+      '</g></svg>';
+  }
+  function seCountTxt() {
+    if (!seTotal()) return t('seNothing');
+    if (seAllIn()) return t('seClosed') + ' \uD83C\uDF92';
+    return seLeft() + ' ' + t('seLeft') + ' ' + t('seOf') + ' ' + seTotal();
+  }
+  // Kort på Hjem fra ettermiddagen: hvor mange ting som mangler, og hvem det gjelder
+  function seHome() {
+    var h = new Date().getHours();
+    if (h < 15 || h > 22) return '';
+    if (!S.family || !seTotal()) return '';
+    if (seAllIn()) return '<button class="next senext" data-act="gokveld"><span class="av s nx dnemo">\uD83C\uDF92</span><span><b>' + esc(t('seClosed')) + '</b> ' + esc(t('seHomeCard')) + '</span></button>';
+    var miss = [];
+    sePeople().forEach(function (m) { if (!seFull(m.id)) miss.push(firstName(m.name)); });
+    return '<button class="next senext seopen" data-act="gokveld"><span class="av s nx dnemo">\uD83C\uDF92</span><span><b>' + esc(seCountTxt()) + '</b> ' +
+      esc(miss.length ? miss.slice(0, 3).join(', ') : t('seHomeCard')) + '</span></button>';
+  }
+  // Kortet i Kveldsruta, rett under «Dette venter i morgen»
+  function seCard() {
+    var P = sePeople(), rules = seRules();
+    var out = '<div class="card secard' + (seAllIn() ? ' seshut' : '') + '"><h2>\uD83C\uDF92 ' + esc(t('seTitle')) + '</h2>' +
+      '<div class="semute">' + esc(t('seTomorrowIs') + ' ' + seWdTxt(seWd())) + '</div>' +
+      (rules.length ? '<div class="sebig" id="sebig">' + esc(seCountTxt()) + '</div>' : '');
+    if (!rules.length) {
+      out += '<div class="emptybox"><div class="emptyemo">\uD83C\uDF92</div><div class="mute">' + esc(t('seEmpty')) + '</div></div>';
+      if (isAdult()) out += '<button class="big" data-act="sestarter">\uD83D\uDDD3\uFE0F ' + esc(t('seStarter')) + '</button>';
+    } else if (!P.length) {
+      out += '<div class="mute">' + esc(t('seNobody')) + '</div>';
+    } else {
+      out += P.map(function (m) {
+        var items = seFor(m.id), p = sePacked(m.id), n = seDone(m.id), full = seFull(m.id);
+        if (!items.length) return '';
+        return '<div class="seperson' + (full ? ' on' : '') + '">' +
+          '<div class="row seph">' + av(m, 's') + '<div class="grow"><b>' + esc(firstName(m.name)) + '</b>' +
+          '<div class="mute">' + (full ? esc(t('seAllIn')) + ' \uD83C\uDF92' : n + ' ' + esc(t('seOf')) + ' ' + items.length) + '</div></div></div>' +
+          '<div class="sesplit"><div class="sebagbox">' + seBagSvg(m.id) + '</div>' +
+          '<div class="seitems">' + items.map(function (r) {
+            return '<button class="seitem' + (p[r.id] ? ' on' : '') + '" data-act="sepack" data-m="' + esc(m.id) + '" data-r="' + esc(r.id) + '">' +
+              '<span class="seemo">' + esc(r.emoji || '\uD83C\uDF92') + '</span>' +
+              '<span class="setxt"><b>' + esc(r.text) + '</b><i>' + esc(seWhyTxt(r)) + '</i></span>' +
+              '<span class="setick">' + (p[r.id] ? '\u2713' : '') + '</span></button>';
+          }).join('') + '</div></div></div>';
+      }).join('');
+      if (!seTotal()) out += '<div class="mute">' + esc(t('seNothing')) + '</div>';
+    }
+    if (seWxWaiting()) out += '<div class="mute sewait">\u2601\uFE0F ' + esc(t('seWxWait')) + '</div>';
+    out += '</div>';
+    if (isAdult()) out += seEditCard();
+    return out;
+  }
+  // Ukeplanen, bare for voksne, og lukket til noen åpner den
+  function seEditCard() {
+    var rules = seRules();
+    if (!S.seEdit) return '<button class="big sebtn" data-act="seedit">\u2699\uFE0F ' + esc(t('seRules')) + (rules.length ? ' (' + rules.length + ')' : '') + '</button>';
+    var P = moPeople();
+    var out = '<div class="card"><h2>\u2699\uFE0F ' + esc(t('seRules')) + '</h2>';
+    out += rules.map(function (r) {
+      var who = r.member_id ? memberById(r.member_id) : null;
+      var when = r.weather ? t('seWx' + r.weather.charAt(0).toUpperCase() + r.weather.slice(1)) : r.on_word ? '\uD83D\uDCC5 ' + r.on_word : r.weekday != null ? seWdTxt(r.weekday) : t('seEveryDay');
+      return '<div class="item row"><span class="seemo sesm">' + esc(r.emoji || '\uD83C\uDF92') + '</span><div class="grow txt">' + esc(r.text) +
+        ' <span class="mute">\u00B7 ' + esc(when) + ' \u00B7 ' + esc(who ? firstName(who.name) : t('seAllKids')) + '</span></div>' +
+        '<button class="ghost" data-act="sedel" data-r="' + esc(r.id) + '">\u2715</button></div>';
+    }).join('');
+    out += '<div class="senew"><div class="row"><input class="grow" id="setxt" maxlength="40" placeholder="' + esc(t('seWhat')) + '" autocomplete="off"></div>';
+    out += '<div class="wrapflex seemos">' + SE_EMO.map(function (e, i) {
+      return '<button type="button" class="chip seemochip' + (i === seEmoPick ? ' on' : '') + '" data-act="seemo" data-n="' + i + '">' + e + '</button>';
+    }).join('') + '</div>';
+    out += '<div class="mute setitle">' + esc(t('seWhen')) + '</div><div class="wrapflex">' +
+      [['all', t('seEveryDay')], ['day', t('seOnDay')], ['wx', t('seOnWx')], ['cal', t('seOnWord')]].map(function (x) {
+        return '<button type="button" class="chip' + (seModePick === x[0] ? ' on' : '') + '" data-act="semode" data-n="' + x[0] + '">' + esc(x[1]) + '</button>';
+      }).join('') + '</div>';
+    if (seModePick === 'day') out += '<div class="wrapflex">' + [1, 2, 3, 4, 5, 6, 0].map(function (n) {
+      return '<button type="button" class="chip' + (seWdPick === n ? ' on' : '') + '" data-act="sewd" data-n="' + n + '">' + esc(seWdTxt(n)) + '</button>';
+    }).join('') + '</div>';
+    if (seModePick === 'wx') out += '<div class="wrapflex">' + [['rain', '\uD83C\uDF27\uFE0F ' + t('seWxRain')], ['cold', '\uD83E\uDDE4 ' + t('seWxCold')], ['snow', '\u2744\uFE0F ' + t('seWxSnow')]].map(function (x) {
+      return '<button type="button" class="chip' + (seWxPick === x[0] ? ' on' : '') + '" data-act="sewx" data-n="' + x[0] + '">' + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+    if (seModePick === 'cal') out += '<div class="row"><input class="grow" id="seword" maxlength="30" placeholder="' + esc(t('seWordPh')) + '" autocomplete="off"></div>';
+    out += '<div class="mute setitle">' + esc(t('seWho')) + '</div><div class="wrapflex"><button type="button" class="chip' + (seWhoPick ? '' : ' on') + '" data-act="sewho" data-id="">' + esc(t('seAllKids')) + '</button>' +
+      P.map(function (m) { return '<button type="button" class="chip' + (seWhoPick === m.id ? ' on' : '') + '" data-act="sewho" data-id="' + esc(m.id) + '">' + esc(m.avatar + ' ' + firstName(m.name)) + '</button>'; }).join('') + '</div>';
+    out += '<button class="pri big" data-act="seadd">+ ' + esc(t('seAdd')) + '</button></div></div>';
+    return out;
+  }
+  // Huker av og på. Samme mønster som kveldsstegene: unik på familie+dag+person+ting.
+  function sePack(mid, rid) {
+    if (!S.family || !mid || !rid) return;
+    var day = seDay(), had = !!sePacked(mid)[rid];
+    var wasFull = seFull(mid), wasAll = seAllIn();
+    S.bagPacked = S.bagPacked || [];
+    if (had) S.bagPacked = S.bagPacked.filter(function (x) { return !(x.member_id === mid && x.rule_id === rid && x.day === day); });
+    else S.bagPacked.push({ family_id: S.family.id, day: day, member_id: mid, rule_id: rid });
+    S.bagBusy = true;
+    S.seJust = had ? '' : rid;
+    var full = !had && seFull(mid) && !wasFull, nowAll = seAllIn(), m = memberById(mid);
+    render();
+    setTimeout(function () { S.seJust = ''; }, 900);
+    if (full && m) { seClick(); burst('\uD83C\uDF92', 5, firstName(m.name) + ' \u2013 ' + t('seAllIn')); }
+    if (nowAll && !wasAll && S.seCheer !== day) { S.seCheer = day; if (!full) seClick(); }
+    var q = 'family_id=eq.' + S.family.id + '&day=eq.' + day + '&member_id=eq.' + mid + '&rule_id=eq.' + rid;
+    var job = had ? remove('bag_packed', q)
+      : api('POST', '/rest/v1/bag_packed?on_conflict=family_id,day,member_id,rule_id', { family_id: S.family.id, day: day, member_id: mid, rule_id: rid }, { Prefer: 'resolution=merge-duplicates,return=representation' });
+    job = job.then(function () {
+      if (!(full && m && m.role === 'kid') || seStarToday(mid)) return null;
+      return insert('star_log', { family_id: S.family.id, kid_id: mid, delta: 1, reason: SE_REASON, by_id: S.me.id }).then(function (r) { if (r) S.log.unshift(r); });
+    });
+    run(job.then(function () { S.bagBusy = false; return refreshNow(); }, function (e) { S.bagBusy = false; throw e; }));
+  }
+  function seAdd() {
+    var el = $('setxt'), v = el ? el.value.trim() : '';
+    if (!v) { toast(t('seNeedWhat')); return; }
+    var word = null;
+    if (seModePick === 'cal') {
+      var we = $('seword'); word = we ? we.value.trim() : '';
+      if (!word) { toast(t('seNeedWord')); return; }
+    }
+    var row = {
+      family_id: S.family.id, text: v.slice(0, 40), emoji: SE_EMO[seEmoPick] || '\uD83C\uDF92',
+      member_id: seWhoPick || null,
+      weekday: seModePick === 'day' ? seWdPick : null,
+      weather: seModePick === 'wx' ? seWxPick : null,
+      on_word: word, sort: seRules().length, by_id: S.me.id
+    };
+    if (el) el.value = '';
+    S.bagBusy = true;
+    run(insert('bag_rules', row).then(function (r) {
+      if (r) { S.bagRules = (S.bagRules || []).concat([r]); }
+      S.bagBusy = false; render();
+    }, function (e) { S.bagBusy = false; throw e; }));
+  }
+  function seDel(rid) {
+    if (!rid || !confirm(t('seDelQ'))) return;
+    S.bagRules = (S.bagRules || []).filter(function (x) { return x.id !== rid; });
+    S.bagPacked = (S.bagPacked || []).filter(function (x) { return x.rule_id !== rid; });
+    render();
+    run(remove('bag_rules', 'family_id=eq.' + S.family.id + '&id=eq.' + rid));
+  }
+  // Seks ting som passer en vanlig skoleuke, på familiens eget språk
+  function seStarter() {
+    var rows = SE_START.map(function (x, i) {
+      return { family_id: S.family.id, text: t(x[0]), emoji: x[1], member_id: null, weekday: x[2], weather: x[3], on_word: null, sort: i, by_id: S.me.id };
+    });
+    S.bagBusy = true;
+    run(api('POST', '/rest/v1/bag_rules', rows, { Prefer: 'return=representation' }).then(function (r) {
+      if (r && r.length) S.bagRules = (S.bagRules || []).concat(r);
+      S.bagBusy = false; S.seEdit = false; render(); toast(t('seStarted') + ' \uD83C\uDF92');
+    }, function (e) { S.bagBusy = false; throw e; }));
   }
 
   // ---------- Turtavla: «Hvem sin tur er det?» – husarbeidet som husker seg selv.
@@ -2790,6 +3095,24 @@
     if (a === 'turstart') { turStarter(); return; }
     if (a === 'gokveld') { S.tab = 'lists'; S.listTab = 'kveld'; ls('tab', 'lists'); render(); window.scrollTo(0, 0); return; }
     if (a === 'kvtick') { kvTick(el.getAttribute('data-m'), el.getAttribute('data-s')); return; }
+    if (a === 'sepack') { sePack(el.getAttribute('data-m'), el.getAttribute('data-r')); return; }
+    if (a === 'seedit') { S.seEdit = !S.seEdit; render(); return; }
+    if (a === 'sestarter') { seStarter(); return; }
+    if (a === 'seadd') { seAdd(); return; }
+    if (a === 'sedel') { seDel(el.getAttribute('data-r')); return; }
+    if (a === 'seemo' || a === 'semode' || a === 'sewd' || a === 'sewx' || a === 'sewho') {
+      // Holder på det som alt er skrevet, så valget ikke tømmer feltene
+      var sk0 = $('setxt') ? $('setxt').value : '', sk1 = $('seword') ? $('seword').value : '';
+      if (a === 'seemo') seEmoPick = +el.getAttribute('data-n') || 0;
+      if (a === 'semode') seModePick = el.getAttribute('data-n');
+      if (a === 'sewd') seWdPick = +el.getAttribute('data-n') || 0;
+      if (a === 'sewx') seWxPick = el.getAttribute('data-n');
+      if (a === 'sewho') seWhoPick = el.getAttribute('data-id') || '';
+      render();
+      if ($('setxt')) $('setxt').value = sk0;
+      if ($('seword')) $('seword').value = sk1;
+      return;
+    }
     if (a === 'kvlamp') { lampSave({ is_on: true, mode: 'night', color: '#ffb36b' }); toast(t('kvLampOn')); return; }
     if (a === 'kvsave') {
       var kvv = $('kvat') ? $('kvat').value : '';

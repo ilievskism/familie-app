@@ -790,3 +790,82 @@ html.night .tunext.tumine b { color: #7fe0ab; }
 @media (prefers-reduced-motion: reduce) {
   .tuhop.go, .tuhop.go .tuhopi, .tuface.tuland { -webkit-animation: none; animation: none; -webkit-transition: none; transition: none; }
 }
+
+/* ---------- Sekkesjekken: hva skal i sekken til i morgen (C17, 2.1.2027)
+   Magien: sekken fylles opp ting for ting, og lokket legger seg ned naar alt er i.
+   Safari 12-trygt: bare margin, float, -webkit-prefiks og enkle velgere. */
+.secard { position: relative; }
+.secard .semute { font-size: 13px; color: var(--mute); }
+.secard .sebig { font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.14; margin: 8px 0 12px; color: #b4762c; }
+html.night .secard .sebig { color: #f0c07a; }
+.secard.seshut .sebig { color: #2f9e68; }
+html.night .secard.seshut .sebig { color: #7fe0ab; }
+.sewait { font-size: 12px; margin-top: 10px; }
+.seperson { margin-top: 14px; }
+.seperson + .seperson { border-top: 1px solid var(--line); padding-top: 14px; }
+.seperson .seph b { font-size: 16px; }
+.seperson.on .seph b { color: #2f9e68; }
+html.night .seperson.on .seph b { color: #7fe0ab; }
+/* Sekken til venstre, tingene til hoeyre. Floats, fordi flex-gap ikke finnes i Safari 12. */
+.sesplit { margin-top: 8px; overflow: hidden; }
+.sebagbox { float: left; width: 96px; margin-right: 12px; }
+.seitems { overflow: hidden; }
+.sebag { display: block; width: 96px; height: 120px; }
+.sebag .sestrap { fill: none; stroke: #c98b3c; stroke-width: 7; stroke-linecap: round; }
+html.night .sebag .sestrap { stroke: #a8712e; }
+.sebag .sebody { fill: #e8a24a; stroke: #c07f2c; stroke-width: 2; }
+html.night .sebag .sebody { fill: #b9792f; stroke: #8d5a1f; }
+.sebag .sepocket { fill: #f2bd73; stroke: #c07f2c; stroke-width: 2; }
+html.night .sebag .sepocket { fill: #cf9048; stroke: #8d5a1f; }
+.sebag .seinside { fill: #7a4f1b; }
+html.night .sebag .seinside { fill: #4e3110; }
+.sebag .seflap path { fill: #d9913a; stroke: #b0721f; stroke-width: 2; }
+html.night .sebag .seflap path { fill: #a96c26; stroke: #7d4f1a; }
+.sebag .seclip { fill: #7d5a23; }
+.sebag .seflap { -webkit-transition: -webkit-transform .5s ease-out; transition: transform .5s ease-out; }
+.sebag .sething { font-size: 19px; }
+.sebag .semore { font-size: 15px; font-weight: 800; fill: #fff; }
+/* Tingen som nettopp ble huket av, faller ned i sekken */
+.sebag .sedrop { -webkit-animation: sedrop .6s ease-out; animation: sedrop .6s ease-out; }
+@-webkit-keyframes sedrop { 0% { -webkit-transform: translateY(-34px); opacity: 0; } 70% { -webkit-transform: translateY(3px); opacity: 1; } 100% { -webkit-transform: translateY(0); } }
+@keyframes sedrop { 0% { transform: translateY(-34px); opacity: 0; } 70% { transform: translateY(3px); opacity: 1; } 100% { transform: translateY(0); } }
+/* Klikket: hele sekken gjoer et lite sprett naar lokket lukker seg */
+.sebag.sefull { -webkit-animation: seshut .45s ease-out; animation: seshut .45s ease-out; }
+@-webkit-keyframes seshut { 0% { -webkit-transform: scale(1); } 45% { -webkit-transform: scale(1.07); } 100% { -webkit-transform: scale(1); } }
+@keyframes seshut { 0% { transform: scale(1); } 45% { transform: scale(1.07); } 100% { transform: scale(1); } }
+/* Tingene som skal med */
+.seitem { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 8px 10px; min-height: 0;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 14px; -webkit-box-sizing: border-box; box-sizing: border-box; }
+.seitem .seemo { display: inline-block; vertical-align: middle; width: 26px; font-size: 19px; }
+.seitem .setxt { display: inline-block; vertical-align: middle; width: 74%; }
+.seitem .setxt b { display: block; font-size: 14px; line-height: 1.2; }
+.seitem .setxt i { display: block; font-style: normal; font-size: 11px; color: var(--mute); margin-top: 1px; }
+.seitem .setick { float: right; width: 20px; height: 20px; line-height: 19px; margin-top: 4px; text-align: center;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 800; color: transparent; }
+.seitem.on { background: -webkit-linear-gradient(top, #ffe0b0, #f0b261); background: linear-gradient(to bottom, #ffe0b0, #f0b261); border-color: rgba(192, 127, 44, .55); }
+.seitem.on .setxt b { color: #6b4410; }
+.seitem.on .setxt i { color: #8a6124; }
+.seitem.on .setick { background: #2f9e68; border-color: #2f9e68; color: #fff; }
+.seitem:active { -webkit-transform: scale(.985); transform: scale(.985); }
+html.night .seitem.on { background: -webkit-linear-gradient(top, #c9944b, #9a6a28); background: linear-gradient(to bottom, #c9944b, #9a6a28); }
+html.night .seitem.on .setxt b { color: #3a2608; }
+html.night .seitem.on .setxt i { color: #5a400f; }
+/* Ukeplanen: knappen som aapner den, og skjemaet under */
+.sebtn { margin-top: 10px; }
+.seemo.sesm { display: inline-block; width: 26px; font-size: 18px; }
+.senew { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.senew .setitle { font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+.seemos { font-size: 0; }
+.seemos .seemochip { font-size: 19px; padding: 5px 9px; margin: 0 6px 6px 0; }
+.seemos .seemochip.on { background: var(--acc); }
+.senext.seopen b { color: #b4762c; }
+html.night .senext.seopen b { color: #f0c07a; }
+@media (min-width: 700px) {
+  .secard .sebig { font-size: 31px; }
+  .sebagbox, .sebag { width: 112px; }
+  .sebag { height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sebag .sedrop, .sebag.sefull { -webkit-animation: none; animation: none; }
+  .sebag .seflap { -webkit-transition: none; transition: none; }
+}
