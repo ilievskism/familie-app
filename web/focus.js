@@ -36,7 +36,7 @@
   var KID = '';
 
   function dayKey() { return F.ymd(new Date()); }
-  function rkey() { return 'rt_' + KIND + '_' + (KID || 'all') + '_' + dayKey(); }
+  function rkey(kind) { return 'rt_' + (kind || KIND) + '_' + (KID || 'all') + '_' + dayKey(); }
   function doneMap() { return F.ls(rkey()) || {}; }
   function focusTask() {
     var open = (S.items || []).filter(function (i) { return i.list === 'todo' && !i.done; });
@@ -97,7 +97,7 @@
     out += '<div class="wrapflex" style="margin-top:10px"><button class="chip" type="submit" data-b="now">' + esc(tx('now')) + '</button>';
     out += '<button class="chip" type="submit" data-b="today">' + esc(tx('today')) + '</button>';
     out += '<button class="chip" type="submit" data-b="later">' + esc(tx('later')) + '</button></div></form>';
-    out += '<div class="card"><h2>' + esc(tx('launch')) + '</h2>';
+    out += '<div class="card" id="routine"><h2>' + esc(tx('launch')) + '</h2>';
     if (kids.length) {
       out += '<div class="mute">' + esc(tx('pickKid')) + '</div><div class="wrapflex" style="margin:8px 0">';
       for (i = 0; i < kids.length; i++) out += '<button class="chip ' + (KID === kids[i].id ? 'on' : '') + '" data-act="fokid" data-id="' + kids[i].id + '">' + esc(kids[i].avatar + ' ' + kids[i].name) + '</button>';
@@ -126,9 +126,22 @@
   var prev = window.FHX || {};
   window.FHX = prev;
   prev.focus = view;
+  // Hjem leser samme prioritering og dagslogg som Fokus uten å endre valgt rutine.
+  prev.nextFocus = function () {
+    var kind = new Date().getHours() < 15 ? 'morning' : 'evening';
+    var steps = STEPS[kind], done = F.ls(rkey(kind)) || {}, n = 0, next = '';
+    steps.forEach(function (step) {
+      if (done[step[0]]) n++;
+      else if (!next) next = tx(step[0]);
+    });
+    var kid = KID && F.memberById(KID);
+    return { task: focusTask(), kind: kind, label: tx(kind === 'morning' ? 'morn' : 'eve') + (kid ? ' · ' + kid.name : ''),
+      step: next || tx('launchOk'), completed: n, total: steps.length };
+  };
   var oldClick = prev.click;
   prev.click = function (a, el, id, ev) {
     if (oldClick && oldClick(a, el, id, ev) === true) return true;
+    if (a === 'goroutine') { KIND = el.getAttribute('data-k'); S.tab = 'focus'; F.ls('tab', 'focus'); F.render(); $('routine').scrollIntoView(); return true; }
     if (a === 'fomin') {
       TMR.minutes = +el.getAttribute('data-n') || 15;
       TMR.total = TMR.minutes * 60000; TMR.left = TMR.total; TMR.run = true; TMR.done = false; TMR.at = Date.now();

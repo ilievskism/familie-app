@@ -12,6 +12,9 @@
   // ------------------------------------------------------------------ Tekster
   var D = {
     no: {
+      brand: 'Familie Hjem', together: 'Familien', ideas: 'For dere', homeHere: 'Hjemme', homeUnknown: 'Ingen bekreftet hjemme',
+      homeSetup: 'Angi hjem', homeHint: 'Når du er hjemme, kan du lagre posisjonen på denne enheten. Grønn ring viser hvem som har delt en posisjon innenfor 150 m de siste 5 minuttene.',
+      homeSave: 'Bruk posisjonen min her', homeClear: 'Glem hjemmepunktet', homeError: 'Kunne ikke lagre en nøyaktig posisjon. Prøv igjen.',
       keepCam: 'Hold kamera klart', keepCamSub: 'Safari på iPad spør om kamera hver gang. Med denne på spør den bare én gang så lenge fanen er åpen.', keepOn: 'På', keepOff: 'Av', camReady: 'Kamera klart – ingen flere spørsmål i denne fanen', camOff: 'Slå av kamera', camTip: 'Tips: Slå på Begrenset tilgang (Innstillinger → Tilgjengelighet), så holder Safari-fanen seg åpen.',
       home: 'Hjem', chat: 'Chat', lists: 'Lister', cal: 'Kalender', stars: 'Stjerner', set: 'Innstillinger',
       full: 'Fullskjerm', fullT: 'Fullskjerm uten adresselinje', full1: 'Trykk på Del-knappen i Safari: firkanten med pil opp, øverst til høyre.', full2: 'Velg «Legg til på Hjem-skjerm», og trykk «Legg til».', full3: 'Åpne Familie fra det nye ikonet. iPaden logger seg inn selv.', fullCam: 'Er dette en kamera-iPad? Da trenger du ikke gjøre dette. Kameraet går i fullskjerm når du trykker på skjermen.', quickPh: 'Hva skjer hos deg?', pic: 'Bilde', now: 'nå', yest: 'i går', shareNew: 'Del et øyeblikk', caption: 'Skriv noe om bildet …', post: 'Del med familien', reply: 'Svar', ring: 'Ring', gotStars: 'fikk stjerner', likes: 'liker dette', skyDay: 'Dagens bilde', facePic: 'Velg profilbilde', whoShares: 'Hvem deler?', quiet: 'har ikke delt noe i dag. Send en klem?', firstT: 'Her kommer dagene deres', firstS: 'Del det første bildet, så dukker det opp hos alle: på telefonen, på iPaden og hos besteforeldrene.', upNext: 'Snart', moreNext: 'Vis mer som skjer', morning: 'God morgen', day: 'Hei', evening: 'God kveld', night: 'God natt', call: 'Ring noen', today: 'I dag og i morgen', nothing: 'Ingenting i kalenderen.',
@@ -49,6 +52,9 @@
       badCode: 'Fant ingen familie med den koden', joinAs: 'Bli med som {name}', shopDone: 'Krysset av 🛒', todoDone: 'Bra jobba! ✅', hug: 'Klem', love: 'Elsker deg', wave: 'Vink', laugh: 'Haha', hugSent: 'Sendt til familien 💌', cam: 'Kamera', map: 'Kart', locAllow: 'Kan dele posisjon på kartet (foreldregodkjent)', err: 'Noe gikk galt. Prøv igjen.', mcCall: 'Ring', mcFocus: 'Fokus', mcGames: 'Spill', mcArchive: 'Lydarkiv', secTitle: 'Sikkerhet', secRls: 'Bare din familie kan se dataene. Databasen er låst med Row-Level Security.', secAnon: 'Ingen e-post eller passord lagres. Hver enhet logger inn anonymt.', secTrack: 'Ingen sporing og ingen reklame.', secMem: 'tilkoblede familiemedlemmer', offline: 'Ingen forbindelse – prøver igjen …', copied: 'Kopiert ✅', share: 'Del lenke'
     },
     mk: {
+      brand: 'Семеен дом', together: 'Семејството', ideas: 'За вас', homeHere: 'Дома', homeUnknown: 'Нема потврдено присуство дома',
+      homeSetup: 'Постави дом', homeHint: 'Кога си дома, зачувај ја локацијата на овој уред. Зелен прстен покажува кој споделил локација во радиус од 150 м во последните 5 минути.',
+      homeSave: 'Користи ја мојата локација', homeClear: 'Заборави ја локацијата на домот', homeError: 'Не можевме да зачуваме точна локација. Обиди се повторно.',
       keepCam: 'Камерата нека биде подготвена', keepCamSub: 'Safari на iPad прашува за камера секој пат. Со ова вклучено прашува само еднаш додека табот е отворен.', keepOn: 'Вклучено', keepOff: 'Исклучено', camReady: 'Камерата е подготвена – нема повеќе прашања во овој таб', camOff: 'Исклучи ја камерата', camTip: 'Совет: Вклучи Водич за пристап (Поставки → Пристапност), за табот во Safari да остане отворен.',
       home: 'Дома', chat: 'Чет', lists: 'Листи', cal: 'Календар', stars: 'Ѕвездички', set: 'Поставки',
       full: 'Цел екран', fullT: 'Цел екран без лента за адреса', full1: 'Допри го копчето Сподели во Safari: квадрат со стрелка нагоре.', full2: 'Избери „Add to Home Screen“ и потврди.', full3: 'Отвори Familie од новата икона.', fullCam: 'Ако овој iPad е камера, ова не е потребно. Камерата оди на цел екран кога ќе го допреш екранот.', quickPh: 'Што има кај тебе?', pic: 'Слика', now: 'сега', yest: 'вчера', shareNew: 'Сподели момент', caption: 'Напиши нешто за сликата …', post: 'Сподели со семејството', reply: 'Одговори', ring: 'Ѕвони', gotStars: 'доби ѕвездички', likes: 'го сака ова', skyDay: 'Слика на денот', facePic: 'Избери профилна слика', whoShares: 'Кој споделува?', quiet: 'денес нема споделено ништо. Прати гушка?', firstT: 'Тука доаѓаат вашите денови', firstS: 'Споделете ја првата слика и ќе се појави кај сите.', upNext: 'Наскоро', moreNext: 'Покажи уште', morning: 'Добро утро', day: 'Здраво', evening: 'Добра вечер', night: 'Добра ноќ', call: 'Повикај некого', today: 'Денес и утре', nothing: 'Ништо во календарот.',
@@ -86,6 +92,9 @@
       badCode: 'Нема семејство со тој код', joinAs: 'Приклучи се како {name}', shopDone: 'Означено 🛒', todoDone: 'Браво! ✅', hug: 'Гушка', love: 'Те сакам', wave: 'Мавтање', laugh: 'Хаха', hugSent: 'Испратено 💌', cam: 'Камера', map: 'Мапа', locAllow: 'Може да ја споделува локацијата (одобрено од родител)', err: 'Нешто тргна наопаку. Пробај пак.', mcCall: 'Повик', mcFocus: 'Фокус', mcGames: 'Игри', mcArchive: 'Звук', secTitle: 'Безбедност', secRls: 'Само вашето семејство ги гледа податоците.', secAnon: 'Не се чува е-пошта или лозинка.', secTrack: 'Нема следење и нема реклами.', secMem: 'поврзани членови', offline: 'Нема врска – се обидува пак …', copied: 'Копирано ✅', share: 'Сподели линк'
     },
     en: {
+      brand: 'Family Home', together: 'Family', ideas: 'For you', homeHere: 'At home', homeUnknown: 'Nobody confirmed at home',
+      homeSetup: 'Set home', homeHint: 'When you are home, save your location on this device. A green ring shows who shared a location within 150 m in the last 5 minutes.',
+      homeSave: 'Use my current location', homeClear: 'Forget home location', homeError: 'Could not save an accurate location. Please try again.',
       keepCam: 'Keep camera ready', keepCamSub: 'Safari on iPad asks about the camera every time. With this on it asks only once while the tab stays open.', keepOn: 'On', keepOff: 'Off', camReady: 'Camera ready – no more prompts in this tab', camOff: 'Turn off camera', camTip: 'Tip: Turn on Guided Access (Settings → Accessibility) so the Safari tab stays open.',
       home: 'Home', chat: 'Chat', lists: 'Lists', cal: 'Calendar', stars: 'Stars', set: 'Settings',
       full: 'Full screen', fullT: 'Full screen without the address bar', full1: 'Tap the Share button in Safari: the square with an arrow.', full2: 'Choose “Add to Home Screen”, then “Add”.', full3: 'Open Familie from the new icon. The iPad signs in by itself.', fullCam: 'Is this a camera iPad? Then you can skip this. The camera goes full screen when you tap it.', quickPh: 'What is going on?', pic: 'Photo', now: 'now', yest: 'yesterday', shareNew: 'Share a moment', caption: 'Say something about it …', post: 'Share with the family', reply: 'Reply', ring: 'Call', gotStars: 'earned stars', likes: 'love this', skyDay: 'Picture of the day', facePic: 'Choose profile picture', whoShares: 'Who is sharing?', quiet: 'has not shared anything today. Send a hug?', firstT: 'Your days go here', firstS: 'Share the first picture and it shows up for everyone.', upNext: 'Coming up', moreNext: 'Show what else is on', morning: 'Good morning', day: 'Hi', evening: 'Good evening', night: 'Good night', call: 'Call someone', today: 'Today and tomorrow', nothing: 'Nothing in the calendar.',
@@ -329,7 +338,10 @@
     var fast = !document.hidden;
     tick++;
     var jobs = [loadMessages(true), loadMembers()];
-    if (tick % 3 === 0) jobs.push(loadAll());
+    if (tick % 3 === 0) {
+      jobs.push(loadAll());
+      if (fast && !S.embed && S.tab === 'home') jobs.push(loadPresence());
+    }
     Promise.all(jobs).then(function (r) {
       if (!S.family) { render(); return; }
       if (r[0] > 0) {
@@ -386,7 +398,7 @@
   }
   function openFamily(fid) {
     S.family = { id: fid }; if (!S.embed) ls('fid', fid);
-    return Promise.all([loadAll(), loadMessages(false)]).then(function () {
+    return Promise.all([loadAll(), loadMessages(false), S.embed || S.tab !== 'home' ? null : loadPresence()]).then(function () {
       if (S.me && S.me.lang && !ls('lang')) S.lang = S.me.lang;
       render(); poll();
     });
@@ -396,11 +408,15 @@
   function render() {
     setTheme();
     document.documentElement.lang = S.lang === 'mk' ? 'mk' : S.lang === 'en' ? 'en' : 'no';
-    if (!S.family || !S.me) { $('app').innerHTML = onboarding(); bindOnb(); return; }
+    if (!S.family || !S.me) {
+      if (window.FHX && FHX.leaveCameraChannel) FHX.leaveCameraChannel();
+      $('app').innerHTML = onboarding(); bindOnb(); return;
+    }
     var X = window.FHX || {};
     var body = S.tab === 'chat' ? chat() : S.tab === 'lists' ? (S.listTab === 'cal' ? listSeg() + calendar() : S.listTab === 'tv' ? listSeg() + tonight() : S.listTab === 'dinner' ? listSeg() + dinner() : S.listTab === 'chall' ? listSeg() + challenge() : S.listTab === 'morn' ? listSeg() + morning() : S.listTab === 'kveld' ? listSeg() + evening() : S.listTab === 'tur' ? listSeg() + chores() : S.listTab === 'tips' ? tips() : S.listTab === 'sky' ? skyView() : S.listTab === 'album' ? (S.album ? albumView(S.album) : albumList()) : S.listTab === 'lamp' ? listSeg() + lampView() : lists()) : S.tab === 'stars' ? listSeg() + stars() : S.tab === 'set' ? settings() : (S.tab === 'cam' && X.cam) ? X.cam() : (S.tab === 'map' && X.map) ? X.map() : (S.tab === 'focus' && X.focus) ? X.focus() : (S.tab === 'call' && X.call) ? X.call() : (S.tab === 'games' && X.games) ? X.games() : (S.tab === 'sleep' && X.sleep) ? X.sleep() : home();
     var theater = window.FHX && FHX.theater && FHX.theater();
-    $('app').innerHTML = '<div class="wrap' + (theater ? ' theaterwrap' : '') + '" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed || theater ? '' : tabs());
+    var layout = S.embed || theater ? '' : ' withnav' + (S.tab === 'home' ? ' dashboard' : S.tab === 'map' ? ' atlas' : '');
+    $('app').innerHTML = '<div class="wrap' + layout + (theater ? ' theaterwrap' : '') + '" id="main">' + (S.online ? '' : '<div class="offline">' + esc(t('offline')) + '</div>') + body + '</div>' + (S.embed || theater ? '' : tabs());
     lastHome = S.tab === 'home' ? bare(body) : ''; loadImages();
     if (S.tab === 'home') Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (e) { starDone[e.getAttribute('data-star')] = 1; });
     if (S.tab === 'chat') scrollChat(true);
@@ -414,6 +430,13 @@
   }
   // Tegner på nytt uten å ødelegge det man skriver
   var lastHome = '';
+  function refreshTabs() {
+    var nav = document.querySelector('.tabs');
+    if (!nav) return;
+    var dot = nav.querySelector('.dot'), unread = hasUnread();
+    if (dot && !unread) dot.parentNode.removeChild(dot);
+    if (!dot && unread) nav.querySelector('[data-tab="chat"] b').insertAdjacentHTML('beforeend', '<span class="dot"></span>');
+  }
   function softRender(newMsg) {
     setTheme();
     var a = document.activeElement;
@@ -421,34 +444,40 @@
     if (typing && S.tab !== 'chat') return;
     if (S.spinning && !S.dnPending) return;
     lampOverlay();
-    if (S.tab === 'cam' || S.tab === 'map') { if (window.FHX && FHX.soft) FHX.soft(S.tab); var tb0 = document.querySelector('.tabs'); if (tb0) tb0.outerHTML = tabs(); return; }
+    if (S.tab === 'cam' || S.tab === 'map') { if (window.FHX && FHX.soft) FHX.soft(S.tab); refreshTabs(); return; }
     if (S.tab === 'chat') {
       var box = $('msgs'); if (!box) { render(); return; }
       var nearBottom = window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 160;
       box.innerHTML = msgList(); loadImages();
-      var tb = document.querySelector('.tabs'); if (tb) tb.outerHTML = tabs();
+      refreshTabs();
       if (newMsg && nearBottom) scrollChat(false);
       return;
     }
     // Ikke tegn hjemskjermen på nytt når ingenting er endret (ellers blinker bildene)
-    if (S.tab === 'home' && S.online && S.me && lastHome === bare(home())) { var th = document.querySelector('.tabs'); if (th) th.outerHTML = tabs(); return; }
+    if (S.tab === 'home' && S.online && S.me && lastHome === bare(home())) { refreshTabs(); return; }
     render();
   }
   function isNight() { var h = new Date().getHours(); return h >= 19 || h < 7; }
   function dayPart() { var h = new Date().getHours(); if (h < 5 || h >= 22) return 'night'; if (h < 10) return 'morning'; if (h < 18) return 'day'; return 'evening'; }
-  // Lyst om dagen, varmt mørkt om kvelden (iPhone-appen bestemmer selv)
+  // Nettstasjonen har midnattsbakgrunn. Innebygde visninger følger fortsatt iPhone.
   function setTheme() {
-    var n = S.theme ? S.theme === 'night' : isNight();
+    var n = !S.embed || (S.theme ? S.theme === 'night' : isNight());
     var th = /\btheater\b/.test(document.documentElement.className);
     var c = document.documentElement.className.replace(/ ?\bnight\b/g, '').replace(/ ?\bpart-\w+\b/g, '').replace(/ ?\btheater\b/g, '');
     document.documentElement.className = (n ? c + ' night' : c) + ' part-' + dayPart() + (th ? ' theater' : '');
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = n ? '#0B0F1A' : '#F5F7FB';
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = !S.embed ? '#070914' : n ? '#0B0F1A' : '#F5F7FB';
+  }
+  function hasUnread() {
+    var last = S.messages[S.messages.length - 1];
+    return S.tab !== 'chat' && last && last.created_at > S.lastSeen && last.sender_id !== S.me.id;
   }
   function tabs() {
-    var unread = S.tab !== 'chat' && S.messages.length && S.messages[S.messages.length - 1].created_at > S.lastSeen && S.messages[S.messages.length - 1].sender_id !== S.me.id;
-    var T = [['home'], ['chat'], ['cam'], ['map'], ['lists']];
-    return '<nav class="tabs">' + T.map(function (x) {
-      return '<button data-tab="' + x[0] + '" class="' + (S.tab === x[0] || (x[0] === 'lists' && S.tab === 'stars') ? 'on' : '') + '"><b>' + ICON[x[0]] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[0])) + '</button>';
+    var unread = hasUnread();
+    var T = [['home'], ['chat'], ['cam'], ['map'], ['lists'], ['call', 'phone', 'mcCall'], ['focus', 'rocket', 'mcFocus'],
+      ['games', 'game', 'mcGames'], ['sleep', 'mic', 'mcArchive'], ['set']];
+    return '<nav class="tabs"><div class="brand">' + MARK + esc(t('brand')) + '</div>' + T.map(function (x, i) {
+      var on = S.tab === x[0] || (x[0] === 'lists' && S.tab === 'stars');
+      return '<button data-tab="' + x[0] + '" class="' + (i >= 5 ? 'railonly ' : '') + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><b>' + ICON[x[1] || x[0]] + (x[0] === 'chat' && unread ? '<span class="dot"></span>' : '') + '</b>' + esc(t(x[2] || x[0])) + '</button>';
     }).join('') + '</nav>';
   }
 
@@ -495,12 +524,12 @@
   }
   // Lite merke: planeten med ring
   var MARK = '<svg class="planetmark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><g transform="rotate(-18 24 24)"><path d="M3 24 A21 6.5 0 0 1 45 24" style="stroke:var(--gold)" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="12" style="fill:var(--acc)"/><path d="M3 24 A21 6.5 0 0 0 45 24" style="stroke:var(--gold)" stroke-width="2.6" stroke-linecap="round"/></g></svg>';
-  function face(m) {
+  function face(m, here) {
     var n = unseen(m);
     // Mangler personen bilde, ligger det et lite kamera i hjørnet som åpner bildevelgeren
     var add = !m.photo && (m.id === S.me.id || isAdult())
       ? '<label class="addface" title="' + esc(t('alAddFace')) + '">' + ICON.photo + '<input type="file" accept="image/*" class="hide facepic" data-id="' + m.id + '"></label>' : '';
-    return '<div class="facewrap"><button class="face' + (n ? ' new' : '') + (m.role === 'home' ? ' home' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + (m.role === 'home' ? '<i class="homedot" aria-hidden="true"></i>' : '') + '</span><span class="fname">' + esc(firstName(m.name)) + '</span></button>' + add + '</div>';
+    return '<div class="facewrap' + (here ? ' athome' : '') + '"><button class="face' + (n ? ' new' : '') + (m.role === 'home' ? ' home' : '') + '" data-act="person" data-id="' + m.id + '"><span class="planet">' + (n ? ring(false) : '') + av(m, 'xl') + (n ? ring(true) : '') + (m.role === 'home' ? '<i class="homedot" aria-hidden="true"></i>' : '') + '</span><span class="fname">' + esc(firstName(m.name)) + (here ? '<span class="srhome"> · ' + esc(t('homeHere')) + '</span>' : '') + '</span></button>' + add + '</div>';
   }
   function likesFor(id) { return (S.likes || []).filter(function (l) { return l.message_id === id; }); }
   function likeRow(id) {
@@ -560,8 +589,69 @@
   function homePeople() {
     return S.members.map(function (m, i) { return { m: m, r: (unseen(m) ? 0 : (S.me && m.id === S.me.id) ? 200 : m.role === 'home' ? 50 : 100) + i }; });
   }
+  // Bare hjemmepunktet lagres lokalt. Delte koordinater omregnes straks til tidsstempler.
+  var presence = {}, presenceKey = '';
+  function homeKey() { return 'homePoint_' + S.family.id; }
+  function loadPresence() {
+    var key = homeKey(), point = ls(key);
+    if (!point) return Promise.resolve();
+    return rest('locations', 'family_id=eq.' + S.family.id + '&select=member_id,lat,lng,acc,updated_at&updated_at=gte.' + encodeURIComponent(new Date(Date.now() - 300000).toISOString())).then(function (rows) {
+      if (!S.family || key !== homeKey() || JSON.stringify(point) !== JSON.stringify(ls(key))) return;
+      presenceKey = key; presence = {};
+      (rows || []).forEach(function (l) {
+        if (l.lat != null && l.lng != null && !(l.acc > 150) && distM(point.lat, point.lon, l.lat, l.lng) <= 150) presence[l.member_id] = Date.parse(l.updated_at);
+      });
+    }).catch(function () { presence = {}; });
+  }
+  function homeSetup() {
+    var key = homeKey();
+    sheet('<div class="shead"><b class="grow">' + esc(t('homeSetup')) + '</b><button class="x" data-act="closesheet" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<p>' + esc(t('homeHint')) + '</p><button class="pri" data-act="homeSave">' + esc(t('homeSave')) + '</button>' +
+      (ls(key) ? '<button class="ghost" data-act="homeClear">' + esc(t('homeClear')) + '</button>' : ''), 'compose');
+  }
+  function saveHome(button) {
+    var key = homeKey();
+    function fail() { button.disabled = false; toast(t('homeError')); }
+    if (!navigator.geolocation) return fail();
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      if (!S.family || key !== homeKey() || !document.body.contains(button)) return;
+      if (p.coords.accuracy > 150) return fail();
+      ls(key, { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4) });
+      if (!ls(key)) return fail();
+      presence = {}; closeSheet();
+      loadPresence().then(function () { if (S.family && S.tab === 'home') softRender(false); });
+    }, fail, { enableHighAccuracy: true, timeout: 12000 });
+  }
+  function familyHero(people, now) {
+    var key = homeKey(), point = ls(key), count = 0;
+    var faces = people.map(function (p) {
+      var m = p.m, age = Date.now() - presence[m.id];
+      var here = point && presenceKey === key && m.role !== 'home' && m.loc_allowed && m.loc_on && age >= 0 && age < 300000;
+      if (here) count++;
+      return face(m, here);
+    }).join('');
+    var status = !point ? t('homeSetup') : count ? t('homeHere') + ' · ' + count : t('homeUnknown');
+    return '<section class="famrow glass"><div class="skyline">' + now + '<div class="sdate">' + esc(dateLong(new Date())) + '</div></div>' +
+      '<div class="row household"><strong class="grow">' + esc(S.family.name || t('together')) + '</strong>' +
+      '<button data-act="homeSetup">' + ICON.home + esc(status) + '</button></div><div class="faces">' + faces + '</div></section>';
+  }
+  function agenda(evs, today) {
+    var f = window.FHX && FHX.nextFocus && FHX.nextFocus(), out = '';
+    var time = clockTxt();
+    var next = evs.filter(function (e) { return e.day !== today || !e.at_time || e.at_time.slice(0, 5) >= time; })[0];
+    if (f) {
+      out += '<section class="glass plan"><h2>' + ICON.rocket + esc(t('todayW')) + '</h2>';
+      if (f.task) out += '<button data-act="gofocus"><small>' + esc(t('todo')) + '</small><b>' + esc(f.task.text) + '</b></button>';
+      out += '<button data-act="goroutine" data-k="' + f.kind + '"><small>' + esc(f.label) + ' · ' + f.completed + '/' + f.total + '</small><b>' + esc(f.step) +
+        '</b><span class="stepsbar"><i style="width:' + (100 * f.completed / f.total) + '%"></i></span></button></section>';
+    }
+    return out + '<button class="glass plan calendarpeek" data-act="gocal"><span>' + ICON.bell + esc(t('cal')) + '</span><small>' +
+      esc(next ? (next.day === today ? t('todayW') : t('tomorrow')) + (next.at_time ? ' · ' + next.at_time.slice(0, 5) : '') : t('today')) +
+      '</small><b>' + esc(next ? next.title : t('nothing')) + '</b></button>';
+  }
   function home() {
-    var wide = window.innerWidth >= 900;
+    var wide = !S.embed && window.innerWidth >= 900;
     var today = ymd(new Date()); var tm = new Date(); tm.setDate(tm.getDate() + 1); var tomorrow = ymd(tm);
     var evs = S.events.filter(function (e) { return e.day === today || e.day === tomorrow; });
     var people = homePeople();
@@ -569,16 +659,20 @@
     var now = '<div class="now"><span class="clock" id="clock">' + clockTxt() + '</span><span class="wx" id="wx">' + wxHtml() + '</span></div>';
     var part = dayPart(), hi = t(part);
     var isHome = S.me.role === 'home';
-    var out = '<header class="bar"><div class="grow fam">' + (isHome ? '' : esc(S.family.name || '')) + '</div>' + fullBtn() + '<button class="gear" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
-    out += '<div class="hello part-' + part + '">' + MARK + '<div class="hgrow"><h1>' + esc(hi) + ', ' + esc(isHome ? (S.family.name || '') : firstName(S.me.name)) + '</h1>' + (wide ? '' : '<div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div>') + '</div></div>';
-    out += camPill();
-    // Familieraden står øverst: hvem som har noe nytt, hjemme-iPaden, så resten
-    out += '<div class="famrow"><div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div></div>';
+    var greeting = esc(hi) + ', ' + esc(isHome ? (S.family.name || '') : firstName(S.me.name));
+    var header = S.embed ? '<div class="grow fam">' + (isHome ? '' : esc(S.family.name || '')) + '</div>' : '<h1 class="grow">' + greeting + '</h1>';
+    var out = '<header class="bar">' + header + fullBtn() + '<button class="gear settingslink" data-tab="set" aria-label="' + esc(t('set')) + '">' + ICON.set + '</button></header>';
+    if (S.embed) {
+      out += '<div class="hello part-' + part + '">' + MARK + '<div class="hgrow"><h1>' + greeting + '</h1><div class="sub"><span class="sdate">' + esc(dateLong(new Date())) + '</span>' + now + '</div></div></div>' + camPill() +
+        '<div class="famrow"><div class="faces">' + people.map(function (p) { return face(p.m); }).join('') + '</div></div>';
+    } else {
+      var camera = window.FHX && FHX.cameraTile ? FHX.cameraTile() : '<button class="glass camtile" data-tab="cam">' + esc(t('cam')) + '</button>';
+      out += camPill() + '<div class="bento">' + familyHero(people, now) + camera + '<div class="agenda">' + agenda(evs, today) + '</div>';
+    }
     // Skriveboksen: det du skriver her, kommer opp hos alle
     var qwho = isHome ? '<label class="qwho"><select id="qwho" aria-label="' + esc(t('whoWrites')) + '">' + kids().concat([S.me]).map(function (m) { return '<option value="' + m.id + '"' + (speaker().id === m.id ? ' selected' : '') + '>' + esc(m.avatar + ' ' + m.name) + '</option>'; }).join('') + '</select></label>' : '';
-    out += '<form class="quick" id="quick"><textarea id="qtxt" rows="1" maxlength="1000" placeholder="' + esc(t('quickPh')) + '"></textarea><div class="qrow"><label class="qpic">' + ICON.photo + esc(t('pic')) + '<input type="file" accept="image/*" class="hide postpic"></label>' + qwho + '<button class="qsend" type="submit" aria-label="' + esc(t('post')) + '">' + ICON.up + '</button></div></form>';
-    out += missionBar();
-    var evHtml = evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
+    var quick = '<form class="quick" id="quick"><textarea id="qtxt" rows="1" maxlength="1000" placeholder="' + esc(t('quickPh')) + '"></textarea><div class="qrow"><label class="qpic">' + ICON.photo + esc(t('pic')) + '<input type="file" accept="image/*" class="hide postpic"></label>' + qwho + '<button class="qsend" type="submit" aria-label="' + esc(t('post')) + '">' + ICON.up + '</button></div></form>';
+    var evHtml = !S.embed ? '' : evs.map(function (e) { var w = e.who_id ? memberById(e.who_id) : null; return '<button class="next" data-act="gocal">' + (w ? av(w, 's') : '<span class="av s nx">' + ICON.bell + '</span>') + '<span><b>' + esc(e.title) + '</b> ' + esc(e.day === today ? t('todayW') : t('tomorrow')) + (e.at_time ? ' ' + esc(e.at_time.slice(0, 5)) : '') + '</span></button>'; }).join('');
     var dm = S.spin && !S.spinning ? mealById(S.spin.dinner_id) : null;
     var tx = tipToday();
     var sx = skyHome();
@@ -601,9 +695,9 @@
     var hid = !wide && !NEXTALL && shown.length > 2 ? shown.length - 2 : 0;
     evHtml = (hid ? shown.slice(0, 2) : shown).join('') + (hid ? '<button class="next nmore" data-act="nextmore"><span class="av s nx dnemo">+' + hid + '</span><span><b>' + esc(t('moreNext')) + '</b></span></button>' : '');
     var alone = isAdult() && S.members.filter(function (m) { return m.user_id; }).length < 2 ? inviteCard() : '';
-    if (wide) {
-      out += '<div class="cols"><main class="feed">' + feed() + '</main><aside class="side">' + now + '<div class="sdate">' + esc(dateLong(new Date())) + '</div>' + (evHtml ? '<h2>' + esc(t('upNext')) + '</h2>' + evHtml : '') + alone + '</aside></div>';
-    } else out += (evHtml ? '<div class="nexts">' + evHtml + '</div>' : '') + alone + '<main class="feed">' + feed() + '</main>';
+    if (S.embed) return out + quick + missionBar() + (evHtml ? '<div class="nexts">' + evHtml + '</div>' : '') + alone + '<main class="feed">' + feed() + '</main>';
+    out += missionBar() + '<aside class="ideas glass"><h2>' + ICON.stars + esc(t('ideas')) + '</h2>' + evHtml + '</aside>' +
+      '<main class="feed">' + quick + alone + feed() + '</main></div>';
     return out;
   }
   // Sammenligner hjemskjermen uten klokke og midlertidige bildelenker
@@ -713,7 +807,7 @@
   // Vær fra Open-Meteo (gratis, ingen nøkkel). Oslo som standard.
   var WX = { t: null, code: null, wind: null, at: 0, tmr: null };
   function wxIcon(c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️'; }
-  function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + wxIcon(WX.code) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div>'; }
+  function wxHtml() { return WX.t == null ? '' : '<div class="wxi">' + (isNight() && WX.code <= 2 ? '🌙' : wxIcon(WX.code)) + '</div><div class="wxt">' + Math.round(WX.t) + '°</div>'; }
   function loadWx() {
     if (Date.now() - WX.at < 15 * 60000) return;
     WX.at = Date.now();
@@ -2959,6 +3053,9 @@
     ev.preventDefault();
 
     if (window.FHX && FHX.click && FHX.click(a, el, id, ev) === true) return;
+    if (a === 'homeSetup') { homeSetup(); return; }
+    if (a === 'homeSave') { saveHome(el); return; }
+    if (a === 'homeClear') { ls(homeKey(), null); presence = {}; closeSheet(); return; }
     if (a === 'keepcam') { window.F_MEDIA.setKeep(el.getAttribute('data-on') === '1'); render(); return; }
     if (a === 'camoff') { window.F_MEDIA.stopAll(); S.camTip = false; render(); return; }
     if (a === 'camtip') { S.camTip = !S.camTip; render(); return; }
