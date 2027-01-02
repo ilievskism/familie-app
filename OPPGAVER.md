@@ -506,6 +506,62 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       Søvnmonitor, kamera, gråtvarsel og hostetelling er urørt.
       **Ingen ny åpen kildekode** – alt er bygget med det som lå i repoet fra før.
 
+- [ ] **C18. Temperaturen – psykisk helse-delen, første skjerm.** [Claude] Avklart 2.1.2027.
+      Ett trykk om dagen for de voksne: *hvor mye har du igjen i dag?* De to skivene står side om side.
+      Det er et **signal, ikke en samtale** – man slipper å finne ordene når man er tom, og det er
+      nettopp da man ikke orker å si det. Se `IDEER.md` 2.1.2027 for de to reglene som gjelder hele delen.
+
+      **1) Tilgangsregelen er snudd, og det er den viktigste delen av oppgaven.**
+      Alt annet i appen bruker `family_id in (select public.my_family_ids())`, altså hele familien.
+      Her er det ikke nok: barna og hjemme-iPaden skal **ikke kunne lese dette i det hele tatt**.
+      Regelen må i tillegg kreve at leseren selv er `role = 'adult'` i samme familie:
+      ```sql
+      using (
+        family_id in (select public.my_family_ids())
+        and exists (select 1 from public.members m
+                    where m.user_id = auth.uid() and m.family_id = checkins.family_id
+                      and m.role = 'adult')
+      )
+      with check (member_id in (select id from public.members where user_id = auth.uid()))
+      ```
+      `with check` gjør at man bare kan skrive **sin egen** rad. `role = 'home'` (iPaden), `'kid'` og
+      `'grand'` faller utenfor. Dette er strengere enn AGENTS.md-regelen, ikke svakere.
+      **Den private teksten ligger i en egen tabell,** fordi RLS virker per rad og ikke per kolonne:
+      `checkin_notes` leses bare av den som skrev den (`member_id in (select id from public.members
+      where user_id = auth.uid())`), ikke av den andre voksne.
+
+      **2) Ny migrasjon `supabase/migrations/20270103060000_checkins.sql`:**
+      `checkins` (`family_id`, `member_id`, `day`, `level` smallint 1–5, `created_at`,
+      unik på `family_id, member_id, day`) og `checkin_notes` (`family_id`, `member_id`, `day`, `text`).
+      Skriv med `on_conflict=family_id,member_id,day` så to enheter ikke gir 409.
+
+      **3) Skjermen.** Ikke i fanelinja under Lister – den er delt med barna og har alt fjorten faner.
+      Inngang fra Innstillinger, og et diskret kort på Hjem om kvelden som **bare vises for `isAdult()`**
+      og aldri for `role === 'home'`. Skiva har fem trinn med ord, ikke tall:
+      tom · nesten tom · ok · god · full. Ett trykk, ferdig. Den private notatlinja er valgfri.
+
+      **4) Magien:** de to skivene fylles opp side om side, med en tynn linje mellom seg.
+      Er **begge** på ett av de to laveste trinnene, kommer det ett kort med noe **konkret**, ikke noe pent:
+      «Dere er begge på rødt i dag. Dropp middagshjulet – ta frossenpizza», «Sett leggetida en halvtime
+      fram», «Hopp over kveldsstegene i kveld». Tre–fire forslag, på familiens eget språk.
+
+      **5) Hva den IKKE skal være, og dette er like viktig som det den skal være:**
+      ingen graf over humøret over tid, ingen streaks, ingen «du har ikke sjekket inn på 5 dager»,
+      ingen score, ingen diagnose, ingen «du virker deprimert». Vis **bare i dag**.
+
+      **6) Sikkerhetsnettet, nederst på skjermen, rolig og alltid der:** «Trenger du å snakke med noen?»
+      Hjelpetelefonen **116 123** (Mental Helse, døgnåpen) · **Foreldresupport** (116 123, tastevalg 2) ·
+      Kirkens SOS **22 40 00 40** (døgnåpen) · legevakt **116 117** · nødnummer **113**.
+      Numrene er sjekket mot helsenorge.no 2.1.2027 – ikke skriv dem fra hukommelsen, og ikke endre dem
+      uten å sjekke på nytt. Én linje skal si rett ut at appen er et verktøy og ikke behandling.
+
+      **7) Tre språk** som alltid. Nøkkelprefiks `ov*` (overskudd) i `D` i `web/app.js` – `tp`, `tu`, `se`,
+      `sk`, `mo`, `kv` er opptatt. Emoji 11 eller eldre av hensyn til iPad mini 2 (se C11).
+
+      **8) Husk at dette repoet er offentlig.** Ikke skriv hvem i familien funksjonen er for, hvorfor den
+      ble bestilt, eller noe om helsa til en navngitt person – verken i kode, kommentarer, commit-meldinger
+      eller Issue #3. Produktkrav hører hjemme her; det personlige gjør det ikke.
+
 ## Dingser i huset – må avklares med Aleksander først
 
 Disse krever pålogging mot tjenester han eier, så de kan ikke bygges ferdig av en agent alene.

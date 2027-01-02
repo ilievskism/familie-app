@@ -516,3 +516,46 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Magien:* når bildet er tatt, skrives ordet på alle tre språk oppå bildet, ett språk om gangen.
   - *Vanskelighet:* lett/middels (ordliste i koden som `CH` og `TIPS`; ny tabell `word_finds` med
     `family_id`-RLS, bildene i `chat`-bøtta. Ordlista kan hentes fra et CC0/CC-BY-datasett om vi vil utvide).
+
+### 2.1.2027 – psykisk helse for de voksne
+
+En egen del av appen for de voksne i familien. Småbarnsforeldre går tomme, og travle hverdager gjør det
+vanskelig å si fra i tide. Appen er laget ADHD-vennlig fra bunnen av (se `VISJON.md`), og grubling er noe
+av det en ADHD-hjerne bruker mest krefter på – så dette hører hjemme i produktet, ikke som et tillegg.
+
+**To regler som gjelder hele denne delen, og som ikke kan vike:**
+1. **Personvernet er snudd.** Alt annet i appen er synlig for hele familien. Her er utgangspunktet
+   *privat for den som skrev det*, og så deles akkurat det man selv velger – med den andre voksne, ikke
+   med familien. Barna og hjemme-iPaden skal ikke kunne åpne noen av disse skjermene i det hele tatt.
+   Avklart 2.1.2027: **bare de voksne.**
+2. **Appen måler deg ikke.** Ingen kurver over humøret, ingen streaks, ingen «du har ikke sjekket inn på
+   5 dager», ingen diagnose og ingen score. En kurve som går nedover blir en ny ting å føle seg dårlig
+   over, og ADHD + streaks er en skammaskin. Det er det motsatte av poenget.
+
+Hver skjerm i denne delen har en rolig linje nederst: *«Trenger du å snakke med noen?»* med
+Hjelpetelefonen **116 123** (Mental Helse, døgnåpen), **Foreldresupport** (116 123, tastevalg 2),
+Kirkens SOS **22 40 00 40** (døgnåpen), legevakt **116 117** og nødnummer **113**.
+Numrene er sjekket mot helsenorge.no 2.1.2027. Appen er et verktøy, ikke behandling, og skal si det selv.
+
+- ✅ **Temperaturen** (valgt 2.1.2027, bygges 3.1.2027 – se C18) – Ett trykk om dagen, bare for de voksne:
+  *hvor mye har du igjen i dag?* En skive fra tom til full. Ingen ord er nødvendig. De ser hverandres,
+  side om side.
+  - *Hvorfor:* det er et signal, ikke en samtale. Man slipper å finne ordene når man er tom, og det er
+    nettopp da man ikke orker å si det. Den er også grunnmuren de andre delene kan bygge på.
+  - *Magien:* de to skivene står ved siden av hverandre og fylles opp. Er begge lave, sier appen noe
+    **konkret** i stedet for noe pent: «Dere er begge på rødt i dag. Dropp middagshjulet – ta frossenpizza.»
+  - *Vanskelighet:* middels (ny tabell `checkins` med en strengere tilgangsregel enn alt annet i appen).
+- 💡 **Tankeboksen** – Privat, bare din. Du skriver tanken som går rundt. Appen spør **én ting**: kan du
+  gjøre noe med den i kveld? Ja → den blir et gjøremål i `items`. Nei → boksen lukkes, og tanken er lagt
+  bort til i morgen. Neste morgen spør den én gang: «Tanken fra i går – kjennes den like stor nå?»
+  - *Hvorfor:* å legge tanken fra seg og utsette den bevisst er en teknikk som brukes mot grubling –
+    ikke «tenk positivt». Den er ikke terapi, men den er bygget på noe som virker.
+  - *Magien:* boksen lukker seg over teksten med et lokk, og teksten er borte fra skjermen til i morgen.
+  - *Vanskelighet:* middels (ny tabell `thoughts`, privat for den som skrev den – ikke familien).
+- 💡 **«Jeg trenger 20 minutter»** – Én knapp som sier fra til den andre voksne at man er tom, uten å måtte
+  be om det høyt. Den andre svarer «ja, jeg tar dem» eller «ikke nå, men kl. 19». Og en stille telling over
+  uka av hvem som faktisk fikk avlastning.
+  - *Hvorfor:* slitasjen hos småbarnsforeldre er nesten alltid skjevt fordelt, og skjevheten er usynlig
+    fordi ingen teller. Tellinga er ikke for å krangle – den er for at det skal gå an å se det uten å krangle.
+  - *Magien:* knappen lyser rolig hos den andre til den er besvart, og slukner i det svaret kommer.
+  - *Vanskelighet:* lett/middels (gjenbruker `alerts` og varslene som alt finnes; ny tabell `relief`).
