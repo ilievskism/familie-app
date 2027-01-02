@@ -272,6 +272,39 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       fordi ordstillinga er ulik på makedonsk. Ikke bygg setninga av to halve nøkler.
       Emojiene i `TU_EMO` er Emoji 11 eller eldre av hensyn til iPaden (se C11) – på iPhone står du fritt.
 
+- [ ] **A18. Sekkesjekken i iPhone-appen.** Nettversjonen har den fra 2.1.2027 (`seCard()`, `seMatch()`,
+      `seFor()`, `sePack()`, `seBagSvg()`, `seWx()`, `seStarter()`, `seHome()` i `web/app.js`,
+      CSS-klassene `.secard`, `.seperson`, `.sebag`, `.seflap`, `.seitem` i `web/familie.css`).
+      Kveldsruta sa før bare at sekken skulle pakkes. Nå sier den **hva** som skal i den til i morgen.
+      **Nye tabeller (migrasjonen er kjørt): `bag_rules` og `bag_packed`** –
+      `supabase/migrations/20270102060000_bag.sql`. Ikke lag nye, bruk disse.
+      1) **`bag_rules`:** `text`, `emoji`, `member_id` (tom = gjelder alle barna), `weekday` (0 = søndag,
+         tom = hver dag), `weather` ('rain'/'cold'/'snow', tom = uansett), `on_word` (ord som må stå i en
+         kalenderhendelse, tom = uansett), `sort`. **`bag_packed`:** `day`, `member_id`, `rule_id`.
+      2) **Regelen for hva som skal med må være nøyaktig lik,** ellers viser iPhone og iPad hver sin sekk:
+         alle tre vilkårene som er satt må stemme samtidig, og står alle tre tomme skal tingen med hver dag.
+         Se `seMatch()` – den gir også tilbake *hvorfor* tingen er med, som vises som liten tekst under navnet.
+      3) **`day` er i MORGEN, ikke i dag.** Sekken pakkes om kvelden for dagen etter. Avkryssinga skrives med
+         `on_conflict=family_id,day,member_id,rule_id`, så to enheter som trykker samtidig gir én rad.
+      4) **Været:** `weather` sjekkes mot **morgendagens** melding, ikke dagens. Nettversjonen henter
+         `daily=weather_code,temperature_2m_min,precipitation_sum&forecast_days=2` fra Open-Meteo og bruker
+         element `[1]`. Grensene står i `seWx()`: snø = kode 71–77 eller 85–86, regn = 51–67, 80–82 eller
+         nedbør ≥ 1 mm (og ikke snø), kaldt = laveste temperatur under 1 °C.
+         **Kommer ikke meldinga fram, skal værtingene holdes utenfor** og en liten linje si hvorfor –
+         ikke gjett, og ikke vis dem «for sikkerhets skyld».
+      5) **Magien:** sekken fylles opp ting for ting mens barna huker av, og lokket legger seg ned med et
+         klikk når alt er i. På iPhone kan dette bli penere enn i nettversjonen: `react-native-svg` eller
+         Lottie på sekken, `react-native-reanimated` på fallet, og haptikk i det lokket lukker seg.
+         Merk: når sekken er lukket, vises **ikke** innholdet – det er hele poenget med at lokket er nede.
+      6) **Stjerne:** når et barn har fått alt i sekken, skriv +1 i `star_log` med
+         `reason` = `'🎒 Sekkesjekken'` – én gang per barn per kveld, som i Morgenruta og Kveldsruta.
+      7) **Kort på Hjem** fra kl. 15 til 22: hvor mange ting som mangler, og hvem det gjelder. Ellers skjult.
+      8) **Seks forslag** for en tom familie (`seStarter()`): gymtøy (tirsdag), svømmetøy (torsdag),
+         matpakke og drikkeflaske (hver dag), regnbukse (regn) og lue og votter (kaldt) – på familiens språk.
+      43 nye tekstnøkler i `D` i `web/app.js` (`se*`) på alle tre språk – kopier dem til `lib/i18n.js`.
+      Ukedagsnavna ligger som `seD0`–`seD6`. Emojiene i `SE_EMO` er Emoji 11 eller eldre av hensyn til
+      iPaden (se C11) – på iPhone står du fritt.
+
 ## Klare til å tas – nettversjonen (Claude)
 
 - [x] **C0. Ekte test av kameraet.** Det finnes ingen test som faktisk kobler opp WebRTC mellom to
@@ -440,7 +473,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       i `tests/` grønne. Søvnmonitor, kamera, gråtvarsel og hostetelling er urørt.
       **Ingen ny åpen kildekode** – alt er bygget med det som lå i repoet fra før.
 
-- [ ] **C17. Sekkesjekken – hva skal *i* sekken til i morgen.** [Claude] Idé fra IDEER.md 1.1.2027.
+- [x] **C17. Sekkesjekken – hva skal *i* sekken til i morgen.** [Claude] Idé fra IDEER.md 1.1.2027.
       Kveldsruta sier i dag bare at sekken skal pakkes. Den vet ikke *hva* som skal ned i den.
       Gymtøy på tirsdager, svømming på torsdager, regnbukse når meldinga sier regn, og det som
       står i kalenderen i morgen. Aleksander har ADHD: det er ikke pakkinga som er tung, det er
@@ -452,6 +485,26 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       3) Morgendagens værmelding hentes i samme kall som klokkeværet (Open-Meteo `daily`).
       4) **Magien:** sekken på skjermen fylles opp, ting for ting, mens barna huker av –
          og lukkes med et klikk når alt er i.
+      **Ferdig 2.1.2027.** `SE_EMO`, `SE_START`, `seRules()`, `seDate()`, `seWd()`, `seWx()`, `seCalHit()`,
+      `seMatch()`, `seWhyTxt()`, `sePeople()`, `seFor()`, `sePacked()`, `seDone()`, `seFull()`, `seTotal()`,
+      `seLeft()`, `seAllIn()`, `seWxWaiting()`, `seStarToday()`, `seClick()`, `seBagSvg()`, `seCountTxt()`,
+      `seHome()`, `seCard()`, `seEditCard()`, `sePack()`, `seAdd()`, `seDel()` og `seStarter()` i `web/app.js`,
+      og `.secard`/`.seperson`/`.sesplit`/`.sebag`/`.seflap`/`.seinside`/`.seitem`/`.senext` i `web/familie.css`.
+      43 nye tekstnøkler på alle tre språk. Tre vilkår per ting (ukedag, vær, ord i kalenderen) som alle
+      må stemme samtidig; står alle tre tomme, skal tingen med hver dag. `bag_packed.day` er **i morgen**,
+      ikke i dag. Morgendagens melding hentes i samme kall som klokkeværet, og `loadWx()` kalles nå også
+      fra Kveldsruta, så værreglene virker selv om man aldri er innom Hjem.
+      Kommer ikke meldinga fram, holdes værtingene utenfor og en linje sier hvorfor – vi gjetter ikke.
+      Stjerne til barnet når sekken er full, én gang per kveld, som i Morgenruta og Kveldsruta.
+      Testet i Playwright mot en falsk Supabase: **45 av 45 sjekker grønne** og ingen JS-feil –
+      hvert vilkår hver for seg, at svømmetøyet på feil ukedag holdes utenfor, at Matteos egne fotballsko
+      bare er i hans sekk, at lokket står åpent og lukker seg, at innholdet skjules når sekken er lukket,
+      riktig unik nøkkel og riktig dag i `bag_packed`, stjerna, avhuking begge veier, ukeplanen,
+      at teksten beholdes når man bytter modus, og hele skjermen på norsk, makedonsk og engelsk.
+      93 av 93 kjørbare tester i `tests/` grønne (`kamera.test.mjs` og `kamera-layout.test.mjs` mangler
+      fortsatt `ws`/`puppeteer-core` i containeren – samme feil før og etter).
+      Søvnmonitor, kamera, gråtvarsel og hostetelling er urørt.
+      **Ingen ny åpen kildekode** – alt er bygget med det som lå i repoet fra før.
 
 ## Dingser i huset – må avklares med Aleksander først
 

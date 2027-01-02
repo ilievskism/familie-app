@@ -12,6 +12,9 @@ Hver idé under skal vurderes mot dette før den lages.
 Status: 💡 idé · 🛠️ under arbeid · ✅ ferdig
 
 ## Ferdig
+- ✅ **Sekkesjekken** – Kveldsruta sier nå *hva* som skal i sekken til i morgen, ikke bare at den skal pakkes.
+  Gymtøy på tirsdager, regnbukse når meldinga sier regn, fiolinen når «musikk» står i kalenderen. Sekken på
+  skjermen fylles opp ting for ting, og lokket legger seg ned med et klikk når alt er i. *2.1.2027*
 - ✅ **Turtavla – «Hvem sin tur er det?»** – husarbeidet som husker seg selv. Oppvaskmaskinen, hundeturen,
   søppelet: appen vet hvem som gjorde det sist og viser bare én ting – hvem som står for tur nå. Ett trykk på
   «Gjort», og ikonet hopper bort til neste persons ansikt og lander med et sprett. *1.1.2027*
@@ -472,7 +475,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     dedo får mest ut av. Albumet vokser hver uke, men ingen blar bakover i det. Dette gjør det av seg selv.
   - *Magien:* bildet «fremkalles» som et polaroid på skjermen, fra hvitt til ferdig, med datoen som skrives under.
   - *Vanskelighet:* lett (bruker `messages` og `album_photos` som alt finnes; ingen ny tabell, bare et datosøk).
-- 💡 **Sekkesjekken** – Kveldsruta sier hva som skal *i* sekken til i morgen, ikke bare at den skal pakkes:
+- ✅ **Sekkesjekken** (bygget 2.1.2027, se C17) – Kveldsruta sier hva som skal *i* sekken til i morgen, ikke bare at den skal pakkes:
   gymtøy på tirsdager, svømming på torsdager, regnbukse når værmeldinga sier regn, og det som står i kalenderen.
   - *Hvorfor:* Aleksander har ADHD, og det er ikke pakkinga som er tung – det er å huske hva som skulle ned i sekken,
     klokka kvart på åtte. Kalenderen og været finnes alt i appen, og Kveldsruta har allerede «dette venter i morgen».
@@ -487,3 +490,29 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
     i appen – og kan lage dem selv når de blir store nok.
   - *Magien:* kortet åpner seg som en kokebok, og familiens eget bilde toner fram på høyre side.
   - *Vanskelighet:* lett/middels (ny tabell `recipes` knyttet til `dinners`, bildet i `chat`-bøtta som i dag).
+
+### 2.1.2027
+- 💡 **Postkassa til baba og dedo** – Ett stort bilde av baba eller dedo på iPaden. Barna trykker, snakker inn
+  en beskjed, og den lander som en liten konvolutt hos dem i Ohrid. Svaret kommer tilbake som en konvolutt som
+  må «åpnes» – og til den er åpnet, vet man bare at det ligger noe der.
+  - *Hvorfor:* Ilina og Matteo kan ikke skrive ennå, og videosamtaler krever at alle fire er ledige samtidig.
+    Dette er den eneste måten de kan snakke med besteforeldrene sine på helt alene, når de selv vil. Lyd kodes
+    alt til WAV i `web/live.js` (`recFinish`/`wavBlob`) fordi gammel Safari mangler MediaRecorder – det finnes.
+  - *Magien:* konvolutten som vipper og lyser til noen trykker på den, og så bretter seg opp mens lyden spiller.
+  - *Vanskelighet:* middels (ny tabell `letters` med `family_id`-RLS; lyden i `chat`-bøtta som bildene i dag).
+- 💡 **Gjett hvem som sa det** – Et lite spill av det appen alt har: én av søvnsnakk-klippene eller lydbrevene
+  spilles av, og familien gjetter hvem det er. Riktig svar gir en stjerne, og alle ser hvem som gjettet riktig.
+  - *Hvorfor:* Aleksander ba om morsomme ting på avstand. Søvnsnakk-klippene ligger der allerede, og ingen
+    hører på dem etter den første morgenen. Dette er det som gjør natta til noe familien ler av sammen –
+    også baba og dedo, som kan være med uten å være i huset.
+  - *Magien:* lydkurva tegner seg mens klippet spiller, og når alle har gjettet, spretter riktig ansikt fram.
+  - *Vanskelighet:* middels (gjenbruker `sleep_clips` og `star_log`; ny tabell `guess_rounds` + `guesses`).
+- 💡 **Ordjakten hjemme** – Ett ord om dagen på iPaden, på det språket familien velger: norsk, makedonsk eller
+  engelsk. Barna skal finne tingen i huset og ta bilde av den. Treffer de, lærer de ordet på de to andre
+  språkene også – og ordet blir liggende i en liten ordbok som vokser.
+  - *Hvorfor:* Aleksander ba om lærerike ting for barna, og Ilina og Matteo vokser opp med makedonsk hjemme og
+    norsk ute. Det finnes ingen app som lærer dem *begge* deler samtidig, med ting de faktisk har i huset.
+    Dagens utfordring har allerede hele bilde-flyten som trengs.
+  - *Magien:* når bildet er tatt, skrives ordet på alle tre språk oppå bildet, ett språk om gangen.
+  - *Vanskelighet:* lett/middels (ordliste i koden som `CH` og `TIPS`; ny tabell `word_finds` med
+    `family_id`-RLS, bildene i `chat`-bøtta. Ordlista kan hentes fra et CC0/CC-BY-datasett om vi vil utvide).
