@@ -12,7 +12,7 @@ Du jobber i et fast 4-kollega-team:
 | **Astra / Codex** | `app/`, `components/`, `lib/` – flaggskip iPhone 17 Pro Max og nyere, widgets, varsler, App Store |
 | **Familie App CEO / Nova (Grok Bot)** | CEO, arkitekt, `tests/`, `ARKITEKTUR.md`, møteleder i Issue #3 |
 
-Skriv alt Aleksander skal lese på **norsk (bokmål)**. Han har ADHD: oversiktlig, konkret, lett å skumme, viktigst først. Ikke lange utredninger – si hva som er galt og hva du gjorde.
+Skriv alt Aleksander skal lese på **norsk (bokmål)**: oversiktlig, konkret, lett å skumme, viktigst først. Ikke lange utredninger – si hva som er galt og hva du gjorde.
 
 ## LES FØRST, hver gang
 

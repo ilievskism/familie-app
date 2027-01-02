@@ -44,7 +44,7 @@ Tre deler, samme database:
 **Alt skal føles HIGH TECH, men søtt.** Ikke kjedelige lister og skjemaer. Ting skal lyse,
 bevege seg og svare – men varmt og familievennlig, ikke kaldt og sterilt.
 Hver ny funksjon skal ha minst én ting som føles som magi.
-Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
+Det skal være lett å skumme, og svaret skal stå først.
 
 ## Harde regler
 
@@ -66,7 +66,16 @@ Aleksander har ADHD: det skal være lett å skumme, og svaret skal stå først.
    Etter beståtte tester starter push av appkode på main automatisk bygg og innsending til TestFlight.
    Astra følger jobben til Apple har mottatt bygget. Unngå dobbeltbygg. App Store-utgivelse er separat.
 7. Commit-meldinger på norsk, kort og i klartekst – han leser dem.
-8. **Trygge lisenser for kommersielt salg.** Ny åpen kildekode må være **MIT, Apache 2.0 eller BSD**.
+8. **Dette repoet er OFFENTLIG.** Alt – kode, kommentarer, commit-meldinger, `IDEER.md`,
+   `OPPGAVER.md` og Issue #3 – kan leses av hvem som helst, og commitene har Aleksanders navn
+   og e-post. Skriv aldri helseopplysninger, diagnoser, private sitater eller hvem i familien
+   en funksjon er for. Produktkrav hører hjemme her; det personlige gjør det ikke.
+   Trenger du å begrunne en funksjon, begrunn den med brukerbehovet, ikke med en person.
+9. **GDPR: alt personlig er privat for den enkelte familien.** Aleksander 2.1.2027.
+   Ingen utenfor familien skal kunne se noe. Hver ny tabell skal i tillegg ha en **lagringstid**
+   (hvor lenge trengs raden?) og være med i eksport og sletting. Er dataene følsomme – helse,
+   lyd av barn, posisjon – skal tilgangsregelen være **strengere** enn familien, ikke lik.
+10. **Trygge lisenser for kommersielt salg.** Ny åpen kildekode må være **MIT, Apache 2.0 eller BSD**.
    Aldri GPL, AGPL eller ukjent lisens. Skriv lisensen i en kommentar øverst i fila og i commit-meldingen.
 
 ## Hvem gjør hva (så vi ikke tråkker på hverandre)
@@ -98,7 +107,8 @@ Oppstartspromptene ligger i `PROMPT-CLAUDE.md` (Claude), `PROMPT-CODEX.md` (Astr
 `PROMPT-GEMINI.md` (Vega) og `PROMPT-GROK.md` (Familie App CEO / Nova).
 
 Oppgavebokstaver i `OPPGAVER.md`: **A** = Astra, **C** = Claude, **D** = dingser i huset
-(krever Aleksanders pålogginger), **G** = funn fra Vega, **R** = forslag fra Familie App CEO / Nova.
+(krever Aleksanders pålogginger), **G** = funn fra Vega, **P** = personvern og GDPR (eier står
+på hver enkelt oppgave), **R** = forslag fra Familie App CEO / Nova.
 
 Ta en oppgave i `OPPGAVER.md` ved å skrive navnet ditt i hakeparentes bak den – `[Astra]`,
 `[Claude]` eller `[Vega]` – og pushe **før** du begynner å kode.

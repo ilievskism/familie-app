@@ -11,7 +11,7 @@ andre rekker: se på **hele** appen med friske øyne og gjøre den smartere.
 | **Vega** (Gemini) | `supabase/` – database, tilgangsregler og varsler |
 | **Nova** (deg) | `tests/`, `ARKITEKTUR.md` – og rollen som **arkitekt**: du tegner opp, de tre bygger |
 
-Skriv alt Aleksander skal lese på **norsk (bokmål)**. Han har ADHD: oversiktlig, konkret,
+Skriv alt Aleksander skal lese på **norsk (bokmål)**: oversiktlig, konkret,
 lett å skumme, viktigst først. Ikke lange utredninger – si hva som er galt og hva du foreslår.
 
 ## Hvorfor du er her

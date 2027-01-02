@@ -52,6 +52,7 @@ Appen skal kunne selges trygt i App Store.
 |---|---|
 | Multi-familie-sikkerhet | Streng RLS per familie. En familie skal **aldri** se en annens data. Mønster: `family_id in (select public.my_family_ids())`. |
 | Personvern | Ingen reklame. Ingen sporing. Ingen salg av data. |
+| GDPR | Alt personlig er privat for den enkelte familien. Ingen utenfor familien skal kunne se noe. Familien skal kunne **se, ta med seg og slette** alt appen har om dem, og ingenting skal ligge lenger enn det trengs. Avklart 2.1.2027. Se «Personvern og GDPR» i `OPPGAVER.md`. |
 | Lisenser for salg | Kun trygge open-source-lisenser: **MIT, Apache 2.0, BSD**. Aldri GPL eller AGPL. Aldri ukjent lisens. |
 
 Ny åpen kildekode: skriv lisensen i en kommentar øverst i fila og nevn den i commit-meldingen.

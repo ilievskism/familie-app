@@ -440,7 +440,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
 - ✅ **Hvem sin tur er det?** (bygget 1.1.2027 som «Turtavla» – anbefalt idé fra 31.12.2026, se C15) – Husarbeidet som husker seg selv: oppvaskmaskinen, hundeturen, søppelet.
   Appen vet hvem som gjorde det sist, og viser bare én ting – hvem som står for tur nå. Ett trykk på
   «gjort», og turen går videre av seg selv.
-  - *Hvorfor:* Aleksander har ADHD, og det er ikke selve oppgaven som er tung – det er å huske hvem sin tur
+  - *Hvorfor:* Det er ikke selve oppgaven som er tung – det er å huske hvem sin tur
     det var. Dette er den nyttige varianten som ikke maser: ingen lister å føre, ingen påminnelser, bare étt
     svar på iPaden i gangen. Hunden må uansett ut to ganger om dagen, og det er den oftest det krangles om.
   - *Magien:* når turen går videre, hopper det lille ikonet (🐕 eller 🍽️) bort til neste persons ansikt og
@@ -477,7 +477,7 @@ Sagt rett ut i samtale. Dette er ikke ideer – det er bestilling.
   - *Vanskelighet:* lett (bruker `messages` og `album_photos` som alt finnes; ingen ny tabell, bare et datosøk).
 - ✅ **Sekkesjekken** (bygget 2.1.2027, se C17) – Kveldsruta sier hva som skal *i* sekken til i morgen, ikke bare at den skal pakkes:
   gymtøy på tirsdager, svømming på torsdager, regnbukse når værmeldinga sier regn, og det som står i kalenderen.
-  - *Hvorfor:* Aleksander har ADHD, og det er ikke pakkinga som er tung – det er å huske hva som skulle ned i sekken,
+  - *Hvorfor:* Det er ikke pakkinga som er tung – det er å huske hva som skulle ned i sekken,
     klokka kvart på åtte. Kalenderen og været finnes alt i appen, og Kveldsruta har allerede «dette venter i morgen».
     Dette er den manglende halvdelen: *hva betyr det for sekken?*
   - *Magien:* sekken på skjermen fylles opp, ting for ting, mens barna huker av – og lukkes med et klikk når alt er i.

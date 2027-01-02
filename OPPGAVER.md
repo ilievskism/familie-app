@@ -476,7 +476,7 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
 - [x] **C17. Sekkesjekken – hva skal *i* sekken til i morgen.** [Claude] Idé fra IDEER.md 1.1.2027.
       Kveldsruta sier i dag bare at sekken skal pakkes. Den vet ikke *hva* som skal ned i den.
       Gymtøy på tirsdager, svømming på torsdager, regnbukse når meldinga sier regn, og det som
-      står i kalenderen i morgen. Aleksander har ADHD: det er ikke pakkinga som er tung, det er
+      står i kalenderen i morgen. Det er ikke pakkinga som er tung, det er
       å huske hva som skulle i sekken klokka kvart på åtte.
       1) Nytt kort **«🎒 Sekkesjekken»** i Kveldsruta i `web/app.js`, under «I morgen».
       2) Ny migrasjon `supabase/migrations/20270102060000_bag.sql`: `bag_rules` (ukedag, ting,
@@ -561,6 +561,43 @@ Les `AGENTS.md` først – særlig hvem som eier hvilken mappe.
       **8) Husk at dette repoet er offentlig.** Ikke skriv hvem i familien funksjonen er for, hvorfor den
       ble bestilt, eller noe om helsa til en navngitt person – verken i kode, kommentarer, commit-meldinger
       eller Issue #3. Produktkrav hører hjemme her; det personlige gjør det ikke.
+
+## Personvern og GDPR
+
+Aleksander 2.1.2027: **alt personlig skal være privat for den enkelte familien, ingen utenfor skal
+kunne se noe.** Regelen står som hard regel 9 i `AGENTS.md`.
+
+**Revisjon gjort 2.1.2027 (Claude). Grunnmuren er på plass:** alle 32 tabellene har RLS slått på,
+alle har en policy med `family_id in (select public.my_family_ids())`, `chat`-bøtta i Storage er
+**ikke** offentlig, og filene der er låst til familiemappa (`(storage.foldername(name))[1]`).
+Ingen tabell mangler tilgangsregel. Det som mangler er ikke sperrene – det er rettighetene
+familien har etter GDPR, og lagringstida.
+
+- [ ] **P1. «Slett familien min».** Retten til sletting (GDPR art. 17) finnes ikke i dag. En voksen
+      må kunne slette hele familien – alle tabeller **og** filene i `chat`-bøtta – og få bekreftelse
+      på at det er gjort. `on delete cascade` tar det meste når `families`-raden går, men Storage
+      ryddes **ikke** av cascade og må slettes for seg. Krever bekreftelse i to steg, og bare voksne.
+      Eier: **Vega** (funksjon i `supabase/`), **Claude** (knapp i `web/`), **Astra** (knapp i appen).
+- [ ] **P2. «Last ned alt dere har om oss».** Dataportabilitet (art. 20). Én knapp som lager én
+      JSON-fil med familiens rader fra alle tabellene, og en liste over filene i `chat`-bøtta.
+      Eier: **Vega** (Edge Function), **Claude** (knapp i `web/`).
+- [ ] **P3. Lagringstid på alt som vokser.** Dataminimering (art. 5). Disse vokser i dag uten grense:
+      `sleep_clips` (lyd av barna om natta – det mest følsomme i appen), `sleep_log`, `chore_log`,
+      `bag_packed`, `client_log`, `notify_log`, `locations`, `place_cache`, `reactions`.
+      Foreslått: nattlyd 30 dager, logger 90 dager, resten 1 år. Automatisk rydding, ikke manuell.
+      Eier: **Vega**. Tallene må godkjennes av Aleksander før de settes.
+- [ ] **P4. Hvor ligger dataene?** Supabase-prosjektet må stå i EU-region, og det må finnes en
+      databehandleravtale (DPA) med Supabase. Ingen agent kan sjekke dette uten Aleksanders
+      pålogging. Eier: **Aleksander** – svar inn i denne oppgaven.
+- [ ] **P5. Personvernerklæring.** Kreves både av GDPR og av App Store før utgivelse. Må si hva som
+      lagres, hvor lenge, hvorfor, hvem som har tilgang, og hvordan man får alt slettet. Må også
+      dekke at appen lagrer **barns** data (art. 8), inkludert lyd om natta og posisjon.
+      Eier: **Nova** (utkast), **Aleksander** (godkjenner).
+- [ ] **P6. Strengere enn familien der det trengs.** Hard regel 9 sier at følsomme data skal ha en
+      strengere regel enn «hele familien». Første tilfelle er C18 (psykisk helse – bare voksne).
+      Gå gjennom resten med samme blikk: `sleep_clips` og `locations` er de to neste kandidatene.
+      Eier: **Vega**.
+
 
 ## Dingser i huset – må avklares med Aleksander først
 

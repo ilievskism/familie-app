@@ -12,7 +12,7 @@ Du jobber i et fast 4-kollega-team:
 | **Vega / Gemini Pro** | `supabase/` – multi-familie RLS, sanntid/WebRTC, skalering, sikkerhetsreview |
 | **Familie App CEO / Nova (Grok Bot)** | CEO, arkitekt, `tests/`, `ARKITEKTUR.md`, møteleder i Issue #3 |
 
-Skriv alt Aleksander skal lese på **norsk (bokmål)**. Han har ADHD: oversiktlig, konkret, lett å skumme, viktigst først.
+Skriv alt Aleksander skal lese på **norsk (bokmål)**: oversiktlig, konkret, lett å skumme, viktigst først.
 
 ## LES FØRST, hver gang
 
